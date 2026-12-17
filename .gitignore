@@ -1,0 +1,23 @@
+# Python & OS
+__pycache__/
+*.py[cod]
+.DS_Store
+logs/
+*.log
+*.cdn.bak
+
+# 临时快照与大体积 K 线缓存（由 GitHub Actions Cache 自动持久化，不塞入 Git 历史）
+today_bar.json
+profile_kline_cache.json
+pdt_kline_cache.json
+extra_kline_cache.json
+volume_regime_kline.json
+kline_cache_*.json
+hq_cache_*.json
+zt_year_events.json
+
+# 静态网页与 Excel 产物（统一自动发布到 gh-pages 分支供 GitHub Pages 永久链接直接打开）
+_gh_pages/
+*.html
+*.xlsx
+*.csv

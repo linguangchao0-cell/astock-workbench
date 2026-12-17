@@ -1,0 +1,118 @@
+name: A股选股云端工作台
+
+on:
+  schedule:
+    # GitHub Actions 使用 UTC 时间（北京时间 = UTC + 8）
+    - cron: '18 1 * * 1-5'   # 北京时间 09:18 唤醒，内部精准读秒至 09:25:20 抓集合竞价
+    - cron: '32 3 * * 1-5'   # 北京时间 11:32 午盘半日总表流水线
+    - cron: '28 6 * * 1-5'   # 北京时间 14:28 唤醒，14:30 跑盘中涨停潜力表
+    - cron: '5 7 * * 1-5'    # 北京时间 15:05 收盘全套流水线（10模型+复盘+埋伏+放量+30-80亿+跟踪+重合）
+    - cron: '40 12 * * *'    # 北京时间 20:40 每日（含周末）新闻联播产业链梳理
+
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: '运行模式（首次点击直接保持 auto 即可自动完成 35 日历史回补与全套建站）'
+        required: true
+        default: 'auto'
+        type: choice
+        options:
+          - auto
+          - init_backfill
+          - close_all
+          - noon
+          - intraday_zt
+          - auction
+          - news
+
+permissions:
+  contents: write
+
+concurrency:
+  group: astock-cloud-pipeline
+  cancel-in-progress: false
+
+jobs:
+  run-workbench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      TZ: Asia/Shanghai
+      PYTHONIOENCODING: utf-8
+      GITHUB_CRON: ${{ github.event.schedule }}
+      WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
+      HTTP_PROXY: ${{ secrets.ASTOCK_HTTP_PROXY }}
+      HTTPS_PROXY: ${{ secrets.ASTOCK_HTTP_PROXY }}
+
+    steps:
+      - name: 1. 检出主分支代码与历史信号状态
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: 2. 拉取现有 gh-pages 站点近 15 日归档报表
+        run: |
+          if git ls-remote --exit-code --heads origin gh-pages >/dev/null 2>&1; then
+            git clone --depth 1 --branch gh-pages "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" _gh_pages
+            rm -rf _gh_pages/.git
+          else
+            mkdir -p _gh_pages
+          fi
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: 3. 恢复云端 K 线高速缓存
+        uses: actions/cache@v4
+        with:
+          path: |
+            profile_kline_cache.json
+            pdt_kline_cache.json
+            extra_kline_cache.json
+            volume_regime_kline.json
+            hq_cache_*.json
+            kline_cache_*.json
+          key: astock-kline-${{ runner.os }}-${{ github.run_id }}
+          restore-keys: |
+            astock-kline-${{ runner.os }}-
+
+      - name: 4. 配置 Python 3.12 与 openpyxl
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 安装依赖
+        run: pip install --quiet openpyxl
+
+      - name: 5. 执行 A 股选股/复盘/产业链任务
+        run: |
+          MODE="${{ inputs.mode }}"
+          if [ -z "$MODE" ]; then MODE="auto"; fi
+          python3 cloud_runner.py --mode="$MODE" --site-dir=_gh_pages
+
+      - name: 6. 保存每日选股 JSON 状态回主分支
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(state): update signals $(date +'%Y-%m-%d %H:%M') [skip ci]"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          else
+            echo "无新增 JSON 状态变更"
+          fi
+
+      - name: 7. 发布最新 HTML 与 Excel 至 GitHub Pages (gh-pages)
+        run: |
+          if [ -f "_gh_pages/index.html" ]; then
+            cd _gh_pages
+            touch .nojekyll
+            git init
+            git checkout -b gh-pages
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "deploy(pages): reports $(date +'%Y-%m-%d %H:%M')"
+            git push --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages:gh-pages
+          fi
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
