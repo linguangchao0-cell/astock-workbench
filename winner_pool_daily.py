@@ -20,6 +20,7 @@ import json
 import os
 
 import regime_env as RE
+import buy_point_engine as BP
 try:
     import noon_inject as _ni
 except Exception:
@@ -404,8 +405,10 @@ def main():
     # 股性（近130日触板，惰性导入避免循环依赖）
     import stock_dna as DNA
     DNA.ensure_fresh([x['symbol'] for x in rows], run_d)
+    _bp_map = BP.compute_for_symbols({x['symbol']: (x['tasks'][0] if x.get('tasks') else 'T1') for x in rows}, run_d=run_d)
     for x in rows:
         x['dna'] = DNA.dna_info(x['symbol'])
+        x['bp'] = _bp_map.get(x['symbol'])
 
     cards = build_cards(rows)
     html = render(run_d, bear, rows, cards, len(picked))
@@ -489,16 +492,16 @@ def render(run_d, bear, rows, cards, n_picked):
             stat_tds.append('<td>%s</td>' % (_f(x['z%d' % n]) if x['z%d' % n] is not None else '—'))
         trs.append(
             '<tr><td class="idx">%d</td><td class="name">%s</td><td class="code">%s</td>'
-            '<td>%s</td><td class="tl">%s</td><td class="dnacell">%s</td><td>%s</td><td class="%s">%s</td>'
+            '<td>%s</td><td class="tl">%s</td><td class="dnacell">%s</td><td>%s</td><td class="%s">%s</td>%s'
             '<td>%s</td><td>%s</td>'
             '%s'
             '<td class="envcell">%s</td></tr>'
             % (i, x['name'], x['code'], x['board'], '、'.join(x['task_labels']),
-               _dna_cell(x), _f(x['cur'], 2), cc, ('%+.2f%%' % chg) if chg is not None else '—',
+               _dna_cell(x), _f(x['cur'], 2), cc, ('%+.2f%%' % chg) if chg is not None else '—', BP.html_td(x.get('bp')),
                _f(x['amount_yi'], 2), _f(x['mktcap_yi'], 1),
                ''.join(stat_tds), _env_cell(x)))
     body = ''.join(trs) if trs else (
-        '<tr class="empty"><td colspan="25">今日无市值 30-80 亿的入选标的。</td></tr>')
+        '<tr class="empty"><td colspan="26">今日无市值 30-80 亿的入选标的。</td></tr>')
 
     tpl = """<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
@@ -548,7 +551,7 @@ __WARN__
 <div class="kpis">__CARDS__</div>
 <div class="card"><h2>完整主表（9 源并集 __NP__ 只，市值过滤后 __NR__ 只）</h2>
 <div class="table-scroll"><table>
-<tr><th>#</th><th>名称</th><th>代码</th><th>所属板</th><th>命中模型</th><th>股性</th><th>现价</th><th>当日涨跌</th>
+<tr><th>#</th><th>名称</th><th>代码</th><th>所属板</th><th>命中模型</th><th>股性</th><th>现价</th><th>当日涨跌</th><th>参考买点 / 5日线·前板均价</th>
 <th>成交额(亿)</th><th>市值(亿)</th>
 <th>T+1胜率</th><th>T+1涨停率</th><th>T+2胜率</th><th>T+2涨停率</th>
 <th>T+3胜率</th><th>T+3涨停率</th><th>T+4胜率</th><th>T+4涨停率</th>

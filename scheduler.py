@@ -37,7 +37,7 @@ JOBS = [
     ('vol_sh',    '15:50', True,  [['volume_surge_sh_daily.py']],                    '15:50 沪主板 1.3 倍放量（30-80亿）'),
     ('win_pool',  '16:30', True,  [['winner_pool_daily.py']],                        '16:30 高胜率总表（30-80亿）'),
     ('zt_close',  '16:45', True,  [['limit_up_predict.py']],                         '16:45 涨停潜力表（收盘定型版）'),
-    ('all_3080',  '17:00', True,  [['all_picks_3080.py']],                           '17:00 全选票 30-80 亿汇总'),
+    ('all_3080',  '17:00', True,  [['all_picks_3080.py'], ['buy_point_engine.py'], ['t1_auction_backtest.py']],                           '17:00 全选票 30-80 亿汇总'),
     ('track',     '17:10', True,  [['pick_daily_track.py']],                         '17:10 选票逐日跟踪'),
     ('overlap',   '17:20', True,  [['cross_overlap_daily.py']],                      '17:20 交叉重合与热门板块汇总'),
     ('portal',    '17:30', True,  [['nightly_links.py']],                            '17:30 晚间报告总导航刷新与推送'),

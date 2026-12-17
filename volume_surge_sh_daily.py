@@ -22,6 +22,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import platform_pullback_screen as P  # noqa: E402
+import buy_point_engine as BP
 try:
     import noon_inject as _ni
 except Exception:
@@ -33,7 +34,7 @@ MKTCAP_MIN = 30.0   # 仅保留总市值下限（亿元）
 MKTCAP_MAX = 80.0   # 仅保留总市值上限（亿元）
 
 
-def _kline(sym, n=8):
+def _kline(sym, n=25):
     url = ("https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_data=/CN_MarketDataService.getKLineData"
            f"?symbol={sym}&scale=240&ma=no&datalen={n}")
     for _ in range(3):
@@ -81,7 +82,10 @@ def main():
             return sym, None
         vol = {x['day'][:10]: float(x['volume']) for x in arr}
         close = {x['day'][:10]: float(x['close']) for x in arr}
-        return sym, (vol, close)
+        bar_map = {x['day'][:10]: x for x in arr}
+        closes_seq = [float(x['close']) for x in arr]
+        ma20_v = (sum(closes_seq[-20:]) / 20.0) if len(closes_seq) >= 20 else None
+        return sym, (vol, close, bar_map, ma20_v)
 
     raw = {}
     with ThreadPoolExecutor(max_workers=16) as ex:
@@ -92,7 +96,7 @@ def main():
     print('[sh] 有效K %d，计算命中...' % len(raw), flush=True)
 
     hits = []
-    for sym, (vol, close) in raw.items():
+    for sym, (vol, close, bar_map, ma20_v) in raw.items():
         if d_today not in vol or d_yest not in vol or vol[d_yest] <= 0:
             continue
         it = sh[sym]
@@ -109,7 +113,18 @@ def main():
         # 只保留市值 30-80 亿
         if mktcap_yi < MKTCAP_MIN or mktcap_yi > MKTCAP_MAX:
             continue
+        b_td = bar_map.get(d_today) or {}
+        o_p = float(b_td.get('open') or close[d_today])
+        h_p = float(b_td.get('high') or close[d_today])
+        l_p = float(b_td.get('low') or close[d_today])
+        c_p = close[d_today]
+        upper_wick_ok = ((c_p - l_p) / (h_p - l_p) >= 0.55) if h_p > l_p else True
+        above_ma20 = (ma20_v is None) or (c_p >= ma20_v)
+        # K线质量分层：收阳 + 站上MA20 + 无长上影 + 温和放量(<=3.8倍) 归为「良性放量进攻」，其余标为「分歧观察」
+        q_ok = (chg > 0 and c_p >= o_p and above_ma20 and upper_wick_ok and ratio <= 3.8)
+        q_tag = '良性进攻' if q_ok else ('放量收阴·防派发' if chg <= 0 else '长上影/巨量分歧')
         hits.append({
+            'quality_ok': q_ok, 'quality_tag': q_tag,
             'name': it.get('name', ''), 'symbol': sym, 'code': sym[2:],
             'trade': float(it.get('trade', 0) or 0), 'chg': round(chg, 2),
             'ratio': round(ratio, 2),
@@ -117,7 +132,10 @@ def main():
             'mktcap_yi': mktcap_yi,
             'turn': round(float(it.get('turnoverratio', 0) or 0), 2),
         })
-    hits.sort(key=lambda x: (-x['ratio'], -x['amount_yi']))
+    hits.sort(key=lambda x: (0 if x.get('quality_ok') else 1, -x['ratio'], -x['amount_yi']))
+    _bp_map = BP.compute_for_symbols({h['symbol']: 'VS' for h in hits}, run_d=d_today)
+    for h in hits:
+        h['bp'] = _bp_map.get(h['symbol'])
 
     jout = {'today': d_today, 'yest_day': d_yest, 'ratio_min': RATIO_MIN,
             'mktcap_range': [MKTCAP_MIN, MKTCAP_MAX],
@@ -206,12 +224,16 @@ def _render(mmdd, today, yest, hits, state, shc, ma20):
     rows = ''
     for i, h in enumerate(hits, 1):
         cls = 'up' if h['chg'] >= 0 else 'dn'
-        rows += ("<tr><td>%d</td><td class='tl'>%s</td><td>%s</td><td>%.2f</td>"
-                 "<td class='%s'>%+.2f%%</td><td>%.2f 倍</td><td>%.2f</td><td>%.1f</td><td>%.2f%%</td></tr>"
-                 ) % (i, h['name'], h['code'], h['trade'], cls, h['chg'], h['ratio'],
+        q_badge = ("<span style='background:#dcfce7;color:#166534;padding:2px 6px;border-radius:5px;font-size:11px;font-weight:700'>%s</span>" % h.get('quality_tag', '良性进攻')
+                   if h.get('quality_ok', True) else
+                   "<span style='background:#fef2f2;color:#991b1b;padding:2px 6px;border-radius:5px;font-size:11px'>%s</span>" % h.get('quality_tag', '观察'))
+        rows += ("<tr><td>%d</td><td class='tl'><b>%s</b></td><td>%s</td><td>%s</td><td>%.2f</td>"
+                 "<td class='%s'>%+.2f%%</td>%s<td>%.2f 倍</td><td>%.2f</td><td>%.1f</td><td>%.2f%%</td></tr>"
+                 ) % (i, h['name'], h['code'], q_badge, h['trade'], cls, h['chg'],
+                      BP.html_td(h.get('bp')), h['ratio'],
                       h['amount_yi'], h['mktcap_yi'], h['turn'])
     if not hits:
-        rows = "<tr><td colspan='9'>今日无符合条件（今天量/昨天量≥1.3 且市值 30-80 亿）的沪主板标的。</td></tr>"
+        rows = "<tr><td colspan='11'>今日无符合条件（今天量/昨天量≥1.3 且市值 30-80 亿）的沪主板标的。</td></tr>"
 
     return ("<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'>"
             "<meta name='viewport' content='width=device-width,initial-scale=1'>"
@@ -220,8 +242,8 @@ def _render(mmdd, today, yest, hits, state, shc, ma20):
             "<div class='sub'>只看沪主板 sh60 · 剔除当天涨停 · 今天量/昨天（%s）量 ≥ 1.3 · 市值 30-80 亿 · 客观量能统计</div>"
             "%s<div class='card'><div class='meta'>口径：仅沪主板，剔除 ST/退市、科创板、深市、北交所；当天涨停剔除；"
             "只比 %s 与 %s 两个交易日的成交量，阈值 1.3 倍，且总市值限定 30-80 亿，按放量倍数、再成交额降序。</div>"
-            "<div class='tblwrap'><table><tr><th>#</th><th>名称</th><th>代码</th><th>现价</th>"
-            "<th>当日涨跌</th><th>放量倍数</th><th>成交额(亿)</th><th>市值(亿)</th><th>换手</th></tr>"
+            "<div class='tblwrap'><table><tr><th>#</th><th>名称</th><th>代码</th><th>量价质量</th><th>现价</th>"
+            "<th>当日涨跌</th><th>参考买点 / 5日线·前板均价</th><th>放量倍数</th><th>成交额(亿)</th><th>市值(亿)</th><th>换手</th></tr>"
             "%s</table></div></div>"
             "%s"
             "<div class='disc'>放量只代表成交活跃，方向有涨有跌，需结合股价位置与资金方向判断。"

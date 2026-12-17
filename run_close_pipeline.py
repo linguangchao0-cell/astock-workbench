@@ -28,9 +28,12 @@ def snapshot():
         sys.exit(1)
     d = json.load(open(os.path.join(HERE, "today_bar.json"), encoding="utf-8"))
     bj_today = DU.bj_today_str('%Y-%m-%d')
+    is_sched = (os.environ.get('GITHUB_EVENT_NAME') == 'schedule') and ('--allow-latest' not in sys.argv)
     if d.get('date') != bj_today:
-        print("[FATAL] 快照日期非当日: %s" % d.get('date'), flush=True)
-        sys.exit(1)
+        if is_sched:
+            print("[SKIP] 定时触发但快照日期(%s)非今日(%s)，判定休市退出" % (d.get('date'), bj_today), flush=True)
+            sys.exit(0)
+        print("[INFO] 当前为非开盘时段/节假日，自动采用最近已收盘交易日快照: %s" % d.get('date'), flush=True)
     print("[snap] 就绪 %d 只 快照时间 %s" % (d.get('n', 0), d.get('tick')), flush=True)
 
 
@@ -67,6 +70,7 @@ def main():
                          cwd=HERE, timeout=1800)
     print("[review] daily_review rc=%s 用时%.0fs" % (rcr.returncode, time.time() - t_rv), flush=True)
 
+    subprocess.run([sys.executable, os.path.join(HERE, "buy_point_engine.py"), "--calibrate-only", "--date=" + snap_d], cwd=HERE, timeout=600)
     mmdd = snap_d.replace("-", "")[4:]
     rc = subprocess.run([sys.executable, os.path.join(HERE, "gen_daily_all.py"), mmdd],
                         cwd=HERE, timeout=420)

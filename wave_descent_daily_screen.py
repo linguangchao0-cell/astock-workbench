@@ -10,7 +10,7 @@
 剔除: ST/退市/科创688/创业300/301/302
 输出: wave_descent_{MMDD}.json + wave_descent_result_{MMDD}.csv + 敏感性多档(CV 0.40/0.50/0.60/0.70/0.80)
 """
-import json, time, urllib.request, sys
+import json, os, time, urllib.request, sys
 from concurrent.futures import ThreadPoolExecutor
 import date_utils as DU, statistics
 
@@ -96,8 +96,14 @@ def seg_stats(seq):
 
 def wait_today_kline(max_wait=600, step=15):
     today = DU.bj_today_str("%Y-%m-%d")
-    if "--no-wait" in sys.argv or DU.bj_now().weekday() >= 5:
+    _now_bj = DU.bj_now()
+    if "--no-wait" in sys.argv or _now_bj.weekday() >= 5 or _now_bj.hour < 9:
         return True
+    try:
+        if os.path.exists("today_bar.json") and json.load(open("today_bar.json", encoding="utf-8")).get("date") != today:
+            return True
+    except Exception:
+        pass
     waited = 0
     n_req = 250 if "wave_descent" in __file__ else 60
     while waited <= max_wait:
@@ -236,7 +242,8 @@ def main():
         sens[lim] = {"count": len(sel),
                      "names": [f"{r['name']}({r['symbol']},CV{r['cv_down']})" for r in sel[:25]]}
 
-    hits.sort(key=lambda x: -x["amount_yi"])
+    # 优先排序回落时间进度已达历史平均回落周期 60% 以上（接近波谷企稳窗）的标的，再按成交额降序
+    hits.sort(key=lambda x: (0 if (x.get("mean_down") and x["days_after_peak"] >= 0.6 * x["mean_down"]) else 1, -x["amount_yi"]))
     print(f"峰→谷回落过程中(规律CV<=0.70+向上): {len(hits)} 只", file=sys.stderr)
 
     mdd = trade_day.replace("-", "")[4:]
