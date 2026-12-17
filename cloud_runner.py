@@ -179,12 +179,14 @@ def main():
     if mode != 'init_backfill' and not glob.glob(os.path.join(HERE, 'daily_review_*.json')):
         print('[bootstrap] 首次运行缺少历史复盘库，先自动执行 35 日历史回补...', flush=True)
         run_py(['backfill_history.py', '--days=35'])
+        run_py(['t1_auction_backtest.py'])
         cleanup_temp_and_prune_snapshots()
         run_py(['nightly_links.py', '--site-dir=%s' % site_dir])
         return
 
     if mode == 'init_backfill':
         run_py(['backfill_history.py', '--days=35'])
+        run_py(['t1_auction_backtest.py'])
         cleanup_temp_and_prune_snapshots()
         run_py(['nightly_links.py', '--site-dir=%s' % site_dir])
         return
@@ -235,6 +237,7 @@ def main():
         run_py(['limit_up_predict.py'])
         run_py(['all_picks_3080.py'])
         run_py(['pick_daily_track.py'])
+        run_py(['t1_auction_backtest.py'])
         run_py(['cross_overlap_daily.py'])
         if mode == 'close_and_news':
             run_py(['news_chain.py'])
