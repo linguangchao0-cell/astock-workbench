@@ -10,7 +10,8 @@ import dormant_card  # 任务⑧ 地量企稳·埋伏放量（卡片与 sheet）
 import cons9_card  # 任务⑨ 首板洗盘·首次触发（卡片与 sheet）
 import inst_hold  # 机构持仓标识（机构重仓判定，东方财富）
 import regime_env as RE
-import date_utils as DU  # 大盘状态（多/空）下的形态分组胜率
+import date_utils as DU
+import buy_point_engine as BP  # 大盘状态（多/空）下的形态分组胜率
 
 NOON = os.environ.get('NOON') == '1'   # 午盘版：数据截至上午收盘，复盘沿用上一交易日
 _arg_mmdd = sys.argv[1] if len(sys.argv) > 1 else None
@@ -458,11 +459,11 @@ def tr_today(t):
     band = '<span class="band">10-20</span>' if t['band'] else ''
     gcls = {'可买': 'g-buy', '正常': 'g-normal', '观察': 'g-watch', '剔除': 'g-cut'}[t['gate']]
     rowcls = ' class="gate-cut"' if t['gate'] == '剔除' else ''
-    return ('<tr%s><td>%s</td><td><span class="g %s">%s</span></td><td>%s%s</td><td>%s</td>%s<td>%s</td><td class="%s">%+.2f%%</td>'
+    return ('<tr%s><td>%s</td><td><span class="g %s">%s</span></td><td>%s%s</td><td>%s</td>%s<td>%s</td><td class="%s">%+.2f%%</td>%s'
             '<td>%s</td><td class="tl">%s</td><td>%s</td><td>%s</td><td>%s</td>%s</tr>') % (
         rowcls, t['task'], gcls, t['gate'], t['name'], band, t['symbol'].upper(),
         inst_hold.html_td(t['symbol'][-6:]),
-        t['trade'], cls, t['chg'],
+        t['trade'], cls, t['chg'], BP.html_td(t.get('bp')),
         t['form'], detail_html(t), t['amount'], t['turn'], t['mkt'], _win_cells(t))
 
 block = {}
@@ -563,7 +564,9 @@ def _gate_of(t):
         return '正常'
     k = t['task']
     if EMO_LEVEL == '冰点':
-        if k in ('③', '④', '⑤'):
+        if k == '④':
+            return '观察'   # ④超跌回踩主场在空头/冰点，保留观察不误剔
+        if k in ('③', '⑤'):
             return '剔除'   # 冰点：回踩/左侧/接力直接过滤
         if k in ('①', '②', '⑩'):
             return '可买' if (t['chg'] >= 0 and t['amount'] >= _amt_med[k]) else '观察'
@@ -584,6 +587,9 @@ GATE_COUNTS = {g: sum(1 for t in T if t['gate'] == g)
 # 重建选票 block：门禁状态优先、组内成交额降序（覆盖 355 行首次构建）
 def _gate_sort(t):
     return (GATE_ORDER[t['gate']], -t['amount'])
+_ALL_T_BP = BP.compute_for_symbols({t['symbol']: _TKMAP.get(t['task'], 'T1') for t in T}, run_d=DATE)
+for _t in T:
+    _t['bp'] = _ALL_T_BP.get(_t['symbol'])
 block = {}
 for k in ('①', '②', '③', '④', '⑤', '⑩'):
     items = [t for t in T if t['task'] == k]
@@ -608,7 +614,7 @@ def _dedup_today(src):
         v['tasks'] = tasks
         v['ntask'] = len(tasks)
         v['task_label'] = ''.join(tasks)
-        v['gate'] = max((m['gate'] for m in mem), key=lambda g: GATE_ORDER[g])
+        v['gate'] = min((m['gate'] for m in mem), key=lambda g: GATE_ORDER[g])
         v['form'] = ' '.join('%s%s' % (m['task'], m['form']) for m in mem)
         v['detail'] = ' · '.join('%s:%s' % (m['task'], m['detail']) for m in mem)
         out.append(v)
@@ -617,6 +623,11 @@ def _dedup_today(src):
     return out
 
 T_DEDUP = _dedup_today(T)
+_BP_DEDUP_MAP = BP.compute_for_symbols(
+    {v['symbol']: _TKMAP.get(v['tasks'][0], 'T1') for v in T_DEDUP}, run_d=DATE
+)
+for _v in T_DEDUP:
+    _v['bp'] = _BP_DEDUP_MAP.get(_v['symbol'])
 
 def _grp_of_member(m):
     return DETAIL_WIN.get(_TKMAP[m['task']], {}).get(m['dkey'])
@@ -684,11 +695,11 @@ def tr_dedup(v):
     if _mv:
         w3cell = w3cell[:-5] + _mv + '</td>'
     return ('<tr%s><td>%s</td><td><span class="g %s">%s</span></td><td>%s%s</td><td>%s</td>%s'
-            '<td>%s</td><td class="%s">%+.2f%%</td><td class="tl">%s</td><td class="tl dtiny">%s</td>'
+            '<td>%s</td><td class="%s">%+.2f%%</td>%s<td class="tl">%s</td><td class="tl dtiny">%s</td>'
             '<td>%s</td><td>%s</td><td>%s</td>%s%s%s%s%s</tr>') % (
         rowcls, taskcell, gmap[v['gate']], v['gate'], v['name'], band, v['symbol'].upper(),
         _inst_td(v),
-        v['trade'], cls, v['chg'], v['form'], v['detail'],
+        v['trade'], cls, v['chg'], BP.html_td(v.get('bp')), v['form'], v['detail'],
         v['amount'], v['turn'], v['mkt'],
         _multi_td(v, 'w1', True), w3cell, _multi_td(v, 'w5', True),
         _multi_td(v, 'has_zt', False, zh_mode=True), _multi_td(v, 'zt_rate', True))
@@ -1142,7 +1153,7 @@ __EMO_BAR__</div>
 <div id="c1" class="chart"></div>
 <h3>今日全部选票（同一只票被多个任务命中只显示一行，第一列标注命中任务与数量；<b>按门禁排列：可买 → 正常 → 观察 → 剔除，组内成交额降序</b>；<span class="inst-badge">机构</span>＝机构票（机构持股占流通股≥30%即机构重仓，悬停看持股比例/家数/报告期，非机构票显示实际持股比例）；<span class="band">10-20</span>＝收盘价 10-20 元仅标记；末尾各列＝该票各命中形态分组的历史 T+1 / T+3 / T+5 胜率、历史涨停与涨停率，多任务时分项列出，悬停看样本数）</h3>
 <div class="tblfull"><table>
-<tr><th>命中任务</th><th>门禁</th><th>名称</th><th>代码</th><th>机构票</th><th>最新价</th><th>当日涨跌</th><th>形态</th><th>形态细节</th><th>成交额亿</th><th>换手%</th><th>总市值亿</th><th>历史T+1胜率</th><th>历史T+3胜率</th><th>历史T+5胜率</th><th>历史涨停</th><th>涨停率</th></tr>
+<tr><th>命中任务</th><th>门禁</th><th>名称</th><th>代码</th><th>机构票</th><th>最新价</th><th>当日涨跌</th><th>参考买点 / 5日线·前板均价</th><th>形态</th><th>形态细节</th><th>成交额亿</th><th>换手%</th><th>总市值亿</th><th>历史T+1胜率</th><th>历史T+3胜率</th><th>历史T+5胜率</th><th>历史涨停</th><th>涨停率</th></tr>
 __TODAY_DEDUP__</table></div>
 <div class="meta">任务①口径：绿柱1-7天+收盘&gt;MA20且MA20向上，稳步档＝贴MA20≤5%+近20日涨幅≤15%+无单日涨幅&gt;8%。任务②：绿柱末期（绿柱1-10天、当天|hist|≤0.05、近20日绿柱均值≤0.04）/ 刚转红（红柱≤5天、当天|hist|≤0.04、转红前绿柱1-10天）+收盘&gt;MA20+近20日±10%。任务③：近80日峰→谷回落段CV≤0.70（敏感性0.50/0.60/0.70/0.80/0.90＝__SENS__）+收盘&gt;MA20/MA60且均线向上、谷底抬高+距峰≥3%。任务④超跌：MACD绿柱3-10天、段CV≤0.70、MA20向上、收盘跌破MA20（偏离-12%~0）、当日跌幅≥5%。任务⑤首板：首板量比0.95-5倍＋今日量/涨停量≤1.5（温和放量回踩）、跌幅≤8%、今低&gt;涨停低、今高&lt;涨停高。</div>
 </div>
@@ -1157,7 +1168,7 @@ __ENV_ROWS__</table></div>
 <div class="card"><h2>超跌回踩 & 首板回踩 · 今日选票（单独列出，与主三任务分开）</h2>
 <div class="meta">这两类为独立观察形态，不与任务①②③混排；末尾各列同样给出该形态历史 T+1 / T+3 / T+5 胜率、历史涨停与涨停率（炸板算），其完整分任务胜率见文末独立卡片；胜率格内第二行小字是<b>当前大盘状态（多/空）下同一形态的胜率</b>，用来看这张票是否处于「环境错配」。今日无命中的任务表内为空。</div>
 <div class="tblfull"><table>
-<tr><th>任务</th><th>门禁</th><th>名称</th><th>代码</th><th>机构票</th><th>最新价</th><th>当日涨跌</th><th>形态</th><th>形态细节</th><th>成交额亿</th><th>换手%</th><th>总市值亿</th><th>历史T+1胜率</th><th>历史T+3胜率</th><th>历史T+5胜率</th><th>历史涨停</th><th>涨停率</th></tr>
+<tr><th>任务</th><th>门禁</th><th>名称</th><th>代码</th><th>机构票</th><th>最新价</th><th>当日涨跌</th><th>参考买点 / 5日线·前板均价</th><th>形态</th><th>形态细节</th><th>成交额亿</th><th>换手%</th><th>总市值亿</th><th>历史T+1胜率</th><th>历史T+3胜率</th><th>历史T+5胜率</th><th>历史涨停</th><th>涨停率</th></tr>
 __B4____B5__</table></div>
 <div class="meta">④超跌回踩：MACD绿柱3-10天、段CV≤0.70、MA20向上、收盘跌破MA20（偏离-12%~0）、当日跌幅≥5%。⑤首板回踩：首板量比0.95-5倍＋今日量/涨停量≤1.5（温和放量回踩）、跌幅≤8%、今低&gt;涨停低、今高&lt;涨停高。</div>
 <div class="meta">__EMO_WEAK_NOTE__</div>
@@ -1379,10 +1390,10 @@ REP = {
     '__NEARZERO__': (
         '<div class="tblfull"><table>'
         '<tr><th>命中任务</th><th>门禁</th><th>名称</th><th>代码</th><th>机构票</th><th>最新价</th>'
-        '<th>当日涨跌</th><th>形态</th><th>形态细节</th><th>成交额亿</th><th>换手%</th><th>总市值亿</th>'
+        '<th>当日涨跌</th><th>参考买点 / 5日线·前板均价</th><th>形态</th><th>形态细节</th><th>成交额亿</th><th>换手%</th><th>总市值亿</th>'
         '<th>历史T+1胜率</th><th>历史T+3胜率</th><th>历史T+5胜率</th><th>历史涨停</th><th>涨停率</th></tr>'
         + (block['⑩'] if block['⑩']
-           else '<tr><td colspan="17" class="na">今日无绿柱贴零轴标的</td></tr>')
+           else '<tr><td colspan="18" class="na">今日无绿柱贴零轴标的</td></tr>')
         + '</table></div>'),
     '__OVIEW__': OVIEW_HTML,
     '__ZT_N__': str(len(ZT_HIT)), '__ZT_ALL__': str(len(LU_HITS)),
@@ -1503,7 +1514,7 @@ widths(ws0, [30, 42, 44])
 
 # 2 今日全部选票
 ws1 = wb.create_sheet('今日全部选票')
-hdrs1 = ['命中任务', '门禁', '名称', '代码', '机构票', '机构持股%', '机构家数', '最新价', '当日涨跌%', '形态', '形态细节', '10-20元', '成交额(亿)', '换手率%', '总市值(亿)', '历史T+1胜率%', '历史T+3胜率%', '历史T+5胜率%', '历史涨停', '涨停率%', '当前环境T+3胜率']
+hdrs1 = ['命中任务', '门禁', '名称', '代码', '机构票', '机构持股%', '机构家数', '最新价', '当日涨跌%', '形态', '形态细节', '10-20元', '成交额(亿)', '换手率%', '总市值(亿)', '历史T+1胜率%', '历史T+3胜率%', '历史T+5胜率%', '历史涨停', '涨停率%', '当前环境T+3胜率', '参考买点区间', '买点锚点依据', '动态5日线', '上次涨停均价', '放弃追高线', '破位防守位']
 style_head(ws1, hdrs1)
 
 def _env_xlsx(v):
@@ -1556,7 +1567,7 @@ for v in T_DEDUP:
             v['amount'], v['turn'], v['mkt'],
             _xlsx_multi(v, 'w1'), _xlsx_multi(v, 'w3'), _xlsx_multi(v, 'w5'),
             _xlsx_multi(v, 'has_zt', zh=True), _xlsx_multi(v, 'zt_rate'),
-            _env_xlsx(v)]
+            _env_xlsx(v), *BP.xlsx_fields(v.get('bp'))]
     for c, x in enumerate(vals, 1):
         cell = ws1.cell(ri, c)
         wrap = isinstance(x, str) and '\n' in x
@@ -1574,9 +1585,9 @@ for v in T_DEDUP:
         if c == 19 and x == '有':
             cell.font = Font(color='C00000')
     ri += 1
-widths(ws1, [7, 7, 12, 13, 8, 10, 9, 9, 11, 11, 46, 9, 11, 10, 12, 12, 12, 12, 9, 10])
+widths(ws1, [7, 7, 12, 13, 8, 10, 9, 9, 11, 11, 46, 9, 11, 10, 12, 12, 12, 12, 9, 10, 22, 22, 18, 11, 12, 11, 15])
 ws1.freeze_panes = 'A2'
-ws1.auto_filter.ref = 'A1:T%d' % (ri - 1)
+ws1.auto_filter.ref = 'A1:AA%d' % max(1, ri - 1)
 
 # 2.5 近期环境胜率（最近6个入选日，任务整体口径）
 wse = wb.create_sheet('近期环境胜率')

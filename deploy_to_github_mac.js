@@ -104,10 +104,14 @@ function run(argv) {
         var defaultBranch = rp.body.default_branch || "main";
 
         var baseSha = "";
+        var baseTreeSha = "";
         for (var k = 0; k < 6; k++) {
             var br = ghReq("GET", "/repos/" + owner + "/" + repoName + "/branches/" + defaultBranch, null);
             if (br.status === 200 && br.body.commit && br.body.commit.sha) {
                 baseSha = br.body.commit.sha;
+                if (br.body.commit.commit && br.body.commit.commit.tree && br.body.commit.commit.tree.sha) {
+                    baseTreeSha = br.body.commit.commit.tree.sha;
+                }
                 break;
             }
             if (k === 1) {
@@ -156,7 +160,9 @@ function run(argv) {
             }
         }
 
-        var tr = ghReq("POST", "/repos/" + owner + "/" + repoName + "/git/trees", { tree: treeEntries });
+        var trPayload = { tree: treeEntries };
+        if (baseTreeSha) trPayload.base_tree = baseTreeSha;
+        var tr = ghReq("POST", "/repos/" + owner + "/" + repoName + "/git/trees", trPayload);
         var cm = ghReq("POST", "/repos/" + owner + "/" + repoName + "/git/commits", {
             message: "feat: one-click deploy A-share cloud screener workbench",
             tree: tr.body.sha,

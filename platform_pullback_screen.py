@@ -90,6 +90,14 @@ def get_kline(symbol, n=90):
             return arr if len(arr) >= 60 else None
         except Exception:
             time.sleep(0.4)
+    try:
+        import os as _os
+        if _os.path.exists("profile_kline_cache.json"):
+            _kc = json.load(open("profile_kline_cache.json", encoding="utf-8")).get(symbol)
+            if _kc:
+                return _kc[-n:]
+    except Exception:
+        pass
     return None
 
 

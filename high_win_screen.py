@@ -28,6 +28,7 @@ import time
 import urllib.request
 
 import regime_env as RE
+import buy_point_engine as BP
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.chdir(HERE)
@@ -210,6 +211,13 @@ def main():
             cur = q.get('trade')
             base_in = r.get('trade_in')
             since = round((cur / base_in - 1) * 100, 2) if (cur and base_in) else None
+            # P1提纯1：入选以来已大涨超 +6.5% 的标的短线空间已透支，不再追高埋伏
+            if n >= 2 and since is not None and since > 6.5:
+                continue
+            e_chk = RE.info(r['task'], detail_key(r), run_d)
+            # P1提纯2：防多空环境错配（若当前多/空环境下样本>=6且真实胜率<50%，直接剔除）
+            if (e_chk.get('cur_n') or 0) >= 6 and (e_chk.get('cur_w') is not None) and e_chk['cur_w'] < 50.0:
+                continue
             code = r['symbol'][2:]
             ii = inst_hold.inst_info(code)
             rows.append({
@@ -234,9 +242,11 @@ def main():
         return ('sh' if x['code'].startswith('6') else 'sz') + x['code']
 
     DNA.ensure_fresh([_sym_of(x) for rs in all_rows for x in rs], run_d)
+    _bp_map = BP.compute_for_symbols({_sym_of(x): x.get('task', 'T1') for rs in all_rows for x in rs}, run_d=run_d)
     for rs in all_rows:
         for x in rs:
             x['dna'] = DNA.dna_info(_sym_of(x))
+            x['bp'] = _bp_map.get(_sym_of(x))
 
     bear, ma20 = is_bear_market(run_d)
     for rs in all_rows:
@@ -302,11 +312,11 @@ def table_rows(rows):
             '<td>%s</td><td>%s</td><td class="detail">%s</td><td class="dnacell">%s</td>'
             '<td><b class="hot-win">%.1f%%</b><span class="n">n=%d</span></td>'
             '<td class="envcell">%s</td><td>%s</td><td class="%s">%s</td>'
-            '<td class="%s">%s</td><td>%s</td><td>%s</td><td>%s</td></tr>'
+            '<td class="%s">%s</td>%s<td>%s</td><td>%s</td><td>%s</td></tr>'
             % (i, x['name'], x['code'].upper(), x['board'], TASK_NAME.get(x['task'], x['task']),
                x['detail'], dna_cell(x), x['win'], x['n'],
                env_cell(x), _fmt(x['cur']), chg_cls, ('%+.2f%%' % chg) if chg is not None else '—',
-               since_cls, ('%+.2f%%' % since) if since is not None else '—',
+               since_cls, ('%+.2f%%' % since) if since is not None else '—', BP.html_td(x.get('bp')),
                _fmt(x['amount_yi']), _fmt(x['mktcap_yi'], 1), inst))
     return ''.join(trs)
 
@@ -322,7 +332,7 @@ def render(run_d, t0s, all_rows, bear, ma20):
 
     def block(n, t0, rows):
         body = table_rows(rows) if rows else (
-            '<tr class="empty"><td colspan="15">本窗口无符合条件的标的（分组胜率未达门槛或样本不足）。</td></tr>')
+            '<tr class="empty"><td colspan="16">本窗口无符合条件的标的（分组胜率未达门槛或样本不足）。</td></tr>')
         if n == 1:
             title = '○ T+1 埋伏提醒（回看 %s 当日选票 ｜ 次一交易日买入、当日 T+1 兑现，窗口最短）' % t0
         else:
@@ -331,7 +341,7 @@ def render(run_d, t0s, all_rows, bear, ma20):
         return (
             '<div class="card"><h2>%s</h2><div class="table-scroll"><table>'
             '<tr><th>#</th><th>名称</th><th>代码</th><th>所属板</th><th>模型</th><th>细分形态</th><th>股性</th>'
-            '<th>埋伏胜率/样本</th><th>当前环境胜率</th><th>现价</th><th>当日涨跌</th><th>入选以来</th>'
+            '<th>埋伏胜率/样本</th><th>当前环境胜率</th><th>现价</th><th>当日涨跌</th><th>入选以来</th><th>参考买点 / 5日线·前板均价</th>'
             '<th>成交额(亿)</th><th>市值(亿)</th><th>机构</th></tr>%s</table></div></div>'
             % (title, body))
 

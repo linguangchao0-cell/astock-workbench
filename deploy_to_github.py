@@ -226,11 +226,13 @@ def main():
     default_branch = repo_info.get('default_branch') or 'main'
 
     base_sha = None
+    base_tree_sha = None
     for attempt in range(6):
         st_b, br_info, _ = gh.request('GET', f'/repos/{owner}/{repo_name}/branches/{default_branch}',
                                       allow_statuses=(404, 409))
         if st_b == 200 and br_info.get('commit', {}).get('sha'):
             base_sha = br_info['commit']['sha']
+            base_tree_sha = ((br_info['commit'].get('commit') or {}).get('tree') or {}).get('sha')
             break
         if attempt == 1:
             gh.request('PUT', f'/repos/{owner}/{repo_name}/contents/README.md', {
@@ -266,9 +268,10 @@ def main():
                 print(f'  上传进度: {done_n}/{len(files)}', flush=True)
 
     tree_entries.sort(key=lambda x: x['path'])
-    _, tree_res, _ = gh.request('POST', f'/repos/{owner}/{repo_name}/git/trees', {
-        'tree': tree_entries,
-    })
+    tree_payload = {'tree': tree_entries}
+    if base_tree_sha:
+        tree_payload['base_tree'] = base_tree_sha
+    _, tree_res, _ = gh.request('POST', f'/repos/{owner}/{repo_name}/git/trees', tree_payload)
     _, commit_res, _ = gh.request('POST', f'/repos/{owner}/{repo_name}/git/commits', {
         'message': 'feat: one-click deploy A-share cloud screener workbench',
         'tree': tree_res['sha'],

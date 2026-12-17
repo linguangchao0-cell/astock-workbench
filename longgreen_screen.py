@@ -9,7 +9,7 @@
 剔除: ST/退市/科创688/创业300/301/302/北交所bj
 回测(10-23~11-03, 3047只): 绿柱末期178笔 T+1 43.8%/T+3 54.5%; 刚转红192笔 T+1 51.6%/T+3 53.1%
 """
-import json, time, urllib.request, sys
+import json, os, time, urllib.request, sys
 from concurrent.futures import ThreadPoolExecutor
 import date_utils as DU
 
@@ -88,8 +88,14 @@ def exclude_board(sym):
 
 def wait_today_kline(max_wait=600, step=15):
     today = DU.bj_today_str("%Y-%m-%d")
-    if "--no-wait" in sys.argv or DU.bj_now().weekday() >= 5:
+    _now_bj = DU.bj_now()
+    if "--no-wait" in sys.argv or _now_bj.weekday() >= 5 or _now_bj.hour < 9:
         return True
+    try:
+        if os.path.exists("today_bar.json") and json.load(open("today_bar.json", encoding="utf-8")).get("date") != today:
+            return True
+    except Exception:
+        pass
     waited = 0
     n_req = 250 if "wave_descent" in __file__ else 60
     while waited <= max_wait:

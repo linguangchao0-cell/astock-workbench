@@ -44,7 +44,7 @@ def _vol_ratio(vols, j):
 
 
 def _is_zt(highs, closes, rate, j):
-    return highs[j] >= closes[j - 1] * rate - 1e-9
+    return closes[j] >= round(closes[j - 1] * rate + 1e-8, 2) - 1e-6
 
 
 def judge(symbol, kl):
@@ -58,21 +58,23 @@ def judge(symbol, kl):
     cur = closes[i]
     rate = _board_rate(symbol)
 
-    zt_days = [j for j in range(1, i + 1) if _is_zt(highs, closes, rate, j)]
-    if not zt_days:
+    zt_set = {j for j in range(1, i + 1) if _is_zt(highs, closes, rate, j)}
+    if not zt_set:
         return None
-    t0 = zt_days[0]
+    # 从最新日倒推寻找 5-10 天内的真实收盘封板首板（修复旧版取 70 日首根触板漏判近期首板的 Bug）
+    t0 = None
+    for cand_t in range(i - WASH_MIN, max(0, i - WASH_MAX) - 1, -1):
+        if cand_t not in zt_set:
+            continue
+        if any(u in zt_set for u in range(max(1, cand_t - PREV_NOBAR), cand_t)):
+            continue
+        if any(u in zt_set for u in range(cand_t + 1, i + 1)):
+            continue
+        t0 = cand_t
+        break
+    if t0 is None:
+        return None
     gap = i - t0
-    # 2) 洗盘 5-10 天
-    if not (WASH_MIN <= gap <= WASH_MAX):
-        return None
-    # 1) 首板前20日无涨停
-    if t0 >= PREV_NOBAR and any(_is_zt(highs, closes, rate, j)
-                                for j in range(t0 - PREV_NOBAR, t0)):
-        return None
-    # 2) 首板后无再涨停
-    if any(j in zt_days for j in range(t0 + 1, i + 1)):
-        return None
     # 3) 洗盘区间振幅、守首板最低
     seg = kl[t0 + 1:i + 1]
     seg_lo = min(lows[t0 + 1:i + 1])

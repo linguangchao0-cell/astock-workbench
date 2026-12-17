@@ -20,6 +20,7 @@ import time
 import urllib.request
 
 import date_utils as DU
+import buy_point_engine as BP
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.chdir(HERE)
@@ -233,6 +234,7 @@ def ensure_static(tag):
 
     sw = json.load(open('sw_industry_cache.json', encoding='utf-8')) if os.path.exists('sw_industry_cache.json') else {}
 
+    bp_map = BP.compute_for_symbols({sym(c): ('MOMENTUM' if infer_family(meta_map.get(c, {}).get('tasks')) == 'MOMENTUM' else 'T1') for c in codes})
     rows = []
     for c in codes:
         s = sym(c)
@@ -243,7 +245,7 @@ def ensure_static(tag):
             code=c, name=m.get('name') or c, cap=q.get('mktcap_yi'),
             turn=q.get('turn') or 0.0, amt=q.get('amount_yi'),
             chg16=q.get('chg'), ind=sw.get(s, '—'),
-            zt20=zt20, tasks=sorted(m.get('tasks') or [])))
+            zt20=zt20, tasks=sorted(m.get('tasks') or []), bp=bp_map.get(s)))
     json.dump(rows, open(path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
 
@@ -275,8 +277,28 @@ def main():
         family = infer_family(stt.get('tasks'))
         bt_hint = lookup_bt_hint(bt_data, family, band_id, stt['zt20'])
 
+        bp = stt.get('bp')
+        if not bp:
+            bp = BP.compute_for_symbols({sym(code): 'T1'}).get(sym(code))
+        bp_status = '—'
+        bp_adj = 0
+        if bp:
+            if bp['buy_lo'] <= q['open'] <= bp['buy_hi']:
+                bp_status = '🎯落入买点区'
+                bp_adj = 1
+            elif q['open'] > bp['chase_max']:
+                bp_status = '⚠️超追高上限'
+                bp_adj = -1
+            elif q['open'] < bp['stop_px']:
+                bp_status = '🛑破防守位'
+                bp_adj = -2
+            elif q['open'] > bp['buy_hi']:
+                bp_status = '⚡高于买点·等回踩'
+            else:
+                bp_status = '👀低于买点·看承接'
+
         # 若历史 T+1 回测显示该档位+无基因吃面率高或均值为负，自动减 1 分防追高吃面
-        emp_adj = 0
+        emp_adj = bp_adj
         if bt_hint.get('warn'):
             emp_adj = -1
         elif (bt_hint.get('win') or 0) >= 58.0 and (bt_hint.get('n') or 0) >= 8:
@@ -299,7 +321,7 @@ def main():
             zt20=stt['zt20'], turn=stt['turn'] or 0.0, ind=stt['ind'],
             tasks=','.join(stt['tasks']) or '动态选票池',
             bt_win=bt_hint.get('win'), bt_n=bt_hint.get('n', 0),
-            bt_exit=bt_hint.get('exit'), bt_warn=bt_hint.get('warn', ''),
+            bt_exit=bt_hint.get('exit'), bt_warn=bt_hint.get('warn', ''), bp=bp, bp_status=bp_status,
             sig=sig, verdict=verdict))
     rows.sort(key=lambda r: (-r['sig'], -r['amt']))
 
@@ -319,19 +341,27 @@ def main():
                   if r['bt_win'] is not None else '<span class="sub">样本积累中</span>')
         if r['bt_warn']:
             bt_txt += '<br><span class="warn-tag">%s</span>' % r['bt_warn']
+        bp_obj = r.get('bp')
+        if bp_obj:
+            zt_s = ('板均%.2f' % bp_obj['zt_avg']) if bp_obj.get('zt_avg') else '无近期板'
+            bp_td = ('<b>%s</b><br><span class="sub">%s · MA5 %.2f · %s</span>'
+                     % (r['bp_status'], bp_obj['buy_range_str'], bp_obj['ma5_next'], zt_s))
+        else:
+            bp_td = '—'
         tr.append(
             '<tr class="%s"><td>%s</td><td class="mono">%s</td><td class="mono">%.2f</td>'
             '<td class="mono">%s%%<br><span class="sub">%s</span></td>'
             '<td class="mono">%.2f亿%s</td><td class="mono">%d</td>'
+            '<td>%s</td>'
             '<td>%s</td><td class="sub">%s</td>'
             '<td>%s</td><td class="sub">%s</td>'
             '<td><b>%s</b>（%+d分）</td></tr>'
             % (cls, r['name'], r['code'], r['open'], arrow(r['gap']), r['glab'],
-               r['amt'], ratio_txt, r['zt20'], r['ind'], r['tasks'],
+               r['amt'], ratio_txt, r['zt20'], bp_td, r['ind'], r['tasks'],
                bt_txt, r['bt_exit'], r['verdict'], r['sig']))
     if not tr:
         msg = '暂无历史选票池（请先运行 backfill_history.py 或收盘流水线）' if not static else '当前尚未到 09:25 竞价落定时点（非盘前时段测试可加 --allow-stale）'
-        tr.append('<tr><td colspan="11" style="padding:24px;color:#8a99a8">%s</td></tr>' % msg)
+        tr.append('<tr><td colspan="12" style="padding:24px;color:#8a99a8">%s</td></tr>' % msg)
 
     html = """<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -352,7 +382,7 @@ tr.hi b{color:#1a9e54} .note{margin-top:18px;color:#6e7d8c;font-size:12.5px;line
 <h1>集合竞价极速分析 · %s（联动 T+1 竞价套路实证库）</h1>
 <div class="meta">09:25 集合竞价口径 · 动态跟踪前日多源共振/30-80亿/高胜率埋伏精选池（共 %d 只）· 自动匹配该开盘区间的历史 T+1 实盘胜率与推荐卖点</div>
 <div class="table-scroll"><table><thead><tr><th>名称</th><th>代码</th><th>竞价开盘</th><th>高开幅度</th><th>竞价额(占昨比)</th>
-<th>近20板</th><th>行业</th><th>入选来源</th><th>同档T+1实证胜率</th><th>推荐T+1卖点</th><th>竞价结论</th></tr></thead>
+<th>近20板</th><th>买点区间对位</th><th>行业</th><th>入选来源</th><th>同档T+1实证胜率</th><th>推荐T+1卖点</th><th>竞价结论</th></tr></thead>
 <tbody>%s</tbody></table></div>
 <div class="note">打分规则：开盘区间（3~6.5%% +2 / 1~3%% +1 / 平开或微绿 0 / ≥6.5%%过热 -1 / &lt;-3%%或一字 -2）+ 双轨量能（竞价≥1亿或占昨成交≥8%% +2；≥0.45亿或占昨≥4%% +1；无量 -1）+ 股性（近20板≥3 +1 / 0板 -1）+ T+1实证套路修正（同档高胜率+1 / 高吃面率-1）。
 本页为集合竞价客观数据与历史统计，不构成买卖建议。</div>

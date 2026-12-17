@@ -147,10 +147,11 @@ def judge(meta, kl, today, zt_day):
     vol_cond = 0.95 <= zt_vol_ratio <= 5
     # 3) 今日量/涨停量 <= 1.5（11-11 由 0.8 放宽：回踩多为温和放量，1.5 倍以内算健康换手，不爆量）
     vol_shrink = vols[-1] / vols[-2] if vols[-2] else 1
-    shrink_cond = vol_shrink <= 1.5
-    # 4) 今日跌幅 <= 8
     chg = (float(td["close"]) / float(zt["close"]) - 1) * 100
-    chg_cond = chg >= -8
+    zt_mid = (float(zt["open"]) + float(zt["close"])) / 2.0
+    # 阴阳分层量比：收红或微调(>=-1.5%)允许<=1.4倍良性换手；收阴回踩(<-1.5%)必须缩量(<=1.0倍)且收盘守住首板实体中位
+    shrink_cond = (vol_shrink <= 1.4) if chg >= -1.5 else (vol_shrink <= 1.0 and float(td["close"]) >= zt_mid * 0.99)
+    chg_cond = chg >= -7.0
     # 5) 6) 高低点
     low_cond = float(td["low"]) > float(zt["low"])
     high_cond = float(td["high"]) < float(zt["high"])

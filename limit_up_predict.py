@@ -16,6 +16,8 @@ import date_utils as DU
 import noon_inject as NI
 import platform_pullback_screen as P
 import stock_dna as DNA
+import buy_point_engine as BP
+import build_sw_industry as BSW
 
 PROFILE = None
 CHG_MIN, CHG_MAX = -7.0, 9.8
@@ -252,6 +254,27 @@ def maybe_refresh_intraday_snapshot(bj_dt):
             NI.reload_cache()
 
 
+
+def get_hot3_sectors(asof_d):
+    """统计近 5 个交易日涨停最火的前三申万行业，用于潜力表风口共振加权。"""
+    from collections import defaultdict
+    sw = BSW.load_cache()
+    cnt = defaultdict(int)
+    for _d, _mm, fp in DU.list_dated_jsons('daily_limitup', max_date=asof_d)[-5:]:
+        try:
+            for h in json.load(open(fp, encoding='utf-8')).get('hits', []):
+                c = str(h.get('code', ''))
+                if not c:
+                    continue
+                s = ('sh' if c[0] in ('6', '9') else 'sz') + c
+                ind = sw.get(s)
+                if ind:
+                    cnt[ind] += 1
+        except Exception:
+            pass
+    top3 = [k for k, _ in sorted(cnt.items(), key=lambda kv: (-kv[1], kv[0]))[:3]]
+    return top3, sw
+
 _DNA_CLS = {'高活跃': 'dha', '活跃': 'dac', '一般': 'dno', '冷门': 'dcd'}
 
 
@@ -299,20 +322,24 @@ def render_html(out):
             dna_td = ('<b class="%s">%s</b><span class="nm">触板%s次</span>'
                       % (_DNA_CLS.get(d.get('label'), 'dno'), d.get('label', '—'),
                          d.get('count') if d.get('count') is not None else '—'))
+            hot_b = (' <span style="background:#fee2e2;color:#b91c1c;padding:1px 5px;border-radius:4px;font-size:10.5px;font-weight:700">🔥%s</span>' % r['industry']) if r.get('is_hot') else ('<span class="nm">%s</span>' % r.get('industry', ''))
+            sq = r.get('seal_q')
+            if sq:
+                dna_td += '<span class="nm">前板:%s(%s)</span>' % (sq['slot'], sq['grade'])
             trs.append(
-                '<tr><td class="idx">%d</td><td class="name">%s</td><td class="code">%s</td>'
+                '<tr><td class="idx">%d</td><td class="name">%s%s</td><td class="code">%s</td>'
                 '<td>%s</td><td class="tl">%s</td><td>%s</td><td>%.2f</td>'
-                '<td class="%s">%+.2f%%</td><td>%.2f</td><td>%.1f</td><td>%.2f%%</td>'
+                '<td class="%s">%+.2f%%</td>%s<td>%.2f</td><td>%.1f</td><td>%.2f%%</td>'
                 '<td>%d天</td><td>%.2f</td><td>%+0.1f%%</td><td>%d / %d</td></tr>'
-                % (idx, r['name'], r['code'], r['board'], '、'.join(r['src']), dna_td,
-                   r['px'], cc, r['chg'], r['amt'], r['mc'], r['turn'],
+                % (idx, r['name'], hot_b, r['code'], r['board'], '、'.join(r['src']), dna_td,
+                   r['px'], cc, r['chg'], BP.html_td(r.get('bp')), r['amt'], r['mc'], r['turn'],
                    f['green_days'], f['vol_vs_m5'], f['dist_ma20'], f['zt20'], f['zt60'])
             )
         blocks.append(
             '<div class="card"><h2>%s <span class="pmeta">全历史次日涨停率 <b>%.1f%%</b> (n=%d) ｜ %s</span></h2>'
             '<div class="table-scroll"><table>'
             '<tr><th>#</th><th>名称</th><th>代码</th><th>所属板</th><th>命中来源</th><th>股性(130日)</th>'
-            '<th>现价</th><th>当日涨跌</th><th>成交额(亿)</th><th>市值(亿)</th><th>换手</th>'
+            '<th>现价</th><th>当日涨跌</th><th>参考买点 / 5日线·前板均价</th><th>成交额(亿)</th><th>市值(亿)</th><th>换手</th>'
             '<th>绿柱天数</th><th>量比(5日)</th><th>距MA20</th><th>涨停(20/60日)</th></tr>'
             '%s</table></div></div>'
             % (pname, hr, hn, reg_badge, ''.join(trs))
@@ -445,7 +472,8 @@ def main():
             return sym, None, None
         return sym, features(kl, b, sim_date=sim_date_full, proj=proj), kl
 
-    rows, failed = [], []
+    top3_sectors, sw_map = get_hot3_sectors(asof)
+    rows, failed, cold_filtered = [], [], []
     cand_map = {t[0]: (t[2], t[3]) for t in cand}
     with ThreadPoolExecutor(max_workers=12) as ex:
         for f in as_completed([ex.submit(work, t) for t in cand]):
@@ -454,29 +482,40 @@ def main():
             if not ft:
                 failed.append(sym)
                 continue
+            dna_obj = DNA.dna_info(sym, klines=kl)
+            # P2提纯：硬剔除近60日0涨停且近130日0触板的无涨停基因冷门票（历史次日涨停率仅0.2%）
+            if ft['zt60'] == 0 and (dna_obj.get('count') or 0) == 0:
+                cold_filtered.append({'sym': sym, 'name': it.get('name'), 'mc': round(float(it.get('mktcap', 0) or 0) / 1e4, 1)})
+                continue
             cl = classify(ft)
             amt_raw = float(it.get('amount', 0) or 0)
             amt_yi = round(amt_raw / 1e8, 2) if amt_raw > 1e5 else round(amt_raw / 1e4, 2)
+            ind = sw_map.get(sym) or '—'
+            is_hot = (ind in top3_sectors)
+            sq = DNA.seal_quality(sym[2:])
+            bp_obj = BP.calc_stock_buy_point(sym, kl, run_d=(sim_date_full or asof), primary_task='T5')
             rows.append({'sym': sym, 'code': sym[2:], 'name': it.get('name'),
-                         'board': board_of(sym), 'src': sorted(src_set),
+                         'board': board_of(sym), 'industry': ind, 'is_hot': is_hot,
+                         'seal_q': sq, 'bp': bp_obj, 'src': sorted(src_set),
                          'chg': round(float(it.get('changepercent', 0) or 0), 2),
                          'px': ft['px'], 'amt': amt_yi,
                          'mc': round(float(it.get('mktcap', 0) or 0) / 1e4, 1),
                          'turn': round(float(it.get('turnoverratio', 0) or 0), 2),
-                         'dna': DNA.dna_info(sym, klines=kl),
+                         'dna': dna_obj,
                          'f': ft, 'profile': cl[0], 'hist_rate': cl[1], 'hist_n': cl[2]})
     groups = {}
     for r in rows:
         groups.setdefault(r['profile'], []).append(r)
     order = sorted(groups.keys(), key=lambda k: -max((x['hist_rate'] or 0) for x in groups[k]))
-    groups = {k: sorted(groups[k], key=lambda x: -x['amt']) for k in order}
+    # P2风口与封板基因优先排序：热门前三风口板块优先 -> 触板活跃次数降序 -> 成交额降序
+    groups = {k: sorted(groups[k], key=lambda x: (0 if x.get('is_hot') else 1, -((x.get('dna') or {}).get('count') or 0), -x['amt'])) for k in order}
     sealed.sort(key=lambda x: -x['mc'])
 
     prof = get_profile()
     out = {'date': asof, 'mmdd': mmdd, 'sim': bool(sim), 'state': state,
            'sh_close': sh_close, 'sh_ma20': sh_ma20, 'proj': round(proj, 3),
            'base_rate': prof.get('base', 2.37), 'n': len(rows), 'n_sealed': len(sealed),
-           'n_excluded': len(excluded), 'groups': groups, 'sealed': sealed,
+           'n_excluded': len(excluded), 'n_cold_filtered': len(cold_filtered), 'top3_sectors': top3_sectors, 'groups': groups, 'sealed': sealed,
            'excluded': excluded, 'failed': failed}
     jfn = '涨停潜力_%s.json' % mmdd
     hfn = '涨停潜力_%s.html' % mmdd

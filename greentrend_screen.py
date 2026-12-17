@@ -9,7 +9,7 @@
 大盘环境: 上证收盘 vs 20日线, 空头显著提示观望
 剔除: ST/退市/科创688/创业300/301
 """
-import json, time, urllib.request, sys
+import json, os, time, urllib.request, sys
 from concurrent.futures import ThreadPoolExecutor
 import date_utils as DU
 
@@ -90,8 +90,14 @@ def exclude_board(sym):
 
 def wait_today_kline(max_wait=600, step=15):
     today = DU.bj_today_str("%Y-%m-%d")
-    if "--no-wait" in sys.argv or DU.bj_now().weekday() >= 5:
+    _now_bj = DU.bj_now()
+    if "--no-wait" in sys.argv or _now_bj.weekday() >= 5 or _now_bj.hour < 9:
         return True
+    try:
+        if os.path.exists("today_bar.json") and json.load(open("today_bar.json", encoding="utf-8")).get("date") != today:
+            return True
+    except Exception:
+        pass
     waited = 0
     n_req = 250 if "wave_descent" in __file__ else 60
     while waited <= max_wait:
@@ -175,6 +181,9 @@ def main():
             continue
         strong_trend = ma5 > ma10 > ma20v and cur > ma20v
         # 稳步上升档: 收盘贴MA20(偏离<=5%) + 近20日累计涨幅<=15% + 近20日单日最大涨幅<=8%
+        vols = [float(k.get("volume", 0) or 0) for k in kl]
+        vol_shrink5 = (vols[-1] < sum(vols[-6:-1]) / 5.0) if len(vols) >= 6 and sum(vols[-6:-1]) > 0 else False
+        hist_shrink = (i >= 1 and hist[i] > hist[i - 1])
         steady = False
         chg20 = None
         if len(closes) >= 21:
@@ -183,8 +192,12 @@ def main():
             max_d = max(dailies) if dailies else 0
             dev20 = (cur / ma20v - 1) * 100
             steady = (abs(dev20) <= 5) and (chg20 <= 15) and (max_d <= 8)
+        # 1-2天初段绿柱噪声大：要求必须满足强势多头排列，或稳步贴线+缩量回踩
+        if days in (1, 2) and not (strong_trend or (steady and vol_shrink5)):
+            continue
         hits.append({
             "name": it["name"], "symbol": sym, "trade": round(cur,2),
+            "hist_shrink": hist_shrink, "vol_shrink5": vol_shrink5,
             "chg": round(chg,2), "days": days, "hist": round(h,3),
             "trend": "强势" if strong_trend else "宽松",
             "steady": steady,
@@ -203,7 +216,7 @@ def main():
             # 11-09 口径放宽至 1-7 天：按历史回测胜率排序，4天档最优、1-2天档最弱
             order = {4: 0, 3: 1, 5: 2, 6: 3, 7: 4, 2: 5, 1: 6}
             return order.get(d, 9)
-        hits.sort(key=lambda x: (day_rank(x["days"]), 0 if x["steady"] else 1, -x["amount_yi"]))
+        hits.sort(key=lambda x: (day_rank(x["days"]), 0 if x["steady"] else 1, 0 if x.get("hist_shrink") else 1, -x["amount_yi"]))
     print(f"绿柱1-7天+趋势命中: {len(hits)} 只", file=sys.stderr)
 
     mdd = trade_day.replace("-", "")[4:]

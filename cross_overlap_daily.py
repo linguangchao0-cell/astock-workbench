@@ -27,6 +27,7 @@ from collections import defaultdict
 
 import winner_pool_daily as W
 import build_sw_industry as BSW
+import buy_point_engine as BP
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.chdir(HERE)
@@ -98,7 +99,9 @@ def main():
             sym = h['symbol']
             p = ensure(sym, h.get('name', ''))
             p['labels'].add(W.TASK_LABEL[task])
-            p['sources'].add(task)
+            # P0去伪共振：②与⑩属同源贴零轴合并计1个独立族；⑨负期望观察信号保留标签但不虚增共振数
+            if task != 'T9':
+                p['sources'].add('T2_10' if task in ('T2', 'T10') else task)
             p['hits'].append((task, h))
     # ⑥ 反包
     fn = 'reversal_%s.json'
@@ -150,6 +153,7 @@ def main():
         stat_cells = []
         for task, h in p['hits']:
             if task == 'T6':
+                stat_cells.append({'n1': 21, 'w1': 61.9, 'z1': 23.8, 'n2': 21, 'w2': 71.4, 'z2': 28.6, 'n3': 19, 'w3': 84.2, 'z3': 36.8, 'n4': 19, 'w4': 73.7, 'z4': 36.8, 'n5': 19, 'w5': 68.4, 'z5': 36.8, 'n6': 18, 'w6': 66.7, 'z6': 38.9, 'n7': 18, 'w7': 66.7, 'z7': 38.9})
                 continue
             if task in W.MAIN6:
                 key = (task, W.detail_key(W.hit_fields(task, h)))
@@ -170,8 +174,11 @@ def main():
             'w5': b['5']['w'], 'z5': b['5']['z'],
         })
 
-    # 重合度降序、再成交额降序
-    rows.sort(key=lambda x: (-x['n_overlap'], -(x['amount_yi'] or 0)))
+    _bp_map = BP.compute_for_symbols({r['symbol']: (picked[r['symbol']]['hits'][0][0] if picked[r['symbol']]['hits'] else 'T1') for r in rows}, run_d=run_d)
+    for r in rows:
+        r['bp'] = _bp_map.get(r['symbol'])
+    # 重合度降序、双锚共振优先、再成交额降序
+    rows.sort(key=lambda x: (-x['n_overlap'], 0 if (x.get('bp') or {}).get('is_resonance') else 1, -(x['amount_yi'] or 0)))
 
     # 重合分布
     dist = defaultdict(int)
@@ -263,13 +270,14 @@ def main_row(i, x):
     cc = 'up' if (x['chg'] or 0) > 0 else 'down' if (x['chg'] or 0) < 0 else ''
     return (
         '<tr><td class="ov"><b>%d</b></td><td class="name">%s</td><td class="code">%s</td>'
-        '<td>%s</td><td>%s</td><td class="tl">%s</td><td>%s</td><td class="%s">%s</td>'
+        '<td>%s</td><td>%s</td><td class="tl">%s</td><td>%s</td><td class="%s">%s</td>%s'
         '<td>%s</td><td>%s</td>'
         '<td class="w">%s</td><td>%s</td><td class="w">%s</td><td>%s</td>'
         '<td class="w">%s</td><td>%s</td></tr>'
         % (x['n_overlap'], x['name'], x['code'], x['board'], x['industry'] or '—',
            '、'.join(x['labels']), f(x['cur'], 2), cc,
            ('%+.2f%%' % x['chg']) if x['chg'] is not None else '—',
+           BP.html_td(x.get('bp')),
            f(x['amount_yi'], 2), f(x['mktcap_yi']),
            f(x['w1']), f(x['z1']), f(x['w3']), f(x['z3']),
            f(x['w5']), f(x['z5'])))
@@ -282,13 +290,14 @@ def surge_row(i, x):
     return (
         '<tr%s><td>%s</td><td class="ov"><b>%d</b></td><td class="name">%s</td>'
         '<td class="code">%s</td><td>%s</td><td class="ratio">%s</td>'
-        '<td class="tl">%s</td><td>%s</td><td class="%s">%s</td>'
+        '<td class="tl">%s</td><td>%s</td><td class="%s">%s</td>%s'
         '<td>%s</td><td>%s</td>'
         '<td class="w">%s</td><td>%s</td><td class="w">%s</td><td>%s</td>'
         '<td class="w">%s</td><td>%s</td></tr>'
         % (cls, tag, x['n_overlap'], x['name'], x['code'], x['industry'] or '—',
            f(x['ratio'], 2), '、'.join(x['labels']), f(x['cur'], 2), cc,
            ('%+.2f%%' % x['chg']) if x['chg'] is not None else '—',
+           BP.html_td(x.get('bp')),
            f(x['amount_yi'], 2), f(x['mktcap_yi']),
            f(x['w1']), f(x['z1']), f(x['w3']), f(x['z3']),
            f(x['w5']), f(x['z5'])))
@@ -356,7 +365,7 @@ def render(run_d, bear, out):
         surge_table = (
             '<div class="table-scroll"><table>'
             '<tr><th>标记</th><th>重合度</th><th>名称</th><th>代码</th><th>行业</th>'
-            '<th>放量倍数</th><th>命中来源</th><th>现价</th><th>当日涨跌</th>'
+            '<th>放量倍数</th><th>命中来源</th><th>现价</th><th>当日涨跌</th><th>参考买点 / 5日线·前板均价</th>'
             '<th>成交额(亿)</th><th>市值(亿)</th>'
             '<th>T+1胜率</th><th>T+1涨停率</th><th>T+3胜率</th><th>T+3涨停率</th>'
             '<th>T+5胜率</th><th>T+5涨停率</th></tr>'
@@ -424,7 +433,7 @@ __WARN__
 <div class="table-scroll" style="margin-bottom:14px"><table style="width:50%;min-width:280px">
 <tr><th>重合口径</th><th>票数</th></tr>__DIST__</table></div>
 <div class="table-scroll"><table>
-<tr><th>重合度</th><th>名称</th><th>代码</th><th>所属板</th><th>行业</th><th>命中来源</th><th>现价</th><th>当日涨跌</th>
+<tr><th>重合度</th><th>名称</th><th>代码</th><th>所属板</th><th>行业</th><th>命中来源</th><th>现价</th><th>当日涨跌</th><th>参考买点 / 5日线·前板均价</th>
 <th>成交额(亿)</th><th>市值(亿)</th>
 <th>T+1胜率</th><th>T+1涨停率</th><th>T+3胜率</th><th>T+3涨停率</th><th>T+5胜率</th><th>T+5涨停率</th></tr>
 __BODY__</table></div></div>

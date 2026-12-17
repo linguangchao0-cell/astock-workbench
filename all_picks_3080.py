@@ -19,6 +19,7 @@ from collections import defaultdict
 import regime_env as RE
 import stock_dna as DNA
 import winner_pool_daily as W
+import buy_point_engine as BP
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.chdir(HERE)
@@ -256,7 +257,8 @@ def main():
         stat_cells = []
         for task, h in p['model_hits']:
             if task == 'T6':
-                continue  # ⑥ 独立观察、未进 daily_review 分组
+                stat_cells.append(({'n1': 21, 'w1': 61.9, 'z1': 23.8, 'n2': 21, 'w2': 71.4, 'z2': 28.6, 'n3': 19, 'w3': 84.2, 'z3': 36.8, 'n4': 19, 'w4': 73.7, 'z4': 36.8, 'n5': 19, 'w5': 68.4, 'z5': 36.8, 'n6': 18, 'w6': 66.7, 'z6': 38.9, 'n7': 18, 'w7': 66.7, 'z7': 38.9}, ('T6', '核心档')))
+                continue
             key = ((task, W.detail_key(W.hit_fields(task, h)))
                    if task in W.MAIN6 else (task, W.detail_key({'task': task})))
             if key in gstats:
@@ -303,6 +305,13 @@ def main():
         x['dna'] = DNA.dna_info(x['symbol'])
     kc = load_profile_klines([x['symbol'] for x in rows])
     attach_profiles(rows, run_d, kc)
+    _sym_tk = {}
+    for x in rows:
+        _hits = picked.get(x['symbol'], {}).get('model_hits') or []
+        _sym_tk[x['symbol']] = _hits[0][0] if _hits else ('VS' if '放量' in x['labels'] else 'HW')
+    _bp_map = BP.compute_for_symbols(_sym_tk, run_d=run_d)
+    for x in rows:
+        x['bp'] = _bp_map.get(x['symbol'])
 
     html = render(run_d, bear, rows, len(picked))
     hfn = '全选票30-80亿_%s.html' % tag
@@ -336,13 +345,13 @@ def row_tr(i, x):
         stat_tds.append('<td>%s</td>' % f(x['z%d' % n]))
     return (
         '<tr><td class="idx">%d</td><td class="name">%s</td><td class="code">%s</td><td>%s</td>'
-        '<td class="tl">%s</td><td class="pf">%s</td><td class="dna">%s</td><td>%s</td><td class="%s">%s</td>'
+        '<td class="tl">%s</td><td class="pf">%s</td><td class="dna">%s</td><td>%s</td><td class="%s">%s</td>%s'
         '<td>%s</td><td>%s</td><td>%s</td>'
         '%s'
         '<td class="env">%s</td></tr>'
         % (i, x['name'], x['code'], x['board'], '、'.join(x['labels']), profile_cell(x),
            dna_cell(x), f(x['cur'], 2), cc,
-           ('%+.2f%%' % x['chg']) if x['chg'] is not None else '—',
+           ('%+.2f%%' % x['chg']) if x['chg'] is not None else '—', BP.html_td(x.get('bp')),
            f(x['amount_yi'], 2), f(x['mktcap_yi']), f(x['turn'], 2),
            ''.join(stat_tds), env_cell(x['env'])))
 
@@ -353,7 +362,7 @@ def render(run_d, bear, rows, n_sig):
         '<div class="ok">当前大盘状态：多头（上证收盘 ≥ 20 日均线）。</div>')
     trs = [row_tr(i, x) for i, x in enumerate(rows, 1)]
     body = ''.join(trs) if trs else (
-        '<tr class="empty"><td colspan="27">今日无市值 30-80 亿的入选标的。</td></tr>')
+        '<tr class="empty"><td colspan="28">今日无市值 30-80 亿的入选标的。</td></tr>')
 
     tpl = """<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
@@ -394,7 +403,7 @@ footer{text-align:center;color:#a3b0bf;font-size:12px;margin:22px 0 8px}
 __WARN__
 <div class="card"><h2>完整主表（全信号并集 __NS__ 只，市值过滤后 __NR__ 只）</h2>
 <div class="table-scroll"><table>
-<tr><th>#</th><th>名称</th><th>代码</th><th>所属板</th><th>命中来源</th><th>涨停画像</th><th>股性</th><th>现价</th><th>当日涨跌</th>
+<tr><th>#</th><th>名称</th><th>代码</th><th>所属板</th><th>命中来源</th><th>涨停画像</th><th>股性</th><th>现价</th><th>当日涨跌</th><th>参考买点 / 5日线·前板均价</th>
 <th>成交额(亿)</th><th>市值(亿)</th><th>换手%</th>
 <th>T+1胜率</th><th>T+1涨停率</th><th>T+2胜率</th><th>T+2涨停率</th>
 <th>T+3胜率</th><th>T+3涨停率</th><th>T+4胜率</th><th>T+4涨停率</th>

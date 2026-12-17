@@ -153,19 +153,23 @@ def replay_day(d_str, prev_d_str, sh_kl, pool, kc, lu_by_day):
             rd += 1
             j -= 1
 
-        # ① 绿柱 1-7 天 + 上升趋势
+        # ① 绿柱 1-7 天 + 上升趋势（1-2天初段严档过滤 + 绿柱缩短拐点）
         if d_val < e_val and 1 <= gd <= 7 and ma20_5ago is not None and cur > ma20 and ma20 > ma20_5ago:
             strong = ma5 > ma10 > ma20 and cur > ma20
+            vol_sh5 = (vols[-1] < sum(vols[-6:-1]) / 5.0) if len(vols) >= 6 and sum(vols[-6:-1]) > 0 else False
+            h_shrk = (i >= 1 and hist[i] > hist[i - 1])
             chg20 = (cur / closes[-21] - 1) * 100 if len(closes) >= 21 else 0.0
             dailies = [(closes[k] / closes[k - 1] - 1) * 100 for k in range(max(1, len(closes) - 19), len(closes))]
             steady = (abs((cur / ma20 - 1) * 100) <= 5) and (chg20 <= 15) and ((max(dailies) if dailies else 0) <= 8)
-            h_t1.append({
-                'name': name, 'symbol': sym, 'trade': round(cur, 2), 'chg': chg,
-                'days': gd, 'hist': round(h_val, 3), 'trend': '强势' if strong else '宽松',
-                'steady': steady, 'chg20': round(chg20, 2),
-                'ma5': round(ma5, 2), 'ma10': round(ma10, 2), 'ma20': round(ma20, 2),
-                'amount_yi': amt_yi, 'turn': turn, 'mktcap_yi': mc_yi,
-            })
+            if not (gd in (1, 2) and not (strong or (steady and vol_sh5))):
+                h_t1.append({
+                    'name': name, 'symbol': sym, 'trade': round(cur, 2), 'chg': chg,
+                    'hist_shrink': h_shrk, 'vol_shrink5': vol_sh5,
+                    'days': gd, 'hist': round(h_val, 3), 'trend': '强势' if strong else '宽松',
+                    'steady': steady, 'chg20': round(chg20, 2),
+                    'ma5': round(ma5, 2), 'ma10': round(ma10, 2), 'ma20': round(ma20, 2),
+                    'amount_yi': amt_yi, 'turn': turn, 'mktcap_yi': mc_yi,
+                })
 
         # ② 长绿柱贴零轴转红 & ⑩ 绿柱贴零轴
         chg20_2 = (cur / closes[-21] - 1) * 100 if len(closes) >= 21 else 999.0
@@ -248,13 +252,15 @@ def replay_day(d_str, prev_d_str, sh_kl, pool, kc, lu_by_day):
                     else:
                         h_t4_near.append(rec4)
 
-        # ⑤ 首板次日回踩
+        # ⑤ 首板次日回踩（阴阳分层量比与首板实体中位防守）
         if code in prev_lu_codes and len(kl) >= 25 and kl[-2]['day'] == prev_d_str:
             prev5_v = sum(vols[-7:-2]) / 5
             zt_vr = vols[-2] / prev5_v if prev5_v else 0
             v_sh = vols[-1] / vols[-2] if vols[-2] else 9
+            zt_mid = (kl[-2]['open'] + kl[-2]['close']) / 2.0
+            sh_ok = (v_sh <= 1.4) if chg >= -1.5 else (v_sh <= 1.0 and cur >= zt_mid * 0.99)
             if (ma20_5ago and ma20 > ma20_5ago and 0.95 <= zt_vr <= 5.0
-                    and v_sh <= 1.5 and chg >= -8.0 and lows[-1] > lows[-2] and highs[-1] < highs[-2]):
+                    and sh_ok and chg >= -7.0 and lows[-1] > lows[-2] and highs[-1] < highs[-2]):
                 h_t5.append({
                     'ok': True, 'name': name, 'code': code, 'symbol': sym,
                     'trade': round(cur, 2), 'chg': chg, 'ma20': round(ma20, 2), 'ma20_up': True,
@@ -286,7 +292,7 @@ def replay_day(d_str, prev_d_str, sh_kl, pool, kc, lu_by_day):
                             wash = d_w
                             break
                     if wash is not None and wash + 1 <= i <= wash + 2 and up[i] and not any(up[x_i] for x_i in range(wash + 1, i)):
-                        h_t6_rev.append({
+                        (h_t6_rev if tier == '核心档' else h_t6_watch).append({
                             'code': code, 'name': name, 'sym': sym, 'symbol': sym, 'tier': tier, 'status': 'REVERSAL',
                             'zt_day': kl[j_z]['day'], 'zt_close': round(closes[j_z], 2), 'zt_low': round(lows[j_z], 2),
                             'zt_vr': round(vols[j_z] / b_v, 2), 'pos250': round((closes[i] / max(highs) - 1) * 100, 1),
@@ -334,7 +340,12 @@ def replay_day(d_str, prev_d_str, sh_kl, pool, kc, lu_by_day):
             if chg < 9.8 and cur < limit_px_10(prev_c) - 0.001:
                 v_ratio = vols[-1] / vols[-2]
                 if v_ratio >= 1.3 and 30.0 <= mc_yi <= 80.0:
+                    o_last, h_last, l_last = kl[-1]['open'], highs[-1], lows[-1]
+                    wick_ok = ((cur - l_last) / (h_last - l_last) >= 0.55) if h_last > l_last else True
+                    q_ok = (chg > 0 and cur >= o_last and cur >= ma20 and wick_ok and v_ratio <= 3.8)
+                    q_tag = '良性进攻' if q_ok else ('放量收阴·防派发' if chg <= 0 else '长上影/巨量分歧')
                     h_vs.append({
+                        'quality_ok': q_ok, 'quality_tag': q_tag,
                         'name': name, 'symbol': sym, 'code': code, 'trade': round(cur, 2),
                         'chg': chg, 'ratio': round(v_ratio, 2), 'amount_yi': amt_yi,
                         'mktcap_yi': mc_yi, 'turn': turn,
@@ -346,11 +357,11 @@ def replay_day(d_str, prev_d_str, sh_kl, pool, kc, lu_by_day):
         h_t2.sort(key=lambda x: -x['amount_yi'])
     else:
         _ord = {4: 0, 3: 1, 5: 2, 6: 3, 7: 4, 2: 5, 1: 6}
-        h_t1.sort(key=lambda x: (_ord.get(x['days'], 9), 0 if x['steady'] else 1, -x['amount_yi']))
+        h_t1.sort(key=lambda x: (_ord.get(x['days'], 9), 0 if x['steady'] else 1, 0 if x.get('hist_shrink') else 1, -x['amount_yi']))
         h_t2.sort(key=lambda x: (0 if x['state'] == '绿柱末期' else 1, -x['amount_yi']))
 
     h_t3 = [r for r in h_t3_all if r['cv_down'] <= 0.70]
-    h_t3.sort(key=lambda x: -x['amount_yi'])
+    h_t3.sort(key=lambda x: (0 if (x.get('mean_down') and x['days_after_peak'] >= 0.6 * x['mean_down']) else 1, -x['amount_yi']))
     sens = {}
     for lim in ('0.5', '0.6', '0.7', '0.8', '0.9'):
         lf = float(lim)
@@ -361,7 +372,7 @@ def replay_day(d_str, prev_d_str, sh_kl, pool, kc, lu_by_day):
     h_t4_near.sort(key=lambda x: (x['seg']['bal'], x['chg']))
     for arr in (h_t5, h_t7, h_t8, h_t9, h_t10):
         arr.sort(key=lambda x: -x['amount_yi'])
-    h_vs.sort(key=lambda x: (-x['ratio'], -x['amount_yi']))
+    h_vs.sort(key=lambda x: (0 if x.get('quality_ok') else 1, -x['ratio'], -x['amount_yi']))
 
     json.dump({'date': d_str, 'market': mkt_obj, 'hits': h_t1}, open('greentrend_%s.json' % mmdd, 'w', encoding='utf-8'), ensure_ascii=False)
     json.dump({'date': d_str, 'market': mkt_obj, 'hits': h_t2}, open('longgreen_%s.json' % mmdd, 'w', encoding='utf-8'), ensure_ascii=False)
@@ -499,6 +510,7 @@ def main():
     run_step('每日选股复盘', ['daily_review.py', latest_mmdd])
     run_step('涨停潜力画像回测', ['bt_zt_profile.py'])
     run_step('沪主板放量环境回测', ['volume_regime_bt.py'])
+    run_step('买点锚点历史回溯校准', ['buy_point_engine.py', '--calibrate-only', '--date=%s' % latest_d])
 
     # 回补最近 5 个交易日的高胜率埋伏 JSON，供逐日跟踪与交叉重合完整联动
     for d_hw in replay_days[-5:]:
@@ -511,6 +523,8 @@ def main():
     run_step('高胜率总表(30-80亿)', ['winner_pool_daily.py', '--date=%s' % latest_d])
     run_step('涨停潜力画像表', ['limit_up_predict.py', '--date', latest_mmdd])
     run_step('全选票30-80亿汇总', ['all_picks_3080.py', '--date=%s' % latest_d])
+    run_step('T+1真实进出场与09:25竞价套路回测', ['t1_auction_backtest.py', '--date=%s' % latest_d])
+    run_step('选票参考买点与锚点回溯表', ['buy_point_engine.py', '--date=%s' % latest_d])
     run_step('选票逐日跟踪', ['pick_daily_track.py', latest_mmdd])
     run_step('交叉重合与申万热门板块', ['cross_overlap_daily.py', '--date=%s' % latest_d])
     run_step('新闻联播产业链梳理', ['news_chain.py'])

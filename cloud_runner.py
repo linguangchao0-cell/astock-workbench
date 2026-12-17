@@ -152,6 +152,10 @@ def resolve_mode():
         if not has_history:
             print('[auto] 检测到仓库尚无 daily_review 历史胜率底座，自动切换为 init_backfill 初始化回补！', flush=True)
             return 'init_backfill', site_dir, False
+        # 若刚上传了今日新增的 T+1 竞价回测或买点锚点升级模块（仓库尚无对应校准库），不论几点/周末均自动跑一遍完整收盘全套报表！
+        if not os.path.exists(os.path.join(HERE, 't1_auction_bt.json')) or not os.path.exists(os.path.join(HERE, 'buy_points_bt.json')):
+            print('[auto] 检测到新升级的 T+1 竞价套路或买点引擎尚未生成线上报表，自动运行全套收盘刷新！', flush=True)
+            return 'close_and_news', site_dir, False
         now = DU.bj_now()
         if now.weekday() >= 5:
             return 'news', site_dir, False
@@ -180,6 +184,7 @@ def main():
         print('[bootstrap] 首次运行缺少历史复盘库，先自动执行 35 日历史回补...', flush=True)
         run_py(['backfill_history.py', '--days=35'])
         run_py(['t1_auction_backtest.py'])
+        run_py(['buy_point_engine.py'])
         cleanup_temp_and_prune_snapshots()
         run_py(['nightly_links.py', '--site-dir=%s' % site_dir])
         return
@@ -187,6 +192,7 @@ def main():
     if mode == 'init_backfill':
         run_py(['backfill_history.py', '--days=35'])
         run_py(['t1_auction_backtest.py'])
+        run_py(['buy_point_engine.py'])
         cleanup_temp_and_prune_snapshots()
         run_py(['nightly_links.py', '--site-dir=%s' % site_dir])
         return
@@ -238,6 +244,7 @@ def main():
         run_py(['all_picks_3080.py'])
         run_py(['pick_daily_track.py'])
         run_py(['t1_auction_backtest.py'])
+        run_py(['buy_point_engine.py'])
         run_py(['cross_overlap_daily.py'])
         if mode == 'close_and_news':
             run_py(['news_chain.py'])
