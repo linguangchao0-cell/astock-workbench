@@ -460,6 +460,7 @@ def screen_full_market_auction_grab(today_d, quotes, is_pure_today_auc, universe
 
         mc = q.get('mktcap_yi') or (u or {}).get('mktcap_yi')
         in_3080 = (mc is not None and 30.0 <= mc <= 80.0)
+        is_leader_cap = (mc is not None and mc >= 100.0)
         prev_day_amt_yi = (u or {}).get('prev_amt_yi') or 0.0
         t_vol = float(q['vol_hand'] or 0.0)
         t_amt_wan = float(q['amt_wan'] or 0.0)
@@ -508,6 +509,11 @@ def screen_full_market_auction_grab(today_d, quotes, is_pure_today_auc, universe
             if auc_day_ratio is None or auc_day_ratio >= 3.0:
                 grab_reasons.append(('买一托单%.0f万' % bid_unfilled_wan) if strong_bid_wall else ('竞价高换手%.2f%%' % auc_turn))
 
+        # 通道D：百亿容量中军大额抢筹（市值≥100亿大票全天成交基数大，单笔竞价≥5000万且占昨≥2.0%或较昨竞≥2.2倍即属机构/大游资点火风向）
+        if is_leader_cap and t_amt_wan >= 5000.0 and 1.0 <= gap <= 6.8:
+            if (auc_day_ratio is None or auc_day_ratio >= 2.0) or ((vol_surge_x or 0) >= 2.2):
+                grab_reasons.append('中军巨额%.2f亿抢筹' % (t_amt_wan / 10000.0))
+
         if not grab_reasons:
             continue
 
@@ -535,6 +541,7 @@ def screen_full_market_auction_grab(today_d, quotes, is_pure_today_auc, universe
             'grab_reasons': grab_reasons,
             'mktcap_yi': mc,
             'in_3080': in_3080,
+            'is_leader_cap': is_leader_cap,
             'zt20': zt20_map.get(code, 0),
             'ind': sw_map.get(sym(code), '—'),
             'is_repeat': is_repeat,
@@ -590,7 +597,16 @@ def screen_full_market_auction_grab(today_d, quotes, is_pure_today_auc, universe
         -r['grab_power'],
         -r['today_amt_wan'],
     ))
-    top_rows = inspect_pool[:max_out]
+    top_rows = []
+    pure_leader_cnt = 0
+    for r in inspect_pool:
+        if r.get('is_leader_cap') and r.get('emphasis_tier', 0) == 0:
+            if pure_leader_cnt >= 4:
+                continue
+            pure_leader_cnt += 1
+        top_rows.append(r)
+        if len(top_rows) >= max_out:
+            break
     n_rep = sum(1 for r in inspect_pool if r.get('emphasis_tier') == 2)
     n_live = sum(1 for r in inspect_pool if r.get('emphasis_tier') == 1)
 
@@ -897,6 +913,8 @@ def main():
         nm_html = ('<b class="nm-emp">%s</b>' % r['name']) if tier >= 1 else ('<b>%s</b>' % r['name'])
         if r['in_3080']:
             nm_html += ' <span class="cap-tag">30-80亿</span>'
+        elif r.get('is_leader_cap'):
+            nm_html += ' <span class="leader-tag">🏛️容量中军</span>'
 
         # 抢筹特征列
         g_tags = ' · '.join(r.get('grab_reasons') or [])
@@ -988,6 +1006,7 @@ tr.hi{background:#eaf7ef}tr.mid{background:#ffffff}tr.lo{color:#9aa6b2;backgroun
 .live-chip{display:inline-block;background:#fef3c7;color:#92400e;font-size:11px;font-weight:700;padding:2px 6px;border-radius:4px;margin:1px 0}
 .warn-tag{display:inline-block;background:#fee2e2;color:#991b1b;font-size:10.5px;padding:1px 5px;border-radius:4px;font-weight:600}
 .cap-tag{display:inline-block;background:#dbeafe;color:#1d4ed8;font-size:10.5px;padding:1px 5px;border-radius:4px;font-weight:700}
+.leader-tag{display:inline-block;background:#ede9fe;color:#6d28d9;border:1px solid #ddd6fe;font-size:10.5px;padding:1px 5px;border-radius:4px;font-weight:700}
 </style></head><body><div class="wrap">
 <div class="card"><h1>09:25 全市场集合竞价抢筹扫描 × 模型契合与昨选重复着重榜 · %s（耗时 %.1fs）</h1>
 <div class="meta">全市场沪深主板非 ST 实时扫描 %d 只 · 自动识别早盘主力抢筹并对『前日选票重复 / 今开实时符模型』标红加着重号 · 客观统计，不构成买卖建议</div>
