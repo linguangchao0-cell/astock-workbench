@@ -1,0 +1,17 @@
+{
+ "date": "2026-12-18",
+ "market": {
+  "state": "bull",
+  "sh_close": 3626.22,
+  "ma20": 3610.35,
+  "chg": 0.28,
+  "date": "2026-12-18"
+ },
+ "market_down": false,
+ "n": 0,
+ "n_strong": 0,
+ "n_weak": 0,
+ "items": [],
+ "n_near": 0,
+ "near": []
+}

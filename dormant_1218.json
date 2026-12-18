@@ -1,0 +1,56 @@
+{
+ "today": "2026-12-18",
+ "date": "2026-12-18",
+ "rule": {
+  "vr_dormant": 0.7,
+  "expand_min": 2.0,
+  "look": 30
+ },
+ "hits": [
+  {
+   "name": "露笑科技",
+   "symbol": "sz002617",
+   "code": "002617",
+   "board": "主板",
+   "trade": 5.7,
+   "chg": 10.04,
+   "vr_y": 0.58,
+   "expand": 3.71,
+   "drawdown": -4.04,
+   "day": "2026-12-18",
+   "amount_yi": 5.45,
+   "turn": 5.16,
+   "mktcap_yi": 108.8
+  },
+  {
+   "name": "欣龙控股",
+   "symbol": "sz000955",
+   "code": "000955",
+   "board": "主板",
+   "trade": 3.4,
+   "chg": 10.03,
+   "vr_y": 0.63,
+   "expand": 5.49,
+   "drawdown": -7.1,
+   "day": "2026-12-18",
+   "amount_yi": 1.36,
+   "turn": 7.53,
+   "mktcap_yi": 18.3
+  },
+  {
+   "name": "龙洲股份",
+   "symbol": "sz002682",
+   "code": "002682",
+   "board": "主板",
+   "trade": 4.15,
+   "chg": 10.08,
+   "vr_y": 0.47,
+   "expand": 2.36,
+   "drawdown": -15.13,
+   "day": "2026-12-18",
+   "amount_yi": 1.22,
+   "turn": 5.3,
+   "mktcap_yi": 23.3
+  }
+ ]
+}

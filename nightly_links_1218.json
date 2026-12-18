@@ -2,26 +2,34 @@
   "date": "2026-12-18",
   "target_day": "2026-12-18",
   "mmdd": "1218",
-  "run_time_env": "2026-12-18 10:02:27",
+  "run_time_env": "2026-12-18 12:31:28",
   "entries": [
     {
       "section": "09:26 集合竞价极速分析",
       "kind": "HTML",
       "file": "竞价分析_1218.html",
       "size": 20032
-    }
-  ],
-  "missing": [
+    },
     {
       "section": "① 午盘总表（11:32 半日数据）",
       "kind": "HTML",
-      "file": "午盘总表_1218.html"
+      "file": "午盘总表_1218.html",
+      "size": 5830787
     },
     {
       "section": "① 午盘总表（11:32 Excel）",
       "kind": "XLSX",
-      "file": "午盘总表_1218.xlsx"
+      "file": "午盘总表_1218.xlsx",
+      "size": 2071447
     },
+    {
+      "section": "② 当日涨停板块统计（15:05）",
+      "kind": "HTML",
+      "file": "涨停统计_1218.html",
+      "size": 43604
+    }
+  ],
+  "missing": [
     {
       "section": "② 收盘每日汇总（15:05 全量总表）",
       "kind": "HTML",
@@ -41,11 +49,6 @@
       "section": "② 收盘每日汇总（15:05 Excel 16工作表）",
       "kind": "XLSX",
       "file": "每日汇总_1218.xlsx"
-    },
-    {
-      "section": "② 当日涨停板块统计（15:05）",
-      "kind": "HTML",
-      "file": "涨停统计_1218.html"
     },
     {
       "section": "② 每日选股回测复盘（15:05）",

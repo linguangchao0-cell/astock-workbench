@@ -1,0 +1,51 @@
+{
+ "today": "2026-12-18",
+ "hits": [
+  {
+   "name": "长城汽车",
+   "symbol": "sh601633",
+   "code": "601633",
+   "board": "主板",
+   "trade": 11.82,
+   "chg": -1.91,
+   "kind": "阶梯型",
+   "burst_day": "2026-12-16",
+   "burst_vr": 4.77,
+   "vol_shrink": 0.205,
+   "glue": 0.86,
+   "rng60": 24.74,
+   "pos60": 10.5,
+   "ma5": 12.33,
+   "ma20": 12.23,
+   "amount_yi": 2.72,
+   "turn": 0.37,
+   "mktcap_yi": 1013.9
+  },
+  {
+   "name": "沙钢股份",
+   "symbol": "sz002075",
+   "code": "002075",
+   "board": "主板",
+   "trade": 3.1,
+   "chg": -1.9,
+   "kind": "长阳型",
+   "burst_day": "2026-12-15",
+   "burst_vr": 3.23,
+   "vol_shrink": 0.176,
+   "glue": 3.66,
+   "rng60": 22.6,
+   "pos60": 27.3,
+   "ma5": 3.15,
+   "ma20": 3.03,
+   "amount_yi": 0.41,
+   "turn": 0.6,
+   "mktcap_yi": 68.0
+  }
+ ],
+ "pool_total": 3053,
+ "rule": {
+  "rng60": 25.0,
+  "glue": 4.0,
+  "shrink_to": 0.8
+ }
+}
