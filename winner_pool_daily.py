@@ -48,9 +48,7 @@ SOURCES = [
     ('oversold', 'items', 'T4'),
     ('first_zt_pb', 'hits', 'T5'),
     ('near_zero', 'hits', 'T10'),
-    ('platform_pb', 'hits', 'T7'),
     ('dormant', 'hits', 'T8'),
-    ('cons9', 'hits', 'T9'),
 ]
 MAIN6 = {'T1', 'T2', 'T3', 'T4', 'T5', 'T10'}
 TASK_LABEL = {
@@ -350,6 +348,8 @@ def main():
     # 当日 9 源并集
     picked = {}
     for pref, listkey, task in SOURCES:
+        if task == 'T4' and not bear:
+            continue  # V3瘦身：大盘多头期自动静默隐藏④逆势超跌，防接高位补跌飞刀
         fn = '%s_%s.json' % (pref, run_d.replace('-', '')[4:])
         if not os.path.exists(fn):
             continue

@@ -180,7 +180,7 @@ def load_hq(sim=None):
 SIGNAL_SOURCES = [
     ('①', 'greentrend', 'hits'), ('②', 'longgreen', 'hits'), ('③', 'wave_descent', 'hits'),
     ('④', 'oversold', 'items'), ('⑤', 'first_zt_pb', 'hits'), ('⑥', 'reversal', 'hits'),
-    ('⑦', 'platform_pb', 'hits'), ('⑧', 'dormant', 'hits'), ('⑨', 'cons9', 'hits'),
+    ('⑧', 'dormant', 'hits'),
     ('⑩', 'near_zero', 'hits'), ('放量', 'volume_surge_sh', 'hits'),
 ]
 
@@ -193,9 +193,11 @@ def _sym(x):
     return ('sh' if c.startswith('6') else 'sz') + c
 
 
-def load_signals(mmdd):
+def load_signals(mmdd, state='多头'):
     out = {}
     for lab, prefix, key in SIGNAL_SOURCES:
+        if lab == '④' and state == '多头':
+            continue
         fn = '%s_%s.json' % (prefix, mmdd)
         if not os.path.exists(fn):
             continue
@@ -439,7 +441,7 @@ def main():
     hq, asof = load_hq(sim)
     mmdd = DU.mmdd_of(asof)
     state, sh_close, sh_ma20 = market_state(asof, sim)
-    signals = load_signals(mmdd)
+    signals = load_signals(mmdd, state=state)
     print('[信号并集] %d 只 (日期=%s, MMDD=%s)' % (len(signals), asof, mmdd), flush=True)
 
     cand, sealed, excluded = [], [], []

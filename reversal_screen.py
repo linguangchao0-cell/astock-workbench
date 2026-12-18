@@ -143,7 +143,7 @@ def analyze(code, name, target):
 
         if wash is None:
             if i <= j + 6:
-                return {"code": code, "name": name, "sym": sym, "tier": tier, "status": "WASH",
+                return {"code": code, "name": name, "sym": sym, "symbol": sym, "tier": tier, "status": "WASH",
                         "zt_day": days[j], "zt_close": round(c[j], 2), "zt_low": round(l[j], 2),
                         "zt_vr": round(vr, 2), "pos250": round(pos250_zt, 1),
                         "wash_day": "", "wash_vr": None, "wash_chg": None, "sig_day": "",
@@ -157,7 +157,7 @@ def analyze(code, name, target):
                 and not any(up[x] for x in range(wash + 1, i))):
             rev = i
         if rev is not None:
-            return {"code": code, "name": name, "sym": sym, "tier": tier, "status": "REVERSAL",
+            return {"code": code, "name": name, "sym": sym, "symbol": sym, "tier": tier, "status": "REVERSAL",
                     "zt_day": days[j], "zt_close": round(c[j], 2), "zt_low": round(l[j], 2),
                     "zt_vr": round(vr, 2),
                     "pos250": round((c[rev] / max(h[:rev + 1]) - 1) * 100, 1),
@@ -169,7 +169,7 @@ def analyze(code, name, target):
                     "pos250_zt": round(pos250_zt, 1),
                     "note": "次日开盘买；若一字开盘放弃"}
         if i < wash + 2:
-            return {"code": code, "name": name, "sym": sym, "tier": tier, "status": "WAITING",
+            return {"code": code, "name": name, "sym": sym, "symbol": sym, "tier": tier, "status": "WAITING",
                     "zt_day": days[j], "zt_close": round(c[j], 2), "zt_low": round(l[j], 2),
                     "zt_vr": round(vr, 2), "pos250": round(pos250_zt, 1),
                     "wash_day": days[wash], "wash_vr": round(v[wash] / v[j], 2),
@@ -177,7 +177,7 @@ def analyze(code, name, target):
                     "sig_day": "", "sig_vr": None, "close": round(c[i], 2),
                     "left": wash + 2 - i,
                     "note": "反包窗口剩 " + str(wash + 2 - i) + " 个交易日"}
-        return {"code": code, "name": name, "sym": sym, "tier": tier, "status": "EXPIRED",
+        return {"code": code, "name": name, "sym": sym, "symbol": sym, "tier": tier, "status": "EXPIRED",
                 "zt_day": days[j], "zt_close": round(c[j], 2), "zt_low": round(l[j], 2),
                 "zt_vr": round(vr, 2), "pos250": round(pos250_zt, 1),
                 "wash_day": days[wash], "wash_vr": round(v[wash] / v[j], 2),
@@ -206,8 +206,8 @@ def main():
             r = fo.result()
             if r:
                 res.append(r)
-    hits = [r for r in res if r["status"] == "REVERSAL"]
-    watch = [r for r in res if r["status"] in ("WAITING", "WASH")]
+    hits = [r for r in res if r["status"] == "REVERSAL" and r.get("tier") == "核心档"]
+    watch = [r for r in res if r["status"] in ("WAITING", "WASH") or (r["status"] == "REVERSAL" and r.get("tier") != "核心档")]
     hits.sort(key=lambda r: (r["tier"], r["pos250"]))
     watch.sort(key=lambda r: (0 if r["status"] == "WAITING" else 1, r["tier"],
                               -(r.get("left") or 0)))

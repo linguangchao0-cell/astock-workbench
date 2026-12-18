@@ -2,17 +2,18 @@ name: A股选股云端工作台
 
 on:
   schedule:
-    # GitHub Actions 使用 UTC 时间（北京时间 = UTC + 8）
-    - cron: '18 1 * * 1-5'   # 北京时间 09:18 唤醒，内部精准读秒至 09:25:20 抓集合竞价
-    - cron: '32 3 * * 1-5'   # 北京时间 11:32 午盘半日总表流水线
-    - cron: '28 6 * * 1-5'   # 北京时间 14:28 唤醒，14:30 跑盘中涨停潜力表
-    - cron: '5 7 * * 1-5'    # 北京时间 15:05 收盘全套流水线（10模型+复盘+埋伏+放量+30-80亿+跟踪+重合）
-    - cron: '40 12 * * *'    # 北京时间 20:40 每日（含周末）新闻联播产业链梳理
+    # GitHub Actions 定时为 UTC 时间（北京时间 = UTC + 8）
+    # 错峰提前 20~48 分钟预热容器，配合 cloud_runner.py 内部读秒卡点，抵消 GitHub 免费队列 20~40 分钟的常见排队延迟
+    - cron: '37 0 * * 1-5'   # 北京时间 08:37 错峰预热 -> 内部精准卡点 09:25:12 抓集合竞价并推送
+    # V3实战瘦身：已默认停用 11:32 半日午盘定时（防半日失真量比误导追高；如需查看仍可在手动模式选 noon）
+    - cron: '47 5 * * 1-5'   # 北京时间 13:47 错峰预热 -> 内部精准卡点 14:30:05 抓盘中涨停潜力表
+    - cron: '43 6 * * 1-5'   # 北京时间 14:43 错峰预热 -> 内部精准卡点 15:03:30 跑收盘全套流水线
+    - cron: '18 12 * * *'    # 北京时间 20:18 错峰预热 -> 内部精准卡点 20:40:00 跑新闻联播产业链
 
   workflow_dispatch:
     inputs:
       mode:
-        description: '运行模式（首次点击直接保持 auto 即可自动完成 35 日历史回补与全套建站）'
+        description: '运行模式（支持手动点击或 cron-job.org 外部 API 准点高优唤醒）'
         required: true
         default: 'auto'
         type: choice
@@ -35,7 +36,7 @@ concurrency:
 jobs:
   run-workbench:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 95
     env:
       TZ: Asia/Shanghai
       PYTHONIOENCODING: utf-8
@@ -82,13 +83,29 @@ jobs:
       - name: 安装依赖
         run: pip install --quiet openpyxl
 
-      - name: 5. 执行 A 股选股/复盘/产业链任务
+      - name: 5. 执行 A 股选股/竞价/复盘/产业链任务
         run: |
           MODE="${{ inputs.mode }}"
           if [ -z "$MODE" ]; then MODE="auto"; fi
           python3 cloud_runner.py --mode="$MODE" --site-dir=_gh_pages
 
-      - name: 6. 保存每日选股 JSON 状态回主分支
+      - name: 6. 优先极速发布最新 HTML 与 Excel 至 GitHub Pages (gh-pages)
+        run: |
+          if [ -f "_gh_pages/index.html" ]; then
+            cd _gh_pages
+            touch .nojekyll
+            git init
+            git checkout -b gh-pages
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "deploy(pages): reports $(date +'%Y-%m-%d %H:%M:%S')"
+            git push --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages:gh-pages
+          fi
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: 7. 保存每日选股与竞价快照 JSON 回主分支
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -100,19 +117,3 @@ jobs:
           else
             echo "无新增 JSON 状态变更"
           fi
-
-      - name: 7. 发布最新 HTML 与 Excel 至 GitHub Pages (gh-pages)
-        run: |
-          if [ -f "_gh_pages/index.html" ]; then
-            cd _gh_pages
-            touch .nojekyll
-            git init
-            git checkout -b gh-pages
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add -A
-            git commit -m "deploy(pages): reports $(date +'%Y-%m-%d %H:%M')"
-            git push --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages:gh-pages
-          fi
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -218,6 +218,7 @@ def main():
         run_py(['backfill_history.py', '--days=35'])
         run_py(['t1_auction_backtest.py'])
         run_py(['buy_point_engine.py'])
+        run_py(['battle_plan_daily.py'])
         cleanup_temp_and_prune_snapshots()
         run_py(['nightly_links.py', '--site-dir=%s' % site_dir])
         return
@@ -226,6 +227,7 @@ def main():
         run_py(['backfill_history.py', '--days=35'])
         run_py(['t1_auction_backtest.py'])
         run_py(['buy_point_engine.py'])
+        run_py(['battle_plan_daily.py'])
         cleanup_temp_and_prune_snapshots()
         run_py(['nightly_links.py', '--site-dir=%s' % site_dir])
         return
@@ -293,6 +295,7 @@ def main():
         run_py(['t1_auction_backtest.py'])
         run_py(['buy_point_engine.py'])
         run_py(['cross_overlap_daily.py'])
+        run_py(['battle_plan_daily.py'])
         if mode == 'close_and_news':
             run_py(['news_chain.py'])
         cleanup_temp_and_prune_snapshots()

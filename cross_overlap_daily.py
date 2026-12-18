@@ -91,6 +91,8 @@ def main():
         return p
 
     for pref, listkey, task in W.SOURCES:
+        if task == 'T4' and not bear:
+            continue
         fn = '%s_%s.json' % (pref, tag)
         if not os.path.exists(fn):
             continue
