@@ -2,16 +2,76 @@
  "date": "2026-12-18",
  "market": {
   "state": "bull",
-  "sh_close": 3626.22,
-  "ma20": 3610.35,
-  "chg": 0.28,
+  "sh_close": 3619.74,
+  "ma20": 3610.02,
+  "chg": 0.1,
   "date": "2026-12-18"
  },
  "market_down": false,
- "n": 0,
+ "n": 1,
  "n_strong": 0,
- "n_weak": 0,
- "items": [],
- "n_near": 0,
- "near": []
+ "n_weak": 1,
+ "items": [
+  {
+   "last_day": "2026-12-18",
+   "close": 24.01,
+   "hist": -0.4989,
+   "green_days": 3,
+   "ma20": 24.17,
+   "dev": -0.66,
+   "ma20_slope": 6.9,
+   "seg": {
+    "n_seg": 6,
+    "lens": [
+     19,
+     21,
+     36,
+     8,
+     12,
+     3
+    ],
+    "red": 67,
+    "grn": 32,
+    "cv": 0.646,
+    "bal": 52.2
+   },
+   "seg_ok": true,
+   "chg_prev": -8.85,
+   "name": "宁波东力",
+   "symbol": "sz002164",
+   "chg": -8.846
+  }
+ ],
+ "n_near": 1,
+ "near": [
+  {
+   "last_day": "2026-12-18",
+   "close": 11.41,
+   "hist": -0.29,
+   "green_days": 4,
+   "ma20": 12.39,
+   "dev": -7.93,
+   "ma20_slope": 3.4,
+   "seg": {
+    "n_seg": 6,
+    "lens": [
+     1,
+     25,
+     8,
+     4,
+     15,
+     4
+    ],
+    "red": 24,
+    "grn": 33,
+    "cv": 0.865,
+    "bal": 27.3
+   },
+   "seg_ok": false,
+   "chg_prev": -6.24,
+   "name": "万向德农",
+   "symbol": "sh600371",
+   "chg": -6.245
+  }
+ ]
 }
