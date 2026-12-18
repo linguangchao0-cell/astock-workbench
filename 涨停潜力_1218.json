@@ -9,12 +9,12 @@
  "base_rate": 2.48,
  "n": 135,
  "n_sealed": 1,
- "n_excluded": 84,
+ "n_excluded": 88,
  "n_cold_filtered": 37,
  "top3_sectors": [
-  "房地产开发",
   "汽车零部件",
-  "乘用车"
+  "房地产开发",
+  "IT服务"
  ],
  "groups": {
   "强势加速·巨量": [
@@ -212,7 +212,7 @@
     "code": "603703",
     "name": "盛洋科技",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "通信传输设备",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -275,7 +275,7 @@
     "code": "603727",
     "name": "博迈科",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "采掘服务",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -338,7 +338,7 @@
     "code": "600984",
     "name": "建设机械",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "工程机械",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -527,7 +527,7 @@
     "code": "600558",
     "name": "大西洋",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "金属制品",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -590,7 +590,7 @@
     "code": "603380",
     "name": "易德龙",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "电子零部件制造",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -653,7 +653,7 @@
     "code": "605080",
     "name": "浙江自然",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "其他纺织",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -781,7 +781,7 @@
     "code": "600505",
     "name": "西昌电力",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "水电",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -846,7 +846,7 @@
     "code": "600371",
     "name": "万向德农",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "种子生产",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -968,6 +968,69 @@
     "hist_n": 302
    },
    {
+    "sym": "sz002298",
+    "code": "002298",
+    "name": "中电鑫龙",
+    "board": "深主板",
+    "industry": "—",
+    "is_hot": false,
+    "seal_q": null,
+    "bp": {
+     "symbol": "sz002298",
+     "c0": 7.59,
+     "buy_lo": 7.57,
+     "buy_hi": 7.62,
+     "buy_range_str": "7.57 ~ 7.62",
+     "buy_pct_str": "-0.3%~+0.4%",
+     "anchor_type": "回踩5日线低吸",
+     "is_resonance": false,
+     "ma5": 7.81,
+     "ma5_next": 7.68,
+     "ma20": 7.78,
+     "zt_avg": 8.28,
+     "zt_close": 8.69,
+     "zt_low": 7.81,
+     "zt_day": "2026-12-04",
+     "zt_gap": 10,
+     "zt_kind": "实封",
+     "chase_max": 7.93,
+     "chase_pct": 4.5,
+     "stop_px": 7.33,
+     "stop_lbl": "买点-3.2%",
+     "hist_win": 49.8,
+     "hist_fill": 70.5,
+     "hist_n": 3890
+    },
+    "src": [
+     "埋伏T4"
+    ],
+    "chg": 0.26,
+    "px": 7.59,
+    "amt": 2.75,
+    "mc": 56.2,
+    "turn": 5.41,
+    "dna": {
+     "count": 12,
+     "label": "高活跃"
+    },
+    "f": {
+     "px": 7.59,
+     "dist_ma20": -2.5,
+     "green_days": 3,
+     "hist": -0.1,
+     "vol_vs_m5": 0.46,
+     "ret10": -12.7,
+     "ret20": 14.1,
+     "pos60": 42.3,
+     "zt20": 4,
+     "zt60": 5,
+     "ma5_gt_ma20": true
+    },
+    "profile": "绿柱末期·强基因",
+    "hist_rate": 12.6,
+    "hist_n": 302
+   },
+   {
     "sym": "sz000716",
     "code": "000716",
     "name": "黑芝麻",
@@ -1036,7 +1099,7 @@
     "code": "603838",
     "name": "四通股份",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "其他家用轻工",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -1129,7 +1192,9 @@
      "hist_n": 3890
     },
     "src": [
-     "①"
+     "①",
+     "埋伏T3",
+     "埋伏T4"
     ],
     "chg": -1.91,
     "px": 20.58,
@@ -1162,7 +1227,7 @@
     "code": "002037",
     "name": "保利联合",
     "board": "深主板",
-    "industry": "—",
+    "industry": "民爆用品",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -1192,7 +1257,8 @@
      "hist_n": 3890
     },
     "src": [
-     "①"
+     "①",
+     "埋伏T1"
     ],
     "chg": 2.77,
     "px": 7.04,
@@ -1349,11 +1415,74 @@
   ],
   "绿柱末期观察": [
    {
+    "sym": "sz002173",
+    "code": "002173",
+    "name": "创新医疗",
+    "board": "深主板",
+    "industry": "医疗服务",
+    "is_hot": false,
+    "seal_q": null,
+    "bp": {
+     "symbol": "sz002173",
+     "c0": 14.74,
+     "buy_lo": 14.7,
+     "buy_hi": 14.79,
+     "buy_range_str": "14.70 ~ 14.79",
+     "buy_pct_str": "-0.3%~+0.3%",
+     "anchor_type": "回踩5日线低吸",
+     "is_resonance": false,
+     "ma5": 15.01,
+     "ma5_next": 14.89,
+     "ma20": 15.3,
+     "zt_avg": 16.42,
+     "zt_close": 17.25,
+     "zt_low": 15.5,
+     "zt_day": "2026-12-07",
+     "zt_gap": 9,
+     "zt_kind": "实封",
+     "chase_max": 15.4,
+     "chase_pct": 4.5,
+     "stop_px": 14.23,
+     "stop_lbl": "买点-3.2%",
+     "hist_win": 49.8,
+     "hist_fill": 70.5,
+     "hist_n": 3890
+    },
+    "src": [
+     "埋伏T3"
+    ],
+    "chg": -3.34,
+    "px": 14.74,
+    "amt": 4.09,
+    "mc": 65.0,
+    "turn": 6.46,
+    "dna": {
+     "count": 12,
+     "label": "高活跃"
+    },
+    "f": {
+     "px": 14.74,
+     "dist_ma20": -3.7,
+     "green_days": 3,
+     "hist": -0.075,
+     "vol_vs_m5": 1.13,
+     "ret10": -6.0,
+     "ret20": 12.7,
+     "pos60": 29.6,
+     "zt20": 2,
+     "zt60": 2,
+     "ma5_gt_ma20": false
+    },
+    "profile": "绿柱末期观察",
+    "hist_rate": 10.3,
+    "hist_n": 516
+   },
+   {
     "sym": "sz000859",
     "code": "000859",
     "name": "国风新材",
     "board": "深主板",
-    "industry": "—",
+    "industry": "其他塑料制品",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -1416,7 +1545,7 @@
     "code": "600165",
     "name": "宁科生物",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "其他化学制品",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -1509,7 +1638,8 @@
      "hist_n": 3890
     },
     "src": [
-     "⑩"
+     "⑩",
+     "埋伏T3"
     ],
     "chg": 0.29,
     "px": 6.96,
@@ -1539,6 +1669,69 @@
    }
   ],
   "强势加速": [
+   {
+    "sym": "sh600683",
+    "code": "600683",
+    "name": "京投发展",
+    "board": "沪主板",
+    "industry": "房地产开发",
+    "is_hot": true,
+    "seal_q": null,
+    "bp": {
+     "symbol": "sh600683",
+     "c0": 6.46,
+     "buy_lo": 6.34,
+     "buy_hi": 6.43,
+     "buy_range_str": "6.34 ~ 6.43",
+     "buy_pct_str": "-1.9%~-0.5%",
+     "anchor_type": "回踩前板均价支撑",
+     "is_resonance": false,
+     "ma5": 6.65,
+     "ma5_next": 6.58,
+     "ma20": 6.58,
+     "zt_avg": 6.36,
+     "zt_close": 6.69,
+     "zt_low": 5.97,
+     "zt_day": "2026-11-27",
+     "zt_gap": 15,
+     "zt_kind": "实封",
+     "chase_max": 6.75,
+     "chase_pct": 4.5,
+     "stop_px": 5.92,
+     "stop_lbl": "前板最低",
+     "hist_win": 44.7,
+     "hist_fill": 52.4,
+     "hist_n": 830
+    },
+    "src": [
+     "放量"
+    ],
+    "chg": -2.86,
+    "px": 6.46,
+    "amt": 1.01,
+    "mc": 47.9,
+    "turn": 2.06,
+    "dna": {
+     "count": 13,
+     "label": "高活跃"
+    },
+    "f": {
+     "px": 6.46,
+     "dist_ma20": -1.9,
+     "green_days": 0,
+     "hist": 0.087,
+     "vol_vs_m5": 1.24,
+     "ret10": -0.8,
+     "ret20": 5.4,
+     "pos60": 12.6,
+     "zt20": 1,
+     "zt60": 2,
+     "ma5_gt_ma20": true
+    },
+    "profile": "强势加速",
+    "hist_rate": 6.5,
+    "hist_n": 724
+   },
    {
     "sym": "sh600127",
     "code": "600127",
@@ -1666,69 +1859,6 @@
     "hist_n": 724
    },
    {
-    "sym": "sh600683",
-    "code": "600683",
-    "name": "京投发展",
-    "board": "沪主板",
-    "industry": "—",
-    "is_hot": false,
-    "seal_q": null,
-    "bp": {
-     "symbol": "sh600683",
-     "c0": 6.46,
-     "buy_lo": 6.34,
-     "buy_hi": 6.43,
-     "buy_range_str": "6.34 ~ 6.43",
-     "buy_pct_str": "-1.9%~-0.5%",
-     "anchor_type": "回踩前板均价支撑",
-     "is_resonance": false,
-     "ma5": 6.65,
-     "ma5_next": 6.58,
-     "ma20": 6.58,
-     "zt_avg": 6.36,
-     "zt_close": 6.69,
-     "zt_low": 5.97,
-     "zt_day": "2026-11-27",
-     "zt_gap": 15,
-     "zt_kind": "实封",
-     "chase_max": 6.75,
-     "chase_pct": 4.5,
-     "stop_px": 5.92,
-     "stop_lbl": "前板最低",
-     "hist_win": 44.7,
-     "hist_fill": 52.4,
-     "hist_n": 830
-    },
-    "src": [
-     "放量"
-    ],
-    "chg": -2.86,
-    "px": 6.46,
-    "amt": 1.01,
-    "mc": 47.9,
-    "turn": 2.06,
-    "dna": {
-     "count": 13,
-     "label": "高活跃"
-    },
-    "f": {
-     "px": 6.46,
-     "dist_ma20": -1.9,
-     "green_days": 0,
-     "hist": 0.087,
-     "vol_vs_m5": 1.24,
-     "ret10": -0.8,
-     "ret20": 5.4,
-     "pos60": 12.6,
-     "zt20": 1,
-     "zt60": 2,
-     "ma5_gt_ma20": true
-    },
-    "profile": "强势加速",
-    "hist_rate": 6.5,
-    "hist_n": 724
-   },
-   {
     "sym": "sh603285",
     "code": "603285",
     "name": "键邦股份",
@@ -1796,7 +1926,7 @@
     "code": "600829",
     "name": "人民同泰",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "医药生物",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -1859,7 +1989,7 @@
     "code": "605168",
     "name": "三人行",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "营销服务",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -1985,7 +2115,7 @@
     "code": "603978",
     "name": "深圳新星",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "有色金属",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -2048,7 +2178,7 @@
     "code": "603500",
     "name": "祥和实业",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "铁路设备",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -2174,7 +2304,7 @@
     "code": "001283",
     "name": "豪鹏科技",
     "board": "深主板",
-    "industry": "—",
+    "industry": "储能设备",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -2237,7 +2367,7 @@
     "code": "603901",
     "name": "永创智能",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "专用设备",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -2300,7 +2430,7 @@
     "code": "603800",
     "name": "洪田股份",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "专用设备",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -2363,7 +2493,7 @@
     "code": "603322",
     "name": "超讯科技",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "通信配套服务",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -2426,7 +2556,7 @@
     "code": "603015",
     "name": "弘讯科技",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "工控自动化",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -2489,7 +2619,7 @@
     "code": "603912",
     "name": "佳力图",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "其它专用机械",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -2552,7 +2682,7 @@
     "code": "603357",
     "name": "设计总院",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "建筑装饰",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -2674,74 +2804,11 @@
     "hist_n": 724
    },
    {
-    "sym": "sz001338",
-    "code": "001338",
-    "name": "永顺泰",
-    "board": "深主板",
-    "industry": "啤酒",
-    "is_hot": false,
-    "seal_q": null,
-    "bp": {
-     "symbol": "sz001338",
-     "c0": 8.77,
-     "buy_lo": 8.61,
-     "buy_hi": 8.75,
-     "buy_range_str": "8.61 ~ 8.75",
-     "buy_pct_str": "-1.8%~-0.2%",
-     "anchor_type": "★5日线×前板均价共振",
-     "is_resonance": true,
-     "ma5": 8.82,
-     "ma5_next": 8.75,
-     "ma20": 8.25,
-     "zt_avg": 8.61,
-     "zt_close": 9.1,
-     "zt_low": 8.11,
-     "zt_day": "2026-12-11",
-     "zt_gap": 5,
-     "zt_kind": "实封",
-     "chase_max": 9.16,
-     "chase_pct": 4.4,
-     "stop_px": 8.05,
-     "stop_lbl": "前板最低",
-     "hist_win": 46.8,
-     "hist_fill": 70.8,
-     "hist_n": 637
-    },
-    "src": [
-     "⑨"
-    ],
-    "chg": 0.69,
-    "px": 8.77,
-    "amt": 0.73,
-    "mc": 44.0,
-    "turn": 1.67,
-    "dna": {
-     "count": 3,
-     "label": "活跃"
-    },
-    "f": {
-     "px": 8.77,
-     "dist_ma20": 6.3,
-     "green_days": 0,
-     "hist": 0.187,
-     "vol_vs_m5": 0.49,
-     "ret10": 11.6,
-     "ret20": 15.9,
-     "pos60": 64.2,
-     "zt20": 1,
-     "zt60": 1,
-     "ma5_gt_ma20": true
-    },
-    "profile": "强势加速",
-    "hist_rate": 6.5,
-    "hist_n": 724
-   },
-   {
     "sym": "sh600525",
     "code": "600525",
     "name": "长园集团",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "电网自动化",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -2806,8 +2873,8 @@
     "code": "600657",
     "name": "信达地产",
     "board": "沪主板",
-    "industry": "—",
-    "is_hot": false,
+    "industry": "房地产开发",
+    "is_hot": true,
     "seal_q": null,
     "bp": {
      "symbol": "sh600657",
@@ -2869,7 +2936,7 @@
     "code": "600686",
     "name": "金龙汽车",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "商用载客车",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -2932,7 +2999,7 @@
     "code": "600478",
     "name": "科力远",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "电子系统组装",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -2992,6 +3059,69 @@
    }
   ],
   "红柱观察": [
+   {
+    "sym": "sh600698",
+    "code": "600698",
+    "name": "湖南天雁",
+    "board": "沪主板",
+    "industry": "汽车零部件",
+    "is_hot": true,
+    "seal_q": null,
+    "bp": {
+     "symbol": "sh600698",
+     "c0": 5.81,
+     "buy_lo": 5.75,
+     "buy_hi": 5.81,
+     "buy_range_str": "5.75 ~ 5.81",
+     "buy_pct_str": "-1.0%~+0.0%",
+     "anchor_type": "回踩5日线低吸",
+     "is_resonance": false,
+     "ma5": 5.81,
+     "ma5_next": 5.79,
+     "ma20": 5.92,
+     "zt_avg": null,
+     "zt_close": null,
+     "zt_low": null,
+     "zt_day": null,
+     "zt_gap": null,
+     "zt_kind": null,
+     "chase_max": 6.07,
+     "chase_pct": 4.5,
+     "stop_px": 5.57,
+     "stop_lbl": "买点-3.2%",
+     "hist_win": 49.8,
+     "hist_fill": 70.5,
+     "hist_n": 3890
+    },
+    "src": [
+     "放量"
+    ],
+    "chg": 1.4,
+    "px": 5.81,
+    "amt": 1.0,
+    "mc": 61.8,
+    "turn": 2.07,
+    "dna": {
+     "count": 7,
+     "label": "高活跃"
+    },
+    "f": {
+     "px": 5.81,
+     "dist_ma20": -1.9,
+     "green_days": 0,
+     "hist": 0.03,
+     "vol_vs_m5": 2.08,
+     "ret10": -3.0,
+     "ret20": 3.4,
+     "pos60": 9.6,
+     "zt20": 0,
+     "zt60": 1,
+     "ma5_gt_ma20": false
+    },
+    "profile": "红柱观察",
+    "hist_rate": 5.5,
+    "hist_n": 901
+   },
    {
     "sym": "sh600325",
     "code": "600325",
@@ -3119,11 +3249,74 @@
     "hist_n": 901
    },
    {
+    "sym": "sh600081",
+    "code": "600081",
+    "name": "东风科技",
+    "board": "沪主板",
+    "industry": "汽车零部件",
+    "is_hot": true,
+    "seal_q": null,
+    "bp": {
+     "symbol": "sh600081",
+     "c0": 9.01,
+     "buy_lo": 8.97,
+     "buy_hi": 9.04,
+     "buy_range_str": "8.97 ~ 9.04",
+     "buy_pct_str": "-0.4%~+0.3%",
+     "anchor_type": "回踩5日线低吸",
+     "is_resonance": false,
+     "ma5": 9.1,
+     "ma5_next": 9.08,
+     "ma20": 8.87,
+     "zt_avg": null,
+     "zt_close": null,
+     "zt_low": null,
+     "zt_day": null,
+     "zt_gap": null,
+     "zt_kind": null,
+     "chase_max": 9.42,
+     "chase_pct": 4.6,
+     "stop_px": 8.8,
+     "stop_lbl": "MA20破位",
+     "hist_win": 49.8,
+     "hist_fill": 70.5,
+     "hist_n": 3890
+    },
+    "src": [
+     "放量"
+    ],
+    "chg": -0.99,
+    "px": 9.01,
+    "amt": 0.26,
+    "mc": 49.8,
+    "turn": 0.51,
+    "dna": {
+     "count": 1,
+     "label": "一般"
+    },
+    "f": {
+     "px": 9.01,
+     "dist_ma20": 1.5,
+     "green_days": 0,
+     "hist": 0.138,
+     "vol_vs_m5": 1.08,
+     "ret10": 2.0,
+     "ret20": 4.4,
+     "pos60": 17.7,
+     "zt20": 0,
+     "zt60": 1,
+     "ma5_gt_ma20": true
+    },
+    "profile": "红柱观察",
+    "hist_rate": 5.5,
+    "hist_n": 901
+   },
+   {
     "sym": "sh600354",
     "code": "600354",
     "name": "敦煌种业",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "种子生产",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -3186,7 +3379,7 @@
     "code": "600488",
     "name": "津药药业",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "化学制剂",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -3249,7 +3442,7 @@
     "code": "600815",
     "name": "厦工股份",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "工程机械",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -3312,7 +3505,7 @@
     "code": "603538",
     "name": "美诺华",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "化学原料药",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -3375,7 +3568,7 @@
     "code": "603155",
     "name": "新亚强",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "化学制品",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -3438,7 +3631,7 @@
     "code": "603336",
     "name": "宏辉果蔬",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "其他种植业",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -3501,7 +3694,7 @@
     "code": "603222",
     "name": "济民健康",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "化学制剂",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -3560,74 +3753,11 @@
     "hist_n": 901
    },
    {
-    "sym": "sh600698",
-    "code": "600698",
-    "name": "湖南天雁",
-    "board": "沪主板",
-    "industry": "—",
-    "is_hot": false,
-    "seal_q": null,
-    "bp": {
-     "symbol": "sh600698",
-     "c0": 5.81,
-     "buy_lo": 5.75,
-     "buy_hi": 5.81,
-     "buy_range_str": "5.75 ~ 5.81",
-     "buy_pct_str": "-1.0%~+0.0%",
-     "anchor_type": "回踩5日线低吸",
-     "is_resonance": false,
-     "ma5": 5.81,
-     "ma5_next": 5.79,
-     "ma20": 5.92,
-     "zt_avg": null,
-     "zt_close": null,
-     "zt_low": null,
-     "zt_day": null,
-     "zt_gap": null,
-     "zt_kind": null,
-     "chase_max": 6.07,
-     "chase_pct": 4.5,
-     "stop_px": 5.57,
-     "stop_lbl": "买点-3.2%",
-     "hist_win": 49.8,
-     "hist_fill": 70.5,
-     "hist_n": 3890
-    },
-    "src": [
-     "放量"
-    ],
-    "chg": 1.4,
-    "px": 5.81,
-    "amt": 1.0,
-    "mc": 61.8,
-    "turn": 2.07,
-    "dna": {
-     "count": 7,
-     "label": "高活跃"
-    },
-    "f": {
-     "px": 5.81,
-     "dist_ma20": -1.9,
-     "green_days": 0,
-     "hist": 0.03,
-     "vol_vs_m5": 2.08,
-     "ret10": -3.0,
-     "ret20": 3.4,
-     "pos60": 9.6,
-     "zt20": 0,
-     "zt60": 1,
-     "ma5_gt_ma20": false
-    },
-    "profile": "红柱观察",
-    "hist_rate": 5.5,
-    "hist_n": 901
-   },
-   {
     "sym": "sh603313",
     "code": "603313",
     "name": "梦百合",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "家具",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -3690,7 +3820,7 @@
     "code": "600207",
     "name": "安彩高科",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "光伏设备",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -3753,7 +3883,7 @@
     "code": "600556",
     "name": "天下秀",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "营销服务",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -3816,7 +3946,7 @@
     "code": "603081",
     "name": "大丰实业",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "装修装饰",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -3879,7 +4009,7 @@
     "code": "600513",
     "name": "联环药业",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "化学制剂",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -3942,7 +4072,7 @@
     "code": "605339",
     "name": "南侨食品",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "食品综合",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -4005,7 +4135,7 @@
     "code": "605169",
     "name": "洪通燃气",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "燃气",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -4068,7 +4198,7 @@
     "code": "600569",
     "name": "安阳钢铁",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "普钢",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -4131,7 +4261,7 @@
     "code": "603016",
     "name": "新宏泰",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "电气设备",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -4194,7 +4324,7 @@
     "code": "605060",
     "name": "联德股份",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "机械基础件",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -4257,7 +4387,7 @@
     "code": "603590",
     "name": "康辰药业",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "生物制品",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -4320,7 +4450,7 @@
     "code": "600278",
     "name": "东方创业",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "贸易",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -4383,7 +4513,7 @@
     "code": "600310",
     "name": "广西能源",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "水电",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -4446,7 +4576,7 @@
     "code": "600982",
     "name": "宁波能源",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "热电",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -4509,7 +4639,7 @@
     "code": "605298",
     "name": "必得科技",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "铁路设备",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -4572,7 +4702,7 @@
     "code": "600336",
     "name": "澳柯玛",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "冰箱",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -4629,36 +4759,101 @@
     "profile": "红柱观察",
     "hist_rate": 5.5,
     "hist_n": 901
-   },
+   }
+  ],
+  "无基因·低概率": [
    {
-    "sym": "sh600081",
-    "code": "600081",
-    "name": "东风科技",
+    "sym": "sh600383",
+    "code": "600383",
+    "name": "金地集团",
     "board": "沪主板",
-    "industry": "—",
-    "is_hot": false,
+    "industry": "房地产开发",
+    "is_hot": true,
     "seal_q": null,
     "bp": {
-     "symbol": "sh600081",
-     "c0": 9.01,
-     "buy_lo": 8.97,
-     "buy_hi": 9.04,
-     "buy_range_str": "8.97 ~ 9.04",
-     "buy_pct_str": "-0.4%~+0.3%",
-     "anchor_type": "回踩5日线低吸",
+     "symbol": "sh600383",
+     "c0": 1.77,
+     "buy_lo": 1.73,
+     "buy_hi": 1.76,
+     "buy_range_str": "1.73 ~ 1.76",
+     "buy_pct_str": "-2.3%~-0.6%",
+     "anchor_type": "超跌分歧低吸",
      "is_resonance": false,
-     "ma5": 9.1,
-     "ma5_next": 9.08,
-     "ma20": 8.87,
+     "ma5": 1.85,
+     "ma5_next": 1.83,
+     "ma20": 1.86,
      "zt_avg": null,
      "zt_close": null,
      "zt_low": null,
      "zt_day": null,
      "zt_gap": null,
      "zt_kind": null,
-     "chase_max": 9.42,
-     "chase_pct": 4.6,
-     "stop_px": 8.8,
+     "chase_max": 1.85,
+     "chase_pct": 4.5,
+     "stop_px": 1.67,
+     "stop_lbl": "买点-3.2%",
+     "hist_win": 52.4,
+     "hist_fill": 61.8,
+     "hist_n": 4994
+    },
+    "src": [
+     "放量"
+    ],
+    "chg": -3.8,
+    "px": 1.77,
+    "amt": 1.65,
+    "mc": 79.9,
+    "turn": 2.03,
+    "dna": {
+     "count": 2,
+     "label": "活跃"
+    },
+    "f": {
+     "px": 1.77,
+     "dist_ma20": -4.7,
+     "green_days": 0,
+     "hist": 0.011,
+     "vol_vs_m5": 1.89,
+     "ret10": -2.2,
+     "ret20": -3.3,
+     "pos60": 0.0,
+     "zt20": 0,
+     "zt60": 0,
+     "ma5_gt_ma20": false
+    },
+    "profile": "无基因·低概率",
+    "hist_rate": 0.3,
+    "hist_n": 3341
+   },
+   {
+    "sym": "sh600266",
+    "code": "600266",
+    "name": "城建发展",
+    "board": "沪主板",
+    "industry": "房地产开发",
+    "is_hot": true,
+    "seal_q": null,
+    "bp": {
+     "symbol": "sh600266",
+     "c0": 3.62,
+     "buy_lo": 3.61,
+     "buy_hi": 3.63,
+     "buy_range_str": "3.61 ~ 3.63",
+     "buy_pct_str": "-0.3%~+0.3%",
+     "anchor_type": "回踩5日线低吸",
+     "is_resonance": false,
+     "ma5": 3.67,
+     "ma5_next": 3.65,
+     "ma20": 3.58,
+     "zt_avg": null,
+     "zt_close": null,
+     "zt_low": null,
+     "zt_day": null,
+     "zt_gap": null,
+     "zt_kind": null,
+     "chase_max": 3.78,
+     "chase_pct": 4.4,
+     "stop_px": 3.55,
      "stop_lbl": "MA20破位",
      "hist_win": 49.8,
      "hist_fill": 70.5,
@@ -4667,40 +4862,290 @@
     "src": [
      "放量"
     ],
-    "chg": -0.99,
-    "px": 9.01,
-    "amt": 0.26,
-    "mc": 49.8,
-    "turn": 0.51,
+    "chg": -0.82,
+    "px": 3.62,
+    "amt": 0.82,
+    "mc": 75.1,
+    "turn": 1.08,
+    "dna": {
+     "count": 2,
+     "label": "活跃"
+    },
+    "f": {
+     "px": 3.62,
+     "dist_ma20": 1.0,
+     "green_days": 0,
+     "hist": 0.047,
+     "vol_vs_m5": 1.37,
+     "ret10": 4.0,
+     "ret20": 0.6,
+     "pos60": 21.1,
+     "zt20": 0,
+     "zt60": 0,
+     "ma5_gt_ma20": true
+    },
+    "profile": "无基因·低概率",
+    "hist_rate": 0.3,
+    "hist_n": 3341
+   },
+   {
+    "sym": "sh603085",
+    "code": "603085",
+    "name": "天成自控",
+    "board": "沪主板",
+    "industry": "汽车零部件",
+    "is_hot": true,
+    "seal_q": null,
+    "bp": {
+     "symbol": "sh603085",
+     "c0": 7.7,
+     "buy_lo": 7.66,
+     "buy_hi": 7.72,
+     "buy_range_str": "7.66 ~ 7.72",
+     "buy_pct_str": "-0.5%~+0.3%",
+     "anchor_type": "回踩5日线低吸",
+     "is_resonance": false,
+     "ma5": 7.77,
+     "ma5_next": 7.75,
+     "ma20": 7.59,
+     "zt_avg": null,
+     "zt_close": null,
+     "zt_low": null,
+     "zt_day": null,
+     "zt_gap": null,
+     "zt_kind": null,
+     "chase_max": 8.05,
+     "chase_pct": 4.5,
+     "stop_px": 7.53,
+     "stop_lbl": "MA20破位",
+     "hist_win": 49.8,
+     "hist_fill": 70.5,
+     "hist_n": 3890
+    },
+    "src": [
+     "放量"
+    ],
+    "chg": -0.77,
+    "px": 7.7,
+    "amt": 0.23,
+    "mc": 30.6,
+    "turn": 0.74,
+    "dna": {
+     "count": 2,
+     "label": "活跃"
+    },
+    "f": {
+     "px": 7.7,
+     "dist_ma20": 1.4,
+     "green_days": 0,
+     "hist": 0.163,
+     "vol_vs_m5": 1.04,
+     "ret10": 2.7,
+     "ret20": 4.8,
+     "pos60": 21.2,
+     "zt20": 0,
+     "zt60": 0,
+     "ma5_gt_ma20": true
+    },
+    "profile": "无基因·低概率",
+    "hist_rate": 0.3,
+    "hist_n": 3341
+   },
+   {
+    "sym": "sh603701",
+    "code": "603701",
+    "name": "德宏股份",
+    "board": "沪主板",
+    "industry": "汽车零部件",
+    "is_hot": true,
+    "seal_q": null,
+    "bp": {
+     "symbol": "sh603701",
+     "c0": 16.73,
+     "buy_lo": 15.85,
+     "buy_hi": 16.36,
+     "buy_range_str": "15.85 ~ 16.36",
+     "buy_pct_str": "-5.3%~-2.2%",
+     "anchor_type": "回踩前板顶底位支撑",
+     "is_resonance": false,
+     "ma5": 16.96,
+     "ma5_next": 16.93,
+     "ma20": 15.97,
+     "zt_avg": 15.27,
+     "zt_close": 15.9,
+     "zt_low": 14.56,
+     "zt_day": "2026-11-27",
+     "zt_gap": 15,
+     "zt_kind": "触板",
+     "chase_max": 17.48,
+     "chase_pct": 4.5,
+     "stop_px": 15.34,
+     "stop_lbl": "买点-3.2%",
+     "hist_win": 44.7,
+     "hist_fill": 52.4,
+     "hist_n": 830
+    },
+    "src": [
+     "放量"
+    ],
+    "chg": -1.93,
+    "px": 16.73,
+    "amt": 0.22,
+    "mc": 43.7,
+    "turn": 0.5,
+    "dna": {
+     "count": 2,
+     "label": "活跃"
+    },
+    "f": {
+     "px": 16.73,
+     "dist_ma20": 4.7,
+     "green_days": 0,
+     "hist": 0.464,
+     "vol_vs_m5": 0.73,
+     "ret10": 6.6,
+     "ret20": 9.3,
+     "pos60": 40.0,
+     "zt20": 0,
+     "zt60": 0,
+     "ma5_gt_ma20": true
+    },
+    "profile": "无基因·低概率",
+    "hist_rate": 0.3,
+    "hist_n": 3341
+   },
+   {
+    "sym": "sh600724",
+    "code": "600724",
+    "name": "宁波富达",
+    "board": "沪主板",
+    "industry": "房地产开发",
+    "is_hot": true,
+    "seal_q": null,
+    "bp": {
+     "symbol": "sh600724",
+     "c0": 4.34,
+     "buy_lo": 4.32,
+     "buy_hi": 4.35,
+     "buy_range_str": "4.32 ~ 4.35",
+     "buy_pct_str": "-0.5%~+0.2%",
+     "anchor_type": "回踩5日线低吸",
+     "is_resonance": false,
+     "ma5": 4.39,
+     "ma5_next": 4.37,
+     "ma20": 4.26,
+     "zt_avg": null,
+     "zt_close": null,
+     "zt_low": null,
+     "zt_day": null,
+     "zt_gap": null,
+     "zt_kind": null,
+     "chase_max": 4.54,
+     "chase_pct": 4.6,
+     "stop_px": 4.23,
+     "stop_lbl": "MA20破位",
+     "hist_win": 49.8,
+     "hist_fill": 70.5,
+     "hist_n": 3890
+    },
+    "src": [
+     "放量"
+    ],
+    "chg": -0.23,
+    "px": 4.34,
+    "amt": 0.18,
+    "mc": 62.7,
+    "turn": 0.28,
+    "dna": {
+     "count": 2,
+     "label": "活跃"
+    },
+    "f": {
+     "px": 4.34,
+     "dist_ma20": 1.9,
+     "green_days": 0,
+     "hist": 0.058,
+     "vol_vs_m5": 0.78,
+     "ret10": 0.5,
+     "ret20": 7.7,
+     "pos60": 32.1,
+     "zt20": 0,
+     "zt60": 0,
+     "ma5_gt_ma20": true
+    },
+    "profile": "无基因·低概率",
+    "hist_rate": 0.3,
+    "hist_n": 3341
+   },
+   {
+    "sym": "sh600067",
+    "code": "600067",
+    "name": "冠城新材",
+    "board": "沪主板",
+    "industry": "房地产开发",
+    "is_hot": true,
+    "seal_q": null,
+    "bp": {
+     "symbol": "sh600067",
+     "c0": 2.18,
+     "buy_lo": 2.16,
+     "buy_hi": 2.19,
+     "buy_range_str": "2.16 ~ 2.19",
+     "buy_pct_str": "-0.9%~+0.5%",
+     "anchor_type": "回踩5日线低吸",
+     "is_resonance": false,
+     "ma5": 2.18,
+     "ma5_next": 2.18,
+     "ma20": 2.15,
+     "zt_avg": null,
+     "zt_close": null,
+     "zt_low": null,
+     "zt_day": null,
+     "zt_gap": null,
+     "zt_kind": null,
+     "chase_max": 2.28,
+     "chase_pct": 4.6,
+     "stop_px": 2.09,
+     "stop_lbl": "买点-3.2%",
+     "hist_win": 49.8,
+     "hist_fill": 70.5,
+     "hist_n": 3890
+    },
+    "src": [
+     "放量"
+    ],
+    "chg": 0.0,
+    "px": 2.18,
+    "amt": 0.67,
+    "mc": 30.3,
+    "turn": 2.19,
     "dna": {
      "count": 1,
      "label": "一般"
     },
     "f": {
-     "px": 9.01,
-     "dist_ma20": 1.5,
+     "px": 2.18,
+     "dist_ma20": 1.4,
      "green_days": 0,
-     "hist": 0.138,
-     "vol_vs_m5": 1.08,
-     "ret10": 2.0,
-     "ret20": 4.4,
-     "pos60": 17.7,
+     "hist": 0.034,
+     "vol_vs_m5": 1.6,
+     "ret10": 3.8,
+     "ret20": 2.3,
+     "pos60": 19.4,
      "zt20": 0,
-     "zt60": 1,
+     "zt60": 0,
      "ma5_gt_ma20": true
     },
-    "profile": "红柱观察",
-    "hist_rate": 5.5,
-    "hist_n": 901
-   }
-  ],
-  "无基因·低概率": [
+    "profile": "无基因·低概率",
+    "hist_rate": 0.3,
+    "hist_n": 3341
+   },
    {
     "sym": "sh603928",
     "code": "603928",
     "name": "兴业股份",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "其他化学原料",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -4763,7 +5208,7 @@
     "code": "600272",
     "name": "开开实业",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "医药商业",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -4826,7 +5271,7 @@
     "code": "603366",
     "name": "日出东方",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "家电零部件",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -5015,7 +5460,7 @@
     "code": "600644",
     "name": "乐山电力",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "水电",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -5078,7 +5523,7 @@
     "code": "600108",
     "name": "亚盛集团",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "其他种植业",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -5141,7 +5586,7 @@
     "code": "605162",
     "name": "新中港",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "热电",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -5395,7 +5840,7 @@
     "code": "603123",
     "name": "翠微股份",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "百货",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -5458,7 +5903,7 @@
     "code": "600769",
     "name": "祥龙电业",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "房屋建设",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -5521,7 +5966,7 @@
     "code": "603726",
     "name": "朗迪集团",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "家电零部件",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -5584,7 +6029,7 @@
     "code": "600313",
     "name": "农发种业",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "种子生产",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -5710,7 +6155,7 @@
     "code": "603130",
     "name": "云中马",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "其他纺织",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -5773,7 +6218,7 @@
     "code": "603948",
     "name": "建业股份",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "其他化学制品",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -5836,7 +6281,7 @@
     "code": "603916",
     "name": "苏博特",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "其他化学制品",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -5899,7 +6344,7 @@
     "code": "603010",
     "name": "万盛股份",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "其他化学制品",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -6089,7 +6534,7 @@
     "code": "603311",
     "name": "金海高科",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "家电零部件",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -6278,7 +6723,7 @@
     "code": "605167",
     "name": "利柏特",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "化学工程",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -6341,7 +6786,7 @@
     "code": "600604",
     "name": "市北高新",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "园区开发",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -6404,7 +6849,7 @@
     "code": "600746",
     "name": "江苏索普",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "其他化学制品",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -6467,7 +6912,7 @@
     "code": "603113",
     "name": "金能科技",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "焦炭加工",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -6593,7 +7038,7 @@
     "code": "002567",
     "name": "唐人神",
     "board": "深主板",
-    "industry": "—",
+    "industry": "饲料",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -6652,74 +7097,11 @@
     "hist_n": 3341
    },
    {
-    "sym": "sh600383",
-    "code": "600383",
-    "name": "金地集团",
-    "board": "沪主板",
-    "industry": "—",
-    "is_hot": false,
-    "seal_q": null,
-    "bp": {
-     "symbol": "sh600383",
-     "c0": 1.77,
-     "buy_lo": 1.73,
-     "buy_hi": 1.76,
-     "buy_range_str": "1.73 ~ 1.76",
-     "buy_pct_str": "-2.3%~-0.6%",
-     "anchor_type": "超跌分歧低吸",
-     "is_resonance": false,
-     "ma5": 1.85,
-     "ma5_next": 1.83,
-     "ma20": 1.86,
-     "zt_avg": null,
-     "zt_close": null,
-     "zt_low": null,
-     "zt_day": null,
-     "zt_gap": null,
-     "zt_kind": null,
-     "chase_max": 1.85,
-     "chase_pct": 4.5,
-     "stop_px": 1.67,
-     "stop_lbl": "买点-3.2%",
-     "hist_win": 52.4,
-     "hist_fill": 61.8,
-     "hist_n": 4994
-    },
-    "src": [
-     "放量"
-    ],
-    "chg": -3.8,
-    "px": 1.77,
-    "amt": 1.65,
-    "mc": 79.9,
-    "turn": 2.03,
-    "dna": {
-     "count": 2,
-     "label": "活跃"
-    },
-    "f": {
-     "px": 1.77,
-     "dist_ma20": -4.7,
-     "green_days": 0,
-     "hist": 0.011,
-     "vol_vs_m5": 1.89,
-     "ret10": -2.2,
-     "ret20": -3.3,
-     "pos60": 0.0,
-     "zt20": 0,
-     "zt60": 0,
-     "ma5_gt_ma20": false
-    },
-    "profile": "无基因·低概率",
-    "hist_rate": 0.3,
-    "hist_n": 3341
-   },
-   {
     "sym": "sh601116",
     "code": "601116",
     "name": "三江购物",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "超市",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -6841,74 +7223,11 @@
     "hist_n": 3341
    },
    {
-    "sym": "sh600266",
-    "code": "600266",
-    "name": "城建发展",
-    "board": "沪主板",
-    "industry": "—",
-    "is_hot": false,
-    "seal_q": null,
-    "bp": {
-     "symbol": "sh600266",
-     "c0": 3.62,
-     "buy_lo": 3.61,
-     "buy_hi": 3.63,
-     "buy_range_str": "3.61 ~ 3.63",
-     "buy_pct_str": "-0.3%~+0.3%",
-     "anchor_type": "回踩5日线低吸",
-     "is_resonance": false,
-     "ma5": 3.67,
-     "ma5_next": 3.65,
-     "ma20": 3.58,
-     "zt_avg": null,
-     "zt_close": null,
-     "zt_low": null,
-     "zt_day": null,
-     "zt_gap": null,
-     "zt_kind": null,
-     "chase_max": 3.78,
-     "chase_pct": 4.4,
-     "stop_px": 3.55,
-     "stop_lbl": "MA20破位",
-     "hist_win": 49.8,
-     "hist_fill": 70.5,
-     "hist_n": 3890
-    },
-    "src": [
-     "放量"
-    ],
-    "chg": -0.82,
-    "px": 3.62,
-    "amt": 0.82,
-    "mc": 75.1,
-    "turn": 1.08,
-    "dna": {
-     "count": 2,
-     "label": "活跃"
-    },
-    "f": {
-     "px": 3.62,
-     "dist_ma20": 1.0,
-     "green_days": 0,
-     "hist": 0.047,
-     "vol_vs_m5": 1.37,
-     "ret10": 4.0,
-     "ret20": 0.6,
-     "pos60": 21.1,
-     "zt20": 0,
-     "zt60": 0,
-     "ma5_gt_ma20": true
-    },
-    "profile": "无基因·低概率",
-    "hist_rate": 0.3,
-    "hist_n": 3341
-   },
-   {
     "sym": "sh603898",
     "code": "603898",
     "name": "好莱客",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "家具",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -6938,6 +7257,7 @@
      "hist_n": 3890
     },
     "src": [
+     "埋伏T7",
      "放量"
     ],
     "chg": 1.58,
@@ -6971,7 +7291,7 @@
     "code": "600399",
     "name": "抚顺特钢",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "特钢",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -7034,7 +7354,7 @@
     "code": "600643",
     "name": "爱建集团",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "多元金融",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -7097,7 +7417,7 @@
     "code": "603969",
     "name": "银龙股份",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "金属制品",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -7160,7 +7480,7 @@
     "code": "600798",
     "name": "宁波海运",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "航运",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -7219,200 +7539,11 @@
     "hist_n": 3341
    },
    {
-    "sym": "sh603085",
-    "code": "603085",
-    "name": "天成自控",
-    "board": "沪主板",
-    "industry": "—",
-    "is_hot": false,
-    "seal_q": null,
-    "bp": {
-     "symbol": "sh603085",
-     "c0": 7.7,
-     "buy_lo": 7.66,
-     "buy_hi": 7.72,
-     "buy_range_str": "7.66 ~ 7.72",
-     "buy_pct_str": "-0.5%~+0.3%",
-     "anchor_type": "回踩5日线低吸",
-     "is_resonance": false,
-     "ma5": 7.77,
-     "ma5_next": 7.75,
-     "ma20": 7.59,
-     "zt_avg": null,
-     "zt_close": null,
-     "zt_low": null,
-     "zt_day": null,
-     "zt_gap": null,
-     "zt_kind": null,
-     "chase_max": 8.05,
-     "chase_pct": 4.5,
-     "stop_px": 7.53,
-     "stop_lbl": "MA20破位",
-     "hist_win": 49.8,
-     "hist_fill": 70.5,
-     "hist_n": 3890
-    },
-    "src": [
-     "放量"
-    ],
-    "chg": -0.77,
-    "px": 7.7,
-    "amt": 0.23,
-    "mc": 30.6,
-    "turn": 0.74,
-    "dna": {
-     "count": 2,
-     "label": "活跃"
-    },
-    "f": {
-     "px": 7.7,
-     "dist_ma20": 1.4,
-     "green_days": 0,
-     "hist": 0.163,
-     "vol_vs_m5": 1.04,
-     "ret10": 2.7,
-     "ret20": 4.8,
-     "pos60": 21.2,
-     "zt20": 0,
-     "zt60": 0,
-     "ma5_gt_ma20": true
-    },
-    "profile": "无基因·低概率",
-    "hist_rate": 0.3,
-    "hist_n": 3341
-   },
-   {
-    "sym": "sh603701",
-    "code": "603701",
-    "name": "德宏股份",
-    "board": "沪主板",
-    "industry": "—",
-    "is_hot": false,
-    "seal_q": null,
-    "bp": {
-     "symbol": "sh603701",
-     "c0": 16.73,
-     "buy_lo": 15.85,
-     "buy_hi": 16.36,
-     "buy_range_str": "15.85 ~ 16.36",
-     "buy_pct_str": "-5.3%~-2.2%",
-     "anchor_type": "回踩前板顶底位支撑",
-     "is_resonance": false,
-     "ma5": 16.96,
-     "ma5_next": 16.93,
-     "ma20": 15.97,
-     "zt_avg": 15.27,
-     "zt_close": 15.9,
-     "zt_low": 14.56,
-     "zt_day": "2026-11-27",
-     "zt_gap": 15,
-     "zt_kind": "触板",
-     "chase_max": 17.48,
-     "chase_pct": 4.5,
-     "stop_px": 15.34,
-     "stop_lbl": "买点-3.2%",
-     "hist_win": 44.7,
-     "hist_fill": 52.4,
-     "hist_n": 830
-    },
-    "src": [
-     "放量"
-    ],
-    "chg": -1.93,
-    "px": 16.73,
-    "amt": 0.22,
-    "mc": 43.7,
-    "turn": 0.5,
-    "dna": {
-     "count": 2,
-     "label": "活跃"
-    },
-    "f": {
-     "px": 16.73,
-     "dist_ma20": 4.7,
-     "green_days": 0,
-     "hist": 0.464,
-     "vol_vs_m5": 0.73,
-     "ret10": 6.6,
-     "ret20": 9.3,
-     "pos60": 40.0,
-     "zt20": 0,
-     "zt60": 0,
-     "ma5_gt_ma20": true
-    },
-    "profile": "无基因·低概率",
-    "hist_rate": 0.3,
-    "hist_n": 3341
-   },
-   {
-    "sym": "sh600724",
-    "code": "600724",
-    "name": "宁波富达",
-    "board": "沪主板",
-    "industry": "—",
-    "is_hot": false,
-    "seal_q": null,
-    "bp": {
-     "symbol": "sh600724",
-     "c0": 4.34,
-     "buy_lo": 4.32,
-     "buy_hi": 4.35,
-     "buy_range_str": "4.32 ~ 4.35",
-     "buy_pct_str": "-0.5%~+0.2%",
-     "anchor_type": "回踩5日线低吸",
-     "is_resonance": false,
-     "ma5": 4.39,
-     "ma5_next": 4.37,
-     "ma20": 4.26,
-     "zt_avg": null,
-     "zt_close": null,
-     "zt_low": null,
-     "zt_day": null,
-     "zt_gap": null,
-     "zt_kind": null,
-     "chase_max": 4.54,
-     "chase_pct": 4.6,
-     "stop_px": 4.23,
-     "stop_lbl": "MA20破位",
-     "hist_win": 49.8,
-     "hist_fill": 70.5,
-     "hist_n": 3890
-    },
-    "src": [
-     "放量"
-    ],
-    "chg": -0.23,
-    "px": 4.34,
-    "amt": 0.18,
-    "mc": 62.7,
-    "turn": 0.28,
-    "dna": {
-     "count": 2,
-     "label": "活跃"
-    },
-    "f": {
-     "px": 4.34,
-     "dist_ma20": 1.9,
-     "green_days": 0,
-     "hist": 0.058,
-     "vol_vs_m5": 0.78,
-     "ret10": 0.5,
-     "ret20": 7.7,
-     "pos60": 32.1,
-     "zt20": 0,
-     "zt60": 0,
-     "ma5_gt_ma20": true
-    },
-    "profile": "无基因·低概率",
-    "hist_rate": 0.3,
-    "hist_n": 3341
-   },
-   {
     "sym": "sz002452",
     "code": "002452",
     "name": "长高电气",
     "board": "深主板",
-    "industry": "—",
+    "industry": "高压设备",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -7475,7 +7606,7 @@
     "code": "600590",
     "name": "泰豪科技",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "电网自动化",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -7597,74 +7728,11 @@
     "hist_n": 3341
    },
    {
-    "sym": "sz002075",
-    "code": "002075",
-    "name": "沙钢股份",
-    "board": "深主板",
-    "industry": "钢铁",
-    "is_hot": false,
-    "seal_q": null,
-    "bp": {
-     "symbol": "sz002075",
-     "c0": 3.08,
-     "buy_lo": 3.01,
-     "buy_hi": 3.08,
-     "buy_range_str": "3.01 ~ 3.08",
-     "buy_pct_str": "-2.3%~+0.0%",
-     "anchor_type": "回踩20日线支撑",
-     "is_resonance": false,
-     "ma5": 3.14,
-     "ma5_next": 3.14,
-     "ma20": 3.03,
-     "zt_avg": null,
-     "zt_close": null,
-     "zt_low": null,
-     "zt_day": null,
-     "zt_gap": null,
-     "zt_kind": null,
-     "chase_max": 3.22,
-     "chase_pct": 4.5,
-     "stop_px": 2.91,
-     "stop_lbl": "买点-3.2%",
-     "hist_win": 52.4,
-     "hist_fill": 61.8,
-     "hist_n": 4994
-    },
-    "src": [
-     "⑦"
-    ],
-    "chg": -2.53,
-    "px": 3.08,
-    "amt": 0.7,
-    "mc": 67.6,
-    "turn": 1.02,
-    "dna": {
-     "count": 1,
-     "label": "一般"
-    },
-    "f": {
-     "px": 3.08,
-     "dist_ma20": 1.5,
-     "green_days": 0,
-     "hist": 0.058,
-     "vol_vs_m5": 0.59,
-     "ret10": 5.5,
-     "ret20": 2.3,
-     "pos60": 24.2,
-     "zt20": 0,
-     "zt60": 0,
-     "ma5_gt_ma20": true
-    },
-    "profile": "无基因·低概率",
-    "hist_rate": 0.3,
-    "hist_n": 3341
-   },
-   {
     "sym": "sh605098",
     "code": "605098",
     "name": "行动教育",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "综合",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -7723,74 +7791,11 @@
     "hist_n": 3341
    },
    {
-    "sym": "sh600067",
-    "code": "600067",
-    "name": "冠城新材",
-    "board": "沪主板",
-    "industry": "—",
-    "is_hot": false,
-    "seal_q": null,
-    "bp": {
-     "symbol": "sh600067",
-     "c0": 2.18,
-     "buy_lo": 2.16,
-     "buy_hi": 2.19,
-     "buy_range_str": "2.16 ~ 2.19",
-     "buy_pct_str": "-0.9%~+0.5%",
-     "anchor_type": "回踩5日线低吸",
-     "is_resonance": false,
-     "ma5": 2.18,
-     "ma5_next": 2.18,
-     "ma20": 2.15,
-     "zt_avg": null,
-     "zt_close": null,
-     "zt_low": null,
-     "zt_day": null,
-     "zt_gap": null,
-     "zt_kind": null,
-     "chase_max": 2.28,
-     "chase_pct": 4.6,
-     "stop_px": 2.09,
-     "stop_lbl": "买点-3.2%",
-     "hist_win": 49.8,
-     "hist_fill": 70.5,
-     "hist_n": 3890
-    },
-    "src": [
-     "放量"
-    ],
-    "chg": 0.0,
-    "px": 2.18,
-    "amt": 0.67,
-    "mc": 30.3,
-    "turn": 2.19,
-    "dna": {
-     "count": 1,
-     "label": "一般"
-    },
-    "f": {
-     "px": 2.18,
-     "dist_ma20": 1.4,
-     "green_days": 0,
-     "hist": 0.034,
-     "vol_vs_m5": 1.6,
-     "ret10": 3.8,
-     "ret20": 2.3,
-     "pos60": 19.4,
-     "zt20": 0,
-     "zt60": 0,
-     "ma5_gt_ma20": true
-    },
-    "profile": "无基因·低概率",
-    "hist_rate": 0.3,
-    "hist_n": 3341
-   },
-   {
     "sym": "sh603150",
     "code": "603150",
     "name": "万朗磁塑",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "家电零部件",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -7853,7 +7858,7 @@
     "code": "603170",
     "name": "宝立食品",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "调味发酵品",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -7916,7 +7921,7 @@
     "code": "600191",
     "name": "华资实业",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "其他农产品加工",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -7979,7 +7984,7 @@
     "code": "600897",
     "name": "厦门空港",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "机场",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -8042,7 +8047,7 @@
     "code": "600819",
     "name": "耀皮玻璃",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "玻璃制造",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -8105,7 +8110,7 @@
     "code": "603387",
     "name": "基蛋生物",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "医药生物",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -8168,7 +8173,7 @@
     "code": "600894",
     "name": "广日股份",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "楼宇设备",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -8231,7 +8236,7 @@
     "code": "605337",
     "name": "李子园",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "软饮料",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -8294,7 +8299,7 @@
     "code": "600935",
     "name": "华塑股份",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "氯碱",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -8357,7 +8362,7 @@
     "code": "600790",
     "name": "轻纺城",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "专业市场",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -8420,7 +8425,7 @@
     "code": "601089",
     "name": "福元医药",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "化学制剂",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -8483,7 +8488,7 @@
     "code": "600784",
     "name": "鲁银投资",
     "board": "沪主板",
-    "industry": "—",
+    "industry": "综合",
     "is_hot": false,
     "seal_q": null,
     "bp": {
@@ -8901,16 +8906,6 @@
    "reason": "市值不在30-80"
   },
   {
-   "name": "宁波东力",
-   "mc": 127.8,
-   "reason": "市值不在30-80"
-  },
-  {
-   "name": "长城汽车",
-   "mc": 1009.7,
-   "reason": "市值不在30-80"
-  },
-  {
    "name": "露笑科技",
    "mc": 108.8,
    "reason": "市值不在30-80"
@@ -8928,21 +8923,6 @@
   {
    "name": "龙洲股份",
    "mc": 23.3,
-   "reason": "市值不在30-80"
-  },
-  {
-   "name": "招金黄金",
-   "mc": 133.1,
-   "reason": "市值不在30-80"
-  },
-  {
-   "name": "领先股份",
-   "mc": 192.4,
-   "reason": "市值不在30-80"
-  },
-  {
-   "name": "悍高集团",
-   "mc": 176.2,
    "reason": "市值不在30-80"
   },
   {
@@ -8973,6 +8953,51 @@
   {
    "name": "联合水务",
    "mc": 30.0,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "宁波东力",
+   "mc": 127.8,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "新乳业",
+   "mc": 157.5,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "伟星股份",
+   "mc": 155.7,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "江苏金租",
+   "mc": 458.7,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "中航光电",
+   "mc": 715.8,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "青岛银行",
+   "mc": 387.1,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "中国太保",
+   "mc": 2985.2,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "儒意电影",
+   "mc": 201.7,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "TCL科技",
+   "mc": 1038.1,
    "reason": "市值不在30-80"
   }
  ],

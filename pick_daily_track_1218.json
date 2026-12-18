@@ -2,11 +2,11 @@
  "meta": {
   "start": "2026-11-03",
   "date": "2026-12-18",
-  "n_events": 8598,
+  "n_events": 8633,
   "n_symbols": 1672,
   "n_dayrows": 148206,
   "n_sel_dates": 34,
-  "n_base_est": 2,
+  "n_base_est": 0,
   "calendar": [
    "2026-11-03",
    "2026-11-04",
@@ -47,7 +47,7 @@
  "by_holding": [
   {
    "n": 1,
-   "sample": 8288,
+   "sample": 8289,
    "win": 46.0,
    "avg_chg": -0.1,
    "cum_win": 46.0,
@@ -56,7 +56,7 @@
   },
   {
    "n": 2,
-   "sample": 8098,
+   "sample": 8100,
    "win": 42.3,
    "avg_chg": -0.21,
    "cum_win": 44.4,
@@ -65,7 +65,7 @@
   },
   {
    "n": 3,
-   "sample": 7925,
+   "sample": 7926,
    "win": 41.3,
    "avg_chg": -0.24,
    "cum_win": 43.3,
@@ -74,7 +74,7 @@
   },
   {
    "n": 4,
-   "sample": 7766,
+   "sample": 7768,
    "win": 44.4,
    "avg_chg": -0.14,
    "cum_win": 43.6,
@@ -83,7 +83,7 @@
   },
   {
    "n": 5,
-   "sample": 7533,
+   "sample": 7535,
    "win": 43.7,
    "avg_chg": -0.17,
    "cum_win": 43.5,
@@ -92,8 +92,8 @@
   },
   {
    "n": 6,
-   "sample": 7277,
-   "win": 43.1,
+   "sample": 7280,
+   "win": 43.0,
    "avg_chg": -0.24,
    "cum_win": 43.1,
    "avg_cum": -0.95,
@@ -110,7 +110,7 @@
   },
   {
    "n": 8,
-   "sample": 6870,
+   "sample": 6875,
    "win": 42.6,
    "avg_chg": -0.27,
    "cum_win": 42.0,
@@ -119,7 +119,7 @@
   },
   {
    "n": 9,
-   "sample": 6644,
+   "sample": 6648,
    "win": 47.2,
    "avg_chg": -0.12,
    "cum_win": 42.3,
@@ -128,43 +128,43 @@
   },
   {
    "n": 10,
-   "sample": 6417,
+   "sample": 6423,
    "win": 43.1,
    "avg_chg": -0.25,
    "cum_win": 40.4,
-   "avg_cum": -2.08,
-   "zt_rate": 2.9
+   "avg_cum": -2.07,
+   "zt_rate": 2.8
   },
   {
    "n": 11,
-   "sample": 6055,
+   "sample": 6060,
    "win": 45.3,
    "avg_chg": -0.09,
-   "cum_win": 38.7,
-   "avg_cum": -2.51,
+   "cum_win": 38.8,
+   "avg_cum": -2.5,
    "zt_rate": 3.0
   },
   {
    "n": 12,
-   "sample": 5801,
+   "sample": 5804,
    "win": 46.7,
    "avg_chg": 0.06,
-   "cum_win": 38.7,
+   "cum_win": 38.6,
    "avg_cum": -2.59,
    "zt_rate": 2.9
   },
   {
    "n": 13,
-   "sample": 5587,
+   "sample": 5591,
    "win": 47.7,
    "avg_chg": 0.22,
-   "cum_win": 38.4,
+   "cum_win": 38.3,
    "avg_cum": -2.5,
    "zt_rate": 3.6
   },
   {
    "n": 14,
-   "sample": 5332,
+   "sample": 5333,
    "win": 49.6,
    "avg_chg": 0.31,
    "cum_win": 39.3,
@@ -173,7 +173,7 @@
   },
   {
    "n": 15,
-   "sample": 5055,
+   "sample": 5058,
    "win": 49.9,
    "avg_chg": 0.15,
    "cum_win": 40.0,
@@ -200,7 +200,7 @@
   },
   {
    "n": 18,
-   "sample": 4225,
+   "sample": 4226,
    "win": 52.2,
    "avg_chg": 0.41,
    "cum_win": 39.0,
@@ -209,7 +209,7 @@
   },
   {
    "n": 19,
-   "sample": 4054,
+   "sample": 4055,
    "win": 49.0,
    "avg_chg": 0.16,
    "cum_win": 38.5,
@@ -218,8 +218,8 @@
   },
   {
    "n": 20,
-   "sample": 3839,
-   "win": 48.6,
+   "sample": 3841,
+   "win": 48.5,
    "avg_chg": 0.14,
    "cum_win": 37.3,
    "avg_cum": -2.73,
@@ -227,7 +227,7 @@
   },
   {
    "n": 21,
-   "sample": 3510,
+   "sample": 3512,
    "win": 49.1,
    "avg_chg": 0.11,
    "cum_win": 33.7,
@@ -236,8 +236,8 @@
   },
   {
    "n": 22,
-   "sample": 3294,
-   "win": 44.7,
+   "sample": 3296,
+   "win": 44.6,
    "avg_chg": -0.22,
    "cum_win": 32.3,
    "avg_cum": -3.99,
@@ -245,7 +245,7 @@
   },
   {
    "n": 23,
-   "sample": 3059,
+   "sample": 3062,
    "win": 46.3,
    "avg_chg": 0.03,
    "cum_win": 31.3,
@@ -254,7 +254,7 @@
   },
   {
    "n": 24,
-   "sample": 2804,
+   "sample": 2807,
    "win": 51.5,
    "avg_chg": 0.4,
    "cum_win": 30.1,
@@ -263,26 +263,26 @@
   },
   {
    "n": 25,
-   "sample": 2501,
+   "sample": 2504,
    "win": 48.7,
    "avg_chg": 0.22,
    "cum_win": 29.5,
-   "avg_cum": -4.44,
+   "avg_cum": -4.42,
    "zt_rate": 2.8
   },
   {
    "n": 26,
-   "sample": 2219,
+   "sample": 2227,
    "win": 50.7,
    "avg_chg": 0.24,
    "cum_win": 28.6,
-   "avg_cum": -4.44,
+   "avg_cum": -4.43,
    "zt_rate": 2.4
   },
   {
    "n": 27,
-   "sample": 1920,
-   "win": 49.5,
+   "sample": 1929,
+   "win": 49.7,
    "avg_chg": 0.18,
    "cum_win": 29.5,
    "avg_cum": -4.26,
@@ -290,35 +290,35 @@
   },
   {
    "n": 28,
-   "sample": 1604,
-   "win": 49.6,
+   "sample": 1609,
+   "win": 49.7,
    "avg_chg": 0.08,
    "cum_win": 30.5,
-   "avg_cum": -3.68,
+   "avg_cum": -3.69,
    "zt_rate": 2.2
   },
   {
    "n": 29,
-   "sample": 1377,
-   "win": 42.6,
+   "sample": 1380,
+   "win": 42.8,
    "avg_chg": -0.15,
-   "cum_win": 31.2,
-   "avg_cum": -3.69,
+   "cum_win": 31.3,
+   "avg_cum": -3.68,
    "zt_rate": 2.3
   },
   {
    "n": 30,
-   "sample": 1124,
-   "win": 34.1,
+   "sample": 1126,
+   "win": 34.2,
    "avg_chg": -0.38,
-   "cum_win": 30.2,
-   "avg_cum": -3.71,
+   "cum_win": 30.3,
+   "avg_cum": -3.7,
    "zt_rate": 2.0
   },
   {
    "n": 31,
-   "sample": 894,
-   "win": 32.0,
+   "sample": 898,
+   "win": 32.1,
    "avg_chg": -0.33,
    "cum_win": 28.7,
    "avg_cum": -3.87,
@@ -326,27 +326,27 @@
   },
   {
    "n": 32,
-   "sample": 624,
-   "win": 32.9,
+   "sample": 625,
+   "win": 32.8,
    "avg_chg": -0.38,
    "cum_win": 28.2,
-   "avg_cum": -3.65,
+   "avg_cum": -3.66,
    "zt_rate": 2.4
   },
   {
    "n": 33,
-   "sample": 251,
-   "win": 47.4,
+   "sample": 252,
+   "win": 47.2,
    "avg_chg": -0.13,
-   "cum_win": 32.3,
-   "avg_cum": -2.8,
+   "cum_win": 32.1,
+   "avg_cum": -2.86,
    "zt_rate": 1.2
   }
  ],
  "by_date": [
   {
    "sel_date": "2026-12-18",
-   "events": 306,
+   "events": 341,
    "zt_events": 0,
    "avg_last_cum": null
   },
@@ -372,7 +372,7 @@
    "sel_date": "2026-12-14",
    "events": 230,
    "zt_events": 12,
-   "avg_last_cum": -2.12
+   "avg_last_cum": -2.13
   },
   {
    "sel_date": "2026-12-11",
@@ -402,31 +402,31 @@
    "sel_date": "2026-12-07",
    "events": 224,
    "zt_events": 22,
-   "avg_last_cum": 1.6
+   "avg_last_cum": 1.62
   },
   {
    "sel_date": "2026-12-04",
    "events": 362,
    "zt_events": 53,
-   "avg_last_cum": 3.42
+   "avg_last_cum": 3.44
   },
   {
    "sel_date": "2026-12-03",
    "events": 258,
    "zt_events": 37,
-   "avg_last_cum": -0.02
+   "avg_last_cum": 0.01
   },
   {
    "sel_date": "2026-12-02",
    "events": 211,
    "zt_events": 24,
-   "avg_last_cum": -0.87
+   "avg_last_cum": -0.88
   },
   {
    "sel_date": "2026-12-01",
    "events": 260,
    "zt_events": 41,
-   "avg_last_cum": 1.22
+   "avg_last_cum": 1.21
   },
   {
    "sel_date": "2026-11-30",
@@ -438,7 +438,7 @@
    "sel_date": "2026-11-27",
    "events": 493,
    "zt_events": 85,
-   "avg_last_cum": 2.41
+   "avg_last_cum": 2.42
   },
   {
    "sel_date": "2026-11-26",
@@ -456,13 +456,13 @@
    "sel_date": "2026-11-24",
    "events": 171,
    "zt_events": 41,
-   "avg_last_cum": 1.68
+   "avg_last_cum": 1.67
   },
   {
    "sel_date": "2026-11-23",
    "events": 214,
    "zt_events": 61,
-   "avg_last_cum": 4.38
+   "avg_last_cum": 4.39
   },
   {
    "sel_date": "2026-11-20",
@@ -498,43 +498,43 @@
    "sel_date": "2026-11-13",
    "events": 277,
    "zt_events": 83,
-   "avg_last_cum": -2.65
+   "avg_last_cum": -2.64
   },
   {
    "sel_date": "2026-11-12",
    "events": 298,
    "zt_events": 81,
-   "avg_last_cum": -4.55
+   "avg_last_cum": -4.52
   },
   {
    "sel_date": "2026-11-11",
    "events": 320,
    "zt_events": 105,
-   "avg_last_cum": -6.85
+   "avg_last_cum": -6.82
   },
   {
    "sel_date": "2026-11-10",
    "events": 229,
    "zt_events": 94,
-   "avg_last_cum": -4.85
+   "avg_last_cum": -4.82
   },
   {
    "sel_date": "2026-11-09",
    "events": 254,
    "zt_events": 95,
-   "avg_last_cum": -5.31
+   "avg_last_cum": -5.29
   },
   {
    "sel_date": "2026-11-06",
    "events": 229,
    "zt_events": 62,
-   "avg_last_cum": -4.19
+   "avg_last_cum": -4.17
   },
   {
    "sel_date": "2026-11-05",
    "events": 273,
    "zt_events": 113,
-   "avg_last_cum": -5.23
+   "avg_last_cum": -5.22
   },
   {
    "sel_date": "2026-11-04",
@@ -44345,12 +44345,16 @@
     {
      "n": 29,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 14.89,
+     "chg": 1.09,
+     "cum": 1.29,
+     "zt": false
     }
    ],
-   "last_cum": 0.2,
+   "last_cum": 1.29,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T1",
@@ -49688,12 +49692,16 @@
     {
      "n": 28,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 12.1,
+     "chg": 1.6,
+     "cum": -17.63,
+     "zt": false
     }
    ],
-   "last_cum": -18.92,
+   "last_cum": -17.63,
    "ever_zt": true,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T1",
@@ -53142,12 +53150,16 @@
     {
      "n": 28,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 14.89,
+     "chg": 1.09,
+     "cum": -0.4,
+     "zt": false
     }
    ],
-   "last_cum": -1.47,
+   "last_cum": -0.4,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T1",
@@ -56524,12 +56536,16 @@
     {
      "n": 27,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 12.1,
+     "chg": 1.6,
+     "cum": -14.12,
+     "zt": false
     }
    ],
-   "last_cum": -15.47,
+   "last_cum": -14.12,
    "ever_zt": true,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T1",
@@ -56777,12 +56793,16 @@
     {
      "n": 27,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 14.89,
+     "chg": 1.09,
+     "cum": -1.39,
+     "zt": false
     }
    ],
-   "last_cum": -2.45,
+   "last_cum": -1.39,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T1",
@@ -63969,12 +63989,16 @@
     {
      "n": 27,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 28.29,
+     "chg": 2.95,
+     "cum": 12.8,
+     "zt": false
     }
    ],
-   "last_cum": 9.57,
+   "last_cum": 12.8,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T1",
@@ -72167,12 +72191,16 @@
     {
      "n": 26,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 14.89,
+     "chg": 1.09,
+     "cum": -1.26,
+     "zt": false
     }
    ],
-   "last_cum": -2.32,
+   "last_cum": -1.26,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T1",
@@ -73403,12 +73431,16 @@
     {
      "n": 26,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 28.29,
+     "chg": 2.95,
+     "cum": 11.91,
+     "zt": false
     }
    ],
-   "last_cum": 8.7,
+   "last_cum": 11.91,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T1",
@@ -77710,12 +77742,16 @@
     {
      "n": 25,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 135.44,
+     "chg": -0.22,
+     "cum": 3.87,
+     "zt": false
     }
    ],
-   "last_cum": 4.1,
+   "last_cum": 3.87,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T1",
@@ -81530,12 +81566,16 @@
     {
      "n": 25,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 14.89,
+     "chg": 1.09,
+     "cum": -0.07,
+     "zt": false
     }
    ],
-   "last_cum": -1.14,
+   "last_cum": -0.07,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T1",
@@ -87082,12 +87122,16 @@
     {
      "n": 24,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 135.44,
+     "chg": -0.22,
+     "cum": 4.08,
+     "zt": false
     }
    ],
-   "last_cum": 4.31,
+   "last_cum": 4.08,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T1",
@@ -91218,12 +91262,16 @@
     {
      "n": 24,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 14.89,
+     "chg": 1.09,
+     "cum": -1.39,
+     "zt": false
     }
    ],
-   "last_cum": -2.45,
+   "last_cum": -1.39,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T1",
@@ -95476,12 +95524,16 @@
     {
      "n": 23,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 135.44,
+     "chg": -0.22,
+     "cum": 3.48,
+     "zt": false
     }
    ],
-   "last_cum": 3.71,
+   "last_cum": 3.48,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T1",
@@ -100776,12 +100828,16 @@
     {
      "n": 23,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 14.89,
+     "chg": 1.09,
+     "cum": 0.13,
+     "zt": false
     }
    ],
-   "last_cum": -0.94,
+   "last_cum": 0.13,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T1",
@@ -176341,12 +176397,16 @@
     {
      "n": 13,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 11.7,
+     "chg": -0.68,
+     "cum": -3.78,
+     "zt": false
     }
    ],
-   "last_cum": -3.13,
+   "last_cum": -3.78,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T1",
@@ -181506,12 +181566,16 @@
     {
      "n": 12,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 11.7,
+     "chg": -0.68,
+     "cum": -3.39,
+     "zt": false
     }
    ],
-   "last_cum": -2.73,
+   "last_cum": -3.39,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T1",
@@ -187843,12 +187907,16 @@
     {
      "n": 11,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 28.29,
+     "chg": 2.95,
+     "cum": 3.4,
+     "zt": false
     }
    ],
-   "last_cum": 0.44,
+   "last_cum": 3.4,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T1",
@@ -188793,12 +188861,16 @@
     {
      "n": 10,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 11.7,
+     "chg": -0.68,
+     "cum": -4.02,
+     "zt": false
     }
    ],
-   "last_cum": -3.36,
+   "last_cum": -4.02,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T1",
@@ -191285,12 +191357,16 @@
     {
      "n": 10,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 32.05,
+     "chg": 1.39,
+     "cum": 1.2,
+     "zt": false
     }
    ],
-   "last_cum": -0.19,
+   "last_cum": 1.2,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T1",
@@ -192425,12 +192501,16 @@
     {
      "n": 10,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 28.29,
+     "chg": 2.95,
+     "cum": 5.48,
+     "zt": false
     }
    ],
-   "last_cum": 2.46,
+   "last_cum": 5.48,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T1",
@@ -193588,12 +193668,16 @@
     {
      "n": 9,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 11.7,
+     "chg": -0.68,
+     "cum": -3.94,
+     "zt": false
     }
    ],
-   "last_cum": -3.28,
+   "last_cum": -3.94,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T1",
@@ -194344,12 +194428,16 @@
     {
      "n": 9,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 32.05,
+     "chg": 1.39,
+     "cum": -0.68,
+     "zt": false
     }
    ],
-   "last_cum": -2.05,
+   "last_cum": -0.68,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T1",
@@ -196050,12 +196138,16 @@
     {
      "n": 9,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 28.29,
+     "chg": 2.95,
+     "cum": 2.2,
+     "zt": false
     }
    ],
-   "last_cum": -0.72,
+   "last_cum": 2.2,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T1",
@@ -196598,12 +196690,16 @@
     {
      "n": 8,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 28.29,
+     "chg": 2.95,
+     "cum": 1.51,
+     "zt": false
     }
    ],
-   "last_cum": -1.4,
+   "last_cum": 1.51,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T1",
@@ -197798,12 +197894,16 @@
     {
      "n": 8,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 11.7,
+     "chg": -0.68,
+     "cum": -4.02,
+     "zt": false
     }
    ],
-   "last_cum": -3.36,
+   "last_cum": -4.02,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T1",
@@ -200738,12 +200838,16 @@
     {
      "n": 6,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 3.43,
+     "chg": -0.29,
+     "cum": -1.44,
+     "zt": false
     }
    ],
-   "last_cum": -1.15,
+   "last_cum": -1.44,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T1",
@@ -250299,12 +250403,16 @@
     {
      "n": 32,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 1.82,
+     "chg": 0.0,
+     "cum": -9.0,
+     "zt": false
     }
    ],
    "last_cum": -9.0,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T2",
@@ -281510,12 +281618,16 @@
     {
      "n": 31,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 1.82,
+     "chg": 0.0,
+     "cum": -8.54,
+     "zt": false
     }
    ],
    "last_cum": -8.54,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T2",
@@ -287073,12 +287185,16 @@
     {
      "n": 31,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 28.29,
+     "chg": 2.95,
+     "cum": 12.75,
+     "zt": false
     }
    ],
-   "last_cum": 9.53,
+   "last_cum": 12.75,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T2",
@@ -295273,12 +295389,16 @@
     {
      "n": 31,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 14.47,
+     "chg": -0.89,
+     "cum": -6.46,
+     "zt": false
     }
    ],
-   "last_cum": -5.62,
+   "last_cum": -6.46,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T2",
@@ -310339,12 +310459,16 @@
     {
      "n": 30,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 28.29,
+     "chg": 2.95,
+     "cum": 11.6,
+     "zt": false
     }
    ],
-   "last_cum": 8.4,
+   "last_cum": 11.6,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T2",
@@ -326785,12 +326909,16 @@
     {
      "n": 29,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 14.89,
+     "chg": 1.09,
+     "cum": 1.29,
+     "zt": false
     }
    ],
-   "last_cum": 0.2,
+   "last_cum": 1.29,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T2",
@@ -341339,12 +341467,16 @@
     {
      "n": 28,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 14.89,
+     "chg": 1.09,
+     "cum": -0.4,
+     "zt": false
     }
    ],
-   "last_cum": -1.47,
+   "last_cum": -0.4,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T2",
@@ -349469,12 +349601,16 @@
     {
      "n": 27,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 14.89,
+     "chg": 1.09,
+     "cum": -1.39,
+     "zt": false
     }
    ],
-   "last_cum": -2.45,
+   "last_cum": -1.39,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T2",
@@ -366680,12 +366816,16 @@
     {
      "n": 26,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 14.89,
+     "chg": 1.09,
+     "cum": -1.26,
+     "zt": false
     }
    ],
-   "last_cum": -2.32,
+   "last_cum": -1.26,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T2",
@@ -377264,12 +377404,16 @@
     {
      "n": 25,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 28.29,
+     "chg": 2.95,
+     "cum": 10.12,
+     "zt": false
     }
    ],
-   "last_cum": 6.97,
+   "last_cum": 10.12,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T2",
@@ -379853,12 +379997,16 @@
     {
      "n": 24,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 3.43,
+     "chg": -0.29,
+     "cum": -2.28,
+     "zt": false
     }
    ],
-   "last_cum": -1.99,
+   "last_cum": -2.28,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T2",
@@ -395868,12 +396016,16 @@
     {
      "n": 23,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 3.43,
+     "chg": -0.29,
+     "cum": -2.28,
+     "zt": false
     }
    ],
-   "last_cum": -1.99,
+   "last_cum": -2.28,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T2",
@@ -411483,12 +411635,16 @@
     {
      "n": 22,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 3.43,
+     "chg": -0.29,
+     "cum": -2.0,
+     "zt": false
     }
    ],
-   "last_cum": -1.71,
+   "last_cum": -2.0,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T2",
@@ -433226,12 +433382,16 @@
     {
      "n": 20,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 3.43,
+     "chg": -0.29,
+     "cum": -1.15,
+     "zt": false
     }
    ],
-   "last_cum": -0.86,
+   "last_cum": -1.15,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T2",
@@ -481760,12 +481920,16 @@
     {
      "n": 13,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 11.7,
+     "chg": -0.68,
+     "cum": -3.78,
+     "zt": false
     }
    ],
-   "last_cum": -3.13,
+   "last_cum": -3.78,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T2",
@@ -491306,12 +491470,16 @@
     {
      "n": 12,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 11.7,
+     "chg": -0.68,
+     "cum": -3.39,
+     "zt": false
     }
    ],
-   "last_cum": -2.73,
+   "last_cum": -3.39,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T2",
@@ -498962,12 +499130,16 @@
     {
      "n": 11,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 28.29,
+     "chg": 2.95,
+     "cum": 3.4,
+     "zt": false
     }
    ],
-   "last_cum": 0.44,
+   "last_cum": 3.4,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T2",
@@ -518909,12 +519081,16 @@
     {
      "n": 6,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 3.43,
+     "chg": -0.29,
+     "cum": -1.44,
+     "zt": false
     }
    ],
-   "last_cum": -1.15,
+   "last_cum": -1.44,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T2",
@@ -523264,12 +523440,16 @@
     {
      "n": 5,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 7.31,
+     "chg": -0.41,
+     "cum": 1.39,
+     "zt": false
     }
    ],
-   "last_cum": 1.8,
+   "last_cum": 1.39,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T2",
@@ -524146,12 +524326,16 @@
     {
      "n": 4,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 3.43,
+     "chg": -0.29,
+     "cum": -1.72,
+     "zt": false
     }
    ],
-   "last_cum": -1.43,
+   "last_cum": -1.72,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T2",
@@ -527271,12 +527455,16 @@
     {
      "n": 3,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 1.82,
+     "chg": 0.0,
+     "cum": -2.15,
+     "zt": false
     }
    ],
    "last_cum": -2.15,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T2",
@@ -543287,12 +543475,16 @@
     {
      "n": 31,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 12.1,
+     "chg": 1.6,
+     "cum": -14.55,
+     "zt": false
     }
    ],
-   "last_cum": -15.89,
+   "last_cum": -14.55,
    "ever_zt": true,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T3",
@@ -546416,12 +546608,16 @@
     {
      "n": 30,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 14.89,
+     "chg": 1.09,
+     "cum": 0.54,
+     "zt": false
     }
    ],
-   "last_cum": -0.54,
+   "last_cum": 0.54,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T3",
@@ -615911,12 +616107,16 @@
     {
      "n": 10,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 28.29,
+     "chg": 2.95,
+     "cum": 5.48,
+     "zt": false
     }
    ],
-   "last_cum": 2.46,
+   "last_cum": 5.48,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T3",
@@ -619051,12 +619251,16 @@
     {
      "n": 2,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 135.44,
+     "chg": -0.22,
+     "cum": -2.63,
+     "zt": false
     }
    ],
-   "last_cum": -2.42,
+   "last_cum": -2.63,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T3",
@@ -619523,12 +619727,16 @@
     {
      "n": 1,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 135.44,
+     "chg": -0.22,
+     "cum": -0.22,
+     "zt": false
     }
    ],
-   "last_cum": null,
+   "last_cum": -0.22,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T3",
@@ -620499,7 +620707,7 @@
    "symbol": "sh600436",
    "trade_in": 135.44,
    "base_close": 135.44,
-   "base_est": true,
+   "base_est": false,
    "daily": [],
    "last_cum": null,
    "ever_zt": false,
@@ -717692,12 +717900,16 @@
     {
      "n": 9,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 46.75,
+     "chg": -1.02,
+     "cum": -2.2,
+     "zt": false
     }
    ],
-   "last_cum": -1.19,
+   "last_cum": -2.2,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T9",
@@ -767900,12 +768112,16 @@
     {
      "n": 29,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 14.89,
+     "chg": 1.09,
+     "cum": 1.29,
+     "zt": false
     }
    ],
-   "last_cum": 0.2,
+   "last_cum": 1.29,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T10",
@@ -771931,12 +772147,16 @@
     {
      "n": 28,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 12.1,
+     "chg": 1.6,
+     "cum": -17.63,
+     "zt": false
     }
    ],
-   "last_cum": -18.92,
+   "last_cum": -17.63,
    "ever_zt": true,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T10",
@@ -774853,12 +775073,16 @@
     {
      "n": 28,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 14.89,
+     "chg": 1.09,
+     "cum": -0.4,
+     "zt": false
     }
    ],
-   "last_cum": -1.47,
+   "last_cum": -0.4,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T10",
@@ -779592,12 +779816,16 @@
     {
      "n": 27,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 12.1,
+     "chg": 1.6,
+     "cum": -14.12,
+     "zt": false
     }
    ],
-   "last_cum": -15.47,
+   "last_cum": -14.12,
    "ever_zt": true,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T10",
@@ -782929,12 +783157,16 @@
     {
      "n": 27,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 14.89,
+     "chg": 1.09,
+     "cum": -1.39,
+     "zt": false
     }
    ],
-   "last_cum": -2.45,
+   "last_cum": -1.39,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T10",
@@ -784724,12 +784956,16 @@
     {
      "n": 27,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 28.29,
+     "chg": 2.95,
+     "cum": 12.8,
+     "zt": false
     }
    ],
-   "last_cum": 9.57,
+   "last_cum": 12.8,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T10",
@@ -793454,12 +793690,16 @@
     {
      "n": 26,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 14.89,
+     "chg": 1.09,
+     "cum": -1.26,
+     "zt": false
     }
    ],
-   "last_cum": -2.32,
+   "last_cum": -1.26,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T10",
@@ -794442,12 +794682,16 @@
     {
      "n": 26,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 28.29,
+     "chg": 2.95,
+     "cum": 11.91,
+     "zt": false
     }
    ],
-   "last_cum": 8.7,
+   "last_cum": 11.91,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T10",
@@ -832187,12 +832431,16 @@
     {
      "n": 21,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 14.89,
+     "chg": 1.09,
+     "cum": -2.87,
+     "zt": false
     }
    ],
-   "last_cum": -3.91,
+   "last_cum": -2.87,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T10",
@@ -869479,12 +869727,16 @@
     {
      "n": 14,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 7.31,
+     "chg": -0.41,
+     "cum": -2.66,
+     "zt": false
     }
    ],
-   "last_cum": -2.26,
+   "last_cum": -2.66,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T10",
@@ -870690,12 +870942,16 @@
     {
      "n": 13,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 11.7,
+     "chg": -0.68,
+     "cum": -3.78,
+     "zt": false
     }
    ],
-   "last_cum": -3.13,
+   "last_cum": -3.78,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T10",
@@ -876685,12 +876941,16 @@
     {
      "n": 12,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 11.7,
+     "chg": -0.68,
+     "cum": -3.39,
+     "zt": false
     }
    ],
-   "last_cum": -2.73,
+   "last_cum": -3.39,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T10",
@@ -882592,12 +882852,16 @@
     {
      "n": 11,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 28.29,
+     "chg": 2.95,
+     "cum": 3.4,
+     "zt": false
     }
    ],
-   "last_cum": 0.44,
+   "last_cum": 3.4,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T10",
@@ -893330,12 +893594,16 @@
     {
      "n": 6,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 3.43,
+     "chg": -0.29,
+     "cum": -1.44,
+     "zt": false
     }
    ],
-   "last_cum": -1.15,
+   "last_cum": -1.44,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "T10",
@@ -898080,6 +898348,461 @@
    "symbol": "sh600987",
    "trade_in": 6.97,
    "base_close": 6.97,
+   "base_est": false,
+   "daily": [],
+   "last_cum": null,
+   "ever_zt": false,
+   "halt_days": 0
+  },
+  {
+   "task": "HW",
+   "sel_date": "2026-12-18",
+   "name": "大名城",
+   "symbol": "sh600094",
+   "trade_in": 4.72,
+   "base_close": 4.72,
+   "base_est": false,
+   "daily": [],
+   "last_cum": null,
+   "ever_zt": false,
+   "halt_days": 0
+  },
+  {
+   "task": "HW",
+   "sel_date": "2026-12-18",
+   "name": "炼石航空",
+   "symbol": "sz000697",
+   "trade_in": 8.95,
+   "base_close": 8.95,
+   "base_est": false,
+   "daily": [],
+   "last_cum": null,
+   "ever_zt": false,
+   "halt_days": 0
+  },
+  {
+   "task": "HW",
+   "sel_date": "2026-12-18",
+   "name": "宁波东力",
+   "symbol": "sz002164",
+   "trade_in": 24.01,
+   "base_close": 24.01,
+   "base_est": false,
+   "daily": [],
+   "last_cum": null,
+   "ever_zt": false,
+   "halt_days": 0
+  },
+  {
+   "task": "HW",
+   "sel_date": "2026-12-18",
+   "name": "保利联合",
+   "symbol": "sz002037",
+   "trade_in": 7.04,
+   "base_close": 7.04,
+   "base_est": false,
+   "daily": [],
+   "last_cum": null,
+   "ever_zt": false,
+   "halt_days": 0
+  },
+  {
+   "task": "HW",
+   "sel_date": "2026-12-18",
+   "name": "新洋丰",
+   "symbol": "sz000902",
+   "trade_in": 15.17,
+   "base_close": 15.17,
+   "base_est": false,
+   "daily": [],
+   "last_cum": null,
+   "ever_zt": false,
+   "halt_days": 0
+  },
+  {
+   "task": "HW",
+   "sel_date": "2026-12-18",
+   "name": "招商公路",
+   "symbol": "sz001965",
+   "trade_in": 10.85,
+   "base_close": 10.85,
+   "base_est": false,
+   "daily": [],
+   "last_cum": null,
+   "ever_zt": false,
+   "halt_days": 0
+  },
+  {
+   "task": "HW",
+   "sel_date": "2026-12-18",
+   "name": "广州发展",
+   "symbol": "sh600098",
+   "trade_in": 6.8,
+   "base_close": 6.8,
+   "base_est": false,
+   "daily": [],
+   "last_cum": null,
+   "ever_zt": false,
+   "halt_days": 0
+  },
+  {
+   "task": "HW",
+   "sel_date": "2026-12-18",
+   "name": "中国外运",
+   "symbol": "sh601598",
+   "trade_in": 7.25,
+   "base_close": 7.25,
+   "base_est": false,
+   "daily": [],
+   "last_cum": null,
+   "ever_zt": false,
+   "halt_days": 0
+  },
+  {
+   "task": "HW",
+   "sel_date": "2026-12-18",
+   "name": "航民股份",
+   "symbol": "sh600987",
+   "trade_in": 6.97,
+   "base_close": 6.97,
+   "base_est": false,
+   "daily": [],
+   "last_cum": null,
+   "ever_zt": false,
+   "halt_days": 0
+  },
+  {
+   "task": "HW",
+   "sel_date": "2026-12-18",
+   "name": "贵州茅台",
+   "symbol": "sh600519",
+   "trade_in": 1516.44,
+   "base_close": 1516.44,
+   "base_est": false,
+   "daily": [],
+   "last_cum": null,
+   "ever_zt": false,
+   "halt_days": 0
+  },
+  {
+   "task": "HW",
+   "sel_date": "2026-12-18",
+   "name": "新乳业",
+   "symbol": "sz002946",
+   "trade_in": 18.17,
+   "base_close": 18.17,
+   "base_est": false,
+   "daily": [],
+   "last_cum": null,
+   "ever_zt": false,
+   "halt_days": 0
+  },
+  {
+   "task": "HW",
+   "sel_date": "2026-12-18",
+   "name": "创新医疗",
+   "symbol": "sz002173",
+   "trade_in": 14.74,
+   "base_close": 14.74,
+   "base_est": false,
+   "daily": [],
+   "last_cum": null,
+   "ever_zt": false,
+   "halt_days": 0
+  },
+  {
+   "task": "HW",
+   "sel_date": "2026-12-18",
+   "name": "恒为科技",
+   "symbol": "sh603496",
+   "trade_in": 20.58,
+   "base_close": 20.58,
+   "base_est": false,
+   "daily": [],
+   "last_cum": null,
+   "ever_zt": false,
+   "halt_days": 0
+  },
+  {
+   "task": "HW",
+   "sel_date": "2026-12-18",
+   "name": "中原环保",
+   "symbol": "sz000544",
+   "trade_in": 6.96,
+   "base_close": 6.96,
+   "base_est": false,
+   "daily": [],
+   "last_cum": null,
+   "ever_zt": false,
+   "halt_days": 0
+  },
+  {
+   "task": "HW",
+   "sel_date": "2026-12-18",
+   "name": "东阿阿胶",
+   "symbol": "sz000423",
+   "trade_in": 53.43,
+   "base_close": 53.43,
+   "base_est": false,
+   "daily": [],
+   "last_cum": null,
+   "ever_zt": false,
+   "halt_days": 0
+  },
+  {
+   "task": "HW",
+   "sel_date": "2026-12-18",
+   "name": "中谷物流",
+   "symbol": "sh603565",
+   "trade_in": 13.05,
+   "base_close": 13.05,
+   "base_est": false,
+   "daily": [],
+   "last_cum": null,
+   "ever_zt": false,
+   "halt_days": 0
+  },
+  {
+   "task": "HW",
+   "sel_date": "2026-12-18",
+   "name": "青岛啤酒",
+   "symbol": "sh600600",
+   "trade_in": 57.21,
+   "base_close": 57.21,
+   "base_est": false,
+   "daily": [],
+   "last_cum": null,
+   "ever_zt": false,
+   "halt_days": 0
+  },
+  {
+   "task": "HW",
+   "sel_date": "2026-12-18",
+   "name": "双汇发展",
+   "symbol": "sz000895",
+   "trade_in": 26.83,
+   "base_close": 26.83,
+   "base_est": false,
+   "daily": [],
+   "last_cum": null,
+   "ever_zt": false,
+   "halt_days": 0
+  },
+  {
+   "task": "HW",
+   "sel_date": "2026-12-18",
+   "name": "圆通速递",
+   "symbol": "sh600233",
+   "trade_in": 19.03,
+   "base_close": 19.03,
+   "base_est": false,
+   "daily": [],
+   "last_cum": null,
+   "ever_zt": false,
+   "halt_days": 0
+  },
+  {
+   "task": "HW",
+   "sel_date": "2026-12-18",
+   "name": "迎驾贡酒",
+   "symbol": "sh603198",
+   "trade_in": 44.8,
+   "base_close": 44.8,
+   "base_est": false,
+   "daily": [],
+   "last_cum": null,
+   "ever_zt": false,
+   "halt_days": 0
+  },
+  {
+   "task": "HW",
+   "sel_date": "2026-12-18",
+   "name": "马应龙",
+   "symbol": "sh600993",
+   "trade_in": 27.03,
+   "base_close": 27.03,
+   "base_est": false,
+   "daily": [],
+   "last_cum": null,
+   "ever_zt": false,
+   "halt_days": 0
+  },
+  {
+   "task": "HW",
+   "sel_date": "2026-12-18",
+   "name": "中国中车",
+   "symbol": "sh601766",
+   "trade_in": 6.83,
+   "base_close": 6.83,
+   "base_est": false,
+   "daily": [],
+   "last_cum": null,
+   "ever_zt": false,
+   "halt_days": 0
+  },
+  {
+   "task": "HW",
+   "sel_date": "2026-12-18",
+   "name": "安井食品",
+   "symbol": "sh603345",
+   "trade_in": 92.72,
+   "base_close": 92.72,
+   "base_est": false,
+   "daily": [],
+   "last_cum": null,
+   "ever_zt": false,
+   "halt_days": 0
+  },
+  {
+   "task": "HW",
+   "sel_date": "2026-12-18",
+   "name": "中电鑫龙",
+   "symbol": "sz002298",
+   "trade_in": 7.59,
+   "base_close": 7.59,
+   "base_est": false,
+   "daily": [],
+   "last_cum": null,
+   "ever_zt": false,
+   "halt_days": 0
+  },
+  {
+   "task": "HW",
+   "sel_date": "2026-12-18",
+   "name": "伟星股份",
+   "symbol": "sz002003",
+   "trade_in": 13.06,
+   "base_close": 13.06,
+   "base_est": false,
+   "daily": [],
+   "last_cum": null,
+   "ever_zt": false,
+   "halt_days": 0
+  },
+  {
+   "task": "HW",
+   "sel_date": "2026-12-18",
+   "name": "凌霄泵业",
+   "symbol": "sz002884",
+   "trade_in": 17.05,
+   "base_close": 17.05,
+   "base_est": false,
+   "daily": [],
+   "last_cum": null,
+   "ever_zt": false,
+   "halt_days": 0
+  },
+  {
+   "task": "HW",
+   "sel_date": "2026-12-18",
+   "name": "伊利股份",
+   "symbol": "sh600887",
+   "trade_in": 33.9,
+   "base_close": 33.9,
+   "base_est": false,
+   "daily": [],
+   "last_cum": null,
+   "ever_zt": false,
+   "halt_days": 0
+  },
+  {
+   "task": "HW",
+   "sel_date": "2026-12-18",
+   "name": "江苏金租",
+   "symbol": "sh600901",
+   "trade_in": 7.92,
+   "base_close": 7.92,
+   "base_est": false,
+   "daily": [],
+   "last_cum": null,
+   "ever_zt": false,
+   "halt_days": 0
+  },
+  {
+   "task": "HW",
+   "sel_date": "2026-12-18",
+   "name": "中航光电",
+   "symbol": "sz002179",
+   "trade_in": 34.08,
+   "base_close": 34.08,
+   "base_est": false,
+   "daily": [],
+   "last_cum": null,
+   "ever_zt": false,
+   "halt_days": 0
+  },
+  {
+   "task": "HW",
+   "sel_date": "2026-12-18",
+   "name": "青岛银行",
+   "symbol": "sz002948",
+   "trade_in": 6.65,
+   "base_close": 6.65,
+   "base_est": false,
+   "daily": [],
+   "last_cum": null,
+   "ever_zt": false,
+   "halt_days": 0
+  },
+  {
+   "task": "HW",
+   "sel_date": "2026-12-18",
+   "name": "黔源电力",
+   "symbol": "sz002039",
+   "trade_in": 20.15,
+   "base_close": 20.15,
+   "base_est": false,
+   "daily": [],
+   "last_cum": null,
+   "ever_zt": false,
+   "halt_days": 0
+  },
+  {
+   "task": "HW",
+   "sel_date": "2026-12-18",
+   "name": "中国太保",
+   "symbol": "sh601601",
+   "trade_in": 31.03,
+   "base_close": 31.03,
+   "base_est": false,
+   "daily": [],
+   "last_cum": null,
+   "ever_zt": false,
+   "halt_days": 0
+  },
+  {
+   "task": "HW",
+   "sel_date": "2026-12-18",
+   "name": "儒意电影",
+   "symbol": "sz002739",
+   "trade_in": 9.55,
+   "base_close": 9.55,
+   "base_est": false,
+   "daily": [],
+   "last_cum": null,
+   "ever_zt": false,
+   "halt_days": 0
+  },
+  {
+   "task": "HW",
+   "sel_date": "2026-12-18",
+   "name": "TCL科技",
+   "symbol": "sz000100",
+   "trade_in": 4.73,
+   "base_close": 4.73,
+   "base_est": false,
+   "daily": [],
+   "last_cum": null,
+   "ever_zt": false,
+   "halt_days": 0
+  },
+  {
+   "task": "HW",
+   "sel_date": "2026-12-18",
+   "name": "好莱客",
+   "symbol": "sh603898",
+   "trade_in": 14.1,
+   "base_close": 14.1,
    "base_est": false,
    "daily": [],
    "last_cum": null,
@@ -905806,12 +906529,16 @@
     {
      "n": 33,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 1.65,
+     "chg": -1.2,
+     "cum": -17.5,
+     "zt": false
     }
    ],
-   "last_cum": -16.5,
+   "last_cum": -17.5,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "VS",
@@ -1052322,12 +1053049,16 @@
     {
      "n": 27,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 2.18,
+     "chg": 0.0,
+     "cum": -12.1,
+     "zt": false
     }
    ],
    "last_cum": -12.1,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "VS",
@@ -1065682,12 +1066413,16 @@
     {
      "n": 27,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 14.47,
+     "chg": -0.89,
+     "cum": -7.01,
+     "zt": false
     }
    ],
-   "last_cum": -6.17,
+   "last_cum": -7.01,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "VS",
@@ -1087776,12 +1088511,16 @@
     {
      "n": 26,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 1.65,
+     "chg": -1.2,
+     "cum": -17.5,
+     "zt": false
     }
    ],
-   "last_cum": -16.5,
+   "last_cum": -17.5,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "VS",
@@ -1090996,12 +1091735,16 @@
     {
      "n": 26,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 8.06,
+     "chg": -0.49,
+     "cum": -10.34,
+     "zt": false
     }
    ],
-   "last_cum": -9.9,
+   "last_cum": -10.34,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "VS",
@@ -1095704,12 +1096447,16 @@
     {
      "n": 26,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 4.6,
+     "chg": -0.22,
+     "cum": -7.07,
+     "zt": false
     }
    ],
-   "last_cum": -6.87,
+   "last_cum": -7.07,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "VS",
@@ -1179445,12 +1180192,16 @@
     {
      "n": 22,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 4.6,
+     "chg": -0.22,
+     "cum": -6.12,
+     "zt": false
     }
    ],
-   "last_cum": -5.92,
+   "last_cum": -6.12,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "VS",
@@ -1193181,12 +1193932,16 @@
     {
      "n": 21,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 1.65,
+     "chg": -1.2,
+     "cum": -11.76,
+     "zt": false
     }
    ],
-   "last_cum": -10.7,
+   "last_cum": -11.76,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "VS",
@@ -1243445,12 +1244200,16 @@
     {
      "n": 20,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 14.47,
+     "chg": -0.89,
+     "cum": 3.14,
+     "zt": false
     }
    ],
-   "last_cum": 4.06,
+   "last_cum": 3.14,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "VS",
@@ -1272225,12 +1272984,16 @@
     {
      "n": 19,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 3.91,
+     "chg": 1.03,
+     "cum": -0.76,
+     "zt": false
     }
    ],
-   "last_cum": -1.78,
+   "last_cum": -0.76,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "VS",
@@ -1279951,12 +1280714,16 @@
     {
      "n": 18,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 1.65,
+     "chg": -1.2,
+     "cum": -6.78,
+     "zt": false
     }
    ],
-   "last_cum": -5.65,
+   "last_cum": -6.78,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "VS",
@@ -1315308,12 +1316075,16 @@
     {
      "n": 15,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 13.36,
+     "chg": -0.3,
+     "cum": 3.49,
+     "zt": false
     }
    ],
-   "last_cum": 3.8,
+   "last_cum": 3.49,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "VS",
@@ -1332141,12 +1332912,16 @@
     {
      "n": 15,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 2.18,
+     "chg": 0.0,
+     "cum": 0.46,
+     "zt": false
     }
    ],
    "last_cum": 0.46,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "VS",
@@ -1335415,12 +1336190,16 @@
     {
      "n": 15,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 3.91,
+     "chg": 1.03,
+     "cum": -0.26,
+     "zt": false
     }
    ],
-   "last_cum": -1.28,
+   "last_cum": -0.26,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "VS",
@@ -1360155,12 +1360934,16 @@
     {
      "n": 13,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 8.06,
+     "chg": -0.49,
+     "cum": -2.77,
+     "zt": false
     }
    ],
-   "last_cum": -2.29,
+   "last_cum": -2.77,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "VS",
@@ -1368140,12 +1368923,16 @@
     {
      "n": 11,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 13.36,
+     "chg": -0.3,
+     "cum": 0.15,
+     "zt": false
     }
    ],
-   "last_cum": 0.45,
+   "last_cum": 0.15,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "VS",
@@ -1373221,12 +1374008,16 @@
     {
      "n": 11,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 1.65,
+     "chg": -1.2,
+     "cum": -7.3,
+     "zt": false
     }
    ],
-   "last_cum": -6.18,
+   "last_cum": -7.3,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "VS",
@@ -1389960,12 +1390751,16 @@
     {
      "n": 10,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 4.6,
+     "chg": -0.22,
+     "cum": 3.37,
+     "zt": false
     }
    ],
-   "last_cum": 3.6,
+   "last_cum": 3.37,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "VS",
@@ -1395572,12 +1396367,16 @@
     {
      "n": 10,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 3.91,
+     "chg": 1.03,
+     "cum": 3.17,
+     "zt": false
     }
    ],
-   "last_cum": 2.11,
+   "last_cum": 3.17,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "VS",
@@ -1410358,12 +1411157,16 @@
     {
      "n": 8,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 13.36,
+     "chg": -0.3,
+     "cum": 0.53,
+     "zt": false
     }
    ],
-   "last_cum": 0.83,
+   "last_cum": 0.53,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "VS",
@@ -1414912,12 +1415715,16 @@
     {
      "n": 8,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 4.6,
+     "chg": -0.22,
+     "cum": -0.65,
+     "zt": false
     }
    ],
-   "last_cum": -0.43,
+   "last_cum": -0.65,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "VS",
@@ -1416284,12 +1417091,16 @@
     {
      "n": 8,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 14.47,
+     "chg": -0.89,
+     "cum": 0.91,
+     "zt": false
     }
    ],
-   "last_cum": 1.81,
+   "last_cum": 0.91,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "VS",
@@ -1430502,12 +1431313,16 @@
     {
      "n": 5,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 14.47,
+     "chg": -0.89,
+     "cum": -0.28,
+     "zt": false
     }
    ],
-   "last_cum": 0.62,
+   "last_cum": -0.28,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "VS",
@@ -1444916,12 +1445731,16 @@
     {
      "n": 4,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 1.65,
+     "chg": -1.2,
+     "cum": -5.17,
+     "zt": false
     }
    ],
-   "last_cum": -4.02,
+   "last_cum": -5.17,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "VS",
@@ -1448782,12 +1449601,16 @@
     {
      "n": 2,
      "date": "2026-12-18",
-     "halt": true
+     "halt": false,
+     "close": 14.47,
+     "chg": -0.89,
+     "cum": -2.56,
+     "zt": false
     }
    ],
-   "last_cum": -1.68,
+   "last_cum": -2.56,
    "ever_zt": false,
-   "halt_days": 1
+   "halt_days": 0
   },
   {
    "task": "VS",
@@ -1452488,7 +1453311,7 @@
    "symbol": "sh600067",
    "trade_in": 2.18,
    "base_close": 2.18,
-   "base_est": true,
+   "base_est": false,
    "daily": [],
    "last_cum": null,
    "ever_zt": false,

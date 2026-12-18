@@ -1,7 +1,7 @@
 {
  "date": "2026-12-18",
  "bear": false,
- "n_signals": 257,
+ "n_signals": 261,
  "mktcap_range": [
   30.0,
   80.0
@@ -17,6 +17,8 @@
     "①绿柱",
     "②长绿柱",
     "⑩贴零轴",
+    "埋伏T2",
+    "埋伏T3",
     "放量"
    ],
    "cur": 6.97,
@@ -541,87 +543,14 @@
    }
   },
   {
-   "name": "永顺泰",
-   "symbol": "sz001338",
-   "code": "001338",
-   "board": "深主板",
-   "labels": [
-    "⑨九转"
-   ],
-   "cur": 8.77,
-   "chg": 0.689,
-   "amount_yi": 0.73,
-   "mktcap_yi": 44.0,
-   "turn": 1.67127,
-   "env": {
-    "cur": "多头",
-    "cur_w": null,
-    "cur_n": 0,
-    "oth": "空头",
-    "oth_w": null
-   },
-   "w1": 58.0,
-   "z1": 3.2,
-   "n1": 283,
-   "w2": 50.2,
-   "z2": 1.5,
-   "n2": 275,
-   "w3": 45.6,
-   "z3": 1.5,
-   "n3": 259,
-   "w4": 44.6,
-   "z4": 2.5,
-   "n4": 242,
-   "w5": 38.2,
-   "z5": 4.2,
-   "n5": 238,
-   "w6": 37.9,
-   "z6": 2.6,
-   "n6": 227,
-   "w7": 33.2,
-   "z7": 4.1,
-   "n7": 220,
-   "dna": {
-    "count": 3,
-    "label": "活跃"
-   },
-   "profile": "强势加速",
-   "profile_rate": 6.5,
-   "profile_n": 724,
-   "bp": {
-    "symbol": "sz001338",
-    "c0": 8.77,
-    "buy_lo": 8.61,
-    "buy_hi": 8.75,
-    "buy_range_str": "8.61 ~ 8.75",
-    "buy_pct_str": "-1.8%~-0.2%",
-    "anchor_type": "★5日线×前板均价共振",
-    "is_resonance": true,
-    "ma5": 8.82,
-    "ma5_next": 8.75,
-    "ma20": 8.25,
-    "zt_avg": 8.61,
-    "zt_close": 9.1,
-    "zt_low": 8.11,
-    "zt_day": "2026-12-11",
-    "zt_gap": 5,
-    "zt_kind": "实封",
-    "chase_max": 9.03,
-    "chase_pct": 3.0,
-    "stop_px": 8.05,
-    "stop_lbl": "前板最低",
-    "hist_win": 46.8,
-    "hist_fill": 70.8,
-    "hist_n": 637
-   }
-  },
-  {
    "name": "恒为科技",
    "symbol": "sh603496",
    "code": "603496",
    "board": "沪主板",
    "labels": [
-    "①绿柱"
+    "①绿柱",
+    "埋伏T3",
+    "埋伏T4"
    ],
    "cur": 20.58,
    "chg": -1.907,
@@ -696,7 +625,8 @@
    "code": "000544",
    "board": "深主板",
    "labels": [
-    "⑩贴零轴"
+    "⑩贴零轴",
+    "埋伏T3"
    ],
    "cur": 6.96,
    "chg": 0.288,
@@ -771,7 +701,8 @@
    "code": "002884",
    "board": "深主板",
    "labels": [
-    "①绿柱"
+    "①绿柱",
+    "埋伏T4"
    ],
    "cur": 17.05,
    "chg": 0.888,
@@ -846,7 +777,8 @@
    "code": "002037",
    "board": "深主板",
    "labels": [
-    "①绿柱"
+    "①绿柱",
+    "埋伏T1"
    ],
    "cur": 7.04,
    "chg": 2.774,
@@ -1663,81 +1595,6 @@
     "hist_win": 44.7,
     "hist_fill": 52.4,
     "hist_n": 830
-   }
-  },
-  {
-   "name": "沙钢股份",
-   "symbol": "sz002075",
-   "code": "002075",
-   "board": "深主板",
-   "labels": [
-    "⑦平台"
-   ],
-   "cur": 3.08,
-   "chg": -2.532,
-   "amount_yi": 0.7,
-   "mktcap_yi": 67.6,
-   "turn": 1.02106,
-   "env": {
-    "cur": "多头",
-    "cur_w": null,
-    "cur_n": 0,
-    "oth": "空头",
-    "oth_w": null
-   },
-   "w1": 39.6,
-   "z1": 1.1,
-   "n1": 182,
-   "w2": 40.7,
-   "z2": 1.1,
-   "n2": 177,
-   "w3": 31.0,
-   "z3": 2.3,
-   "n3": 171,
-   "w4": 30.9,
-   "z4": 3.0,
-   "n4": 165,
-   "w5": 33.1,
-   "z5": 3.8,
-   "n5": 160,
-   "w6": 37.1,
-   "z6": 1.9,
-   "n6": 159,
-   "w7": 34.0,
-   "z7": 2.5,
-   "n7": 159,
-   "dna": {
-    "count": 1,
-    "label": "一般"
-   },
-   "profile": "无基因·低概率",
-   "profile_rate": 0.3,
-   "profile_n": 3341,
-   "bp": {
-    "symbol": "sz002075",
-    "c0": 3.08,
-    "buy_lo": 3.01,
-    "buy_hi": 3.06,
-    "buy_range_str": "3.01 ~ 3.06",
-    "buy_pct_str": "-2.3%~-0.6%",
-    "anchor_type": "回踩20日线支撑",
-    "is_resonance": false,
-    "ma5": 3.14,
-    "ma5_next": 3.14,
-    "ma20": 3.03,
-    "zt_avg": null,
-    "zt_close": null,
-    "zt_low": null,
-    "zt_day": null,
-    "zt_gap": null,
-    "zt_kind": null,
-    "chase_max": 3.17,
-    "chase_pct": 2.9,
-    "stop_px": 2.91,
-    "stop_lbl": "买点-3.2%",
-    "hist_win": 52.4,
-    "hist_fill": 61.8,
-    "hist_n": 4994
    }
   },
   {
@@ -2566,6 +2423,81 @@
    }
   },
   {
+   "name": "创新医疗",
+   "symbol": "sz002173",
+   "code": "002173",
+   "board": "深主板",
+   "labels": [
+    "埋伏T3"
+   ],
+   "cur": 14.74,
+   "chg": -3.344,
+   "amount_yi": 4.09,
+   "mktcap_yi": 65.0,
+   "turn": 6.4622,
+   "env": {
+    "cur": "多头",
+    "cur_w": 71.7,
+    "cur_n": 46,
+    "oth": "空头",
+    "oth_w": 44.3
+   },
+   "w1": null,
+   "z1": null,
+   "n1": 0,
+   "w2": null,
+   "z2": null,
+   "n2": 0,
+   "w3": null,
+   "z3": null,
+   "n3": 0,
+   "w4": null,
+   "z4": null,
+   "n4": 0,
+   "w5": null,
+   "z5": null,
+   "n5": 0,
+   "w6": null,
+   "z6": null,
+   "n6": 0,
+   "w7": null,
+   "z7": null,
+   "n7": 0,
+   "dna": {
+    "count": 20,
+    "label": "高活跃"
+   },
+   "profile": "绿柱末期观察",
+   "profile_rate": 10.3,
+   "profile_n": 516,
+   "bp": {
+    "symbol": "sz002173",
+    "c0": 14.74,
+    "buy_lo": 14.7,
+    "buy_hi": 14.79,
+    "buy_range_str": "14.70 ~ 14.79",
+    "buy_pct_str": "-0.3%~+0.3%",
+    "anchor_type": "回踩5日线低吸",
+    "is_resonance": false,
+    "ma5": 15.01,
+    "ma5_next": 14.89,
+    "ma20": 15.3,
+    "zt_avg": 16.42,
+    "zt_close": 17.25,
+    "zt_low": 15.5,
+    "zt_day": "2026-12-07",
+    "zt_gap": 9,
+    "zt_kind": "实封",
+    "chase_max": 15.4,
+    "chase_pct": 4.5,
+    "stop_px": 14.23,
+    "stop_lbl": "买点-3.2%",
+    "hist_win": 49.8,
+    "hist_fill": 70.5,
+    "hist_n": 3890
+   }
+  },
+  {
    "name": "日出东方",
    "symbol": "sh603366",
    "code": "603366",
@@ -3163,6 +3095,81 @@
     "hist_win": 46.8,
     "hist_fill": 70.8,
     "hist_n": 637
+   }
+  },
+  {
+   "name": "中电鑫龙",
+   "symbol": "sz002298",
+   "code": "002298",
+   "board": "深主板",
+   "labels": [
+    "埋伏T4"
+   ],
+   "cur": 7.59,
+   "chg": 0.264,
+   "amount_yi": 2.75,
+   "mktcap_yi": 56.2,
+   "turn": 5.40879,
+   "env": {
+    "cur": "多头",
+    "cur_w": 72.9,
+    "cur_n": 70,
+    "oth": "空头",
+    "oth_w": 42.4
+   },
+   "w1": null,
+   "z1": null,
+   "n1": 0,
+   "w2": null,
+   "z2": null,
+   "n2": 0,
+   "w3": null,
+   "z3": null,
+   "n3": 0,
+   "w4": null,
+   "z4": null,
+   "n4": 0,
+   "w5": null,
+   "z5": null,
+   "n5": 0,
+   "w6": null,
+   "z6": null,
+   "n6": 0,
+   "w7": null,
+   "z7": null,
+   "n7": 0,
+   "dna": {
+    "count": 14,
+    "label": "高活跃"
+   },
+   "profile": "绿柱末期·强基因",
+   "profile_rate": 12.6,
+   "profile_n": 302,
+   "bp": {
+    "symbol": "sz002298",
+    "c0": 7.59,
+    "buy_lo": 7.57,
+    "buy_hi": 7.62,
+    "buy_range_str": "7.57 ~ 7.62",
+    "buy_pct_str": "-0.3%~+0.4%",
+    "anchor_type": "回踩5日线低吸",
+    "is_resonance": false,
+    "ma5": 7.81,
+    "ma5_next": 7.68,
+    "ma20": 7.78,
+    "zt_avg": 8.28,
+    "zt_close": 8.69,
+    "zt_low": 7.81,
+    "zt_day": "2026-12-04",
+    "zt_gap": 10,
+    "zt_kind": "实封",
+    "chase_max": 7.93,
+    "chase_pct": 4.5,
+    "stop_px": 7.33,
+    "stop_lbl": "买点-3.2%",
+    "hist_win": 49.8,
+    "hist_fill": 70.5,
+    "hist_n": 3890
    }
   },
   {
@@ -7071,6 +7078,7 @@
    "code": "603898",
    "board": "沪主板",
    "labels": [
+    "埋伏T7",
     "放量"
    ],
    "cur": 14.1,
@@ -7079,11 +7087,11 @@
    "mktcap_yi": 42.3,
    "turn": 1.64188,
    "env": {
-    "cur": null,
-    "cur_w": null,
-    "cur_n": 0,
-    "oth": null,
-    "oth_w": null
+    "cur": "多头",
+    "cur_w": 67.3,
+    "cur_n": 55,
+    "oth": "空头",
+    "oth_w": 34.1
    },
    "w1": null,
    "z1": null,

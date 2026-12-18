@@ -1,19 +1,19 @@
 {
  "date": "2026-12-18",
  "bear": false,
- "n_picked": 110,
+ "n_picked": 103,
  "mktcap_range": [
   30.0,
   80.0
  ],
- "n_rows": 27,
+ "n_rows": 25,
  "cards": [
   {
    "title": "T+1 胜率最高",
-   "name": "永顺泰",
-   "code": "001338",
-   "value": 58.0,
-   "n": 283
+   "name": "保利联合",
+   "code": "002037",
+   "value": 55.3,
+   "n": 38
   },
   {
    "title": "T+3 胜率最高",
@@ -587,79 +587,6 @@
     "hist_win": 49.8,
     "hist_fill": 70.5,
     "hist_n": 3890
-   }
-  },
-  {
-   "name": "永顺泰",
-   "symbol": "sz001338",
-   "code": "001338",
-   "board": "深主板",
-   "tasks": [
-    "T9"
-   ],
-   "task_labels": [
-    "⑨九转"
-   ],
-   "cur": 8.77,
-   "chg": 0.689,
-   "amount_yi": 0.73,
-   "mktcap_yi": 44.0,
-   "turn": 1.67127,
-   "w1": 58.0,
-   "z1": 3.2,
-   "n1": 283,
-   "w2": 50.2,
-   "z2": 1.5,
-   "n2": 275,
-   "w3": 45.6,
-   "z3": 1.5,
-   "n3": 259,
-   "w4": 44.6,
-   "z4": 2.5,
-   "n4": 242,
-   "w5": 38.2,
-   "z5": 4.2,
-   "n5": 238,
-   "w6": 37.9,
-   "z6": 2.6,
-   "n6": 227,
-   "w7": 33.2,
-   "z7": 4.1,
-   "n7": 220,
-   "env_cur": "多头",
-   "env_cur_w": null,
-   "env_cur_n": 0,
-   "env_oth": "空头",
-   "env_oth_w": null,
-   "dna": {
-    "count": 3,
-    "label": "活跃"
-   },
-   "bp": {
-    "symbol": "sz001338",
-    "c0": 8.77,
-    "buy_lo": 8.61,
-    "buy_hi": 8.75,
-    "buy_range_str": "8.61 ~ 8.75",
-    "buy_pct_str": "-1.8%~-0.2%",
-    "anchor_type": "★5日线×前板均价共振",
-    "is_resonance": true,
-    "ma5": 8.82,
-    "ma5_next": 8.75,
-    "ma20": 8.25,
-    "zt_avg": 8.61,
-    "zt_close": 9.1,
-    "zt_low": 8.11,
-    "zt_day": "2026-12-11",
-    "zt_gap": 5,
-    "zt_kind": "实封",
-    "chase_max": 9.03,
-    "chase_pct": 3.0,
-    "stop_px": 8.05,
-    "stop_lbl": "前板最低",
-    "hist_win": 46.8,
-    "hist_fill": 70.8,
-    "hist_n": 637
    }
   },
   {
@@ -1682,79 +1609,6 @@
     "hist_win": 44.7,
     "hist_fill": 52.4,
     "hist_n": 830
-   }
-  },
-  {
-   "name": "沙钢股份",
-   "symbol": "sz002075",
-   "code": "002075",
-   "board": "深主板",
-   "tasks": [
-    "T7"
-   ],
-   "task_labels": [
-    "⑦平台"
-   ],
-   "cur": 3.08,
-   "chg": -2.532,
-   "amount_yi": 0.7,
-   "mktcap_yi": 67.6,
-   "turn": 1.02106,
-   "w1": 39.6,
-   "z1": 1.1,
-   "n1": 182,
-   "w2": 40.7,
-   "z2": 1.1,
-   "n2": 177,
-   "w3": 31.0,
-   "z3": 2.3,
-   "n3": 171,
-   "w4": 30.9,
-   "z4": 3.0,
-   "n4": 165,
-   "w5": 33.1,
-   "z5": 3.8,
-   "n5": 160,
-   "w6": 37.1,
-   "z6": 1.9,
-   "n6": 159,
-   "w7": 34.0,
-   "z7": 2.5,
-   "n7": 159,
-   "env_cur": "多头",
-   "env_cur_w": null,
-   "env_cur_n": 0,
-   "env_oth": "空头",
-   "env_oth_w": null,
-   "dna": {
-    "count": 1,
-    "label": "一般"
-   },
-   "bp": {
-    "symbol": "sz002075",
-    "c0": 3.08,
-    "buy_lo": 3.01,
-    "buy_hi": 3.06,
-    "buy_range_str": "3.01 ~ 3.06",
-    "buy_pct_str": "-2.3%~-0.6%",
-    "anchor_type": "回踩20日线支撑",
-    "is_resonance": false,
-    "ma5": 3.14,
-    "ma5_next": 3.14,
-    "ma20": 3.03,
-    "zt_avg": null,
-    "zt_close": null,
-    "zt_low": null,
-    "zt_day": null,
-    "zt_gap": null,
-    "zt_kind": null,
-    "chase_max": 3.17,
-    "chase_pct": 2.9,
-    "stop_px": 2.91,
-    "stop_lbl": "买点-3.2%",
-    "hist_win": 52.4,
-    "hist_fill": 61.8,
-    "hist_n": 4994
    }
   },
   {
