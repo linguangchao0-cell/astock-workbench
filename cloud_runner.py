@@ -1,13 +1,12 @@
 # -*- coding: utf-8 -*-
-"""GitHub Actions 云端统一编排器（cloud_runner.py）。
+"""GitHub Actions 云端统一编排器（cloud_runner.py · 错峰预热与秒级卡点防延迟版）。
 
-职责：
-  1) 识别触发来源（定时 schedule cron 或手动 workflow_dispatch），全部换算为北京时间（Asia/Shanghai）；
-  2) 首次空仓运行时自动执行 backfill_history.py 回补近 35 个交易日历史选票与滚动胜率底座；
-  3) 自动校验 A 股真实开市日（周末与法定节假日静默跳过盘面任务，不报错发红叉邮件）；
-  4) 对 09:26 集合竞价与 14:30 盘中任务提供精准读秒等待，抵消 GitHub Actions 队列抖动；
-  5) 收盘任务（close_all）一次性顺序跑完 15:05~17:30 全部模型、复盘与汇总表，零 Git 冲突；
-  6) 自动清理过期大体积快照，同步静态网页/Excel 到 _gh_pages 并写入 GitHub Actions 运行摘要。
+解决 GitHub Actions 免费定时任务（schedule cron）常见的 20~40 分钟排队延迟问题：
+  1) 错峰提前预热 + 内部精准读秒：盘前竞价提前在 08:37 错峰唤醒、尾盘潜力提前在 13:47 错峰唤醒，
+     容器提前就绪并在内部逐秒等待至 09:25:12 / 14:30:05 立即抓数推送；
+  2) 兼容外部高优 API 秒级唤醒（如 cron-job.org 调 workflow_dispatch）：在盘前 08:30~09:25 收到 API 触发时，
+     同样自动读秒至 09:25:12 抓实盘竞价，走 GitHub 实时优先队列（通常 10 秒内启动）；
+  3) 防重复推送：若外部 API 与内部定时同时开启，检测到当日窗口刚跑完会自动跳过重复推送。
 """
 import glob
 import json
@@ -22,8 +21,14 @@ import date_utils as DU
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.chdir(HERE)
 
-# GitHub Actions cron 表达式 -> 确定性运行模式映射（不受排队延迟影响）
 CRON_MODE_MAP = {
+    # 新版：错峰提前预热 cron（避开 :00 / :15 / :30 全球整点拥堵）
+    '37 0 * * 1-5': 'auction',      # 北京时间 08:37 预热 -> 09:25:12 秒抓集合竞价
+    '12 3 * * 1-5': 'noon',         # 北京时间 11:12 预热 -> 11:31:15 跑午盘总表
+    '47 5 * * 1-5': 'intraday_zt',  # 北京时间 13:47 预热 -> 14:30:05 跑盘中涨停潜力
+    '43 6 * * 1-5': 'close_all',    # 北京时间 14:43 预热 -> 15:03:30 跑收盘全套流水线
+    '18 12 * * *':  'news',         # 北京时间 20:18 预热 -> 20:40:00 跑新闻联播产业链
+    # 兼容旧版 cron
     '18 1 * * 1-5': 'auction',
     '32 3 * * 1-5': 'noon',
     '28 6 * * 1-5': 'intraday_zt',
@@ -33,7 +38,7 @@ CRON_MODE_MAP = {
 
 
 def is_a_share_trading_day(bj_dt):
-    """通过腾讯实时 sh000001 行情时间戳判定今日是否真实开市（剔除周末及春节/国庆等节假日）。"""
+    """通过腾讯实时 sh000001 行情时间戳判定今日是否真实开市（剔除周末及法定节假日）。"""
     if bj_dt.weekday() >= 5:
         return False
     ymd = bj_dt.strftime('%Y%m%d')
@@ -54,8 +59,8 @@ def is_a_share_trading_day(bj_dt):
     return True
 
 
-def wait_until_bj_time(target_h, target_m, target_s=0, max_wait_sec=600):
-    """若 GitHub Actions 提前唤醒，精准等待至目标北京时间（如 09:25:20）。"""
+def wait_until_bj_time(target_h, target_m, target_s=0, max_wait_sec=4500):
+    """若容器提前唤醒，精准读秒等待至目标北京时间（默认最长可等 75 分钟，覆盖提前预热窗口）。"""
     waited = 0
     while waited < max_wait_sec:
         now = DU.bj_now()
@@ -64,11 +69,29 @@ def wait_until_bj_time(target_h, target_m, target_s=0, max_wait_sec=600):
         diff = tgt_sec - cur_sec
         if diff <= 0 or diff > max_wait_sec:
             return
-        slp = min(diff, 10)
-        print('[wait] 当前北京时间 %s，等待 %ds 至 %02d:%02d:%02d...'
-              % (now.strftime('%H:%M:%S'), diff, target_h, target_m, target_s), flush=True)
+        slp = min(diff, 15 if diff > 30 else 1)
+        if waited == 0 or diff <= 10 or waited % 60 < 15:
+            print('[wait] 当前北京时间 %s，距目标 %02d:%02d:%02d 剩 %ds...'
+                  % (now.strftime('%H:%M:%S'), target_h, target_m, target_s, diff), flush=True)
         time.sleep(slp)
         waited += slp
+
+
+def already_ran_fresh_today(prefix, within_sec=1800):
+    """防重复推送：若当日目标报告已在最近 30 分钟内由外部高优 API 生成过，定时队列到达时直接跳过。"""
+    today_d = DU.bj_today_str('%Y-%m-%d')
+    tag = DU.mmdd_of(today_d)
+    fn = os.path.join(HERE, '%s_%s.json' % (prefix, tag))
+    if not os.path.exists(fn):
+        return False
+    try:
+        d = json.load(open(fn, encoding='utf-8'))
+        if d.get('date') == today_d and (time.time() - os.path.getmtime(fn) < within_sec):
+            if (d.get('n') or 0) > 0 or d.get('groups'):
+                return True
+    except Exception:
+        pass
+    return False
 
 
 def run_py(cmd_args, env_extra=None, timeout=2400):
@@ -84,7 +107,6 @@ def run_py(cmd_args, env_extra=None, timeout=2400):
 
 
 def warm_hq_cache_from_pool():
-    """收盘流水线后预存一份当日 hq_cache_YYYYMMDD.json，供后续 4 个汇总脚本零请求秒读。"""
     try:
         import greentrend_screen as G1
         if not os.path.exists('today_bar.json'):
@@ -116,21 +138,35 @@ def warm_hq_cache_from_pool():
 
 
 def cleanup_temp_and_prune_snapshots():
-    """任务完成后移除临时盘中 today_bar.json，并只保留最近 5 份大体积滚动复盘快照以控制 Git 仓库体积。"""
     if os.path.exists('today_bar.json'):
         try:
             os.remove('today_bar.json')
         except Exception:
             pass
-    for pref in ('daily_review', 'pick_daily_track'):
+    for pref, keep_n in (('daily_review', 5), ('pick_daily_track', 5), ('auction_snap', 10)):
         items = DU.list_dated_jsons(pref, directory=HERE)
-        if len(items) > 5:
-            for _d, _mm, fp in items[:-5]:
+        if len(items) > keep_n:
+            for _d, _mm, fp in items[:-keep_n]:
                 try:
                     os.remove(fp)
-                    print('[prune] 清理旧快照副本（最新快照已含全量历史）:', os.path.basename(fp))
+                    print('[prune] 清理旧快照副本:', os.path.basename(fp))
                 except Exception:
                     pass
+
+
+def infer_mode_by_clock(now_dt):
+    if now_dt.weekday() >= 5:
+        return 'news'
+    hm = now_dt.hour * 60 + now_dt.minute
+    if 8 * 60 + 15 <= hm <= 10 * 60 + 15:
+        return 'auction'
+    if 10 * 60 + 45 <= hm <= 13 * 60 + 15:
+        return 'noon'
+    if 13 * 60 + 30 <= hm <= 14 * 60 + 38:
+        return 'intraday_zt'
+    if 14 * 60 + 39 <= hm <= 18 * 60 + 30:
+        return 'close_all'
+    return 'news'
 
 
 def resolve_mode():
@@ -144,31 +180,30 @@ def resolve_mode():
 
     event_name = os.environ.get('GITHUB_EVENT_NAME', '')
     cron_expr = (os.environ.get('GITHUB_CRON') or '').strip()
-    if event_name == 'schedule' and cron_expr in CRON_MODE_MAP:
-        mode = CRON_MODE_MAP[cron_expr]
+    if event_name == 'schedule':
+        mode = CRON_MODE_MAP.get(cron_expr) or infer_mode_by_clock(DU.bj_now())
+        return mode, site_dir, True
 
     has_history = bool(glob.glob(os.path.join(HERE, 'daily_review_*.json')))
     if mode == 'auto':
         if not has_history:
-            print('[auto] 检测到仓库尚无 daily_review 历史胜率底座，自动切换为 init_backfill 初始化回补！', flush=True)
+            print('[auto] 检测到仓库尚无 daily_review 历史胜率底座，自动切换为 init_backfill！', flush=True)
             return 'init_backfill', site_dir, False
-        # 若刚上传了今日新增的 T+1 竞价回测或买点锚点升级模块（仓库尚无对应校准库），不论几点/周末均自动跑一遍完整收盘全套报表！
         if not os.path.exists(os.path.join(HERE, 't1_auction_bt.json')) or not os.path.exists(os.path.join(HERE, 'buy_points_bt.json')):
-            print('[auto] 检测到新升级的 T+1 竞价套路或买点引擎尚未生成线上报表，自动运行全套收盘刷新！', flush=True)
             return 'close_and_news', site_dir, False
         now = DU.bj_now()
         if now.weekday() >= 5:
             return 'news', site_dir, False
         hm = now.hour * 60 + now.minute
-        if 9 * 60 + 15 <= hm <= 9 * 60 + 35:
+        if 8 * 60 + 20 <= hm <= 9 * 60 + 35:
             return 'auction', site_dir, False
-        if 11 * 60 + 25 <= hm <= 13 * 60 + 30:
+        if 10 * 60 + 50 <= hm <= 13 * 60 + 15:
             return 'noon', site_dir, False
-        if 13 * 60 + 31 <= hm <= 14 * 60 + 58:
+        if 13 * 60 + 30 <= hm <= 14 * 60 + 38:
             return 'intraday_zt', site_dir, False
         return 'close_and_news', site_dir, False
 
-    return mode, site_dir, (event_name == 'schedule')
+    return mode, site_dir, False
 
 
 def main():
@@ -179,9 +214,7 @@ def main():
           % (mode, now.strftime('%Y-%m-%d %H:%M:%S'), is_scheduled))
     print('==========================================================', flush=True)
 
-    # 若仓库首次运行尚未初始化，任何盘面模式前先自动回补历史胜率底座
     if mode != 'init_backfill' and not glob.glob(os.path.join(HERE, 'daily_review_*.json')):
-        print('[bootstrap] 首次运行缺少历史复盘库，先自动执行 35 日历史回补...', flush=True)
         run_py(['backfill_history.py', '--days=35'])
         run_py(['t1_auction_backtest.py'])
         run_py(['buy_point_engine.py'])
@@ -198,33 +231,44 @@ def main():
         return
 
     if mode == 'auction':
-        if is_scheduled:
-            wait_until_bj_time(9, 25, 20, max_wait_sec=540)
+        hm = now.hour * 60 + now.minute
+        # 无论内部定时预热还是盘前 08:20~09:25 通过手动/外部 API 触发，均精准读秒至 09:25:12
+        if is_scheduled or (now.weekday() < 5 and 8 * 60 + 20 <= hm <= 9 * 60 + 25):
+            wait_until_bj_time(9, 25, 12, max_wait_sec=4500)
             if not is_a_share_trading_day(DU.bj_now()):
                 print('[skip] 今日为法定节假日休市，跳过 09:26 集合竞价分析。')
                 return
+            if is_scheduled and already_ran_fresh_today('竞价分析'):
+                print('[skip] 今日集合竞价已由优先通道运行完毕，跳过重复推送。')
+                return
             run_py(['preopen_auction.py'])
         else:
-            hm = now.hour * 60 + now.minute
             extra = [] if (now.weekday() < 5 and 9 * 60 + 25 <= hm <= 15 * 60 + 5) else ['--allow-stale']
             run_py(['preopen_auction.py'] + extra)
         run_py(['nightly_links.py', '--site-dir=%s' % site_dir])
         return
 
     if mode == 'noon':
-        if is_scheduled and not is_a_share_trading_day(DU.bj_now()):
-            print('[skip] 今日休市，跳过 11:32 午盘流水线。')
-            return
+        hm = now.hour * 60 + now.minute
+        if is_scheduled or (now.weekday() < 5 and 10 * 60 + 50 <= hm <= 11 * 60 + 31):
+            wait_until_bj_time(11, 31, 15, max_wait_sec=3600)
+            if not is_a_share_trading_day(DU.bj_now()):
+                print('[skip] 今日休市，跳过 11:32 午盘流水线。')
+                return
         run_py(['run_noon_pipeline.py'])
         cleanup_temp_and_prune_snapshots()
         run_py(['nightly_links.py', '--site-dir=%s' % site_dir])
         return
 
     if mode == 'intraday_zt':
-        if is_scheduled:
-            wait_until_bj_time(14, 30, 5, max_wait_sec=300)
+        hm = now.hour * 60 + now.minute
+        if is_scheduled or (now.weekday() < 5 and 13 * 60 + 35 <= hm <= 14 * 60 + 30):
+            wait_until_bj_time(14, 30, 5, max_wait_sec=4500)
             if not is_a_share_trading_day(DU.bj_now()):
                 print('[skip] 今日休市，跳过 14:30 盘中涨停潜力表。')
+                return
+            if is_scheduled and already_ran_fresh_today('涨停潜力'):
+                print('[skip] 今日 14:30 涨停潜力表已由优先通道运行完毕，跳过重复推送。')
                 return
         run_py(['limit_up_predict.py'])
         cleanup_temp_and_prune_snapshots()
@@ -232,9 +276,12 @@ def main():
         return
 
     if mode in ('close_all', 'close_and_news'):
-        if is_scheduled and not is_a_share_trading_day(DU.bj_now()):
-            print('[skip] 今日休市，跳过 15:05 收盘全套流水线。')
-            return
+        hm = now.hour * 60 + now.minute
+        if is_scheduled or (now.weekday() < 5 and 14 * 60 + 38 <= hm <= 15 * 60 + 3):
+            wait_until_bj_time(15, 3, 30, max_wait_sec=3600)
+            if not is_a_share_trading_day(DU.bj_now()):
+                print('[skip] 今日休市，跳过 15:05 收盘全套流水线。')
+                return
         run_py(['run_close_pipeline.py'])
         warm_hq_cache_from_pool()
         run_py(['high_win_screen.py'])
@@ -253,6 +300,9 @@ def main():
         return
 
     if mode == 'news':
+        hm = now.hour * 60 + now.minute
+        if is_scheduled or (20 * 60 <= hm <= 20 * 60 + 40):
+            wait_until_bj_time(20, 40, 0, max_wait_sec=3600)
         run_py(['news_chain.py'])
         run_py(['nightly_links.py', '--site-dir=%s' % site_dir])
         return
