@@ -1,0 +1,1673 @@
+{
+ "date": "2026-12-18",
+ "mmdd": "1218",
+ "sim": false,
+ "state": "空头",
+ "sh_close": 3606.44,
+ "sh_ma20": 3609.36,
+ "proj": 0.875,
+ "base_rate": 2.52,
+ "n": 20,
+ "n_sealed": 1,
+ "n_excluded": 73,
+ "n_cold_filtered": 5,
+ "top3_sectors": [
+  "房地产开发",
+  "汽车零部件",
+  "乘用车"
+ ],
+ "groups": {
+  "绿柱末期·强基因": [
+   {
+    "sym": "sz002197",
+    "code": "002197",
+    "name": "证通电子",
+    "board": "深主板",
+    "industry": "计算机设备",
+    "is_hot": false,
+    "seal_q": null,
+    "bp": {
+     "symbol": "sz002197",
+     "c0": 9.01,
+     "buy_lo": 8.77,
+     "buy_hi": 9.0,
+     "buy_range_str": "8.77 ~ 9.00",
+     "buy_pct_str": "-2.7%~-0.1%",
+     "anchor_type": "★5日线×前板顶底位共振",
+     "is_resonance": true,
+     "ma5": 8.88,
+     "ma5_next": 8.77,
+     "ma20": 9.03,
+     "zt_avg": 8.48,
+     "zt_close": 9.0,
+     "zt_low": 7.82,
+     "zt_day": "2026-12-17",
+     "zt_gap": 1,
+     "zt_kind": "实封",
+     "chase_max": 9.42,
+     "chase_pct": 4.6,
+     "stop_px": 8.49,
+     "stop_lbl": "买点-3.2%",
+     "hist_win": 47.2,
+     "hist_fill": 71.4,
+     "hist_n": 623
+    },
+    "src": [
+     "①"
+    ],
+    "chg": -0.22,
+    "px": 9.01,
+    "amt": 15.99,
+    "mc": 55.2,
+    "turn": 33.13,
+    "dna": {
+     "count": 14,
+     "label": "高活跃"
+    },
+    "f": {
+     "px": 9.01,
+     "dist_ma20": -0.2,
+     "green_days": 4,
+     "hist": -0.484,
+     "vol_vs_m5": 1.25,
+     "ret10": -11.0,
+     "ret20": 57.0,
+     "pos60": 61.6,
+     "zt20": 7,
+     "zt60": 8,
+     "ma5_gt_ma20": false
+    },
+    "profile": "绿柱末期·强基因",
+    "hist_rate": 13.2,
+    "hist_n": 287
+   },
+   {
+    "sym": "sz000716",
+    "code": "000716",
+    "name": "黑芝麻",
+    "board": "深主板",
+    "industry": "食品综合",
+    "is_hot": false,
+    "seal_q": null,
+    "bp": {
+     "symbol": "sz000716",
+     "c0": 5.82,
+     "buy_lo": 5.71,
+     "buy_hi": 5.82,
+     "buy_range_str": "5.71 ~ 5.82",
+     "buy_pct_str": "-1.9%~+0.0%",
+     "anchor_type": "★5日线×前板最低位共振",
+     "is_resonance": true,
+     "ma5": 5.89,
+     "ma5_next": 5.82,
+     "ma20": 5.68,
+     "zt_avg": 5.87,
+     "zt_close": 6.03,
+     "zt_low": 5.71,
+     "zt_day": "2026-12-08",
+     "zt_gap": 8,
+     "zt_kind": "实封",
+     "chase_max": 6.08,
+     "chase_pct": 4.5,
+     "stop_px": 5.63,
+     "stop_lbl": "MA20破位",
+     "hist_win": 47.2,
+     "hist_fill": 71.4,
+     "hist_n": 623
+    },
+    "src": [
+     "①",
+     "③"
+    ],
+    "chg": 1.22,
+    "px": 5.82,
+    "amt": 3.48,
+    "mc": 43.5,
+    "turn": 8.02,
+    "dna": {
+     "count": 11,
+     "label": "高活跃"
+    },
+    "f": {
+     "px": 5.82,
+     "dist_ma20": 2.4,
+     "green_days": 2,
+     "hist": -0.058,
+     "vol_vs_m5": 0.77,
+     "ret10": -4.4,
+     "ret20": 26.2,
+     "pos60": 56.0,
+     "zt20": 4,
+     "zt60": 5,
+     "ma5_gt_ma20": true
+    },
+    "profile": "绿柱末期·强基因",
+    "hist_rate": 13.2,
+    "hist_n": 287
+   },
+   {
+    "sym": "sh603666",
+    "code": "603666",
+    "name": "亿嘉和",
+    "board": "沪主板",
+    "industry": "—",
+    "is_hot": false,
+    "seal_q": null,
+    "bp": {
+     "symbol": "sh603666",
+     "c0": 29.33,
+     "buy_lo": 27.82,
+     "buy_hi": 28.69,
+     "buy_range_str": "27.82 ~ 28.69",
+     "buy_pct_str": "-5.1%~-2.2%",
+     "anchor_type": "回踩前板顶底位支撑",
+     "is_resonance": false,
+     "ma5": 31.17,
+     "ma5_next": 30.87,
+     "ma20": 29.91,
+     "zt_avg": 27.08,
+     "zt_close": 27.9,
+     "zt_low": 26.0,
+     "zt_day": "2026-11-24",
+     "zt_gap": 18,
+     "zt_kind": "实封",
+     "chase_max": 30.65,
+     "chase_pct": 4.5,
+     "stop_px": 26.93,
+     "stop_lbl": "买点-3.2%",
+     "hist_win": 45.0,
+     "hist_fill": 53.5,
+     "hist_n": 815
+    },
+    "src": [
+     "③"
+    ],
+    "chg": -7.11,
+    "px": 29.33,
+    "amt": 4.67,
+    "mc": 60.1,
+    "turn": 7.32,
+    "dna": {
+     "count": 9,
+     "label": "高活跃"
+    },
+    "f": {
+     "px": 29.33,
+     "dist_ma20": -1.9,
+     "green_days": 1,
+     "hist": -0.131,
+     "vol_vs_m5": 1.03,
+     "ret10": 0.7,
+     "ret20": 27.2,
+     "pos60": 62.5,
+     "zt20": 3,
+     "zt60": 4,
+     "ma5_gt_ma20": true
+    },
+    "profile": "绿柱末期·强基因",
+    "hist_rate": 13.2,
+    "hist_n": 287
+   },
+   {
+    "sym": "sh603496",
+    "code": "603496",
+    "name": "恒为科技",
+    "board": "沪主板",
+    "industry": "计算机设备",
+    "is_hot": false,
+    "seal_q": null,
+    "bp": {
+     "symbol": "sh603496",
+     "c0": 20.58,
+     "buy_lo": 20.39,
+     "buy_hi": 20.6,
+     "buy_range_str": "20.39 ~ 20.60",
+     "buy_pct_str": "-0.9%~+0.1%",
+     "anchor_type": "回踩5日线低吸",
+     "is_resonance": false,
+     "ma5": 20.79,
+     "ma5_next": 20.52,
+     "ma20": 20.47,
+     "zt_avg": 21.89,
+     "zt_close": 22.46,
+     "zt_low": 21.13,
+     "zt_day": "2026-12-02",
+     "zt_gap": 12,
+     "zt_kind": "实封",
+     "chase_max": 21.51,
+     "chase_pct": 4.5,
+     "stop_px": 19.74,
+     "stop_lbl": "买点-3.2%",
+     "hist_win": 50.0,
+     "hist_fill": 70.5,
+     "hist_n": 3830
+    },
+    "src": [
+     "①"
+    ],
+    "chg": -2.34,
+    "px": 20.58,
+    "amt": 1.96,
+    "mc": 65.6,
+    "turn": 2.94,
+    "dna": {
+     "count": 8,
+     "label": "高活跃"
+    },
+    "f": {
+     "px": 20.58,
+     "dist_ma20": 0.5,
+     "green_days": 3,
+     "hist": -0.12,
+     "vol_vs_m5": 0.48,
+     "ret10": -9.6,
+     "ret20": 16.5,
+     "pos60": 56.9,
+     "zt20": 3,
+     "zt60": 3,
+     "ma5_gt_ma20": true
+    },
+    "profile": "绿柱末期·强基因",
+    "hist_rate": 13.2,
+    "hist_n": 287
+   },
+   {
+    "sym": "sz002037",
+    "code": "002037",
+    "name": "保利联合",
+    "board": "深主板",
+    "industry": "—",
+    "is_hot": false,
+    "seal_q": null,
+    "bp": {
+     "symbol": "sz002037",
+     "c0": 7.02,
+     "buy_lo": 6.92,
+     "buy_hi": 7.0,
+     "buy_range_str": "6.92 ~ 7.00",
+     "buy_pct_str": "-1.4%~-0.3%",
+     "anchor_type": "回踩5日线低吸",
+     "is_resonance": false,
+     "ma5": 6.93,
+     "ma5_next": 6.94,
+     "ma20": 7.0,
+     "zt_avg": 8.24,
+     "zt_close": 8.24,
+     "zt_low": 8.24,
+     "zt_day": "2026-12-03",
+     "zt_gap": 11,
+     "zt_kind": "实封",
+     "chase_max": 7.34,
+     "chase_pct": 4.6,
+     "stop_px": 6.7,
+     "stop_lbl": "买点-3.2%",
+     "hist_win": 50.0,
+     "hist_fill": 70.5,
+     "hist_n": 3830
+    },
+    "src": [
+     "①"
+    ],
+    "chg": 2.63,
+    "px": 7.02,
+    "amt": 1.1,
+    "mc": 34.0,
+    "turn": 3.19,
+    "dna": {
+     "count": 7,
+     "label": "高活跃"
+    },
+    "f": {
+     "px": 7.02,
+     "dist_ma20": 0.3,
+     "green_days": 5,
+     "hist": -0.107,
+     "vol_vs_m5": 1.33,
+     "ret10": -13.1,
+     "ret20": 11.1,
+     "pos60": 47.4,
+     "zt20": 2,
+     "zt60": 3,
+     "ma5_gt_ma20": false
+    },
+    "profile": "绿柱末期·强基因",
+    "hist_rate": 13.2,
+    "hist_n": 287
+   },
+   {
+    "sym": "sz000409",
+    "code": "000409",
+    "name": "云鼎科技",
+    "board": "深主板",
+    "industry": "综合",
+    "is_hot": false,
+    "seal_q": null,
+    "bp": {
+     "symbol": "sz000409",
+     "c0": 9.42,
+     "buy_lo": 9.22,
+     "buy_hi": 9.42,
+     "buy_range_str": "9.22 ~ 9.42",
+     "buy_pct_str": "-2.1%~+0.0%",
+     "anchor_type": "回踩20日线支撑",
+     "is_resonance": false,
+     "ma5": 9.97,
+     "ma5_next": 9.63,
+     "ma20": 9.27,
+     "zt_avg": 11.02,
+     "zt_close": 11.13,
+     "zt_low": 10.71,
+     "zt_day": "2026-12-14",
+     "zt_gap": 4,
+     "zt_kind": "实封",
+     "chase_max": 9.84,
+     "chase_pct": 4.5,
+     "stop_px": 8.92,
+     "stop_lbl": "买点-3.2%",
+     "hist_win": 52.4,
+     "hist_fill": 62.1,
+     "hist_n": 4917
+    },
+    "src": [
+     "①"
+    ],
+    "chg": -0.53,
+    "px": 9.42,
+    "amt": 4.76,
+    "mc": 63.7,
+    "turn": 8.65,
+    "dna": {
+     "count": 5,
+     "label": "高活跃"
+    },
+    "f": {
+     "px": 9.42,
+     "dist_ma20": 1.6,
+     "green_days": 1,
+     "hist": -0.047,
+     "vol_vs_m5": 0.72,
+     "ret10": -10.1,
+     "ret20": 23.8,
+     "pos60": 54.4,
+     "zt20": 5,
+     "zt60": 5,
+     "ma5_gt_ma20": true
+    },
+    "profile": "绿柱末期·强基因",
+    "hist_rate": 13.2,
+    "hist_n": 287
+   },
+   {
+    "sym": "sz002026",
+    "code": "002026",
+    "name": "山东威达",
+    "board": "深主板",
+    "industry": "机械基础件",
+    "is_hot": false,
+    "seal_q": null,
+    "bp": {
+     "symbol": "sz002026",
+     "c0": 13.18,
+     "buy_lo": 13.13,
+     "buy_hi": 13.22,
+     "buy_range_str": "13.13 ~ 13.22",
+     "buy_pct_str": "-0.4%~+0.3%",
+     "anchor_type": "回踩5日线低吸",
+     "is_resonance": false,
+     "ma5": 13.34,
+     "ma5_next": 13.29,
+     "ma20": 13.18,
+     "zt_avg": 15.37,
+     "zt_close": 16.08,
+     "zt_low": 14.62,
+     "zt_day": "2026-12-04",
+     "zt_gap": 10,
+     "zt_kind": "实封",
+     "chase_max": 13.77,
+     "chase_pct": 4.5,
+     "stop_px": 12.71,
+     "stop_lbl": "买点-3.2%",
+     "hist_win": 50.0,
+     "hist_fill": 70.5,
+     "hist_n": 3830
+    },
+    "src": [
+     "①"
+    ],
+    "chg": -1.05,
+    "px": 13.18,
+    "amt": 1.54,
+    "mc": 57.9,
+    "turn": 2.63,
+    "dna": {
+     "count": 5,
+     "label": "高活跃"
+    },
+    "f": {
+     "px": 13.18,
+     "dist_ma20": 0.0,
+     "green_days": 4,
+     "hist": -0.309,
+     "vol_vs_m5": 0.57,
+     "ret10": -18.0,
+     "ret20": 32.9,
+     "pos60": 52.9,
+     "zt20": 3,
+     "zt60": 4,
+     "ma5_gt_ma20": true
+    },
+    "profile": "绿柱末期·强基因",
+    "hist_rate": 13.2,
+    "hist_n": 287
+   }
+  ],
+  "绿柱末期观察": [
+   {
+    "sym": "sz000859",
+    "code": "000859",
+    "name": "国风新材",
+    "board": "深主板",
+    "industry": "—",
+    "is_hot": false,
+    "seal_q": null,
+    "bp": {
+     "symbol": "sz000859",
+     "c0": 7.71,
+     "buy_lo": 7.43,
+     "buy_hi": 7.54,
+     "buy_range_str": "7.43 ~ 7.54",
+     "buy_pct_str": "-3.6%~-2.2%",
+     "anchor_type": "★5日线×前板均价共振",
+     "is_resonance": true,
+     "ma5": 7.5,
+     "ma5_next": 7.54,
+     "ma20": 7.68,
+     "zt_avg": 7.43,
+     "zt_close": 7.74,
+     "zt_low": 7.1,
+     "zt_day": "2026-11-27",
+     "zt_gap": 15,
+     "zt_kind": "实封",
+     "chase_max": 8.06,
+     "chase_pct": 4.5,
+     "stop_px": 7.04,
+     "stop_lbl": "前板最低",
+     "hist_win": 47.2,
+     "hist_fill": 71.4,
+     "hist_n": 623
+    },
+    "src": [
+     "⑩"
+    ],
+    "chg": 4.19,
+    "px": 7.71,
+    "amt": 3.57,
+    "mc": 69.1,
+    "turn": 5.1,
+    "dna": {
+     "count": 10,
+     "label": "高活跃"
+    },
+    "f": {
+     "px": 7.71,
+     "dist_ma20": 0.4,
+     "green_days": 4,
+     "hist": -0.012,
+     "vol_vs_m5": 3.4,
+     "ret10": -2.4,
+     "ret20": 8.4,
+     "pos60": 26.8,
+     "zt20": 1,
+     "zt60": 1,
+     "ma5_gt_ma20": false
+    },
+    "profile": "绿柱末期观察",
+    "hist_rate": 10.7,
+    "hist_n": 496
+   },
+   {
+    "sym": "sh603097",
+    "code": "603097",
+    "name": "江苏华辰",
+    "board": "沪主板",
+    "industry": "其它电源设备",
+    "is_hot": false,
+    "seal_q": null,
+    "bp": {
+     "symbol": "sh603097",
+     "c0": 20.99,
+     "buy_lo": 20.78,
+     "buy_hi": 21.08,
+     "buy_range_str": "20.78 ~ 21.08",
+     "buy_pct_str": "-1.0%~+0.4%",
+     "anchor_type": "★5日线×前板最低位共振",
+     "is_resonance": true,
+     "ma5": 21.23,
+     "ma5_next": 21.21,
+     "ma20": 21.29,
+     "zt_avg": 21.96,
+     "zt_close": 23.01,
+     "zt_low": 20.91,
+     "zt_day": "2026-12-02",
+     "zt_gap": 12,
+     "zt_kind": "实封",
+     "chase_max": 21.93,
+     "chase_pct": 4.5,
+     "stop_px": 20.12,
+     "stop_lbl": "买点-3.2%",
+     "hist_win": 47.2,
+     "hist_fill": 71.4,
+     "hist_n": 623
+    },
+    "src": [
+     "①"
+    ],
+    "chg": -3.38,
+    "px": 20.99,
+    "amt": 0.5,
+    "mc": 47.9,
+    "turn": 1.04,
+    "dna": {
+     "count": 3,
+     "label": "活跃"
+    },
+    "f": {
+     "px": 20.99,
+     "dist_ma20": -1.4,
+     "green_days": 4,
+     "hist": -0.372,
+     "vol_vs_m5": 0.55,
+     "ret10": -5.7,
+     "ret20": 15.0,
+     "pos60": 63.0,
+     "zt20": 1,
+     "zt60": 1,
+     "ma5_gt_ma20": false
+    },
+    "profile": "绿柱末期观察",
+    "hist_rate": 10.7,
+    "hist_n": 496
+   },
+   {
+    "sym": "sz000544",
+    "code": "000544",
+    "name": "中原环保",
+    "board": "深主板",
+    "industry": "水务",
+    "is_hot": false,
+    "seal_q": null,
+    "bp": {
+     "symbol": "sz000544",
+     "c0": 6.94,
+     "buy_lo": 6.88,
+     "buy_hi": 6.95,
+     "buy_range_str": "6.88 ~ 6.95",
+     "buy_pct_str": "-0.9%~+0.1%",
+     "anchor_type": "回踩5日线低吸",
+     "is_resonance": false,
+     "ma5": 6.94,
+     "ma5_next": 6.93,
+     "ma20": 6.92,
+     "zt_avg": 7.81,
+     "zt_close": 8.02,
+     "zt_low": 7.6,
+     "zt_day": "2026-12-02",
+     "zt_gap": 12,
+     "zt_kind": "实封",
+     "chase_max": 7.25,
+     "chase_pct": 4.5,
+     "stop_px": 6.66,
+     "stop_lbl": "买点-3.2%",
+     "hist_win": 50.0,
+     "hist_fill": 70.5,
+     "hist_n": 3830
+    },
+    "src": [
+     "①",
+     "⑩"
+    ],
+    "chg": 0.0,
+    "px": 6.94,
+    "amt": 0.42,
+    "mc": 67.6,
+    "turn": 0.61,
+    "dna": {
+     "count": 2,
+     "label": "活跃"
+    },
+    "f": {
+     "px": 6.94,
+     "dist_ma20": 0.3,
+     "green_days": 3,
+     "hist": -0.006,
+     "vol_vs_m5": 0.93,
+     "ret10": 1.9,
+     "ret20": 3.1,
+     "pos60": 32.1,
+     "zt20": 2,
+     "zt60": 2,
+     "ma5_gt_ma20": true
+    },
+    "profile": "绿柱末期观察",
+    "hist_rate": 10.7,
+    "hist_n": 496
+   }
+  ],
+  "强势加速": [
+   {
+    "sym": "sz002623",
+    "code": "002623",
+    "name": "亚玛顿",
+    "board": "深主板",
+    "industry": "玻璃制造",
+    "is_hot": false,
+    "seal_q": null,
+    "bp": {
+     "symbol": "sz002623",
+     "c0": 20.73,
+     "buy_lo": 19.71,
+     "buy_hi": 20.3,
+     "buy_range_str": "19.71 ~ 20.30",
+     "buy_pct_str": "-4.9%~-2.1%",
+     "anchor_type": "回踩前板均价支撑",
+     "is_resonance": false,
+     "ma5": 21.09,
+     "ma5_next": 20.84,
+     "ma20": 19.03,
+     "zt_avg": 19.77,
+     "zt_close": 20.34,
+     "zt_low": 18.2,
+     "zt_day": "2026-12-11",
+     "zt_gap": 5,
+     "zt_kind": "实封",
+     "chase_max": 21.66,
+     "chase_pct": 4.5,
+     "stop_px": 18.05,
+     "stop_lbl": "前板最低",
+     "hist_win": 45.0,
+     "hist_fill": 53.5,
+     "hist_n": 815
+    },
+    "src": [
+     "③"
+    ],
+    "chg": 1.07,
+    "px": 20.73,
+    "amt": 2.01,
+    "mc": 39.9,
+    "turn": 4.95,
+    "dna": {
+     "count": 16,
+     "label": "高活跃"
+    },
+    "f": {
+     "px": 20.73,
+     "dist_ma20": 8.9,
+     "green_days": 0,
+     "hist": 0.571,
+     "vol_vs_m5": 0.62,
+     "ret10": 20.5,
+     "ret20": 22.8,
+     "pos60": 45.9,
+     "zt20": 2,
+     "zt60": 9,
+     "ma5_gt_ma20": true
+    },
+    "profile": "强势加速",
+    "hist_rate": 6.5,
+    "hist_n": 707
+   },
+   {
+    "sym": "sh603500",
+    "code": "603500",
+    "name": "祥和实业",
+    "board": "沪主板",
+    "industry": "—",
+    "is_hot": false,
+    "seal_q": null,
+    "bp": {
+     "symbol": "sh603500",
+     "c0": 11.8,
+     "buy_lo": 11.5,
+     "buy_hi": 11.69,
+     "buy_range_str": "11.50 ~ 11.69",
+     "buy_pct_str": "-2.5%~-0.9%",
+     "anchor_type": "回踩前板顶底位支撑",
+     "is_resonance": false,
+     "ma5": 12.06,
+     "ma5_next": 11.97,
+     "ma20": 11.11,
+     "zt_avg": 10.97,
+     "zt_close": 11.53,
+     "zt_low": 10.42,
+     "zt_day": "2026-12-01",
+     "zt_gap": 13,
+     "zt_kind": "实封",
+     "chase_max": 12.33,
+     "chase_pct": 4.5,
+     "stop_px": 11.02,
+     "stop_lbl": "MA20破位",
+     "hist_win": 45.0,
+     "hist_fill": 53.5,
+     "hist_n": 815
+    },
+    "src": [
+     "③"
+    ],
+    "chg": -1.67,
+    "px": 11.8,
+    "amt": 0.68,
+    "mc": 39.1,
+    "turn": 1.73,
+    "dna": {
+     "count": 8,
+     "label": "高活跃"
+    },
+    "f": {
+     "px": 11.8,
+     "dist_ma20": 6.2,
+     "green_days": 0,
+     "hist": 0.082,
+     "vol_vs_m5": 0.69,
+     "ret10": 2.3,
+     "ret20": 35.3,
+     "pos60": 84.6,
+     "zt20": 2,
+     "zt60": 5,
+     "ma5_gt_ma20": true
+    },
+    "profile": "强势加速",
+    "hist_rate": 6.5,
+    "hist_n": 707
+   },
+   {
+    "sym": "sh605378",
+    "code": "605378",
+    "name": "野马电池",
+    "board": "沪主板",
+    "industry": "储能设备",
+    "is_hot": false,
+    "seal_q": null,
+    "bp": {
+     "symbol": "sh605378",
+     "c0": 16.67,
+     "buy_lo": 16.06,
+     "buy_hi": 16.43,
+     "buy_range_str": "16.06 ~ 16.43",
+     "buy_pct_str": "-3.7%~-1.4%",
+     "anchor_type": "回踩前板均价支撑",
+     "is_resonance": false,
+     "ma5": 17.05,
+     "ma5_next": 16.86,
+     "ma20": 16.05,
+     "zt_avg": 16.11,
+     "zt_close": 17.04,
+     "zt_low": 15.16,
+     "zt_day": "2026-12-11",
+     "zt_gap": 5,
+     "zt_kind": "实封",
+     "chase_max": 17.42,
+     "chase_pct": 4.5,
+     "stop_px": 15.04,
+     "stop_lbl": "前板最低",
+     "hist_win": 45.0,
+     "hist_fill": 53.5,
+     "hist_n": 815
+    },
+    "src": [
+     "③"
+    ],
+    "chg": 0.12,
+    "px": 16.67,
+    "amt": 1.16,
+    "mc": 43.6,
+    "turn": 2.65,
+    "dna": {
+     "count": 7,
+     "label": "高活跃"
+    },
+    "f": {
+     "px": 16.67,
+     "dist_ma20": 3.9,
+     "green_days": 0,
+     "hist": 0.1,
+     "vol_vs_m5": 0.42,
+     "ret10": 5.5,
+     "ret20": 3.7,
+     "pos60": 73.7,
+     "zt20": 2,
+     "zt60": 5,
+     "ma5_gt_ma20": true
+    },
+    "profile": "强势加速",
+    "hist_rate": 6.5,
+    "hist_n": 707
+   },
+   {
+    "sym": "sz002735",
+    "code": "002735",
+    "name": "王子新材",
+    "board": "深主板",
+    "industry": "—",
+    "is_hot": false,
+    "seal_q": null,
+    "bp": {
+     "symbol": "sz002735",
+     "c0": 10.32,
+     "buy_lo": 10.15,
+     "buy_hi": 10.23,
+     "buy_range_str": "10.15 ~ 10.23",
+     "buy_pct_str": "-1.6%~-0.9%",
+     "anchor_type": "★5日线×前板顶底位共振",
+     "is_resonance": true,
+     "ma5": 10.25,
+     "ma5_next": 10.22,
+     "ma20": 9.5,
+     "zt_avg": 9.64,
+     "zt_close": 10.15,
+     "zt_low": 9.03,
+     "zt_day": "2026-12-08",
+     "zt_gap": 8,
+     "zt_kind": "实封",
+     "chase_max": 10.78,
+     "chase_pct": 4.5,
+     "stop_px": 9.42,
+     "stop_lbl": "MA20破位",
+     "hist_win": 47.2,
+     "hist_fill": 71.4,
+     "hist_n": 623
+    },
+    "src": [
+     "⑨"
+    ],
+    "chg": -0.1,
+    "px": 10.32,
+    "amt": 2.33,
+    "mc": 38.5,
+    "turn": 7.79,
+    "dna": {
+     "count": 6,
+     "label": "高活跃"
+    },
+    "f": {
+     "px": 10.32,
+     "dist_ma20": 8.6,
+     "green_days": 0,
+     "hist": 0.25,
+     "vol_vs_m5": 1.12,
+     "ret10": 11.1,
+     "ret20": 25.1,
+     "pos60": 44.0,
+     "zt20": 1,
+     "zt60": 1,
+     "ma5_gt_ma20": true
+    },
+    "profile": "强势加速",
+    "hist_rate": 6.5,
+    "hist_n": 707
+   },
+   {
+    "sym": "sz002599",
+    "code": "002599",
+    "name": "盛通股份",
+    "board": "深主板",
+    "industry": "包装印刷",
+    "is_hot": false,
+    "seal_q": null,
+    "bp": {
+     "symbol": "sz002599",
+     "c0": 5.88,
+     "buy_lo": 5.7,
+     "buy_hi": 5.81,
+     "buy_range_str": "5.70 ~ 5.81",
+     "buy_pct_str": "-3.1%~-1.2%",
+     "anchor_type": "回踩前板顶底位支撑",
+     "is_resonance": false,
+     "ma5": 5.9,
+     "ma5_next": 5.89,
+     "ma20": 5.33,
+     "zt_avg": 5.42,
+     "zt_close": 5.72,
+     "zt_low": 5.1,
+     "zt_day": "2026-12-11",
+     "zt_gap": 5,
+     "zt_kind": "实封",
+     "chase_max": 6.14,
+     "chase_pct": 4.4,
+     "stop_px": 5.29,
+     "stop_lbl": "MA20破位",
+     "hist_win": 45.0,
+     "hist_fill": 53.5,
+     "hist_n": 815
+    },
+    "src": [
+     "⑨"
+    ],
+    "chg": 0.34,
+    "px": 5.88,
+    "amt": 1.45,
+    "mc": 31.7,
+    "turn": 5.92,
+    "dna": {
+     "count": 3,
+     "label": "活跃"
+    },
+    "f": {
+     "px": 5.88,
+     "dist_ma20": 10.2,
+     "green_days": 0,
+     "hist": 0.2,
+     "vol_vs_m5": 0.58,
+     "ret10": 16.4,
+     "ret20": 20.2,
+     "pos60": 80.3,
+     "zt20": 1,
+     "zt60": 1,
+     "ma5_gt_ma20": true
+    },
+    "profile": "强势加速",
+    "hist_rate": 6.5,
+    "hist_n": 707
+   },
+   {
+    "sym": "sz002570",
+    "code": "002570",
+    "name": "贝因美",
+    "board": "深主板",
+    "industry": "—",
+    "is_hot": false,
+    "seal_q": null,
+    "bp": {
+     "symbol": "sz002570",
+     "c0": 4.87,
+     "buy_lo": 4.6,
+     "buy_hi": 4.75,
+     "buy_range_str": "4.60 ~ 4.75",
+     "buy_pct_str": "-5.5%~-2.5%",
+     "anchor_type": "回踩前板均价支撑",
+     "is_resonance": false,
+     "ma5": 4.87,
+     "ma5_next": 4.85,
+     "ma20": 4.47,
+     "zt_avg": 4.61,
+     "zt_close": 4.83,
+     "zt_low": 4.37,
+     "zt_day": "2026-12-10",
+     "zt_gap": 6,
+     "zt_kind": "实封",
+     "chase_max": 5.09,
+     "chase_pct": 4.5,
+     "stop_px": 4.34,
+     "stop_lbl": "前板最低",
+     "hist_win": 45.0,
+     "hist_fill": 53.5,
+     "hist_n": 815
+    },
+    "src": [
+     "⑨"
+    ],
+    "chg": 2.32,
+    "px": 4.87,
+    "amt": 2.0,
+    "mc": 52.5,
+    "turn": 3.83,
+    "dna": {
+     "count": 2,
+     "label": "活跃"
+    },
+    "f": {
+     "px": 4.87,
+     "dist_ma20": 8.9,
+     "green_days": 0,
+     "hist": 0.097,
+     "vol_vs_m5": 0.46,
+     "ret10": 14.3,
+     "ret20": 23.6,
+     "pos60": 93.0,
+     "zt20": 1,
+     "zt60": 1,
+     "ma5_gt_ma20": true
+    },
+    "profile": "强势加速",
+    "hist_rate": 6.5,
+    "hist_n": 707
+   }
+  ],
+  "无基因·低概率": [
+   {
+    "sym": "sz002638",
+    "code": "002638",
+    "name": "勤上股份",
+    "board": "深主板",
+    "industry": "其他文化传媒",
+    "is_hot": false,
+    "seal_q": null,
+    "bp": {
+     "symbol": "sz002638",
+     "c0": 4.44,
+     "buy_lo": 4.33,
+     "buy_hi": 4.44,
+     "buy_range_str": "4.33 ~ 4.44",
+     "buy_pct_str": "-2.5%~+0.0%",
+     "anchor_type": "★5日线×前板顶底位共振",
+     "is_resonance": true,
+     "ma5": 4.43,
+     "ma5_next": 4.44,
+     "ma20": 4.47,
+     "zt_avg": 4.17,
+     "zt_close": 4.33,
+     "zt_low": 4.0,
+     "zt_day": "2026-11-09",
+     "zt_gap": 29,
+     "zt_kind": "实封",
+     "chase_max": 4.64,
+     "chase_pct": 4.5,
+     "stop_px": 4.19,
+     "stop_lbl": "买点-3.2%",
+     "hist_win": 47.2,
+     "hist_fill": 71.4,
+     "hist_n": 623
+    },
+    "src": [
+     "①",
+     "②",
+     "⑩"
+    ],
+    "chg": -2.42,
+    "px": 4.44,
+    "amt": 0.91,
+    "mc": 63.6,
+    "turn": 1.48,
+    "dna": {
+     "count": 8,
+     "label": "高活跃"
+    },
+    "f": {
+     "px": 4.44,
+     "dist_ma20": -0.6,
+     "green_days": 6,
+     "hist": -0.034,
+     "vol_vs_m5": 1.05,
+     "ret10": -1.1,
+     "ret20": -0.9,
+     "pos60": 60.2,
+     "zt20": 0,
+     "zt60": 2,
+     "ma5_gt_ma20": false
+    },
+    "profile": "无基因·低概率",
+    "hist_rate": 0.3,
+    "hist_n": 3277
+   },
+   {
+    "sym": "sz001328",
+    "code": "001328",
+    "name": "登康口腔",
+    "board": "深主板",
+    "industry": "—",
+    "is_hot": false,
+    "seal_q": null,
+    "bp": {
+     "symbol": "sz001328",
+     "c0": 37.63,
+     "buy_lo": 37.4,
+     "buy_hi": 37.74,
+     "buy_range_str": "37.40 ~ 37.74",
+     "buy_pct_str": "-0.6%~+0.3%",
+     "anchor_type": "回踩5日线低吸",
+     "is_resonance": false,
+     "ma5": 37.98,
+     "ma5_next": 37.77,
+     "ma20": 36.73,
+     "zt_avg": 31.11,
+     "zt_close": 32.51,
+     "zt_low": 29.5,
+     "zt_day": "2026-10-23",
+     "zt_gap": 40,
+     "zt_kind": "实封",
+     "chase_max": 39.32,
+     "chase_pct": 4.5,
+     "stop_px": 36.44,
+     "stop_lbl": "MA20破位",
+     "hist_win": 50.0,
+     "hist_fill": 70.5,
+     "hist_n": 3830
+    },
+    "src": [
+     "①",
+     "③"
+    ],
+    "chg": 0.7,
+    "px": 37.63,
+    "amt": 0.55,
+    "mc": 64.6,
+    "turn": 0.9,
+    "dna": {
+     "count": 3,
+     "label": "活跃"
+    },
+    "f": {
+     "px": 37.63,
+     "dist_ma20": 2.5,
+     "green_days": 1,
+     "hist": -0.067,
+     "vol_vs_m5": 0.62,
+     "ret10": 2.0,
+     "ret20": 5.9,
+     "pos60": 85.5,
+     "zt20": 0,
+     "zt60": 1,
+     "ma5_gt_ma20": true
+    },
+    "profile": "无基因·低概率",
+    "hist_rate": 0.3,
+    "hist_n": 3277
+   },
+   {
+    "sym": "sz002956",
+    "code": "002956",
+    "name": "西麦食品",
+    "board": "深主板",
+    "industry": "食品综合",
+    "is_hot": false,
+    "seal_q": null,
+    "bp": {
+     "symbol": "sz002956",
+     "c0": 20.98,
+     "buy_lo": 20.65,
+     "buy_hi": 21.04,
+     "buy_range_str": "20.65 ~ 21.04",
+     "buy_pct_str": "-1.6%~+0.3%",
+     "anchor_type": "★5日线×前板均价共振",
+     "is_resonance": true,
+     "ma5": 21.41,
+     "ma5_next": 21.22,
+     "ma20": 19.89,
+     "zt_avg": 20.66,
+     "zt_close": 20.7,
+     "zt_low": 19.66,
+     "zt_day": "2026-11-03",
+     "zt_gap": 33,
+     "zt_kind": "触板",
+     "chase_max": 21.92,
+     "chase_pct": 4.5,
+     "stop_px": 19.73,
+     "stop_lbl": "MA20破位",
+     "hist_win": 47.2,
+     "hist_fill": 71.4,
+     "hist_n": 623
+    },
+    "src": [
+     "③"
+    ],
+    "chg": -1.18,
+    "px": 20.98,
+    "amt": 0.45,
+    "mc": 65.6,
+    "turn": 0.68,
+    "dna": {
+     "count": 3,
+     "label": "活跃"
+    },
+    "f": {
+     "px": 20.98,
+     "dist_ma20": 5.5,
+     "green_days": 0,
+     "hist": 0.251,
+     "vol_vs_m5": 0.46,
+     "ret10": 7.6,
+     "ret20": 16.0,
+     "pos60": 75.0,
+     "zt20": 0,
+     "zt60": 0,
+     "ma5_gt_ma20": true
+    },
+    "profile": "无基因·低概率",
+    "hist_rate": 0.3,
+    "hist_n": 3277
+   },
+   {
+    "sym": "sh600861",
+    "code": "600861",
+    "name": "北京人力",
+    "board": "沪主板",
+    "industry": "商业贸易",
+    "is_hot": false,
+    "seal_q": null,
+    "bp": {
+     "symbol": "sh600861",
+     "c0": 13.29,
+     "buy_lo": 12.89,
+     "buy_hi": 13.14,
+     "buy_range_str": "12.89 ~ 13.14",
+     "buy_pct_str": "-3.0%~-1.1%",
+     "anchor_type": "回踩前板均价支撑",
+     "is_resonance": false,
+     "ma5": 13.8,
+     "ma5_next": 13.54,
+     "ma20": 13.14,
+     "zt_avg": 12.93,
+     "zt_close": 13.36,
+     "zt_low": 12.36,
+     "zt_day": "2026-12-07",
+     "zt_gap": 9,
+     "zt_kind": "触板",
+     "chase_max": 13.89,
+     "chase_pct": 4.5,
+     "stop_px": 12.26,
+     "stop_lbl": "前板最低",
+     "hist_win": 45.0,
+     "hist_fill": 53.5,
+     "hist_n": 815
+    },
+    "src": [
+     "③"
+    ],
+    "chg": -1.7,
+    "px": 13.29,
+    "amt": 0.66,
+    "mc": 75.1,
+    "turn": 0.87,
+    "dna": {
+     "count": 1,
+     "label": "一般"
+    },
+    "f": {
+     "px": 13.29,
+     "dist_ma20": 1.1,
+     "green_days": 0,
+     "hist": 0.061,
+     "vol_vs_m5": 0.36,
+     "ret10": 7.2,
+     "ret20": 5.3,
+     "pos60": 43.8,
+     "zt20": 0,
+     "zt60": 0,
+     "ma5_gt_ma20": true
+    },
+    "profile": "无基因·低概率",
+    "hist_rate": 0.3,
+    "hist_n": 3277
+   }
+  ]
+ },
+ "sealed": [
+  {
+   "sym": "sz000888",
+   "name": "峨眉山Ａ",
+   "chg": 10.0,
+   "mc": 78.8,
+   "src": [
+    "③"
+   ]
+  }
+ ],
+ "excluded": [
+  {
+   "name": "方正证券",
+   "mc": 556.5,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "桂冠电力",
+   "mc": 769.3,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "XD贵州茅",
+   "mc": 18891.2,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "伊利股份",
+   "mc": 2133.5,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "安井食品",
+   "mc": 308.7,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "宁波东力",
+   "mc": 127.4,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "黔源电力",
+   "mc": 85.8,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "湖北能源",
+   "mc": 320.7,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "中谷物流",
+   "mc": 272.6,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "青岛啤酒",
+   "mc": 776.9,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "双汇发展",
+   "mc": 928.2,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "东阿阿胶",
+   "mc": 340.5,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "新洋丰",
+   "mc": 192.5,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "金禾实业",
+   "mc": 127.1,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "马应龙",
+   "mc": 116.4,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "光洋股份",
+   "mc": 158.4,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "泸州老窖",
+   "mc": 1285.0,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "中创智领",
+   "mc": 286.1,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "雅戈尔",
+   "mc": 438.3,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "济川药业",
+   "mc": 293.3,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "锦江酒店",
+   "mc": 238.9,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "恩华药业",
+   "mc": 235.4,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "森马服饰",
+   "mc": 168.9,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "公牛集团",
+   "mc": 765.0,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "皇氏集团",
+   "mc": 29.5,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "国邦医药",
+   "mc": 124.5,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "京沪高铁",
+   "mc": 2593.1,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "唐山港",
+   "mc": 309.9,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "齐鲁银行",
+   "mc": 422.2,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "宁波港",
+   "mc": 719.8,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "扬农化工",
+   "mc": 219.6,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "中信特钢",
+   "mc": 630.9,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "广州港",
+   "mc": 237.7,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "深圳能源",
+   "mc": 294.0,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "创业环保",
+   "mc": 87.0,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "重庆水务",
+   "mc": 197.8,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "东方海洋",
+   "mc": 126.4,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "福莱新材",
+   "mc": 149.7,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "山西汾酒",
+   "mc": 1805.9,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "片仔癀",
+   "mc": 809.7,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "XD重庆啤",
+   "mc": 207.4,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "中炬高新",
+   "mc": 154.0,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "渤海租赁",
+   "mc": 292.5,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "首旅酒店",
+   "mc": 159.0,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "顾家家居",
+   "mc": 250.4,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "天味食品",
+   "mc": 163.8,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "天地科技",
+   "mc": 222.7,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "菜百股份",
+   "mc": 133.0,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "今创集团",
+   "mc": 91.4,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "兆威机电",
+   "mc": 272.1,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "通威股份",
+   "mc": 527.2,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "杰克科技",
+   "mc": 197.3,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "海翔药业",
+   "mc": 94.2,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "豪迈科技",
+   "mc": 521.7,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "长城汽车",
+   "mc": 1004.5,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "露笑科技",
+   "mc": 108.8,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "欣龙控股",
+   "mc": 18.3,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "龙洲股份",
+   "mc": 23.3,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "天娱数科",
+   "mc": 112.8,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "晶科科技",
+   "mc": 103.9,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "大豪科技",
+   "mc": 160.8,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "领先股份",
+   "mc": 193.1,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "悍高集团",
+   "mc": 176.5,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "上海机电",
+   "mc": 164.0,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "友升股份",
+   "mc": 82.4,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "日辰股份",
+   "mc": 24.1,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "长沙银行",
+   "mc": 407.8,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "浙能电力",
+   "mc": 730.8,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "佳都科技",
+   "mc": 91.9,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "广州发展",
+   "mc": 237.0,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "粤高速Ａ",
+   "mc": 293.5,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "中国外运",
+   "mc": 520.8,
+   "reason": "市值不在30-80"
+  },
+  {
+   "name": "瑞丰银行",
+   "mc": 105.8,
+   "reason": "市值不在30-80"
+  }
+ ],
+ "failed": []
+}
