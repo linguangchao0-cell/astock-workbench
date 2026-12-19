@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A股实战浓缩作战舱 · 2026-12-19</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#f1f5f9;color:#1e293b;padding:20px}
+.wrap{max-width:1300px;margin:0 auto}
+header{background:linear-gradient(135deg,#0f172a,#1e3a5f);color:#fff;border-radius:16px;padding:22px 26px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+header h1{font-size:22px;margin-bottom:4px}header p{color:#cbd5e1;font-size:12.5px}
+.v-pill{background:rgba(56,189,248,.18);border:1px solid rgba(56,189,248,.4);color:#e0f2fe;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700}
+.dnav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:10px 16px;margin-bottom:16px}
+.dlbl{font-size:12.5px;color:#64748b;font-weight:600}
+.dpill{text-decoration:none;font-size:12.5px;padding:4px 11px;border-radius:8px;background:#f1f5f9;color:#334155;font-weight:600}
+.dpill:hover{background:#e2e8f0}.dpill.active{background:#1d4ed8;color:#fff}
+.wpin{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;text-decoration:none;background:linear-gradient(90deg,#fff7ed,#ffedd5);border:1px solid #fed7aa;color:#9a3412;border-radius:12px;padding:13px 18px;margin-bottom:16px;font-size:14px}
+.sec-hd{font-size:16px;font-weight:800;color:#0f172a;margin:8px 0 12px;display:flex;align-items:center;gap:8px}
+.sec-hd::before{content:"";width:4px;height:18px;background:#2563eb;border-radius:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:14px;margin-bottom:18px}
+.rcard{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid #dbe3ee;border-radius:13px;padding:16px 18px;transition:transform .12s,box-shadow .12s}
+.rcard:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,23,42,.08);border-color:#60a5fa}
+.core-card{border-left:4px solid #2563eb}
+.rtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.badge{padding:2px 8px;border-radius:6px;font-size:11px;font-weight:700}
+.badge.html{background:#dbeafe;color:#1e40af}.badge.xlsx{background:#dcfce7;color:#166534}.badge.arch{background:#f1f5f9;color:#475569}
+.sz{font-size:11.5px;color:#94a3b8}
+.rtit{font-size:14.5px;font-weight:700;color:#0f172a;margin-bottom:5px;line-height:1.4}
+.rdesc{font-size:12px;color:#475569;margin-bottom:6px;line-height:1.45}
+.rfn{font-size:11.5px;color:#94a3b8;font-family:monospace}
+.arch-drawer{background:#fff;border:1px solid #e2e8f0;border-radius:13px;padding:14px 18px;margin-bottom:16px}
+.arch-drawer summary{cursor:pointer;font-size:13.5px;font-weight:700;color:#475569;list-style:none;display:flex;align-items:center;justify-content:space-between}
+.arch-drawer summary::after{content:"点击展开 ▾";font-size:12px;color:#2563eb;font-weight:600}
+.arch-drawer[open] summary{margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid #eef2f6}
+.arch-drawer[open] summary::after{content:"收起抽屉 ▴"}
+.arch-grid{margin-bottom:4px}
+.mcard{background:#fff;border:1px dashed #cbd5e1;border-radius:12px;padding:14px 18px;color:#64748b;font-size:12.5px}
+.mcard h3{font-size:13.5px;color:#475569;margin-bottom:6px}.mcard li{margin-left:18px;line-height:1.75}
+footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:20px}
+
+.cockpit-box{background:#fff;border-radius:15px;box-shadow:0 6px 24px rgba(15,23,42,.08);border:1px solid #cbd5e1;overflow:hidden;margin-bottom:20px}
+.cp-head{padding:18px 22px;color:#fff}
+.cp-head.bp-atk{background:linear-gradient(135deg,#065f46,#047857)}
+.cp-head.bp-sel{background:linear-gradient(135deg,#1e3a8a,#1d4ed8)}
+.cp-head.bp-def{background:linear-gradient(135deg,#7f1d1d,#991b1b)}
+.cp-title{font-size:19px;font-weight:800;margin-bottom:8px}
+.cp-metrics{display:flex;flex-wrap:wrap;gap:16px;font-size:12.5px;opacity:.95;margin-bottom:8px}
+.cp-bar{display:flex;flex-wrap:wrap;gap:16px;background:rgba(255,255,255,.14);padding:8px 12px;border-radius:8px;font-size:12.5px}
+.cp-tbl-wrap{overflow-x:auto}
+.cp-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.cp-tbl th,.cp-tbl td{padding:10px 9px;border-bottom:1px solid #eef2f6;text-align:center;vertical-align:middle}
+.cp-tbl th{background:#f8fafc;color:#334155;font-weight:700;font-size:11.5px;white-space:nowrap}
+.cp-tbl td.c-tl{text-align:left;min-width:150px}
+.cp-tbl td.c-idx{color:#64748b;font-weight:700;width:32px}
+.cp-tbl td.c-bp{background:#fffbeb;text-align:left;white-space:nowrap}
+.c-code{font-family:monospace;color:#64748b;font-size:12px}
+.c-sub{color:#64748b;font-size:11px}
+.hot-ind{background:#fee2e2;color:#b91c1c;padding:1px 6px;border-radius:4px;font-size:11px;font-weight:700}
+.norm-ind{background:#f1f5f9;color:#475569;padding:1px 6px;border-radius:4px;font-size:11px}
+.trk-atk{display:inline-block;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;padding:3px 8px;border-radius:6px;font-weight:700;font-size:11.5px;white-space:nowrap}
+.trk-def{display:inline-block;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;padding:3px 8px;border-radius:6px;font-weight:700;font-size:11.5px;white-space:nowrap}
+.res-anc{background:#dc2626;color:#fff;padding:1px 5px;border-radius:4px;font-size:10.5px;font-weight:700}
+.rule-line{font-size:11.5px;line-height:1.5;color:#334155}
+.up{color:#c0392b;font-weight:700}.down{color:#15803d;font-weight:700}
+.cp-foot{background:#f8fafc;padding:11px 18px;font-size:12px;color:#475569;line-height:1.65;border-top:1px solid #e2e8f0}
+
+@media(max-width:760px){body{padding:10px}header{padding:16px}}
+</style></head><body><div class="wrap">
+<header>
+  <div>
+    <h1>A股技术形态 · 实战浓缩作战舱（2026-12-19）</h1>
+    <p>已去芜存菁（剔⑨负期望/⑦未确认/多头期④逆势噪音）· 最近刷新：北京时间 2026-12-19 21:09:07</p>
+  </div>
+  <span class="v-pill">V3.0 瘦身双轨版</span>
+</header>
+<div class="dnav"><span class="dlbl">历史日期切换：</span><a class="dpill active" href="今日报告导航_1219.html">12-19</a><a class="dpill" href="今日报告导航_1218.html">12-18</a><a class="dpill" href="今日报告导航_1217.html">12-17</a><a class="dpill" href="今日报告导航_1216.html">12-16</a><a class="dpill" href="今日报告导航_1215.html">12-15</a><a class="dpill" href="今日报告导航_1214.html">12-14</a><a class="dpill" href="今日报告导航_1211.html">12-11</a></div>
+
+
+<div class="sec-hd">日常核心看盘区（按早盘 → 尾盘 → 盘后作息精简）</div>
+<div class="grid"><a class="rcard core-card" href="新闻联播产业链_1219.html" target="_blank"><div class="rtop"><span class="badge html">核心必看</span><span class="sz">15 KB</span></div><div class="rtit">⑤ 新闻联播产业链风口梳理（20:40）</div><div class="rdesc">每日晚间政策催化映射行业龙头</div><div class="rfn">新闻联播产业链_1219.html</div></a></div>
+
+<div class="mcard"><h3>当日尚未到点生成的核心任务（5 项）</h3><ul><li>★ 明日实战浓缩作战卡（独立打印/分享页）（<code>明日作战卡_1219.html</code>）</li><li>① 09:26 全市场竞价抢筹 × 昨选重复着重榜（<code>竞价分析_1219.html</code>）</li><li>② 14:30 尾盘先手 / 收盘涨停潜力表（<code>涨停潜力_1219.html</code>）</li><li>③ 30-80 亿多源共振 & 三锚买点主表（<code>全选票30-80亿_1219.html</code>）</li><li>④ 当日涨停板块梯队统计（15:05）（<code>涨停统计_1219.html</code>）</li></ul></div>
+<footer>客观技术形态与滚动回测统计 · 不构成任何买卖建议</footer>
+</div></body></html>
