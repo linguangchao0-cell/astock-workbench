@@ -41,7 +41,7 @@ JOBS = [
     ('track',     '17:10', True,  [['pick_daily_track.py']],                         '17:10 选票逐日跟踪'),
     ('overlap',   '17:20', True,  [['cross_overlap_daily.py']],                      '17:20 交叉重合与热门板块汇总'),
     ('portal',    '17:30', True,  [['nightly_links.py']],                            '17:30 晚间报告总导航刷新与推送'),
-    ('news',      '20:40', False, [['news_chain.py'], ['nightly_links.py']],         '20:40 新闻联播产业链梳理（含周末）'),
+    ('news',      '20:40', False, [['news_chain.py'], ['premarket_rehearsal.py'], ['holdings_monitor.py'], ['nightly_links.py']],         '20:40 新闻联播产业链梳理（含周末）'),
 ]
 
 _TRADE_DAY_CACHE = {}

@@ -317,6 +317,20 @@ def main():
                 add_hit(sym, h.get('name', ''), lbl, 'F_HW', 'DEFENSE', h.get('task', 'T1'),
                         12.0 if is_core else 5.0)
 
+    # 11) V3.3 近 6 日动态蓄势孵化「缩量蹲坑·潜伏就绪」回流注入（抓洗盘2~5天后的起爆前夜！）
+    fn_inc = 'incubation_%s.json' % mmdd
+    if os.path.exists(fn_inc):
+        try:
+            inc_d = json.load(open(fn_inc, encoding='utf-8'))
+            for r in (inc_d.get('ready_ambush') or [])[:5]:
+                lbl = ('🎯孵化%d日蹲坑(缩量%.2fx)' % (r['age_days'], r['shrink_ratio'])
+                       if r.get('stage') == 'READY_AMBUSH'
+                       else ('⚡孵化%d日跨日复选' % r['age_days']))
+                add_hit(r['symbol'], r.get('name', ''), lbl, 'F_INC', 'DEFENSE', 'T1',
+                        16.0 if r.get('stage') == 'READY_AMBUSH' else 11.0)
+        except Exception:
+            pass
+
     # 补齐行业、股性 DNA 与三锚参考买点
     cand_syms = list(pool.keys())
     if cand_syms:
@@ -406,6 +420,17 @@ def main():
             auc_rule = '09:25不深低开(>-3%%)且不破防守位 %.2f 即有效；高开>+3.0%%不追' % bp['stop_px']
             intra_rule = '盘中挂 %s（%s）等分时下探低吸，不到不追' % (bp['buy_range_str'], bp['anchor_type'])
 
+        is_core_pick = bool(n_fam >= 2 or bp.get('is_resonance') or hot_rank in (1, 2, 3))
+        is_squat_pick = ('F_INC' in p['families'] and n_fam == 1)
+        tplan = BP.calc_trade_plan(
+            bp, entry_px=None, phase_code=emo['phase_code'],
+            is_core=is_core_pick, is_squat=is_squat_pick, actionable=True
+        )
+        bp = dict(bp, single_pos=tplan['single_pos'], pos_tier=tplan['pos_tier'],
+                  tp_lo=tplan['tp_lo'], tp_hi=tplan['tp_hi'],
+                  tp_range_str=tplan['tp_range_str'], d2_cut_px=tplan['d2_cut_px'],
+                  total_pos=emo['pos_guide'].split('（')[0])
+
         qualified.append({
             'symbol': sym, 'code': sym[2:], 'name': p['name'],
             'mktcap_yi': mc, 'in_3080': in_3080, 'amount_yi': round(amt, 2),
@@ -413,8 +438,10 @@ def main():
             'industry': ind, 'hot_rank': hot_rank,
             'n_families': n_fam, 'labels': p['labels'],
             'track': track, 'track_label': track_label,
+            'single_pos': tplan['single_pos'], 'pos_tier': tplan['pos_tier'],
+            'tp_range_str': tplan['tp_range_str'], 'd2_cut_px': tplan['d2_cut_px'],
             'auc_rule': auc_rule, 'intra_rule': intra_rule,
-            'exit_rule': 'D1封板留断板；未封板D2冲高+4%~+6%止盈 / D2竞价破-3%截断',
+            'exit_rule': '止盈 %s (+4%%~+6%%) / D2破 %.2f (-3%%)截断' % (tplan['tp_range_str'], tplan['d2_cut_px']),
             'env_w3': env_w3, 'zt_rate_hist': zt_rate_hist,
             'profile': prof_name, 'touch_130': touch_130,
             'bp': bp, 'score': round(score, 1),
@@ -455,6 +482,8 @@ def main():
         'emotion': emo,
         'top3_sectors': top3_sec,
         'picks': selected,
+        'base_picks': selected,
+        'qualified_pool': qualified[:35],
     }
     json.dump(payload, open('battle_plan_%s.json' % mmdd, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     open('明日作战卡_%s.html' % mmdd, 'w', encoding='utf-8').write(render_standalone_html(payload))
@@ -482,6 +511,10 @@ def render_battle_card_fragment(payload):
         bp = r['bp']
         trk_cls = 'trk-atk' if r['track'] == 'ATTACK' else 'trk-def'
         hot_badge = (' <span class="hot-ind">🔥%s</span>' % r['industry']) if r['hot_rank'] in (1, 2, 3) else (' <span class="norm-ind">%s</span>' % r['industry'])
+        if r.get('news_themes'):
+            hot_badge += ' <span class="news-ind">📺联播:%s</span>' % ('/'.join(r['news_themes'][:2]))
+        if r.get('promoted_by_news'):
+            hot_badge += ' <span class="prom-ind">★晚间提拔</span>'
         cap_badge = ('<b>%.1f亿</b>' % r['mktcap_yi']) if r['in_3080'] else ('%.1f亿' % (r['mktcap_yi'] or 0))
         res_badge = '<span class="res-anc">★双锚共振</span> ' if bp.get('is_resonance') else ''
         zt_s = ('前板均%.2f' % bp['zt_avg']) if bp.get('zt_avg') else '无近期板'
@@ -489,28 +522,38 @@ def render_battle_card_fragment(payload):
         z_txt = (' · 画像涨停率 <b>%.1f%%</b>' % r['zt_rate_hist']) if r.get('zt_rate_hist') else ''
         chg_cls = 'up' if r['chg'] >= 0 else 'down'
 
+        s_pos = r.get('single_pos') or bp.get('single_pos') or ('≤10% 轻仓' if emo['phase_code'] == 'DEFENSE' else '15%~20%')
+        if r.get('news_themes') and emo['phase_code'] == 'ATTACK' and '20%~25%' not in s_pos:
+            s_pos = '20%~25% 主仓'
+        tp_rng = r.get('tp_range_str') or bp.get('tp_range_str') or ('%.2f ~ %.2f' % (round(bp['buy_lo'] * 1.04, 2), round(bp['buy_hi'] * 1.06, 2)))
+        cut_d2 = r.get('d2_cut_px') or bp.get('d2_cut_px') or round((bp['buy_lo'] + bp['buy_hi']) / 2.0 * 0.97, 2)
+        pos_cls = 'pos-emp-def' if emo['phase_code'] == 'DEFENSE' else ('pos-emp-top' if '20%~25%' in s_pos else 'pos-emp-mid')
+
         rows_html.append(
             '<tr>'
             '<td class="c-idx">%d</td>'
             '<td class="c-tl"><b>%s</b> <span class="c-code">%s</span><br>%s · %s</td>'
-            '<td><span class="%s">%s</span></td>'
+            '<td><span class="%s">%s</span><br><span class="%s">● 单票 %s ●</span></td>'
             '<td class="c-tl"><span class="src-chip">%s</span><br><span class="c-sub">%s%s</span></td>'
             '<td><b>%.2f</b><br><span class="%s">%+.2f%%</span></td>'
-            '<td class="c-bp">%s<b>%s</b> <span class="c-sub">(%s)</span><br>'
-            '<span class="c-sub">%s · MA5 %.2f · %s</span></td>'
+            '<td class="c-bp">%s<span class="buy-emp-box">【买】%s</span> <span class="c-sub">(%s)</span><br>'
+            '<span class="nochase-pill">🚫不追 &gt; %.2f</span> <span class="c-sub">%s · MA5 %.2f · %s</span></td>'
+            '<td class="c-sell">'
+            '<div class="tp-line"><span class="tp-emp-box">【止盈】%s</span> <span class="c-sub">(+4%%~6%%/封板留)</span></div>'
+            '<div class="sl-line"><span class="sl-emp-box">【截断】D2&lt;%.2f</span> <span class="c-sub">(-3%%)</span> · '
+            '<span class="stop-pill">破 %.2f 防守(%s)</span></div></td>'
             '<td class="c-tl"><div class="rule-line"><b>竞价：</b>%s</div>'
             '<div class="rule-line"><b>盘中：</b>%s</div></td>'
-            '<td><span class="down">不追&gt;%.2f</span><br><span class="c-sub">防守 %.2f(%s)</span></td>'
             '</tr>'
             % (
                 i, r['name'], r['code'], cap_badge, hot_badge,
-                trk_cls, r['track_label'],
+                trk_cls, r['track_label'], pos_cls, s_pos,
                 ' + '.join(r['labels'][:3]), w_txt, z_txt,
                 r['close'], chg_cls, r['chg'],
                 res_badge, bp['buy_range_str'], bp['buy_pct_str'],
-                bp['anchor_type'], bp['ma5_next'], zt_s,
+                bp['chase_max'], bp['anchor_type'], bp['ma5_next'], zt_s,
+                tp_rng, cut_d2, bp['stop_px'], bp['stop_lbl'],
                 r['auc_rule'], r['intra_rule'],
-                bp['chase_max'], bp['stop_px'], bp['stop_lbl'],
             )
         )
 
@@ -518,6 +561,20 @@ def render_battle_card_fragment(payload):
         rows_html.append(
             '<tr><td colspan="8" style="padding:22px;text-align:center;color:#64748b">'
             '今日处于极弱退潮/空头过滤态，四层漏斗未筛出符合正期望标准的标的（空仓休息本身就是高胜率策略的一部分）。</td></tr>'
+        )
+
+    reh = payload.get('rehearsal_meta')
+    reh_bar = ''
+    if reh:
+        reh_bar = (
+            '<div class="cp-rehearsal">'
+            '<span>📺 <b>晚间《新闻联播》盘前预演已融合</b>：覆盖 <b>%s</b>（%d 期联播 · 催化 %d 个主题）｜ '
+            '政策×形态双共振 <b>%d 只</b>（其中晚间提拔补位 %d 只）</span>'
+            '<a href="%s" target="_blank">查看完整 09:25 三剧本盘前预演沙盘 →</a>'
+            '</div>'
+            % (reh.get('ep_span', ''), reh.get('n_episodes', 1), reh.get('n_themes', 0),
+               reh.get('n_dual_resonance', 0), reh.get('n_promoted', 0),
+               reh.get('rehearsal_html', '盘前催化预演_%s.html' % payload.get('mmdd', '')))
         )
 
     return """<div class="cockpit-box">
@@ -529,16 +586,17 @@ def render_battle_card_fragment(payload):
       <span>⚡ 涨停 %(n_zt)d 家 / 最高 %(max_lb)d 板 / 晋级率 %(jj_txt)s / 开板率 %(zb_txt)s</span>
     </div>
     <div class="cp-bar">
-      <span><b>参考总仓位上限：</b>%(pos)s</span>
+      <span class="tot-pos-banner">🎯 <b>参考总仓位红线：%(pos)s</b></span>
       <span><b>执行总纲：</b>%(tr_rule)s</span>
       <span><b>漏斗浓缩：</b>海选 %(raw_n)d 条信号 → 剔负期望/冷门票 → <b>精选 %(sel_n)d 只</b></span>
     </div>
+    %(reh_bar)s
   </div>
   <div class="cp-tbl-wrap">
     <table class="cp-tbl">
       <thead><tr>
-        <th>#</th><th>标的 / 市值·风口</th><th>执行分轨</th><th>共振来源 & 历史底牌</th>
-        <th>今收</th><th>参考买点区间(5日线×前板均价)</th><th>次日 09:25 竞价红线 & 盘中纪律</th><th>追高红线 / 防守位</th>
+        <th>#</th><th>标的 / 市值·风口</th><th>分轨 & ★着重单票仓位</th><th>共振来源 & 历史底牌</th>
+        <th>今收</th><th>🎯 着重买点区间 & 不追线</th><th>💰 着重卖点 (S2止盈价 / 止损价)</th><th>次日 09:25 竞价 & 盘中纪律</th>
       </tr></thead>
       <tbody>%(rows)s</tbody>
     </table>
@@ -550,7 +608,7 @@ def render_battle_card_fragment(payload):
         ph_cls=ph_cls, ph_icon=ph_icon, phase=emo['phase'], date=payload['date'],
         sh_txt=sh_txt, top3=top3, n_zt=emo['n_zt'], max_lb=emo['max_lb'],
         jj_txt=jj_txt, zb_txt=zb_txt, pos=emo['pos_guide'], tr_rule=emo['track_rule'],
-        raw_n=payload['raw_signal_count'], sel_n=payload['selected_count'],
+        raw_n=payload['raw_signal_count'], sel_n=len(picks), reh_bar=reh_bar,
         rows=''.join(rows_html),
     )
 
@@ -570,11 +628,26 @@ BATTLE_CARD_CSS = """
 .cp-tbl th{background:#f8fafc;color:#334155;font-weight:700;font-size:11.5px;white-space:nowrap}
 .cp-tbl td.c-tl{text-align:left;min-width:150px}
 .cp-tbl td.c-idx{color:#64748b;font-weight:700;width:32px}
-.cp-tbl td.c-bp{background:#fffbeb;text-align:left;white-space:nowrap}
+.cp-tbl td.c-bp{background:#fffbeb;text-align:left;white-space:nowrap;border-left:3px solid #f59e0b}
+.cp-tbl td.c-sell{background:#fff9fa;text-align:left;white-space:nowrap;border-left:3px solid #e11d48}
+.tot-pos-banner{background:#fef08a;color:#713f12;padding:3px 10px;border-radius:6px;font-weight:800;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.pos-emp-top{display:inline-block;margin-top:4px;background:linear-gradient(135deg,#dc2626,#991b1b);color:#fff;padding:2px 8px;border-radius:6px;font-weight:800;font-size:11px;box-shadow:0 2px 5px rgba(220,38,38,.22)}
+.pos-emp-mid{display:inline-block;margin-top:4px;background:#1e3a8a;color:#fff;padding:2px 8px;border-radius:6px;font-weight:800;font-size:11px}
+.pos-emp-def{display:inline-block;margin-top:4px;background:#78350f;color:#fef3c7;padding:2px 8px;border-radius:6px;font-weight:800;font-size:11px}
+.buy-emp-box{display:inline-block;background:#fef2f2;color:#b91c1c;border:1.5px solid #ef4444;padding:1px 7px;border-radius:5px;font-weight:900;font-size:12.5px}
+.nochase-pill{display:inline-block;margin-top:3px;background:#fee2e2;color:#991b1b;padding:1px 6px;border-radius:4px;font-weight:700;font-size:10.5px}
+.tp-line{margin-bottom:4px}
+.tp-emp-box{display:inline-block;background:#fff1f2;color:#be123c;border:1px solid #fda4af;padding:1px 7px;border-radius:5px;font-weight:900;font-size:12px}
+.sl-emp-box{display:inline-block;background:#ecfdf5;color:#047857;border:1px solid #6ee7b7;padding:1px 6px;border-radius:5px;font-weight:800;font-size:11px}
+.stop-pill{display:inline-block;background:#f1f5f9;color:#334155;padding:1px 5px;border-radius:4px;font-weight:700;font-size:10.5px}
 .c-code{font-family:monospace;color:#64748b;font-size:12px}
 .c-sub{color:#64748b;font-size:11px}
 .hot-ind{background:#fee2e2;color:#b91c1c;padding:1px 6px;border-radius:4px;font-size:11px;font-weight:700}
 .norm-ind{background:#f1f5f9;color:#475569;padding:1px 6px;border-radius:4px;font-size:11px}
+.news-ind{background:#fef3c7;color:#92400e;border:1px solid #fde68a;padding:1px 6px;border-radius:4px;font-size:11px;font-weight:700}
+.prom-ind{background:#ede9fe;color:#6d28d9;padding:1px 5px;border-radius:4px;font-size:10.5px;font-weight:700}
+.cp-rehearsal{margin-top:8px;background:rgba(254,243,199,.96);color:#78350f;padding:8px 12px;border-radius:8px;font-size:12.5px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.cp-rehearsal a{color:#9a3412;font-weight:800;text-decoration:none;background:#ffedd5;padding:3px 10px;border-radius:6px;border:1px solid #fdba74}
 .trk-atk{display:inline-block;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;padding:3px 8px;border-radius:6px;font-weight:700;font-size:11.5px;white-space:nowrap}
 .trk-def{display:inline-block;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;padding:3px 8px;border-radius:6px;font-weight:700;font-size:11.5px;white-space:nowrap}
 .res-anc{background:#dc2626;color:#fff;padding:1px 5px;border-radius:4px;font-size:10.5px;font-weight:700}

@@ -477,6 +477,119 @@ def load_bt_calibration():
     return _MEM_BT
 
 
+
+_PHASE_MEM = {}
+
+
+def detect_market_phase(run_d=None):
+    """检测指定日或最近交易日的大盘多空与情绪仓位档，供全站表格统一计算参考总仓位与单票仓位。"""
+    key = run_d or '_latest'
+    if key in _PHASE_MEM:
+        return _PHASE_MEM[key]
+
+    mm = DU.mmdd_of(run_d) if run_d else None
+    bp_cand = ('battle_plan_%s.json' % mm) if mm else None
+    if bp_cand and os.path.exists(bp_cand):
+        try:
+            em = json.load(open(bp_cand, encoding='utf-8')).get('emotion') or {}
+            if em.get('phase_code'):
+                res = {
+                    'phase_code': em['phase_code'],
+                    'phase': em.get('phase', '主升/回暖进攻期'),
+                    'total_pos': (em.get('pos_guide') or '50% ~ 60%').split('（')[0],
+                }
+                _PHASE_MEM[key] = res
+                return res
+        except Exception:
+            pass
+
+    is_bear = False
+    checked = False
+    if mm and os.path.exists('greentrend_%s.json' % mm):
+        try:
+            mk = json.load(open('greentrend_%s.json' % mm, encoding='utf-8')).get('market') or {}
+            if mk.get('state') in ('空头', '多头'):
+                is_bear = (mk['state'] == '空头')
+                checked = True
+        except Exception:
+            pass
+    if not checked:
+        sh_kl = None
+        if os.path.exists(KCACHE_FN):
+            try:
+                sh_kl = json.load(open(KCACHE_FN, encoding='utf-8')).get('sh000001')
+            except Exception:
+                sh_kl = None
+        if not sh_kl:
+            try:
+                _, sh_kl = fetch_ohlcv('sh000001', 40)
+            except Exception:
+                sh_kl = None
+        if sh_kl:
+            sub = [b for b in sh_kl if (not run_d or b['day'][:10] <= run_d)]
+            if len(sub) >= 20:
+                cs = [float(b['close']) for b in sub]
+                is_bear = (cs[-1] < sum(cs[-20:]) / 20.0)
+
+    if is_bear:
+        res = {'phase_code': 'DEFENSE', 'phase': '退潮/空头防守期', 'total_pos': '0% ~ 20%'}
+    else:
+        res = {'phase_code': 'ATTACK', 'phase': '多头常规进攻期', 'total_pos': '50% ~ 60%'}
+    _PHASE_MEM[key] = res
+    return res
+
+
+def calc_trade_plan(bp, entry_px=None, phase_code=None, is_core=False, is_squat=False, actionable=True):
+    """基于买点字典与实际/预期建仓价，统一计算【单票参考仓位】【S2精确止盈目标价】【D2竞价截断止损价】。"""
+    if not bp:
+        return None
+    ph = phase_code or bp.get('phase_code') or 'ATTACK'
+    if entry_px is not None and entry_px > 0:
+        ref_px = round(float(entry_px), 2)
+        ref_label = '按竞价%.2f' % ref_px
+    else:
+        ref_px = round((bp['buy_lo'] + bp['buy_hi']) / 2.0, 2)
+        ref_label = '按买点中位%.2f' % ref_px
+
+    tp_lo = round(ref_px * 1.04, 2)
+    tp_hi = round(ref_px * 1.06, 2)
+    d2_cut_px = round(ref_px * 0.97, 2)
+
+    core_flag = bool(is_core or bp.get('is_resonance'))
+    if not actionable:
+        single_pos = '0% 观望/不追'
+        pos_tier = 'MUTE'
+    elif ph == 'DEFENSE':
+        single_pos = '≤10% 轻仓试错'
+        pos_tier = 'DEF'
+    elif ph == 'SELECTIVE':
+        single_pos = '15%~20%' if core_flag else '10%~15%'
+        pos_tier = 'CORE' if core_flag else 'MID'
+    else:
+        if is_squat:
+            single_pos = '15%~20% 潜伏'
+            pos_tier = 'CORE' if core_flag else 'MID'
+        elif core_flag:
+            single_pos = '20%~25% 主仓'
+            pos_tier = 'TOP'
+        else:
+            single_pos = '15%~20% 标配'
+            pos_tier = 'MID'
+
+    return {
+        'ref_px': ref_px,
+        'ref_label': ref_label,
+        'tp_lo': tp_lo,
+        'tp_hi': tp_hi,
+        'tp_range_str': '%.2f ~ %.2f' % (tp_lo, tp_hi),
+        'd2_cut_px': d2_cut_px,
+        'stop_px': bp['stop_px'],
+        'stop_lbl': bp['stop_lbl'],
+        'single_pos': single_pos,
+        'pos_tier': pos_tier,
+    }
+
+
 def calc_stock_buy_point(sym, kl, run_d=None, primary_task='T1'):
     """结合 5日线 + 上次涨停均价 + 模型历史回溯最优带，计算单只选票的参考买点区间与防守位。"""
     if not kl or len(kl) < 20:
@@ -601,12 +714,16 @@ def calc_stock_buy_point(sym, kl, run_d=None, primary_task='T1'):
 
     lo_pct = round((buy_lo / c0 - 1.0) * 100.0, 1)
     hi_pct = round((buy_hi / c0 - 1.0) * 100.0, 1)
+    buy_mid = round((buy_lo + buy_hi) / 2.0, 2)
+    ph_info = detect_market_phase(run_d)
+    is_core_tk = bool(is_resonance or primary_task in ('T5', 'T6'))
 
-    return {
+    base_obj = {
         'symbol': sym,
         'c0': c0,
         'buy_lo': buy_lo,
         'buy_hi': buy_hi,
+        'buy_mid': buy_mid,
         'buy_range_str': '%.2f ~ %.2f' % (buy_lo, buy_hi),
         'buy_pct_str': '%+.1f%%~%+.1f%%' % (lo_pct, hi_pct),
         'anchor_type': anchor_type,
@@ -627,7 +744,19 @@ def calc_stock_buy_point(sym, kl, run_d=None, primary_task='T1'):
         'hist_win': hist_win,
         'hist_fill': hist_fill,
         'hist_n': hist_n or 0,
+        'phase_code': ph_info['phase_code'],
+        'total_pos': ph_info['total_pos'],
     }
+    plan = calc_trade_plan(base_obj, entry_px=None, phase_code=ph_info['phase_code'], is_core=is_core_tk)
+    base_obj.update({
+        'tp_lo': plan['tp_lo'],
+        'tp_hi': plan['tp_hi'],
+        'tp_range_str': plan['tp_range_str'],
+        'd2_cut_px': plan['d2_cut_px'],
+        'single_pos': plan['single_pos'],
+        'pos_tier': plan['pos_tier'],
+    })
+    return base_obj
 
 
 def compute_for_symbols(sym_task_map, run_d=None):
@@ -649,52 +778,66 @@ def compute_for_symbols(sym_task_map, run_d=None):
 
 
 def html_td(bp):
-    """生成可直接嵌入各选股汇总 HTML 表格的买点单元格（自带紧凑排版与悬停回溯提示）。"""
+    """生成可直接嵌入全站各选股汇总 HTML 表格的【着重买点 · 卖点 · 参考仓位】高亮单元格。"""
     if not bp:
         return '<td><span style="color:#94a3b8">—</span></td>'
+    tp_str = bp.get('tp_range_str') or ('%.2f ~ %.2f' % (round(bp['buy_lo'] * 1.04, 2), round(bp['buy_hi'] * 1.06, 2)))
+    cut_px = bp.get('d2_cut_px') or round((bp['buy_lo'] + bp['buy_hi']) / 2.0 * 0.97, 2)
+    s_pos = bp.get('single_pos') or '15%~20%'
+
     zt_txt = ('前板均%.2f(%d日前)' % (bp['zt_avg'], bp['zt_gap'])
               if (bp.get('zt_avg') and bp.get('zt_gap'))
               else ('今板均%.2f' % bp['zt_avg'] if bp.get('zt_avg') else '近40日无板'))
     tip_parts = [
-        '买点锚点：%s（%s）' % (bp['anchor_type'], bp['buy_pct_str']),
-        '动态5日线：%.2f ｜ MA20：%.2f' % (bp['ma5_next'], bp['ma20']),
-        '涨停参考：%s' % zt_txt,
-        '放弃追高线：%.2f (%+.1f%%) ｜ 破位防守：%s %.2f' % (bp['chase_max'], bp['chase_pct'], bp['stop_lbl'], bp['stop_px']),
+        '【单票参考仓位】%s（环境总仓参考：%s）' % (s_pos, bp.get('total_pos', '50%~60%')),
+        '【低吸买点】%s（%s ｜ %s）' % (bp['buy_range_str'], bp['buy_pct_str'], bp['anchor_type']),
+        '【隔日S2止盈卖点】%s（+4%%~+6%%分批止盈；若封板留至断板）' % tp_str,
+        '【止损与追高红线】隔日竞价破 %.2f(-3%%)截断 ｜ 形态防守：%s %.2f ｜ 放弃追高 >%.2f' % (
+            cut_px, bp['stop_lbl'], bp['stop_px'], bp['chase_max']),
+        '【均线与前板】动态5日线 %.2f ｜ MA20 %.2f ｜ %s' % (bp['ma5_next'], bp['ma20'], zt_txt),
     ]
     if bp.get('hist_win') is not None:
-        tip_parts.append('同类锚点历史回溯：触及率 %.1f%% · 成交后T+1止盈胜率 %.1f%% (n=%d)'
+        tip_parts.append('【历史回溯】触及率 %.1f%% · 成交后T+1止盈胜率 %.1f%% (n=%d)'
                          % (bp['hist_fill'] or 0, bp['hist_win'], bp['hist_n']))
     tip = '&#10;'.join(tip_parts)
 
-    badge_style = ('color:#b91c1c;background:#fee2e2;padding:1px 5px;border-radius:4px;font-size:10.5px;font-weight:700'
-                   if bp.get('is_resonance')
-                   else 'color:#1d4ed8;background:#eff6ff;padding:1px 5px;border-radius:4px;font-size:10.5px;font-weight:600')
-    zt_short = ('板均%.2f' % bp['zt_avg']) if bp.get('zt_avg') else '无近期板'
+    pos_bg = ('#7f1d1d' if bp.get('pos_tier') == 'DEF'
+              else ('#b91c1c' if bp.get('pos_tier') == 'TOP' else '#1e3a8a'))
+    res_tag = (' <span style="background:#dc2626;color:#fff;padding:1px 5px;border-radius:4px;font-size:10px;font-weight:800">★双锚</span>'
+               if bp.get('is_resonance') else '')
+    zt_short = ('板均%.2f' % bp['zt_avg']) if bp.get('zt_avg') else '无近板'
+
     return (
-        '<td style="text-align:left;white-space:nowrap;line-height:1.45" title="%s">'
-        '<b style="color:#0f172a;font-size:12.5px">%s</b> '
-        '<span style="font-size:10.5px;color:#64748b">(%s)</span><br>'
-        '<span style="%s">%s</span> '
-        '<span style="font-size:11px;color:#475569">MA5 %.2f · %s</span><br>'
-        '<span style="font-size:10.5px;color:#8a99a8">不追&gt;%.2f · 防守%.2f</span>'
+        '<td style="text-align:left;white-space:nowrap;line-height:1.52;background:#fffdf5;border-left:3px solid #d97706;padding:7px 9px" title="%s">'
+        '<span style="background:#fef2f2;color:#b91c1c;border:1.5px solid #fca5a5;padding:1px 6px;border-radius:4px;font-weight:800;font-size:12px">【买】%s</span> '
+        '<span style="background:%s;color:#fff;padding:1px 6px;border-radius:4px;font-weight:700;font-size:10.5px">● 仓位 %s ●</span>%s<br>'
+        '<span style="background:#fff1f2;color:#be123c;padding:1px 5px;border-radius:4px;font-weight:700;font-size:11px">【止盈】%s (+4%%~6%%)</span> '
+        '<span style="font-size:10.5px;color:#475569">MA5 %.2f·%s</span><br>'
+        '<span style="background:#ecfdf5;color:#047857;padding:1px 5px;border-radius:4px;font-weight:700;font-size:10.5px">【止损】D2&lt;%.2f(-3%%) · 防守%.2f</span> '
+        '<span style="font-size:10.5px;color:#991b1b;font-weight:700">🚫不追&gt;%.2f</span>'
         '</td>'
-        % (tip, bp['buy_range_str'], bp['buy_pct_str'],
-           badge_style, bp['anchor_type'], bp['ma5_next'], zt_short,
-           bp['chase_max'], bp['stop_px'])
+        % (tip, bp['buy_range_str'], pos_bg, s_pos, res_tag,
+           tp_str, bp['ma5_next'], zt_short,
+           cut_px, bp['stop_px'], bp['chase_max'])
     )
 
 
 def xlsx_fields(bp):
-    """返回 Excel 6 列元组：(参考买点区间, 买点锚点类型, 动态5日线, 上次涨停均价, 放弃追高上限, 破位防守位)。"""
+    """返回 Excel 9 列元组：(单票参考仓位, 参考买点区间, 隔日S2止盈卖点, 隔日竞价截断卖点, 破位防守位, 放弃追高线, 买点锚点依据, 动态5日线, 上次涨停均价)。"""
     if not bp:
-        return ('', '', '', '', '', '')
+        return ('', '', '', '', '', '', '', '', '')
+    tp_str = bp.get('tp_range_str') or ('%.2f ~ %.2f' % (round(bp['buy_lo'] * 1.04, 2), round(bp['buy_hi'] * 1.06, 2)))
+    cut_px = bp.get('d2_cut_px') or round((bp['buy_lo'] + bp['buy_hi']) / 2.0 * 0.97, 2)
     return (
+        bp.get('single_pos') or '15%~20%',
         '%s (%s)' % (bp['buy_range_str'], bp['buy_pct_str']),
+        '%s (+4%%~+6%%)' % tp_str,
+        'D2<%.2f (-3%%)' % cut_px,
+        '%s %.2f' % (bp['stop_lbl'], bp['stop_px']),
+        bp['chase_max'],
         bp['anchor_type'],
         bp['ma5_next'],
         bp['zt_avg'] if bp.get('zt_avg') is not None else '—',
-        bp['chase_max'],
-        '%s %.2f' % (bp['stop_lbl'], bp['stop_px']),
     )
 
 
@@ -811,23 +954,25 @@ def render_standalone_html(run_d, bt_out, rows):
         stock_trs.append(
             '<tr%s><td>%d</td><td class="tl"><b>%s</b></td><td class="mono">%s</td>'
             '<td>%s</td><td class="tl">%s</td><td><b>%.2f</b></td>'
-            '<td class="bp-col"><b>%s</b><span class="nm">%s</span></td>'
+            '<td><span class="pos-pill">● %s ●</span></td>'
+            '<td class="bp-col"><b>【买】%s</b><span class="nm">%s · 🚫不追&gt;%.2f</span></td>'
+            '<td class="tp-col"><b class="up">【止盈】%s</b><span class="nm">+4%%~+6%%分批 / 封板留</span></td>'
+            '<td class="sl-col"><b class="down">D2&lt;%.2f</b><span class="nm">防守 %.2f(%s)</span></td>'
             '<td><span class="%s">%s</span></td>'
             '<td><b>%.2f</b><span class="nm">MA20 %.2f</span></td>'
             '<td>%s</td>'
-            '<td class="down">≤ %.2f<span class="nm">+%.1f%%上限</span></td>'
-            '<td>%.2f<span class="nm">%s</span></td>'
             '<td class="up">%s</td></tr>'
             % (' class="hi"' if bp['is_resonance'] else '',
                idx, r['name'], r['symbol'][2:], mc_txt, '、'.join(r['labels']), bp['c0'],
-               bp['buy_range_str'], bp['buy_pct_str'],
+               bp.get('single_pos', '15%~20%'),
+               bp['buy_range_str'], bp['buy_pct_str'], bp['chase_max'],
+               bp.get('tp_range_str', '—'),
+               bp.get('d2_cut_px') or bp['stop_px'], bp['stop_px'], bp['stop_lbl'],
                b_cls, bp['anchor_type'],
-               bp['ma5_next'], bp['ma20'], zt_cell,
-               bp['chase_max'], bp['chase_pct'],
-               bp['stop_px'], bp['stop_lbl'], hw_cell)
+               bp['ma5_next'], bp['ma20'], zt_cell, hw_cell)
         )
     if not stock_trs:
-        stock_trs.append('<tr><td colspan="13" class="na" style="padding:20px">今日暂无选股记录</td></tr>')
+        stock_trs.append('<tr><td colspan="14" class="na" style="padding:20px">今日暂无选股记录</td></tr>')
 
     return """<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
@@ -853,7 +998,9 @@ th{background:#f1f5f9;color:#334155;font-weight:600;font-size:11.5px}
 td.tl{text-align:left;white-space:normal;min-width:110px}
 .mono{font-family:monospace;color:#475569}
 .nm{display:block;font-size:10.5px;color:#8a99a8;font-weight:400}
-.bp-col{background:#fffbeb;color:#92400e;font-size:13px}
+.bp-col{background:#fffbeb;color:#92400e;font-size:13px;border-left:2px solid #f59e0b}
+.tp-col{background:#fff1f2;font-size:12.5px}.sl-col{background:#ecfdf5;font-size:12.5px}
+.pos-pill{display:inline-block;background:#1e3a8a;color:#fff;padding:2px 7px;border-radius:6px;font-weight:800;font-size:11px}
 tr.hi{background:#fef2f2}tr.muted{background:#f8fafc;color:#64748b}
 .res-tag{background:#fee2e2;color:#b91c1c;padding:2px 7px;border-radius:6px;font-weight:700;font-size:11px}
 .anc-tag{background:#eff6ff;color:#1d4ed8;padding:2px 7px;border-radius:6px;font-weight:600;font-size:11px}
@@ -870,8 +1017,8 @@ footer{text-align:center;color:#94a3b8;font-size:12px;margin:20px 0 8px}
 <div class="meta">读法：<b>参考买点区间</b>为次一交易日（09:25 确认未出现 &lt;-3%% 深低开破位的前提下）盘中分时回踩的理想低吸观察带；当<b>动态 5 日线</b>与<b>上次涨停均价/顶底位</b>间距在 2.8%% 以内重合时标红为<b>「★双锚共振」</b>（技术均线与前板主力成本双重支撑）。若早盘直接冲过「放弃追高线」则宁可放弃不追高。</div>
 <div class="table-scroll"><table>
 <tr><th>#</th><th>名称</th><th>代码</th><th>市值(亿)</th><th>命中任务来源</th><th>今日收盘</th>
-<th>参考买点区间(元)</th><th>买点锚点依据</th><th>动态5日线</th><th>上次涨停均价</th>
-<th>放弃追高线</th><th>破位防守位</th><th>同锚点历史胜率</th></tr>
+<th>★单票参考仓位</th><th>🎯着重买点区间</th><th>💰着重S2止盈卖点</th><th>🛡️着重截断/防守位</th>
+<th>买点锚点依据</th><th>动态5日线</th><th>上次涨停均价</th><th>同锚点历史胜率</th></tr>
 %(stock_trs)s</table></div></div>
 
 <div class="card"><h2>二、过往历史回溯实证：5 类技术锚点买点 vs 追高对照（共 %(mat_n)d 笔到期信号）</h2>

@@ -310,9 +310,13 @@ def main():
         pool.sort(key=lambda s: -(s["mktcap_yi"] or 0))
         if not pool:
             continue
+        elastic_3080 = [s for s in pool if s.get("board") == "主板" and s.get("mktcap_yi") and 30.0 <= s["mktcap_yi"] <= 80.0][:15]
+        mb_codes = [s["code"] for s in pool if s.get("board") == "主板"][:180]
         tpl.append({"theme": name, "news_no": theme_hits[name],
                     "industries": sorted({s["hy"] for s in pool})[:6],
-                    "n": len(pool), "top": pool[:5]})
+                    "n": len(pool), "top": pool[:5],
+                    "elastic_3080": elastic_3080,
+                    "mainboard_codes": mb_codes})
 
     out = {"date": ds, "status": status, "data_source": data_source,
            "news": news_rows, "themes": tpl,

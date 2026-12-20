@@ -527,8 +527,11 @@ def main():
     run_step('选票参考买点与锚点回溯表', ['buy_point_engine.py', '--date=%s' % latest_d])
     run_step('选票逐日跟踪', ['pick_daily_track.py', latest_mmdd])
     run_step('交叉重合与申万热门板块', ['cross_overlap_daily.py', '--date=%s' % latest_d])
+    run_step('近6日选票蓄势孵化跟踪', ['incubation_tracker.py', '--date=%s' % latest_d])
     run_step('明日实战浓缩作战卡', ['battle_plan_daily.py', '--date=%s' % latest_d])
     run_step('新闻联播产业链梳理', ['news_chain.py'])
+    run_step('联播风口×下一交易日盘前预演', ['premarket_rehearsal.py'])
+    run_step('手头持仓明日走势五态预警', ['holdings_monitor.py', '--date=%s' % latest_d])
     run_step('总导航门户 index.html', ['nightly_links.py'])
 
     print('\n=== 历史回补与全套初始化全部完成（总耗时 %.1f 分钟）===' % ((time.time() - t0) / 60.0))

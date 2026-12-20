@@ -188,7 +188,7 @@ def load_all_yesterday_picks(today_d):
         c = clean_code(code_or_sym or '')
         if not c or len(c) != 6 or not c.isdigit():
             return
-        entry = yest_map.setdefault(c, {'in_battle': False, 'battle_track': '', 'tags': []})
+        entry = yest_map.setdefault(c, {'in_battle': False, 'has_news': False, 'inc_days': 0, 'news_themes': [], 'battle_track': '', 'tags': []})
         if in_battle:
             entry['in_battle'] = True
             entry['battle_track'] = b_track
@@ -258,6 +258,33 @@ def load_all_yesterday_picks(today_d):
             for grp_rows in (zp.get('groups') or {}).values():
                 for r in grp_rows:
                     _rec(r.get('code') or r.get('sym'), '涨停潜力池')
+        except Exception:
+            pass
+
+    # 4) 晚间/周末常态化《新闻联播×盘前催化预演》双共振库
+    _rd, _rmm, reh_fn = DU.latest_json('rehearsal', before_date=today_d)
+    if reh_fn and os.path.exists(reh_fn):
+        try:
+            cmap = json.load(open(reh_fn, encoding='utf-8')).get('catalyzed_map') or {}
+            for c_k, c_info in cmap.items():
+                ths = c_info.get('themes') or []
+                if ths:
+                    _rec(c_k, '📺联播:' + '/'.join(ths[:2]))
+                    yest_map[clean_code(c_k)]['has_news'] = True
+                    yest_map[clean_code(c_k)]['news_themes'] = ths
+        except Exception:
+            pass
+
+    # 5) V3.3 近 6 日动态蓄势孵化留存活票池（捕捉选出后洗盘 2~6 天、今早 09:25 突然放量抢筹点火的跨日牛股！）
+    _id, _imm, inc_fn = DU.latest_json('incubation', before_date=today_d)
+    if inc_fn and os.path.exists(inc_fn):
+        try:
+            for r in json.load(open(inc_fn, encoding='utf-8')).get('active_pool') or []:
+                c_k = clean_code(r.get('code') or r.get('symbol'))
+                if c_k:
+                    age_n = int(r.get('age_days') or 1) + 1
+                    _rec(c_k, '⏳孵化第%d日蓄势' % age_n)
+                    yest_map[c_k]['inc_days'] = max(yest_map[c_k].get('inc_days', 0), age_n)
         except Exception:
             pass
 
@@ -379,6 +406,285 @@ def check_live_models_at_open(kl, open_px, today_d):
             matched.append('⑧地量后点火')
 
     return matched
+
+
+
+# ---------------- V3.5 新增：09:25 大盘指数 & 全主板竞价量能对比预警雷达 + 手头持仓实时预警 ----------------
+INDEX_LIST = [
+    ('sh000001', '上证指数'),
+    ('sz399001', '深证成指'),
+    ('sz399006', '创业板指'),
+]
+
+
+def fetch_indices_auction(today_compact, allow_stale=False):
+    """拉取三大核心指数 09:25 竞价点位、跳空涨跌幅与竞价成交额（亿元）。"""
+    url = 'https://qt.gtimg.cn/q=' + ','.join(s for s, _ in INDEX_LIST)
+    out = {}
+    for _ in range(3):
+        try:
+            req = urllib.request.Request(url, headers=QT_HEADERS)
+            raw = urllib.request.urlopen(req, timeout=8).read().decode('gbk', 'ignore')
+            if 'v_' in raw and '~' in raw:
+                for line in raw.strip().split(';'):
+                    m = re.search(r'v_(\w+)="(.*)"', line)
+                    if not m:
+                        continue
+                    s_key = m.group(1).strip().lower()
+                    f = m.group(2).split('~')
+                    if len(f) < 38:
+                        continue
+                    ts = f[30].strip() if len(f) > 30 else ''
+                    if ts[:8] != today_compact and not allow_stale:
+                        continue
+                    open_pt = _safe_float(f, 5, 0.0) or _safe_float(f, 3, 0.0)
+                    prev_pt = _safe_float(f, 4, 0.0)
+                    gap_pct = ((open_pt / prev_pt - 1.0) * 100.0) if (open_pt > 0 and prev_pt > 0) else _safe_float(f, 32, 0.0)
+                    amt_yi = round(_safe_float(f, 37, 0.0) / 10000.0, 2)
+                    out[s_key] = {
+                        'symbol': s_key, 'name': f[1].strip(),
+                        'open': round(open_pt, 2), 'prev': round(prev_pt, 2),
+                        'gap': round(gap_pct, 2), 'amt_yi': amt_yi, 'ts': ts,
+                    }
+                break
+        except Exception:
+            time.sleep(0.3)
+    return out
+
+
+def load_prev_index_snap(today_d):
+    for d_str, _mm, fp in reversed(DU.list_dated_jsons('auction_snap', max_date=today_d)):
+        if d_str >= today_d:
+            continue
+        try:
+            obj = json.load(open(fp, encoding='utf-8'))
+            if obj.get('pure_auction') and len(obj.get('data') or {}) >= 300:
+                idx_s = obj.get('index_snap') or {}
+                prev_mb_yi = idx_s.get('mb_auc_yi')
+                if not prev_mb_yi:
+                    prev_mb_yi = round(sum(float(arr[3] or 0.0) for arr in (obj.get('data') or {}).values()) / 10000.0, 2)
+                return d_str, idx_s, prev_mb_yi
+        except Exception:
+            continue
+    return None, {}, None
+
+
+def analyze_index_auction_radar(today_d, tag, quotes, is_pure_today_auc, universe, today_compact, allow_stale=False):
+    """汇总三大指数与全沪深主板 09:25 集合竞价总成交额，对比昨日竞价量与昨全天成交基数，输出五态预警与仓位修正建议。"""
+    snap_fn = 'auction_snap_%s.json' % tag
+    saved_idx = {}
+    if os.path.exists(snap_fn):
+        try:
+            sd = json.load(open(snap_fn, encoding='utf-8'))
+            if sd.get('date') == today_d:
+                saved_idx = sd.get('index_snap') or {}
+        except Exception:
+            pass
+
+    bj_now = DU.bj_now()
+    in_preopen = (9 * 60 + 25 <= bj_now.hour * 60 + bj_now.minute < 9 * 60 + 30)
+    idx_quotes = saved_idx.get('indices') or {}
+    if in_preopen or not idx_quotes:
+        live_idx = fetch_indices_auction(today_compact, allow_stale=allow_stale)
+        if live_idx:
+            idx_quotes = live_idx
+
+    active_qs = [q for q in quotes.values() if q.get('open', 0) > 0]
+    mb_auc_yi = round(sum(float(q.get('amt_wan') or 0.0) for q in active_qs) / 10000.0, 2)
+    mb_prev_day_yi = round(sum(float((u or {}).get('prev_amt_yi') or 0.0) for u in universe.values()), 1)
+
+    up_cnt = sum(1 for q in active_qs if q['gap'] > 0.05)
+    down_cnt = sum(1 for q in active_qs if q['gap'] < -0.05)
+    flat_cnt = max(0, len(active_qs) - up_cnt - down_cnt)
+    red_ratio = round(up_cnt * 100.0 / len(active_qs), 1) if active_qs else 50.0
+    lu_open_cnt = sum(1 for q in active_qs if q['prev'] > 0 and q['open'] >= limit_up_px_10(q['prev']) - 1e-6)
+    deep_drop_cnt = sum(1 for q in active_qs if q['gap'] <= -5.0)
+    avg_mb_gap = round(sum(q['gap'] for q in active_qs) / len(active_qs), 2) if active_qs else 0.0
+
+    sh_q = idx_quotes.get('sh000001') or {}
+    sz_q = idx_quotes.get('sz399001') or {}
+    ab_auc_yi = round((sh_q.get('amt_yi') or 0.0) + (sz_q.get('amt_yi') or 0.0), 2)
+
+    prev_d, prev_idx_snap, prev_mb_yi = load_prev_index_snap(today_d)
+    prev_ab_yi = prev_idx_snap.get('ab_auc_yi')
+
+    vol_ratio_x = None
+    vol_cmp_label = '待09:25盘前采样'
+    auc_share_pct = round(mb_auc_yi / mb_prev_day_yi * 100.0, 2) if mb_prev_day_yi > 50 else None
+
+    if is_pure_today_auc:
+        if ab_auc_yi > 1.0 and prev_ab_yi and prev_ab_yi > 1.0:
+            vol_ratio_x = round(ab_auc_yi / prev_ab_yi, 2)
+            vol_cmp_label = '两市竞价较昨(%s %.1f亿) %.2f 倍' % (prev_d[5:], prev_ab_yi, vol_ratio_x)
+        elif mb_auc_yi > 0.2 and prev_mb_yi and prev_mb_yi > 0.2:
+            vol_ratio_x = round(mb_auc_yi / prev_mb_yi, 2)
+            vol_cmp_label = '主板竞价较昨(%s %.2f亿) %.2f 倍' % (prev_d[5:], prev_mb_yi, vol_ratio_x)
+        elif auc_share_pct is not None:
+            vol_ratio_x = round(auc_share_pct / 0.85, 2)
+            vol_cmp_label = '占昨主板全天成交 %.2f%%（常态约0.85%%，折算约 %.2f 倍）' % (auc_share_pct, vol_ratio_x)
+
+    ref_gap = sh_q.get('gap') if sh_q.get('open') else avg_mb_gap
+
+    if not is_pure_today_auc:
+        level, badge = 'IDLE', '🕒 非 09:25~09:29 纯竞价采样时段'
+        pos_mod = '维持昨晚作战卡基准总仓位，下一交易日 09:25:12 自动输出大盘竞价量比预警'
+        advice = '当前展示最近一次快照或收盘静态对照；实盘交易日 09:25 撮合落定后将实时对比两市/主板竞价放缩量并给出早盘追涨或避险指令。'
+    else:
+        vx = vol_ratio_x if vol_ratio_x is not None else 1.0
+        if ref_gap <= -0.30 and (vx >= 1.15 or deep_drop_cnt >= 15 or red_ratio <= 32.0):
+            level = 'DANGER'
+            badge = '🔴 放量低开·早盘恐慌分歧警报'
+            pos_mod = '⚠️ 临时下调总仓位 1 档（早盘 09:30~09:45 暂停追涨买单）'
+            advice = ('指数低开 %+.2f%% 且竞价量能放大（%s，红盘率仅 %.1f%%，深水≤-5%%核按钮 %d 家）：隔夜抛压集中涌出，'
+                      '切忌开盘秒追高开票防补跌炸板；耐心等 09:45 首波恐慌宣泄企稳后，仅看逆势红盘抗跌龙头或三锚下沿极值低吸。'
+                      % (ref_gap, vol_cmp_label, red_ratio, deep_drop_cnt))
+        elif ref_gap >= 0.25 and vx >= 1.18 and red_ratio >= 56.0:
+            if ref_gap >= 1.35 and vx >= 1.80:
+                level = 'OVERHEAT'
+                badge = '🟠 巨量大幅高开·防高开兑现冲高回落'
+                pos_mod = '维持总仓上限 · 严禁追高超上限票（防量化高开砸盘）'
+                advice = ('指数大幅高开 %+.2f%% 且竞价爆量（%s，红盘率 %.1f%%）：情绪一致偏热，A股大幅高开常伴随潜伏盘借利好兑现，'
+                          '只做 09:25 已卡位前排的 ★★★ 着重核心票，凡开盘越过「🚫不追线」的后排跟风一律等分时回踩。'
+                          % (ref_gap, vol_cmp_label, red_ratio))
+            else:
+                level = 'BULL_RESONANCE'
+                badge = '🟢 放量高开·指数与情绪做多共振'
+                pos_mod = '✅ 按作战卡计划正常上仓（主仓可配 20%~25%）'
+                advice = ('指数温和放量高开 %+.2f%%（%s，主板红盘率 %.1f%%，涨停开盘 %d 家）：增量资金早盘进场积极，'
+                          '重点聚焦下方表一置顶的 ★★★/★★ 着重抢筹股与进攻轨达标标的。'
+                          % (ref_gap, vol_cmp_label, red_ratio, lu_open_cnt))
+        elif ref_gap >= 0.25 and vx < 0.86:
+            level = 'FAKE_GAP'
+            badge = '⚠️ 缩量高开·防无量诱多冲高回落'
+            pos_mod = '收紧追涨仓位（单票降 5% · 剔除无独立放量的后排股）'
+            advice = ('指数虽高开 %+.2f%% 但竞价量能萎缩（%s）：缺乏增量买盘配合的指数高开易走“冲高回落”，'
+                      '严禁盲目追涨普通跟风股，仅参与自身竞价独立倍量抢筹的前排核心或等回踩三锚买点低吸。'
+                      % (ref_gap, vol_cmp_label))
+        elif vx < 0.82:
+            level = 'SHRINK_CHOP'
+            badge = '🟡 竞价显著缩量·存量博弈电风扇轮动'
+            pos_mod = '关闭普通突破追涨 · 仅留三锚双共振防守低吸（单票 ≤15%）'
+            advice = ('今早竞价明显缩量（%s，指数 %+.2f%%，红盘率 %.1f%%）：场外资金观望浓厚，盘中易呈现快速轮动冲高回落，'
+                      '减少早盘追高出手次数，优先在动态 5 日线 × 前板均价支撑带埋伏低吸。'
+                      % (vol_cmp_label, ref_gap, red_ratio))
+        else:
+            level = 'NORMAL'
+            badge = '🔵 平量常态开盘·轻指数重个股结构'
+            pos_mod = '维持作战卡既定仓位红线 · 按分轨纪律正常执行'
+            advice = ('指数窄幅开盘 %+.2f%%、竞价量能处于常态区间（%s，主板红盘率 %.1f%%）：大盘无系统性急跌风险亦无普涨推力，'
+                      '赚钱效应集中于主线风口抱团，严格按下方个股着重等级与着重买卖点执行即可。'
+                      % (ref_gap, vol_cmp_label, red_ratio))
+
+    radar = {
+        'is_pure_auction': is_pure_today_auc,
+        'indices': idx_quotes,
+        'ab_auc_yi': ab_auc_yi, 'mb_auc_yi': mb_auc_yi,
+        'mb_prev_day_yi': mb_prev_day_yi, 'auc_share_pct': auc_share_pct,
+        'prev_date': prev_d, 'prev_mb_yi': prev_mb_yi, 'prev_ab_yi': prev_ab_yi,
+        'vol_ratio_x': vol_ratio_x, 'vol_cmp_label': vol_cmp_label,
+        'red_ratio': red_ratio, 'up_cnt': up_cnt, 'down_cnt': down_cnt, 'flat_cnt': flat_cnt,
+        'lu_open_cnt': lu_open_cnt, 'deep_drop_cnt': deep_drop_cnt,
+        'avg_mb_gap': avg_mb_gap, 'level': level, 'badge': badge,
+        'pos_mod': pos_mod, 'advice': advice,
+    }
+
+    if is_pure_today_auc and os.path.exists(snap_fn):
+        try:
+            sd = json.load(open(snap_fn, encoding='utf-8'))
+            sd['index_snap'] = {
+                'indices': idx_quotes, 'ab_auc_yi': ab_auc_yi, 'mb_auc_yi': mb_auc_yi,
+                'red_ratio': red_ratio, 'lu_open_cnt': lu_open_cnt, 'deep_drop_cnt': deep_drop_cnt,
+            }
+            json.dump(sd, open(snap_fn, 'w', encoding='utf-8'), ensure_ascii=False)
+        except Exception:
+            pass
+
+    return radar
+
+
+def evaluate_holdings_at_auction(today_d, quotes, grab_code_set, prev_snap_data, is_pure_today_auc):
+    """读取 my_holdings.json（如 002197 成本 8.636 仓位 15%），在 09:25 第一时间对比持仓止盈位与防守线输出实时开盘预警！"""
+    try:
+        import holdings_monitor as HM
+    except Exception:
+        return []
+    cfg = HM.load_user_holdings_config()
+    if not cfg:
+        return []
+
+    _hd, _hmm, hp_fn = DU.latest_json('holdings_plan', before_date=today_d)
+    plan_by_code = {}
+    if hp_fn and os.path.exists(hp_fn):
+        try:
+            for r in json.load(open(hp_fn, encoding='utf-8')).get('holdings') or []:
+                plan_by_code[clean_code(r['code'])] = r
+        except Exception:
+            pass
+
+    missing_syms = [h['symbol'] for h in cfg if h['code'] not in plan_by_code]
+    if missing_syms:
+        kl_map = BP.get_kline_map(missing_syms, target_d=None)
+        ph_i = BP.detect_market_phase(today_d)
+        for h in cfg:
+            if h['code'] in plan_by_code:
+                continue
+            hist_kl = [b for b in (kl_map.get(h['symbol']) or []) if b['day'][:10] < today_d]
+            if len(hist_kl) >= 10:
+                plan_by_code[h['code']] = HM.diagnose_single_holding(h, hist_kl, {}, '—', [], ph_i)
+
+    alerts = []
+    for h in cfg:
+        c = h['code']
+        q = quotes.get(c)
+        base = plan_by_code.get(c)
+        if not q or q.get('open', 0) <= 0 or not base:
+            continue
+        open_px = q['open']
+        gap = q['gap']
+        cost = h['buy_price']
+        live_pnl = round((open_px / cost - 1.0) * 100.0, 2)
+        tp1, tp2 = base['tp1_px'], base['tp2_px']
+        guard_px, guard_lbl = base['guard_px'], base['guard_lbl']
+        ma5_n = base['ma5_next']
+        in_grab = (c in grab_code_set)
+        vol_x = None
+        if is_pure_today_auc and prev_snap_data and c in prev_snap_data:
+            vol_x = round(float(q['vol_hand'] or 0) / max(float(prev_snap_data[c][2] or 0), 100.0), 1)
+
+        disp_nm = q.get('name') or base.get('name') or c
+        l_factor = 1.05 if ('ST' in disp_nm.upper()) else (1.20 if c.startswith(('300', '301', '688', '689')) else 1.10)
+        lim_px = float(Decimal(str((q['prev'] or open_px) * l_factor)).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP))
+        is_oneword_up = (q['prev'] > 0 and open_px >= lim_px - 1e-6)
+
+        if is_oneword_up:
+            act_cls, act_tag = 'ha-top', '🚀 一字涨停开盘·锁仓看封单'
+            act_tip = '竞价封死涨停（浮盈 %+.2f%%），安心持有，仅在盘中巨量炸板无法回封时兑现。' % live_pnl
+        elif open_px < guard_px:
+            act_cls, act_tag = 'ha-cut', '🚨 竞价跌破防守线·警惕截断'
+            act_tip = '今开 %.2f 已跌破预设【%s %.2f】（实时浮盈亏 %+.2f%%），开盘初段若5分钟内无法快速收回 %.2f 上方，按纪律执行止损/止盈截断！' % (
+                open_px, guard_lbl, guard_px, live_pnl, guard_px)
+        elif open_px >= tp1:
+            act_cls, act_tag = 'ha-tp', '💰 竞价触达止盈区·分批锁利'
+            act_tip = '今开 %.2f 已直接进入【止盈压力带 %.2f~%.2f】（浮盈 %+.2f%%），若早盘冲高不封板且破分时均线可先兑现 1/2 锁利！' % (
+                open_px, tp1, tp2, live_pnl)
+        elif in_grab or (gap >= 1.5 and (vol_x or 0) >= 2.5):
+            act_cls, act_tag = 'ha-fire', '🔥 持仓股早盘抢筹·上移防守待冲高'
+            act_tip = '今早竞价高开 %+.2f%% 获资金抢筹，上方第一压力/止盈看 【%.2f】，日内防守上移至动态5日线 %.2f。' % (
+                gap, tp1, ma5_n)
+        else:
+            act_cls, act_tag = 'ha-norm', '⏳ 常态开盘·守线盯盘'
+            act_tip = '今开 %.2f（%+.2f%%，浮盈亏 %+.2f%%），盘中冲高 【%.2f】 看承接锁利，下方严守 【%s %.2f】。' % (
+                open_px, gap, live_pnl, tp1, guard_lbl, guard_px)
+
+        alerts.append({
+            'code': c, 'name': disp_nm,
+            'pos_str': h['pos_str'], 'cost': cost, 'cost_str': HM.fmt_cost(cost),
+            'open': open_px, 'gap': gap, 'live_pnl': live_pnl,
+            'amt_wan': q.get('amt_wan', 0), 'vol_x': vol_x,
+            'tp1': tp1, 'tp2': tp2, 'guard_px': guard_px, 'guard_lbl': guard_lbl,
+            'ma5_next': ma5_n, 'act_cls': act_cls, 'act_tag': act_tag, 'act_tip': act_tip,
+        })
+    return alerts
 
 
 def save_today_pure_auction_snap(today_d, tag, quotes):
@@ -546,6 +852,8 @@ def screen_full_market_auction_grab(today_d, quotes, is_pure_today_auc, universe
             'ind': sw_map.get(sym(code), '—'),
             'is_repeat': is_repeat,
             'in_battle': bool(yp and yp.get('in_battle')),
+            'has_news': bool(yp and yp.get('has_news')),
+            'inc_days': int((yp or {}).get('inc_days') or 0),
             'yest_tags': (yp or {}).get('tags') or [],
             'grab_power': round(grab_power, 2),
         })
@@ -581,7 +889,14 @@ def screen_full_market_auction_grab(today_d, quotes, is_pure_today_auc, universe
             # 确定三级「着重号」等级：2=★★特级着重(昨选重复+今竞抢筹)，1=★一级着重(今开实时符模型)，0=○纯资金抢筹
             if r['is_repeat']:
                 r['emphasis_tier'] = 2
-                r['emphasis_badge'] = '★★ 特级着重·昨选重复' if not r['in_battle'] else '★★★ 王牌着重·作战卡重复'
+                if r.get('has_news'):
+                    r['emphasis_badge'] = '★★★ 皇牌着重·联播风口+昨选抢筹'
+                elif r.get('in_battle'):
+                    r['emphasis_badge'] = '★★★ 王牌着重·作战卡重复'
+                elif (r.get('inc_days') or 0) >= 2:
+                    r['emphasis_badge'] = '★★ 特级着重·孵化%d日点火' % r['inc_days']
+                else:
+                    r['emphasis_badge'] = '★★ 特级着重·昨选重复'
             elif live_m:
                 r['emphasis_tier'] = 1
                 r['emphasis_badge'] = '★ 一级着重·今开符模型'
@@ -592,6 +907,7 @@ def screen_full_market_auction_grab(today_d, quotes, is_pure_today_auc, universe
     # 最终排序：作战卡重复 -> 前日模型重复(★★) -> 今开实时符模型(★) -> 30-80亿核心市值 -> 抢筹资金强度分
     inspect_pool.sort(key=lambda r: (
         -r.get('emphasis_tier', 0),
+        0 if r.get('has_news') else 1,
         0 if r.get('in_battle') else 1,
         0 if r['in_3080'] else 1,
         -r['grab_power'],
@@ -802,7 +1118,13 @@ def main():
     bt_data = load_t1_bt()
     universe = load_mainboard_universe()
     yest_picks = load_all_yesterday_picks(today_d)
-    all_pull_codes = list(dict.fromkeys(list(static.keys()) + list(universe.keys())))
+    held_codes_extra = []
+    try:
+        import holdings_monitor as _HM
+        held_codes_extra = [h['code'] for h in _HM.load_user_holdings_config()]
+    except Exception:
+        pass
+    all_pull_codes = list(dict.fromkeys(held_codes_extra + list(static.keys()) + list(universe.keys())))
 
     saved_today = load_saved_today_snap(today_d, tag)
     bj_now = DU.bj_now()
@@ -828,6 +1150,14 @@ def main():
     )
     grab_code_set = {r['code'] for r in (grab_res.get('rows') or [])}
     _pd, prev_snap_data = load_prev_pure_auction_snap(today_d)
+    index_radar = analyze_index_auction_radar(
+        today_d, tag, quotes, is_pure_today_auc, universe, today_compact, allow_stale=allow_stale
+    )
+    holding_alerts = evaluate_holdings_at_auction(
+        today_d, quotes, grab_code_set, prev_snap_data, is_pure_today_auc
+    )
+    mkt_phase = BP.detect_market_phase(today_d)
+    eff_phase_code = ('DEFENSE' if index_radar.get('level') == 'DANGER' else mkt_phase['phase_code'])
 
     # 模块二：昨晚作战卡 & 前日策略精选池 30 只竞价跟踪
     rows = []
@@ -895,9 +1225,11 @@ def main():
 
     json.dump({
         'date': today_d, 'date_compact': today_compact, 'pure_auction': is_pure_today_auc,
+        'index_radar': index_radar,
+        'holding_alerts': holding_alerts,
         'n': len(rows), 'rows': rows,
         'auction_grab': grab_res,
-        'auction_surge': grab_res,  # 向下兼容旧字段名
+        'auction_surge': grab_res,
     }, open('竞价分析_%s.json' % tag, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
     arrow = lambda v: ('+' if v >= 0 else '') + '%.2f' % v
@@ -933,9 +1265,17 @@ def main():
 
         bp_obj = r.get('bp')
         if bp_obj:
-            zt_s = ('板均%.2f' % bp_obj['zt_avg']) if bp_obj.get('zt_avg') else '无近期板'
-            bp_td = '<b>%s</b><br><span class="sub">买点 %s · MA5 %.2f · %s</span>' % (
-                r['bp_status'], bp_obj['buy_range_str'], bp_obj['ma5_next'], zt_s
+            can_act = (tier >= 1) and (r['open'] <= bp_obj['chase_max'])
+            tplan = BP.calc_trade_plan(bp_obj, entry_px=r['open'], phase_code=eff_phase_code,
+                                       is_core=(tier == 2), actionable=can_act)
+            pos_lbl = tplan['single_pos'] if can_act else ('0% 超上限勿追' if tier >= 1 else '0% 仅观风向')
+            pos_c = 'pos-live-ok' if can_act else 'pos-live-no'
+            bp_td = (
+                '<b>%s</b> <span class="%s">● 仓位 %s ●</span><br>'
+                '<span class="buy-live">【买】%s (🚫不追&gt;%.2f)</span><br>'
+                '<span class="tp-live">【止盈】%s</span> · <span class="sl-live">【止损】D2&lt;%.2f / 防%.2f</span>'
+                % (r['bp_status'], pos_c, pos_lbl, bp_obj['buy_range_str'], bp_obj['chase_max'],
+                   tplan['tp_range_str'], tplan['d2_cut_px'], bp_obj['stop_px'])
             )
         else:
             bp_td = '<span class="sub">—</span>'
@@ -970,7 +1310,21 @@ def main():
         if r['bt_warn']:
             bt_txt += '<br><span class="warn-tag">%s</span>' % r['bt_warn']
         bp_obj = r.get('bp')
-        bp_td = ('<b>%s</b><br><span class="sub">%s · MA5 %.2f</span>' % (r['bp_status'], bp_obj['buy_range_str'], bp_obj['ma5_next'])) if bp_obj else '—'
+        if bp_obj:
+            can_act2 = ('放弃' not in r['verdict'] and '❌' not in r['verdict'] and '🛑' not in r['verdict'] and r['open'] <= bp_obj['chase_max'])
+            ref_entry = r['open'] if ('进攻' in r['verdict'] or r['in_grab']) else None
+            tplan2 = BP.calc_trade_plan(bp_obj, entry_px=ref_entry, phase_code=eff_phase_code,
+                                        is_core=('作战卡' in r['tasks']), actionable=can_act2)
+            pos_c2 = 'pos-live-ok' if can_act2 else 'pos-live-no'
+            bp_td = (
+                '<b>%s</b> <span class="%s">● %s ●</span><br>'
+                '<span class="buy-live">【买】%s (不追&gt;%.2f)</span><br>'
+                '<span class="tp-live">【盈】%s</span> · <span class="sl-live">【损】D2&lt;%.2f</span>'
+                % (r['bp_status'], pos_c2, tplan2['single_pos'], bp_obj['buy_range_str'], bp_obj['chase_max'],
+                   tplan2['tp_range_str'], tplan2['d2_cut_px'])
+            )
+        else:
+            bp_td = '—'
         nm_disp = ('<span class="b-top" style="margin-right:4px">★★今早抢筹</span><b>%s</b>' % r['name']) if r['in_grab'] else r['name']
         px_disp = fmt_emphasis_price(r['open'], 2 if r['in_grab'] else 0)
         tr.append('<tr class="%s"><td class="tl">%s</td><td class="mono">%s</td><td>%s</td><td class="mono">%s%%<br><span class="sub">%s</span></td>'
@@ -980,6 +1334,81 @@ def main():
                      r['zt20'], bp_td, r['ind'], r['tasks'], bt_txt, r['bt_exit'], r['verdict'], r['sig']))
     if not tr:
         tr.append('<tr><td colspan="12" style="padding:24px;color:#8a99a8">当前尚未到 09:25 竞价落定时点（非盘前测试可加 --allow-stale）</td></tr>')
+
+    ir = index_radar
+    ir_cls_map = {
+        'BULL_RESONANCE': 'ir-bull', 'DANGER': 'ir-danger',
+        'OVERHEAT': 'ir-warn', 'FAKE_GAP': 'ir-warn',
+        'SHRINK_CHOP': 'ir-chop', 'NORMAL': 'ir-norm', 'IDLE': 'ir-idle',
+    }
+    ir_cls = ir_cls_map.get(ir.get('level'), 'ir-norm')
+    idx_pills = []
+    for s_code, s_label in INDEX_LIST:
+        iq = (ir.get('indices') or {}).get(s_code)
+        if iq and iq.get('open'):
+            g_c = 'up' if iq['gap'] >= 0 else 'down'
+            idx_pills.append(
+                '<div class="idx-box"><div class="idx-nm">%s</div>'
+                '<div class="idx-pt"><b>%.2f</b> <span class="%s">%s%%</span></div>'
+                '<div class="sub">09:25竞价额 <b>%.2f亿</b></div></div>'
+                % (s_label, iq['open'], g_c, arrow(iq['gap']), iq.get('amt_yi') or 0.0)
+            )
+    vx_txt = ('<b>%.2f 倍</b>' % ir['vol_ratio_x']) if ir.get('vol_ratio_x') is not None else '—'
+    idx_pills.append(
+        '<div class="idx-box"><div class="idx-nm">全主板竞价总成交 & 量比</div>'
+        '<div class="idx-pt"><b>%.2f 亿</b> · 环比 %s</div>'
+        '<div class="sub">%s</div></div>'
+        % (ir.get('mb_auc_yi') or 0.0, vx_txt, ir.get('vol_cmp_label', ''))
+    )
+    idx_pills.append(
+        '<div class="idx-box"><div class="idx-nm">全主板 09:25 情绪广度</div>'
+        '<div class="idx-pt">红盘率 <b>%.1f%%</b> <span class="sub">(%d红/%d绿)</span></div>'
+        '<div class="sub">涨停开盘 <b>%d</b> 家 · 深水(≤-5%%) <b>%d</b> 家</div></div>'
+        % (ir.get('red_ratio') or 0.0, ir.get('up_cnt', 0), ir.get('down_cnt', 0),
+           ir.get('lu_open_cnt', 0), ir.get('deep_drop_cnt', 0))
+    )
+    radar_html = (
+        '<div class="card ir-card %s">'
+        '<div class="ir-top"><span class="ir-badge">%s</span>'
+        '<span class="ir-pos">🎯 当日盘中仓位动态指引：%s</span></div>'
+        '<div class="idx-grid">%s</div>'
+        '<div class="ir-adv"><b>📊 指数竞价量价研判：</b>%s</div>'
+        '</div>'
+        % (ir_cls, ir.get('badge', ''), ir.get('pos_mod', ''), ''.join(idx_pills), ir.get('advice', ''))
+    )
+
+    holdings_auc_html = ''
+    if holding_alerts:
+        h_trs = []
+        for h in holding_alerts:
+            p_c = 'up' if h['live_pnl'] >= 0 else 'down'
+            g_c = 'up' if h['gap'] >= 0 else 'down'
+            vx_s = (' · 较昨竞%.1f倍' % h['vol_x']) if h.get('vol_x') is not None else ''
+            h_trs.append(
+                '<tr>'
+                '<td class="tl"><b>%s</b> <span class="mono sub">%s</span><br><span class="sub">● 持仓 <b>%s</b> ● · 成本 %s</span></td>'
+                '<td><b>%.2f</b> (<span class="%s">%s%%</span>)<br><span class="sub">竞价 %.0f万%s</span></td>'
+                '<td><b class="%s" style="font-size:13.5px">%+.2f%%</b></td>'
+                '<td><span class="%s">%s</span></td>'
+                '<td class="tl"><span class="tp-live">【止盈压力】%.2f ~ %.2f</span><br>'
+                '<span class="sl-live">【%s】%.2f</span> <span class="sub">(MA5 %.2f)</span></td>'
+                '<td class="tl" style="font-size:12px">%s</td>'
+                '</tr>'
+                % (h['name'], h['code'], h['pos_str'], h['cost_str'],
+                   h['open'], g_c, arrow(h['gap']), h['amt_wan'], vx_s,
+                   p_c, h['live_pnl'], h['act_cls'], h['act_tag'],
+                   h['tp1'], h['tp2'], h['guard_lbl'], h['guard_px'], h['ma5_next'], h['act_tip'])
+            )
+        holdings_auc_html = (
+            '<div class="card" style="border:2px solid #0d9488">'
+            '<h2>💼 零、我的手头持仓股 09:25 集合竞价实时开盘预警（共 %d 只）</h2>'
+            '<div class="meta">对照你录入的买入成本价与动态止盈/防守红线，在 09:30 连续竞价开盘前第一时间给出持仓去留信号：</div>'
+            '<div class="table-scroll"><table><thead><tr>'
+            '<th>持仓标的 / 成本</th><th>09:25 开盘价 & 竞价量</th><th>实时浮盈亏</th>'
+            '<th>09:25 持仓预警信号</th><th>💰 着重止盈区 / 防守红线</th><th>早盘应对要点</th>'
+            '</tr></thead><tbody>%s</tbody></table></div></div>'
+            % (len(holding_alerts), ''.join(h_trs))
+        )
 
     html = """<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>09:25 全市场集合竞价抢筹 × 模型契合着重榜_%s</title><style>
@@ -1007,19 +1436,45 @@ tr.hi{background:#eaf7ef}tr.mid{background:#ffffff}tr.lo{color:#9aa6b2;backgroun
 .warn-tag{display:inline-block;background:#fee2e2;color:#991b1b;font-size:10.5px;padding:1px 5px;border-radius:4px;font-weight:600}
 .cap-tag{display:inline-block;background:#dbeafe;color:#1d4ed8;font-size:10.5px;padding:1px 5px;border-radius:4px;font-weight:700}
 .leader-tag{display:inline-block;background:#ede9fe;color:#6d28d9;border:1px solid #ddd6fe;font-size:10.5px;padding:1px 5px;border-radius:4px;font-weight:700}
+.down{color:#15803d;font-weight:700}
+.pos-live-ok{display:inline-block;background:#1e3a8a;color:#fff;font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:4px}
+.pos-live-no{display:inline-block;background:#f1f5f9;color:#64748b;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:4px}
+.buy-live{display:inline-block;margin:2px 0;background:#fef2f2;color:#b91c1c;border:1px solid #fca5a5;padding:1px 5px;border-radius:4px;font-weight:800;font-size:11px}
+.tp-live{display:inline-block;background:#fff1f2;color:#be123c;padding:1px 5px;border-radius:4px;font-weight:800;font-size:11px}
+.sl-live{display:inline-block;background:#ecfdf5;color:#047857;padding:1px 5px;border-radius:4px;font-weight:800;font-size:10.5px}
+.ir-card{border-left:6px solid #2563eb}
+.ir-bull{border-left-color:#16a34a;background:linear-gradient(90deg,#f0fdf4,#ffffff)}
+.ir-danger{border-left-color:#dc2626;background:linear-gradient(90deg,#fef2f2,#ffffff)}
+.ir-warn{border-left-color:#ea580c;background:linear-gradient(90deg,#fff7ed,#ffffff)}
+.ir-chop{border-left-color:#ca8a04;background:linear-gradient(90deg,#fefce8,#ffffff)}
+.ir-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.ir-badge{font-size:15.5px;font-weight:900;color:#0f172a}
+.ir-pos{background:#fef08a;color:#713f12;padding:4px 11px;border-radius:7px;font-size:12.5px;font-weight:800}
+.idx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:12px}
+.idx-box{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:10px 13px;text-align:left}
+.idx-nm{font-size:11.5px;color:#64748b;font-weight:700;margin-bottom:3px}
+.idx-pt{font-size:15px;color:#0f172a;margin-bottom:2px}
+.ir-adv{font-size:12.5px;color:#334155;line-height:1.6;background:rgba(248,250,252,.9);padding:9px 12px;border-radius:8px;border:1px solid #e2e8f0}
+.ha-cut{background:#dc2626;color:#fff;padding:3px 8px;border-radius:6px;font-weight:800;font-size:11.5px}
+.ha-tp{background:#fef3c7;color:#92400e;border:1px solid #f59e0b;padding:3px 8px;border-radius:6px;font-weight:800;font-size:11.5px}
+.ha-fire{background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5;padding:3px 8px;border-radius:6px;font-weight:800;font-size:11.5px}
+.ha-top{background:#7c3aed;color:#fff;padding:3px 8px;border-radius:6px;font-weight:800;font-size:11.5px}
+.ha-norm{background:#eff6ff;color:#1d4ed8;padding:3px 8px;border-radius:6px;font-weight:700;font-size:11.5px}
 </style></head><body><div class="wrap">
+%s
+%s
 <div class="card"><h1>09:25 全市场集合竞价抢筹扫描 × 模型契合与昨选重复着重榜 · %s（耗时 %.1fs）</h1>
 <div class="meta">全市场沪深主板非 ST 实时扫描 %d 只 · 自动识别早盘主力抢筹并对『前日选票重复 / 今开实时符模型』标红加着重号 · 客观统计，不构成买卖建议</div>
 <h2>一、🔥 全市场 09:25 集合竞价「主力抢筹」榜（★★昨选重复 & ★今开符模型 置顶着重高亮）</h2><div class="meta">%s</div>
 <div class="table-scroll"><table><thead><tr><th>#</th><th>着重等级</th><th>名称 / 代码·行业</th><th>竞价价格(着重号)</th>
-<th>今早 09:25 抢筹资金特征</th><th>本系模型契合 & 前日重复核验</th><th>三锚买点区间对位</th><th>总市值 / 股性</th>
+<th>今早 09:25 抢筹资金特征</th><th>本系模型契合 & 前日重复核验</th><th>🎯着重买卖点 & 实时仓位</th><th>总市值 / 股性</th>
 </tr></thead><tbody>%s</tbody></table></div></div>
 <div class="card"><h2>二、🎯 昨晚作战卡 & 前日策略精选池竞价跟踪（双轨判卷，共 %d 只）</h2>
 <div class="meta">包含未触发全市场激进抢筹、但处于平开/微绿低吸防守轨的昨晚核心选票；若同时触发今早抢筹同样置顶加挂 <code>★★今早抢筹</code> 与价格着重框。</div>
 <div class="table-scroll"><table><thead><tr><th>名称</th><th>代码</th><th>竞价价格</th><th>高开幅度</th><th>竞价额(占昨/较昨竞)</th>
-<th>近20板</th><th>买点区间对位</th><th>行业</th><th>入选来源</th><th>同档T+1实证胜率</th><th>推荐T+1卖点</th><th>竞价结论</th></tr></thead>
+<th>近20板</th><th>🎯着重买卖点 & 实时仓位</th><th>行业</th><th>入选来源</th><th>同档T+1实证胜率</th><th>推荐T+1卖点</th><th>竞价结论</th></tr></thead>
 <tbody>%s</tbody></table></div></div></div></body></html>""" % (
-        tag, today_d, time.time() - t_start, len(quotes), grab_res.get('note', ''), ''.join(g_tr), len(rows), ''.join(tr))
+        tag, radar_html, holdings_auc_html, today_d, time.time() - t_start, len(quotes), grab_res.get('note', ''), ''.join(g_tr), len(rows), ''.join(tr))
     open('竞价分析_%s.html' % tag, 'w', encoding='utf-8').write(html)
     print('生成 竞价分析_%s.html | 全市场抢筹 %d 只(★★昨选重复 %d / ★今开符模型 %d) | 精选跟踪 %d 只'
           % (tag, grab_res.get('total_hit', 0), grab_res.get('n_repeat', 0), grab_res.get('n_live_model', 0), len(rows)))

@@ -243,8 +243,19 @@ def main():
     if not base_sha:
         raise SystemExit('❌ 无法获取仓库默认分支基准提交，请重试。')
 
-    # 3. 批量并发上传全部文件（含 .github/workflows/astock_cloud.yml）
+    # 3. 批量并发上传全部文件（若本地 my_holdings.json 非空则直接同步上传；若本地为空模板则保护云端已有持仓不覆盖）
     files = collect_project_files(HERE)
+    loc_mh = os.path.join(HERE, 'my_holdings.json')
+    if os.path.exists(loc_mh):
+        try:
+            loc_list = json.load(open(loc_mh, encoding='utf-8')).get('holdings') or []
+            if not loc_list:
+                st_mh, _, _ = gh.request('GET', f'/repos/{owner}/{repo_name}/contents/my_holdings.json', allow_statuses=(404,))
+                if st_mh == 200:
+                    files = [it for it in files if it[0] != 'my_holdings.json']
+                    print('  🛡️ 检测到云端已有 my_holdings.json，已自动跳过本地空模板覆盖')
+        except Exception:
+            pass
     print(f'[3/5] 正在上传全部 {len(files)} 个工程文件（含隐藏定时配置 .github/workflows）...', flush=True)
 
     def upload_blob(item):

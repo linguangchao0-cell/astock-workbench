@@ -79,7 +79,11 @@ def touch_count(symbol, klines=None):
     """近 130 日盘中触板次数（含炸板）。klines 为 OHLC dict 列表，缺省读 profile。"""
     if symbol in _dna_cache:
         return _dna_cache[symbol]
-    import winner_pool_daily as W
+    from decimal import Decimal, ROUND_HALF_UP
+    def _lp(prev_c, sym):
+        c = sym[2:]
+        pct = 0.20 if ((sym.startswith('sh') and c[:3] in ('688', '689')) or (sym.startswith('sz') and c[:3] in ('300', '301', '302'))) else (0.30 if sym.startswith('bj') else 0.10)
+        return float(Decimal(str(prev_c * (1.0 + pct))).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP))
     if klines is None:
         klines = _load_profile().get(symbol)
     if not klines:
@@ -89,7 +93,7 @@ def touch_count(symbol, klines=None):
     for i in range(1, len(klines)):
         prev = float(klines[i - 1]['close'])
         high = float(klines[i]['high'])
-        zt = W.limit_price(prev, symbol)
+        zt = _lp(prev, symbol)
         if high >= zt - 1e-9:
             cnt += 1
     _dna_cache[symbol] = cnt
