@@ -1,0 +1,51 @@
+{
+ "today": "2026-12-21",
+ "hits": [
+  {
+   "name": "梅雁吉祥",
+   "symbol": "sh600868",
+   "code": "600868",
+   "board": "主板",
+   "trade": 2.56,
+   "chg": -1.54,
+   "kind": "长阳型",
+   "burst_day": "2026-12-18",
+   "burst_vr": 5.59,
+   "vol_shrink": 0.725,
+   "glue": 2.34,
+   "rng60": 24.89,
+   "pos60": 47.4,
+   "ma5": 2.43,
+   "ma20": 2.37,
+   "amount_yi": 3.03,
+   "turn": 6.19,
+   "mktcap_yi": 48.6
+  },
+  {
+   "name": "沙钢股份",
+   "symbol": "sz002075",
+   "code": "002075",
+   "board": "主板",
+   "trade": 3.1,
+   "chg": 0.65,
+   "kind": "长阳型",
+   "burst_day": "2026-12-15",
+   "burst_vr": 3.23,
+   "vol_shrink": 0.186,
+   "glue": 3.64,
+   "rng60": 22.6,
+   "pos60": 27.3,
+   "ma5": 3.15,
+   "ma20": 3.04,
+   "amount_yi": 0.43,
+   "turn": 0.64,
+   "mktcap_yi": 68.0
+  }
+ ],
+ "pool_total": 3053,
+ "rule": {
+  "rng60": 25.0,
+  "glue": 4.0,
+  "shrink_to": 0.8
+ }
+}
