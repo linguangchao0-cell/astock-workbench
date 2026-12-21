@@ -16,7 +16,7 @@
  "s2_win_rate": 45.0,
  "avg_s2_ret": 0.4,
  "avg_max_t1": 2.42,
- "still_in_radar": 9,
+ "still_in_radar": 11,
  "records": [
   {
    "sel_date": "2026-12-18",
@@ -299,7 +299,7 @@
    "hit_s2_win": false,
    "verdict": "⏳ T+1微调换手",
    "verdict_cls": "rv-loss",
-   "radar_hint": "👉 仍在10日雷达(🔁 板后2日 · 买20.43 ~ 20.73)"
+   "radar_hint": ""
   },
   {
    "sel_date": "2026-12-17",
@@ -392,7 +392,7 @@
    "hit_s2_win": false,
    "verdict": "⚪ 未回踩给买点·不追高",
    "verdict_cls": "rv-skip",
-   "radar_hint": ""
+   "radar_hint": "👉 仍在10日雷达(🎯 缩量蹲坑 · 买14.85 ~ 15.01)"
   },
   {
    "sel_date": "2026-12-16",
@@ -486,7 +486,7 @@
    "hit_s2_win": false,
    "verdict": "⏳ T+1微调换手",
    "verdict_cls": "rv-loss",
-   "radar_hint": "👉 仍在10日雷达(🎯 缩量蹲坑 · 买12.18 ~ 12.34)"
+   "radar_hint": "👉 仍在10日雷达(🎯 缩量蹲坑 · 买12.24 ~ 12.34)"
   },
   {
    "sel_date": "2026-12-15",
@@ -670,7 +670,7 @@
    "hit_s2_win": true,
    "verdict": "📈 T+1小盈落袋",
    "verdict_cls": "rv-win",
-   "radar_hint": ""
+   "radar_hint": "👉 仍在10日雷达(🎯 缩量蹲坑 · 买29.85 ~ 30.17)"
   },
   {
    "sel_date": "2026-12-14",
@@ -741,7 +741,7 @@
    "hit_s2_win": true,
    "verdict": "✅ S2冲高止盈达标",
    "verdict_cls": "rv-win",
-   "radar_hint": ""
+   "radar_hint": "👉 仍在10日雷达(🎯 缩量蹲坑 · 买14.85 ~ 15.01)"
   }
  ]
 }

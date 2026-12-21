@@ -38,9 +38,9 @@
     "volume_surge_sh_1218.json",
     "volume_surge_sh_1221.json"
   ],
-  "signals_total": 3893,
+  "signals_total": 3936,
   "pending": 70,
-  "no_kline": 213,
+  "no_kline": 256,
   "overall": {
     "n": 3610,
     "t1_n": 3610,
