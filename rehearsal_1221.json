@@ -1,0 +1,915 @@
+{
+ "date": "2026-12-21",
+ "latest_news_date": "2026-12-20",
+ "meta": {
+  "updated_at": "2026-12-21 15:21",
+  "trade_date": "2026-12-21",
+  "latest_news_date": "2026-12-20",
+  "ep_dates": [
+   "2026-12-20"
+  ],
+  "ep_span": "2026-12-20（暂借上期预演）",
+  "n_episodes": 1,
+  "n_themes": 4,
+  "n_dual_resonance": 4,
+  "n_promoted": 3,
+  "next_session_lbl": "明日",
+  "rehearsal_html": "盘前催化预演_1221.html"
+ },
+ "catalyzed_map": {
+  "600121": {
+   "name": "郑州煤电",
+   "themes": [
+    "电力·供暖·能源保供"
+   ],
+   "role_tag": "★★ 晚间联播提拔进卡",
+   "guard_leaders": [
+    "中国神华(601088)",
+    "长江电力(600900)"
+   ]
+  },
+  "605169": {
+   "name": "洪通燃气",
+   "themes": [
+    "电力·供暖·能源保供"
+   ],
+   "role_tag": "★★ 晚间联播提拔进卡",
+   "guard_leaders": [
+    "中国神华(601088)",
+    "长江电力(600900)"
+   ]
+  },
+  "603279": {
+   "name": "景津装备",
+   "themes": [
+    "环保·生态·双碳"
+   ],
+   "role_tag": "★★ 晚间联播提拔进卡",
+   "guard_leaders": [
+    "电投水电(600292)",
+    "兴蓉环境(000598)"
+   ]
+  },
+  "600101": {
+   "name": "明星电力",
+   "themes": [
+    "电力·供暖·能源保供"
+   ],
+   "role_tag": "★ 选票池联播共振观察",
+   "guard_leaders": [
+    "中国神华(601088)",
+    "长江电力(600900)"
+   ]
+  }
+ },
+ "dual_resonance": [
+  {
+   "symbol": "sh600121",
+   "code": "600121",
+   "name": "郑州煤电",
+   "mktcap_yi": 53.9,
+   "in_3080": true,
+   "amount_yi": 1.94,
+   "close": 4.42,
+   "chg": -0.9,
+   "industry": "煤炭开采",
+   "hot_rank": 0,
+   "n_families": 1,
+   "labels": [
+    "🎯老票6日蹲坑(缩量0.23x)"
+   ],
+   "track": "DEFENSE",
+   "track_label": "🛡️ 三锚低吸防守轨",
+   "single_pos": "15%~20% 潜伏",
+   "pos_tier": "CORE",
+   "tp_range_str": "4.56 ~ 4.64",
+   "d2_cut_px": 4.25,
+   "auc_rule": "09:25不深低开(>-3%)且不破防守位 4.20 即有效；高开>+3.0%不追",
+   "intra_rule": "盘中挂 4.34 ~ 4.42（★5日线×前板最低位共振）等分时下探低吸，不到不追",
+   "exit_rule": "止盈 4.56 ~ 4.64 (+4%~+6%) / D2破 4.25 (-3%)截断",
+   "env_w3": null,
+   "zt_rate_hist": null,
+   "profile": "活跃股性",
+   "touch_130": 9,
+   "bp": {
+    "symbol": "sh600121",
+    "c0": 4.41,
+    "day_chg": -1.12,
+    "buy_lo": 4.34,
+    "buy_hi": 4.42,
+    "buy_mid": 4.38,
+    "buy_range_str": "4.34 ~ 4.42",
+    "buy_pct_str": "-1.6%~+0.2%",
+    "anchor_type": "★5日线×前板最低位共振",
+    "is_resonance": true,
+    "ma5": 4.51,
+    "ma5_next": 4.46,
+    "ma20": 4.33,
+    "zt_avg": 4.57,
+    "zt_close": 4.73,
+    "zt_low": 4.38,
+    "zt_day": "2026-11-09",
+    "zt_gap": 30,
+    "zt_kind": "实封",
+    "chase_max": 4.54,
+    "chase_pct": 2.9,
+    "stop_px": 4.2,
+    "stop_lbl": "买点-3.2%",
+    "hist_win": 47.1,
+    "hist_fill": 70.9,
+    "hist_n": 658,
+    "phase_code": "ATTACK",
+    "total_pos": "50% ~ 60%",
+    "tp_lo": 4.56,
+    "tp_hi": 4.64,
+    "tp_range_str": "4.56 ~ 4.64",
+    "d2_cut_px": 4.25,
+    "single_pos": "15%~20% 潜伏",
+    "pos_tier": "CORE"
+   },
+   "score": 82.5,
+   "news_themes": [
+    "电力·供暖·能源保供"
+   ],
+   "promoted_by_news": true,
+   "role_tag": "★★ 晚间联播提拔进卡",
+   "guard_leaders": [
+    "中国神华(601088)",
+    "长江电力(600900)"
+   ],
+   "scenarios": {
+    "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【中国神华(601088) / 长江电力(600900)】红盘护航 → 不必追高急拉，观察早盘回踩 4.34 ~ 4.42 企稳低吸",
+    "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 4.20 → 利好未透支高开溢价，挂三锚买点【4.34 ~ 4.42】等分时下探低吸",
+    "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >4.54 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+   }
+  },
+  {
+   "symbol": "sh605169",
+   "code": "605169",
+   "name": "洪通燃气",
+   "mktcap_yi": 36.2,
+   "in_3080": true,
+   "amount_yi": 0.53,
+   "close": 12.34,
+   "chg": 0.9,
+   "industry": "燃气",
+   "hot_rank": 0,
+   "n_families": 1,
+   "labels": [
+    "🎯老票6日蹲坑(缩量0.55x)"
+   ],
+   "track": "DEFENSE",
+   "track_label": "🛡️ 三锚低吸防守轨",
+   "single_pos": "15%~20% 潜伏",
+   "pos_tier": "CORE",
+   "tp_range_str": "12.66 ~ 12.90",
+   "d2_cut_px": 11.8,
+   "auc_rule": "09:25不深低开(>-3%)且不破防守位 11.52 即有效；高开>+3.0%不追",
+   "intra_rule": "盘中挂 12.08 ~ 12.26（★5日线×前板最低位共振）等分时下探低吸，不到不追",
+   "exit_rule": "止盈 12.66 ~ 12.90 (+4%~+6%) / D2破 11.80 (-3%)截断",
+   "env_w3": null,
+   "zt_rate_hist": null,
+   "profile": "活跃股性",
+   "touch_130": 4,
+   "bp": {
+    "symbol": "sh605169",
+    "c0": 12.31,
+    "day_chg": 0.65,
+    "buy_lo": 12.08,
+    "buy_hi": 12.26,
+    "buy_mid": 12.17,
+    "buy_range_str": "12.08 ~ 12.26",
+    "buy_pct_str": "-1.9%~-0.4%",
+    "anchor_type": "★5日线×前板最低位共振",
+    "is_resonance": true,
+    "ma5": 12.12,
+    "ma5_next": 12.16,
+    "ma20": 11.61,
+    "zt_avg": 12.91,
+    "zt_close": 13.55,
+    "zt_low": 12.21,
+    "zt_day": "2026-11-12",
+    "zt_gap": 27,
+    "zt_kind": "实封",
+    "chase_max": 12.68,
+    "chase_pct": 3.0,
+    "stop_px": 11.52,
+    "stop_lbl": "MA20破位",
+    "hist_win": 47.1,
+    "hist_fill": 70.9,
+    "hist_n": 658,
+    "phase_code": "ATTACK",
+    "total_pos": "50% ~ 60%",
+    "tp_lo": 12.66,
+    "tp_hi": 12.9,
+    "tp_range_str": "12.66 ~ 12.90",
+    "d2_cut_px": 11.8,
+    "single_pos": "15%~20% 潜伏",
+    "pos_tier": "CORE"
+   },
+   "score": 79.0,
+   "news_themes": [
+    "电力·供暖·能源保供"
+   ],
+   "promoted_by_news": true,
+   "role_tag": "★★ 晚间联播提拔进卡",
+   "guard_leaders": [
+    "中国神华(601088)",
+    "长江电力(600900)"
+   ],
+   "scenarios": {
+    "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【中国神华(601088) / 长江电力(600900)】红盘护航 → 不必追高急拉，观察早盘回踩 12.08 ~ 12.26 企稳低吸",
+    "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 11.52 → 利好未透支高开溢价，挂三锚买点【12.08 ~ 12.26】等分时下探低吸",
+    "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >12.68 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+   }
+  },
+  {
+   "symbol": "sh603279",
+   "code": "603279",
+   "name": "景津装备",
+   "mktcap_yi": 77.5,
+   "in_3080": true,
+   "amount_yi": 0.7,
+   "close": 13.44,
+   "chg": -0.52,
+   "industry": "环保设备",
+   "hot_rank": 0,
+   "n_families": 2,
+   "labels": [
+    "①绿柱1天·稳步",
+    "⑩贴零轴"
+   ],
+   "track": "DEFENSE",
+   "track_label": "🛡️ 三锚低吸防守轨",
+   "single_pos": "20%~25% 主仓",
+   "pos_tier": "TOP",
+   "tp_range_str": "13.88 ~ 14.15",
+   "d2_cut_px": 12.95,
+   "auc_rule": "09:25不深低开(>-3%)且不破防守位 13.02 即有效；高开>+3.0%不追",
+   "intra_rule": "盘中挂 13.28 ~ 13.42（回踩5日线低吸）等分时下探低吸，不到不追",
+   "exit_rule": "止盈 13.88 ~ 14.15 (+4%~+6%) / D2破 12.95 (-3%)截断",
+   "env_w3": 51.7,
+   "zt_rate_hist": 0.3,
+   "profile": "无基因·低概率",
+   "touch_130": 1,
+   "bp": {
+    "symbol": "sh603279",
+    "c0": 13.42,
+    "day_chg": -0.67,
+    "buy_lo": 13.28,
+    "buy_hi": 13.42,
+    "buy_mid": 13.35,
+    "buy_range_str": "13.28 ~ 13.42",
+    "buy_pct_str": "-1.0%~+0.0%",
+    "anchor_type": "回踩5日线低吸",
+    "is_resonance": false,
+    "ma5": 13.52,
+    "ma5_next": 13.47,
+    "ma20": 13.12,
+    "zt_avg": 12.33,
+    "zt_close": 12.49,
+    "zt_low": 11.97,
+    "zt_day": "2026-10-29",
+    "zt_gap": 37,
+    "zt_kind": "触板",
+    "chase_max": 13.82,
+    "chase_pct": 3.0,
+    "stop_px": 13.02,
+    "stop_lbl": "MA20破位",
+    "hist_win": 50.0,
+    "hist_fill": 70.7,
+    "hist_n": 3963,
+    "phase_code": "ATTACK",
+    "total_pos": "50% ~ 60%",
+    "tp_lo": 13.88,
+    "tp_hi": 14.15,
+    "tp_range_str": "13.88 ~ 14.15",
+    "d2_cut_px": 12.95,
+    "single_pos": "20%~25% 主仓",
+    "pos_tier": "TOP"
+   },
+   "score": 66.8,
+   "news_themes": [
+    "环保·生态·双碳"
+   ],
+   "promoted_by_news": true,
+   "role_tag": "★★ 晚间联播提拔进卡",
+   "guard_leaders": [
+    "电投水电(600292)",
+    "兴蓉环境(000598)"
+   ],
+   "scenarios": {
+    "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【电投水电(600292) / 兴蓉环境(000598)】红盘护航 → 不必追高急拉，观察早盘回踩 13.28 ~ 13.42 企稳低吸",
+    "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 13.02 → 利好未透支高开溢价，挂三锚买点【13.28 ~ 13.42】等分时下探低吸",
+    "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >13.82 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+   }
+  },
+  {
+   "symbol": "sh600101",
+   "code": "600101",
+   "name": "明星电力",
+   "mktcap_yi": 39.9,
+   "in_3080": true,
+   "amount_yi": 0.3,
+   "close": 7.28,
+   "chg": -0.27,
+   "industry": "水电",
+   "hot_rank": 1,
+   "n_families": 2,
+   "labels": [
+    "📺老票5日迎联播唤醒",
+    "沪1.3x良性放量"
+   ],
+   "track": "DEFENSE",
+   "track_label": "🛡️ 三锚低吸防守轨",
+   "auc_rule": "09:25不破防守位 7.08 即有效；看同主题中军风向，高开>+3.5%不追",
+   "intra_rule": "老票迎晚间催化，盘中依托 7.19 ~ 7.28 低吸承接",
+   "env_w3": null,
+   "zt_rate_hist": null,
+   "touch_130": 2,
+   "bp": {
+    "symbol": "sh600101",
+    "c0": 7.28,
+    "day_chg": -0.27,
+    "buy_lo": 7.19,
+    "buy_hi": 7.28,
+    "buy_mid": 7.24,
+    "buy_range_str": "7.19 ~ 7.28",
+    "buy_pct_str": "-1.2%~+0.0%",
+    "anchor_type": "回踩5日线低吸",
+    "is_resonance": false,
+    "ma5": 7.31,
+    "ma5_next": 7.28,
+    "ma20": 7.14,
+    "zt_avg": null,
+    "zt_close": null,
+    "zt_low": null,
+    "zt_day": null,
+    "zt_gap": null,
+    "zt_kind": null,
+    "chase_max": 7.61,
+    "chase_pct": 4.5,
+    "stop_px": 7.08,
+    "stop_lbl": "MA20破位",
+    "hist_win": 50.0,
+    "hist_fill": 70.7,
+    "hist_n": 3963,
+    "phase_code": "ATTACK",
+    "total_pos": "50% ~ 60%",
+    "tp_lo": 7.53,
+    "tp_hi": 7.67,
+    "tp_range_str": "7.53 ~ 7.67",
+    "d2_cut_px": 7.02,
+    "single_pos": "15%~20% 标配",
+    "pos_tier": "MID"
+   },
+   "score": 76.0,
+   "awakened_old_pick": true,
+   "news_themes": [
+    "电力·供暖·能源保供"
+   ],
+   "promoted_by_news": true,
+   "role_tag": "★ 选票池联播共振观察",
+   "guard_leaders": [
+    "中国神华(601088)",
+    "长江电力(600900)"
+   ],
+   "scenarios": {
+    "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【中国神华(601088) / 长江电力(600900)】红盘护航 → 不必追高急拉，观察早盘回踩 7.19 ~ 7.28 企稳低吸",
+    "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 7.08 → 利好未透支高开溢价，挂三锚买点【7.19 ~ 7.28】等分时下探低吸",
+    "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >7.61 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+   }
+  }
+ ],
+ "themes": [
+  {
+   "theme": "电力·供暖·能源保供",
+   "ep_dates": [
+    "2026-12-20"
+   ],
+   "ep_count": 1,
+   "headlines": [
+    "[12-20 #10] 11月我国全社会用电量同比增长4.3%"
+   ],
+   "industries": [
+    "供水供气",
+    "煤炭行业",
+    "电力行业"
+   ],
+   "leaders": [
+    {
+     "code": "601088",
+     "name": "中国神华",
+     "board": "主板",
+     "hy": "煤炭行业",
+     "chg": 1.57,
+     "mktcap_yi": 11149.69,
+     "amt_yi": 15.11
+    },
+    {
+     "code": "600900",
+     "name": "长江电力",
+     "board": "主板",
+     "hy": "电力行业",
+     "chg": 0.23,
+     "mktcap_yi": 7448.13,
+     "amt_yi": 26.72
+    },
+    {
+     "code": "601225",
+     "name": "陕西煤业",
+     "board": "主板",
+     "hy": "煤炭行业",
+     "chg": 0.82,
+     "mktcap_yi": 2854.21,
+     "amt_yi": 6.43
+    }
+   ],
+   "matched_pioneers": [
+    {
+     "symbol": "sh600121",
+     "code": "600121",
+     "name": "郑州煤电",
+     "mktcap_yi": 53.9,
+     "in_3080": true,
+     "amount_yi": 1.94,
+     "close": 4.42,
+     "chg": -0.9,
+     "industry": "煤炭开采",
+     "hot_rank": 0,
+     "n_families": 1,
+     "labels": [
+      "🎯老票6日蹲坑(缩量0.23x)"
+     ],
+     "track": "DEFENSE",
+     "track_label": "🛡️ 三锚低吸防守轨",
+     "single_pos": "15%~20% 潜伏",
+     "pos_tier": "CORE",
+     "tp_range_str": "4.56 ~ 4.64",
+     "d2_cut_px": 4.25,
+     "auc_rule": "09:25不深低开(>-3%)且不破防守位 4.20 即有效；高开>+3.0%不追",
+     "intra_rule": "盘中挂 4.34 ~ 4.42（★5日线×前板最低位共振）等分时下探低吸，不到不追",
+     "exit_rule": "止盈 4.56 ~ 4.64 (+4%~+6%) / D2破 4.25 (-3%)截断",
+     "env_w3": null,
+     "zt_rate_hist": null,
+     "profile": "活跃股性",
+     "touch_130": 9,
+     "bp": {
+      "symbol": "sh600121",
+      "c0": 4.41,
+      "day_chg": -1.12,
+      "buy_lo": 4.34,
+      "buy_hi": 4.42,
+      "buy_mid": 4.38,
+      "buy_range_str": "4.34 ~ 4.42",
+      "buy_pct_str": "-1.6%~+0.2%",
+      "anchor_type": "★5日线×前板最低位共振",
+      "is_resonance": true,
+      "ma5": 4.51,
+      "ma5_next": 4.46,
+      "ma20": 4.33,
+      "zt_avg": 4.57,
+      "zt_close": 4.73,
+      "zt_low": 4.38,
+      "zt_day": "2026-11-09",
+      "zt_gap": 30,
+      "zt_kind": "实封",
+      "chase_max": 4.54,
+      "chase_pct": 2.9,
+      "stop_px": 4.2,
+      "stop_lbl": "买点-3.2%",
+      "hist_win": 47.1,
+      "hist_fill": 70.9,
+      "hist_n": 658,
+      "phase_code": "ATTACK",
+      "total_pos": "50% ~ 60%",
+      "tp_lo": 4.56,
+      "tp_hi": 4.64,
+      "tp_range_str": "4.56 ~ 4.64",
+      "d2_cut_px": 4.25,
+      "single_pos": "15%~20% 潜伏",
+      "pos_tier": "CORE"
+     },
+     "score": 82.5,
+     "news_themes": [
+      "电力·供暖·能源保供"
+     ],
+     "promoted_by_news": true,
+     "role_tag": "★★ 晚间联播提拔进卡",
+     "guard_leaders": [
+      "中国神华(601088)",
+      "长江电力(600900)"
+     ],
+     "scenarios": {
+      "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【中国神华(601088) / 长江电力(600900)】红盘护航 → 不必追高急拉，观察早盘回踩 4.34 ~ 4.42 企稳低吸",
+      "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 4.20 → 利好未透支高开溢价，挂三锚买点【4.34 ~ 4.42】等分时下探低吸",
+      "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >4.54 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+     }
+    },
+    {
+     "symbol": "sh605169",
+     "code": "605169",
+     "name": "洪通燃气",
+     "mktcap_yi": 36.2,
+     "in_3080": true,
+     "amount_yi": 0.53,
+     "close": 12.34,
+     "chg": 0.9,
+     "industry": "燃气",
+     "hot_rank": 0,
+     "n_families": 1,
+     "labels": [
+      "🎯老票6日蹲坑(缩量0.55x)"
+     ],
+     "track": "DEFENSE",
+     "track_label": "🛡️ 三锚低吸防守轨",
+     "single_pos": "15%~20% 潜伏",
+     "pos_tier": "CORE",
+     "tp_range_str": "12.66 ~ 12.90",
+     "d2_cut_px": 11.8,
+     "auc_rule": "09:25不深低开(>-3%)且不破防守位 11.52 即有效；高开>+3.0%不追",
+     "intra_rule": "盘中挂 12.08 ~ 12.26（★5日线×前板最低位共振）等分时下探低吸，不到不追",
+     "exit_rule": "止盈 12.66 ~ 12.90 (+4%~+6%) / D2破 11.80 (-3%)截断",
+     "env_w3": null,
+     "zt_rate_hist": null,
+     "profile": "活跃股性",
+     "touch_130": 4,
+     "bp": {
+      "symbol": "sh605169",
+      "c0": 12.31,
+      "day_chg": 0.65,
+      "buy_lo": 12.08,
+      "buy_hi": 12.26,
+      "buy_mid": 12.17,
+      "buy_range_str": "12.08 ~ 12.26",
+      "buy_pct_str": "-1.9%~-0.4%",
+      "anchor_type": "★5日线×前板最低位共振",
+      "is_resonance": true,
+      "ma5": 12.12,
+      "ma5_next": 12.16,
+      "ma20": 11.61,
+      "zt_avg": 12.91,
+      "zt_close": 13.55,
+      "zt_low": 12.21,
+      "zt_day": "2026-11-12",
+      "zt_gap": 27,
+      "zt_kind": "实封",
+      "chase_max": 12.68,
+      "chase_pct": 3.0,
+      "stop_px": 11.52,
+      "stop_lbl": "MA20破位",
+      "hist_win": 47.1,
+      "hist_fill": 70.9,
+      "hist_n": 658,
+      "phase_code": "ATTACK",
+      "total_pos": "50% ~ 60%",
+      "tp_lo": 12.66,
+      "tp_hi": 12.9,
+      "tp_range_str": "12.66 ~ 12.90",
+      "d2_cut_px": 11.8,
+      "single_pos": "15%~20% 潜伏",
+      "pos_tier": "CORE"
+     },
+     "score": 79.0,
+     "news_themes": [
+      "电力·供暖·能源保供"
+     ],
+     "promoted_by_news": true,
+     "role_tag": "★★ 晚间联播提拔进卡",
+     "guard_leaders": [
+      "中国神华(601088)",
+      "长江电力(600900)"
+     ],
+     "scenarios": {
+      "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【中国神华(601088) / 长江电力(600900)】红盘护航 → 不必追高急拉，观察早盘回踩 12.08 ~ 12.26 企稳低吸",
+      "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 11.52 → 利好未透支高开溢价，挂三锚买点【12.08 ~ 12.26】等分时下探低吸",
+      "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >12.68 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+     }
+    },
+    {
+     "symbol": "sh600101",
+     "code": "600101",
+     "name": "明星电力",
+     "mktcap_yi": 39.9,
+     "in_3080": true,
+     "amount_yi": 0.3,
+     "close": 7.28,
+     "chg": -0.27,
+     "industry": "水电",
+     "hot_rank": 1,
+     "n_families": 2,
+     "labels": [
+      "📺老票5日迎联播唤醒",
+      "沪1.3x良性放量"
+     ],
+     "track": "DEFENSE",
+     "track_label": "🛡️ 三锚低吸防守轨",
+     "auc_rule": "09:25不破防守位 7.08 即有效；看同主题中军风向，高开>+3.5%不追",
+     "intra_rule": "老票迎晚间催化，盘中依托 7.19 ~ 7.28 低吸承接",
+     "env_w3": null,
+     "zt_rate_hist": null,
+     "touch_130": 2,
+     "bp": {
+      "symbol": "sh600101",
+      "c0": 7.28,
+      "day_chg": -0.27,
+      "buy_lo": 7.19,
+      "buy_hi": 7.28,
+      "buy_mid": 7.24,
+      "buy_range_str": "7.19 ~ 7.28",
+      "buy_pct_str": "-1.2%~+0.0%",
+      "anchor_type": "回踩5日线低吸",
+      "is_resonance": false,
+      "ma5": 7.31,
+      "ma5_next": 7.28,
+      "ma20": 7.14,
+      "zt_avg": null,
+      "zt_close": null,
+      "zt_low": null,
+      "zt_day": null,
+      "zt_gap": null,
+      "zt_kind": null,
+      "chase_max": 7.61,
+      "chase_pct": 4.5,
+      "stop_px": 7.08,
+      "stop_lbl": "MA20破位",
+      "hist_win": 50.0,
+      "hist_fill": 70.7,
+      "hist_n": 3963,
+      "phase_code": "ATTACK",
+      "total_pos": "50% ~ 60%",
+      "tp_lo": 7.53,
+      "tp_hi": 7.67,
+      "tp_range_str": "7.53 ~ 7.67",
+      "d2_cut_px": 7.02,
+      "single_pos": "15%~20% 标配",
+      "pos_tier": "MID"
+     },
+     "score": 76.0,
+     "awakened_old_pick": true,
+     "news_themes": [
+      "电力·供暖·能源保供"
+     ],
+     "promoted_by_news": true,
+     "role_tag": "★ 选票池联播共振观察",
+     "guard_leaders": [
+      "中国神华(601088)",
+      "长江电力(600900)"
+     ],
+     "scenarios": {
+      "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【中国神华(601088) / 长江电力(600900)】红盘护航 → 不必追高急拉，观察早盘回踩 7.19 ~ 7.28 企稳低吸",
+      "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 7.08 → 利好未透支高开溢价，挂三锚买点【7.19 ~ 7.28】等分时下探低吸",
+      "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >7.61 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+     }
+    }
+   ]
+  },
+  {
+   "theme": "国防·航空·航天",
+   "ep_dates": [
+    "2026-12-20"
+   ],
+   "ep_count": 1,
+   "headlines": [
+    "[12-20 #7] 我国商业航天海上发射协同能力不断增强"
+   ],
+   "industries": [
+    "飞机制造"
+   ],
+   "leaders": [
+    {
+     "code": "600893",
+     "name": "航发动力",
+     "board": "主板",
+     "hy": "飞机制造",
+     "chg": -1.18,
+     "mktcap_yi": 850.06,
+     "amt_yi": 5.27
+    },
+    {
+     "code": "600118",
+     "name": "中国卫星",
+     "board": "主板",
+     "hy": "飞机制造",
+     "chg": -1.29,
+     "mktcap_yi": 571.97,
+     "amt_yi": 7.47
+    },
+    {
+     "code": "000768",
+     "name": "中航西飞",
+     "board": "主板",
+     "hy": "飞机制造",
+     "chg": 0.83,
+     "mktcap_yi": 539.44,
+     "amt_yi": 3.16
+    }
+   ],
+   "matched_pioneers": []
+  },
+  {
+   "theme": "环保·生态·双碳",
+   "ep_dates": [
+    "2026-12-20"
+   ],
+   "ep_count": 1,
+   "headlines": [
+    "[12-20 #15] 青海湖流域生态保护修复成效显著"
+   ],
+   "industries": [
+    "环保行业"
+   ],
+   "leaders": [
+    {
+     "code": "600292",
+     "name": "电投水电",
+     "board": "主板",
+     "hy": "环保行业",
+     "chg": -0.91,
+     "mktcap_yi": 469.27,
+     "amt_yi": 0.59
+    },
+    {
+     "code": "000598",
+     "name": "兴蓉环境",
+     "board": "主板",
+     "hy": "环保行业",
+     "chg": 1.58,
+     "mktcap_yi": 230.35,
+     "amt_yi": 1.68
+    },
+    {
+     "code": "600008",
+     "name": "首创环保",
+     "board": "主板",
+     "hy": "环保行业",
+     "chg": 1.1,
+     "mktcap_yi": 201.87,
+     "amt_yi": 1.52
+    }
+   ],
+   "matched_pioneers": [
+    {
+     "symbol": "sh603279",
+     "code": "603279",
+     "name": "景津装备",
+     "mktcap_yi": 77.5,
+     "in_3080": true,
+     "amount_yi": 0.7,
+     "close": 13.44,
+     "chg": -0.52,
+     "industry": "环保设备",
+     "hot_rank": 0,
+     "n_families": 2,
+     "labels": [
+      "①绿柱1天·稳步",
+      "⑩贴零轴"
+     ],
+     "track": "DEFENSE",
+     "track_label": "🛡️ 三锚低吸防守轨",
+     "single_pos": "20%~25% 主仓",
+     "pos_tier": "TOP",
+     "tp_range_str": "13.88 ~ 14.15",
+     "d2_cut_px": 12.95,
+     "auc_rule": "09:25不深低开(>-3%)且不破防守位 13.02 即有效；高开>+3.0%不追",
+     "intra_rule": "盘中挂 13.28 ~ 13.42（回踩5日线低吸）等分时下探低吸，不到不追",
+     "exit_rule": "止盈 13.88 ~ 14.15 (+4%~+6%) / D2破 12.95 (-3%)截断",
+     "env_w3": 51.7,
+     "zt_rate_hist": 0.3,
+     "profile": "无基因·低概率",
+     "touch_130": 1,
+     "bp": {
+      "symbol": "sh603279",
+      "c0": 13.42,
+      "day_chg": -0.67,
+      "buy_lo": 13.28,
+      "buy_hi": 13.42,
+      "buy_mid": 13.35,
+      "buy_range_str": "13.28 ~ 13.42",
+      "buy_pct_str": "-1.0%~+0.0%",
+      "anchor_type": "回踩5日线低吸",
+      "is_resonance": false,
+      "ma5": 13.52,
+      "ma5_next": 13.47,
+      "ma20": 13.12,
+      "zt_avg": 12.33,
+      "zt_close": 12.49,
+      "zt_low": 11.97,
+      "zt_day": "2026-10-29",
+      "zt_gap": 37,
+      "zt_kind": "触板",
+      "chase_max": 13.82,
+      "chase_pct": 3.0,
+      "stop_px": 13.02,
+      "stop_lbl": "MA20破位",
+      "hist_win": 50.0,
+      "hist_fill": 70.7,
+      "hist_n": 3963,
+      "phase_code": "ATTACK",
+      "total_pos": "50% ~ 60%",
+      "tp_lo": 13.88,
+      "tp_hi": 14.15,
+      "tp_range_str": "13.88 ~ 14.15",
+      "d2_cut_px": 12.95,
+      "single_pos": "20%~25% 主仓",
+      "pos_tier": "TOP"
+     },
+     "score": 66.8,
+     "news_themes": [
+      "环保·生态·双碳"
+     ],
+     "promoted_by_news": true,
+     "role_tag": "★★ 晚间联播提拔进卡",
+     "guard_leaders": [
+      "电投水电(600292)",
+      "兴蓉环境(000598)"
+     ],
+     "scenarios": {
+      "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【电投水电(600292) / 兴蓉环境(000598)】红盘护航 → 不必追高急拉，观察早盘回踩 13.28 ~ 13.42 企稳低吸",
+      "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 13.02 → 利好未透支高开溢价，挂三锚买点【13.28 ~ 13.42】等分时下探低吸",
+      "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >13.82 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+     }
+    }
+   ]
+  },
+  {
+   "theme": "科技自立·专精特新",
+   "ep_dates": [
+    "2026-12-20"
+   ],
+   "ep_count": 1,
+   "headlines": [
+    "[12-20 #6] 新质生产力等重点领域投资较快增长"
+   ],
+   "industries": [
+    "仪器仪表",
+    "机械行业",
+    "电子器件"
+   ],
+   "leaders": [
+    {
+     "code": "002371",
+     "name": "北方华创",
+     "board": "主板",
+     "hy": "电子器件",
+     "chg": 1.66,
+     "mktcap_yi": 4052.19,
+     "amt_yi": 50.6
+    },
+    {
+     "code": "002475",
+     "name": "立讯精密",
+     "board": "主板",
+     "hy": "电子器件",
+     "chg": 0.23,
+     "mktcap_yi": 3796.14,
+     "amt_yi": 42.93
+    },
+    {
+     "code": "002415",
+     "name": "海康威视",
+     "board": "主板",
+     "hy": "仪器仪表",
+     "chg": 0.65,
+     "mktcap_yi": 3276.44,
+     "amt_yi": 10.25
+    }
+   ],
+   "matched_pioneers": []
+  }
+ ],
+ "timeline_news": [
+  {
+   "date": "2026-12-20",
+   "no": 6,
+   "text": "新质生产力等重点领域投资较快增长",
+   "themes": [
+    "科技自立·专精特新"
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "no": 7,
+   "text": "我国商业航天海上发射协同能力不断增强",
+   "themes": [
+    "国防·航空·航天"
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "no": 10,
+   "text": "11月我国全社会用电量同比增长4.3%",
+   "themes": [
+    "电力·供暖·能源保供"
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "no": 15,
+   "text": "青海湖流域生态保护修复成效显著",
+   "themes": [
+    "环保·生态·双碳"
+   ]
+  }
+ ]
+}
