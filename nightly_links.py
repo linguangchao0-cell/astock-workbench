@@ -20,6 +20,8 @@ import date_utils as DU
 import platform_pullback_screen as P
 import battle_plan_daily as BPD
 import holdings_monitor as HM
+import incubation_tracker as INC
+import battle_review_tracker as BRV
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.chdir(HERE)
@@ -31,10 +33,13 @@ CORE_SPECS = [
     ('★ 明日实战浓缩作战卡（独立打印/分享页）', '明日作战卡_%s.html', 'HTML', '海选浓缩5~8只 · 进攻/防守双轨红线'),
     ('① 09:26 全市场竞价抢筹 × 昨选重复着重榜', '竞价分析_%s.html', 'HTML', '全市场扫主力抢筹 · 昨选重复与符模型标★★着重号'),
     ('② 14:30 尾盘先手 / 收盘涨停潜力表', '涨停潜力_%s.html', 'HTML', '30-80亿 · 剔无基因冷门票 · 热门风口置顶'),
-    ('③ 近6日选票蓄势孵化 & 缩量蹲坑池（14:30/收盘）', '蓄势孵化跟踪_%s.html', 'HTML', '自动三踢清池 · 抓洗盘2~6天缩量守双锚起爆点'),
+    ('③ 🎯 近10日往期老票全天候实时进场雷达', '蓄势孵化跟踪_%s.html', 'HTML', '盘中每30秒盯盘口买点 · 含首板后回马枪二波与缩量蹲坑'),
     ('④ 30-80 亿多源共振 & 三锚买点主表', '全选票30-80亿_%s.html', 'HTML', '已剔⑨与⑦未确认噪音 · 含T+1~T+7对口胜率'),
     ('⑤ 当日涨停板块梯队统计（15:05）', '涨停统计_%s.html', 'HTML', '识别主线板块合力、最高连板与炸板率'),
     ('⑥ 新闻联播产业链风口梳理（20:40）', '新闻联播产业链_%s.html', 'HTML', '每日晚间政策催化映射行业龙头'),
+    ('⑦ 📈 作战卡近 5 日 T+1 实盘复盘成绩单', '作战卡实盘复盘_%s.html', 'HTML', '严守A股T+1实盘成交 · 检验S2胜率/抓板并直连老票雷达'),
+    ('⑧ 📊 全模型每日选股回测复盘明细', '选股复盘_%s.html', 'HTML', '10大底层模型逐日胜率校准底座 · 动态驱动选票过滤'),
+    ('⑨ 🗓️ 历史选票逐日跟踪全景矩阵', '选票逐日跟踪_%s.html', 'HTML', '全历史老票入选后 D+1~D+N 每天涨跌与触板全记录'),
 ]
 
 # 第三层：底层明细、Excel与回测归档抽屉（默认折叠收起，随查随开）
@@ -49,8 +54,6 @@ ARCHIVE_SPECS = [
     ('收盘每日汇总（16工作表完整 Excel）', '每日汇总_%s.xlsx', 'XLSX'),
     ('收盘每日汇总（核心极简表）', '核心表格_%s.html', 'HTML'),
     ('收盘每日汇总（全表平铺版）', '每日汇总_%s_全表网页版.html', 'HTML'),
-    ('每日选股回测复盘明细', '选股复盘_%s.html', 'HTML'),
-    ('选票逐日跟踪矩阵', '选票逐日跟踪_%s.html', 'HTML'),
     ('午盘半日总表（手动按需归档）', '午盘总表_%s.html', 'HTML'),
     ('午盘半日总表（Excel 归档）', '午盘总表_%s.xlsx', 'XLSX'),
 ]
@@ -148,6 +151,28 @@ def load_holdings_card_html(tag):
     return HM.render_holdings_card_fragment(payload, tag)
 
 
+def load_live_radar_html(tag):
+    inc_json = os.path.join(HERE, 'incubation_%s.json' % tag)
+    if os.path.exists(inc_json):
+        try:
+            payload = json.load(open(inc_json, encoding='utf-8'))
+            return INC.render_live_radar_fragment(payload, tag, max_default_rows=12)
+        except Exception:
+            pass
+    return ''
+
+
+def load_battle_review_html(tag):
+    brv_json = os.path.join(HERE, 'battle_review_%s.json' % tag)
+    if os.path.exists(brv_json):
+        try:
+            payload = json.load(open(brv_json, encoding='utf-8'))
+            return BRV.render_battle_review_fragment(payload, tag, max_rows=12)
+        except Exception:
+            pass
+    return ''
+
+
 def load_battle_card_html(tag):
     bp_json = os.path.join(HERE, 'battle_plan_%s.json' % tag)
     if os.path.exists(bp_json):
@@ -179,6 +204,8 @@ def render_portal(target, tag, core_entries, arch_entries, missing, recent_dates
 
     battle_html = load_battle_card_html(tag)
     holdings_html = load_holdings_card_html(tag)
+    radar_html = load_live_radar_html(tag)
+    breview_html = load_battle_review_html(tag)
 
     core_cards = []
     for e in core_entries:
@@ -258,6 +285,8 @@ header h1{font-size:22px;margin-bottom:4px}header p{color:#cbd5e1;font-size:12.5
 footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:20px}
 %(bp_css)s
 %(hm_css)s
+%(inc_css)s
+%(brv_css)s
 @media(max-width:760px){body{padding:10px}header{padding:16px}}
 </style></head><body><div class="wrap">
 <header>
@@ -265,12 +294,14 @@ footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:20px}
     <h1>A股技术形态 · 实战浓缩作战舱（%(target)s）</h1>
     <p>已去芜存菁（剔⑨负期望/⑦未确认/多头期④逆势噪音）· 最近刷新：北京时间 %(upd_ts)s</p>
   </div>
-  <span class="v-pill">V3.5 准点双保险·指数预警·持仓盯盘版</span>
+  <span class="v-pill">V3.7 老票30秒实时雷达·作战卡复盘·准点三班版</span>
 </header>
 %(nav_bar)s
 %(weekend_pin)s
 %(holdings_html)s
 %(battle_html)s
+%(radar_html)s
+%(breview_html)s
 <div class="sec-hd">日常核心看盘区（按早盘 → 尾盘 → 盘后作息精简）</div>
 <div class="grid">%(core_cards)s</div>
 %(arch_drawer)s
@@ -279,7 +310,8 @@ footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:20px}
 </div></body></html>""" % dict(
         target=target, upd_ts=upd_ts, nav_bar=nav_bar, weekend_pin=weekend_pin,
         battle_html=battle_html, core_cards=''.join(core_cards),
-        arch_drawer=arch_drawer, miss=miss_html, bp_css=BPD.BATTLE_CARD_CSS, hm_css=HM.HOLDINGS_CARD_CSS, holdings_html=holdings_html,
+        arch_drawer=arch_drawer, miss=miss_html, bp_css=BPD.BATTLE_CARD_CSS, hm_css=HM.HOLDINGS_CARD_CSS, inc_css=INC.LIVE_RADAR_CSS, brv_css=BRV.BATTLE_REVIEW_CSS,
+        holdings_html=holdings_html, radar_html=radar_html, breview_html=breview_html,
     )
 
 

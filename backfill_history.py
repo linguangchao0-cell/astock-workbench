@@ -528,7 +528,11 @@ def main():
     run_step('选票逐日跟踪', ['pick_daily_track.py', latest_mmdd])
     run_step('交叉重合与申万热门板块', ['cross_overlap_daily.py', '--date=%s' % latest_d])
     run_step('近6日选票蓄势孵化跟踪', ['incubation_tracker.py', '--date=%s' % latest_d])
-    run_step('明日实战浓缩作战卡', ['battle_plan_daily.py', '--date=%s' % latest_d])
+    # 先回补近5日作战卡与老票雷达底座，确保首日即有完整 5 日实盘复盘成绩单
+    for _d5 in replay_days[-6:]:
+        run_step('老票雷达(%s)' % _d5, ['incubation_tracker.py', '--date=%s' % _d5])
+        run_step('实战作战卡(%s)' % _d5, ['battle_plan_daily.py', '--date=%s' % _d5])
+    run_step('近5日作战卡T+1实盘复盘成绩单', ['battle_review_tracker.py', '--date=%s' % latest_d])
     run_step('新闻联播产业链梳理', ['news_chain.py'])
     run_step('联播风口×下一交易日盘前预演', ['premarket_rehearsal.py'])
     run_step('手头持仓明日走势五态预警', ['holdings_monitor.py', '--date=%s' % latest_d])

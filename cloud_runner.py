@@ -25,7 +25,8 @@ os.chdir(HERE)
 
 CRON_MODE_MAP = {
     # V3.5 双闹钟错峰预热（首班提前 22~52 分钟预热卡点 + 次班兜底防丢包）
-    '33 0 * * 1-5': 'auction',      # 北京时间 08:33 首班预热 -> 09:25:12 卡点抓集合竞价
+    '48 23 * * 0-4': 'auction',     # 北京时间 07:48 洪峰前首班预热(UTC 23:48避开零点拥堵) -> 09:25:12 卡点抓竞价
+    '33 0 * * 1-5': 'auction',      # 北京时间 08:33 二班备份
     '7 1 * * 1-5':  'auction',      # 北京时间 09:07 次班兜底
     '37 0 * * 1-5': 'auction',
     '12 3 * * 1-5': 'noon',
@@ -67,7 +68,7 @@ def is_a_share_trading_day(bj_dt):
     return True
 
 
-def wait_until_bj_time(target_h, target_m, target_s=0, max_wait_sec=5400):
+def wait_until_bj_time(target_h, target_m, target_s=0, max_wait_sec=6600):
     """精准读秒等待至目标北京时间（最长覆盖 90 分钟提前预热窗口）。"""
     waited = 0
     while waited < max_wait_sec:
@@ -165,7 +166,7 @@ def cleanup_temp_and_prune_snapshots():
             os.remove('today_bar.json')
         except Exception:
             pass
-    for pref, keep_n in (('daily_review', 5), ('pick_daily_track', 5), ('auction_snap', 10), ('incubation', 8), ('holdings_plan', 6)):
+    for pref, keep_n in (('daily_review', 5), ('pick_daily_track', 5), ('auction_snap', 10), ('incubation', 12), ('holdings_plan', 6), ('battle_review', 6)):
         items = DU.list_dated_jsons(pref, directory=HERE)
         if len(items) > keep_n:
             for _d, _mm, fp in items[:-keep_n]:
@@ -180,7 +181,7 @@ def infer_mode_by_clock(now_dt):
     if now_dt.weekday() >= 5:
         return 'news'
     hm = now_dt.hour * 60 + now_dt.minute
-    if 8 * 60 + 10 <= hm <= 10 * 60 + 15:
+    if 7 * 60 + 35 <= hm <= 10 * 60 + 15:
         return 'auction'
     if 10 * 60 + 45 <= hm <= 13 * 60 + 15:
         return 'noon'
@@ -217,7 +218,7 @@ def resolve_mode():
         if now.weekday() >= 5:
             return 'news', site_dir, False
         hm = now.hour * 60 + now.minute
-        if 8 * 60 + 20 <= hm <= 9 * 60 + 35:
+        if 7 * 60 + 35 <= hm <= 9 * 60 + 35:
             return 'auction', site_dir, False
         if 10 * 60 + 50 <= hm <= 13 * 60 + 15:
             return 'noon', site_dir, False
@@ -232,7 +233,7 @@ def main():
     mode, site_dir, is_scheduled = resolve_mode()
     now = DU.bj_now()
     print('==========================================================')
-    print('  A股选股云端作战舱 V3.5 · 模式=%s | 北京时间=%s | 定时=%s'
+    print('  A股选股云端作战舱 V3.7 · 模式=%s | 北京时间=%s | 定时=%s'
           % (mode, now.strftime('%Y-%m-%d %H:%M:%S'), is_scheduled))
     print('==========================================================', flush=True)
 
@@ -242,6 +243,7 @@ def main():
         run_py(['buy_point_engine.py'])
         run_py(['incubation_tracker.py'])
         run_py(['battle_plan_daily.py'])
+        run_py(['battle_review_tracker.py'])
         if glob.glob(os.path.join(HERE, 'news_chain_*.json')):
             run_py(['premarket_rehearsal.py'])
         run_py(['holdings_monitor.py'])
@@ -255,6 +257,7 @@ def main():
         run_py(['buy_point_engine.py'])
         run_py(['incubation_tracker.py'])
         run_py(['battle_plan_daily.py'])
+        run_py(['battle_review_tracker.py'])
         if glob.glob(os.path.join(HERE, 'news_chain_*.json')):
             run_py(['premarket_rehearsal.py'])
         run_py(['holdings_monitor.py'])
@@ -264,11 +267,11 @@ def main():
 
     if mode == 'auction':
         hm = now.hour * 60 + now.minute
-        if is_scheduled or (now.weekday() < 5 and 8 * 60 + 15 <= hm <= 9 * 60 + 25):
+        if is_scheduled or (now.weekday() < 5 and 7 * 60 + 35 <= hm <= 9 * 60 + 25):
             if is_scheduled and already_ran_fresh_today('竞价分析', '竞价分析', site_dir, 9 * 60 + 25):
                 print('[skip] 今日 09:25 集合竞价已由首班预热通道准点完成，次班兜底自动跳过。')
                 return
-            wait_until_bj_time(9, 25, 12, max_wait_sec=5400)
+            wait_until_bj_time(9, 25, 12, max_wait_sec=6600)
             if not is_a_share_trading_day(DU.bj_now()):
                 print('[skip] 今日为法定节假日休市，跳过 09:26 集合竞价分析。')
                 return
@@ -343,6 +346,7 @@ def main():
         run_py(['cross_overlap_daily.py'])
         run_py(['incubation_tracker.py'])
         run_py(['battle_plan_daily.py'])
+        run_py(['battle_review_tracker.py'])
         if mode == 'close_and_news':
             run_py(['news_chain.py'])
             run_py(['premarket_rehearsal.py'])

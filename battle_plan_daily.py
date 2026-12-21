@@ -189,7 +189,12 @@ def main():
     top3_sec, top5_sec, sec_counts, sw_map = load_hot_sectors(run_d)
 
     hq_fn = 'hq_cache_%s.json' % run_d.replace('-', '')
-    hq = json.load(open(hq_fn, encoding='utf-8')) if os.path.exists(hq_fn) else {}
+    hq_exact = os.path.exists(hq_fn)
+    if hq_exact:
+        hq = json.load(open(hq_fn, encoding='utf-8'))
+    else:
+        hq_all = sorted(glob.glob('hq_cache_*.json'))
+        hq = json.load(open(hq_all[-1], encoding='utf-8')) if hq_all else {}
 
     # 读取涨停潜力画像信息（含 zt20 / zt60 / profile / hist_rate）
     zt_pred_map = {}
@@ -317,17 +322,23 @@ def main():
                 add_hit(sym, h.get('name', ''), lbl, 'F_HW', 'DEFENSE', h.get('task', 'T1'),
                         12.0 if is_core else 5.0)
 
-    # 11) V3.3 近 6 日动态蓄势孵化「缩量蹲坑·潜伏就绪」回流注入（抓洗盘2~5天后的起爆前夜！）
+    # 11) V3.7 近 10 日老票全天候雷达「板后回马枪 / 缩量蹲坑 / 跨日复选」回流注入
     fn_inc = 'incubation_%s.json' % mmdd
     if os.path.exists(fn_inc):
         try:
             inc_d = json.load(open(fn_inc, encoding='utf-8'))
-            for r in (inc_d.get('ready_ambush') or [])[:5]:
-                lbl = ('🎯孵化%d日蹲坑(缩量%.2fx)' % (r['age_days'], r['shrink_ratio'])
-                       if r.get('stage') == 'READY_AMBUSH'
-                       else ('⚡孵化%d日跨日复选' % r['age_days']))
-                add_hit(r['symbol'], r.get('name', ''), lbl, 'F_INC', 'DEFENSE', 'T1',
-                        16.0 if r.get('stage') == 'READY_AMBUSH' else 11.0)
+            for r in (inc_d.get('ready_ambush') or [])[:6]:
+                stg = r.get('stage', '')
+                if stg == 'SECOND_WAVE':
+                    lbl = '🔁老票板后%d日回马枪(缩量%.2fx)' % (r.get('days_since_zt', r['age_days']), r['shrink_ratio'])
+                    b_sc = 18.0
+                elif stg == 'READY_AMBUSH':
+                    lbl = '🎯老票%d日蹲坑(缩量%.2fx)' % (r['age_days'], r['shrink_ratio'])
+                    b_sc = 16.0
+                else:
+                    lbl = '⚡老票%d日跨日复选' % r['age_days']
+                    b_sc = 11.5
+                add_hit(r['symbol'], r.get('name', ''), lbl, 'F_INC', 'DEFENSE', 'T1', b_sc)
         except Exception:
             pass
 
@@ -344,17 +355,20 @@ def main():
     qualified = []
     for sym, p in pool.items():
         q = hq.get(sym) or {}
-        cur = q.get('trade')
-        chg = q.get('chg')
-        mc = q.get('mktcap_yi')
-        amt = q.get('amount_yi') or 0.0
         bp = bp_map.get(sym)
         if not bp:
             continue
-        if cur is None:
+        if hq_exact:
+            cur = q.get('trade') if q.get('trade') is not None else bp['c0']
+            chg = q.get('chg') if q.get('chg') is not None else 0.0
+            mc = q.get('mktcap_yi')
+        else:
             cur = bp['c0']
-        if chg is None:
-            chg = 0.0
+            chg = bp.get('day_chg', 0.0)
+            q_tr = q.get('trade')
+            q_mc = q.get('mktcap_yi')
+            mc = round(q_mc * (cur / q_tr), 1) if (q_mc and q_tr and q_tr > 0) else q_mc
+        amt = q.get('amount_yi') or 0.0
 
         # 剔除当日已封死涨停（非⑥/⑦板后承接模型时，已涨停今日买不进、次日溢价不确定，单列在潜力表）
         if chg >= 9.75 and 'F_T6' not in p['families'] and 'F_T7C' not in p['families']:

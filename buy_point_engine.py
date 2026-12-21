@@ -718,9 +718,12 @@ def calc_stock_buy_point(sym, kl, run_d=None, primary_task='T1'):
     ph_info = detect_market_phase(run_d)
     is_core_tk = bool(is_resonance or primary_task in ('T5', 'T6'))
 
+    prev_c0 = float(kl[idx - 1]['close']) if idx >= 1 and float(kl[idx - 1]['close']) > 0 else c0
+    day_chg0 = round((c0 / prev_c0 - 1.0) * 100.0, 2) if prev_c0 > 0 else 0.0
     base_obj = {
         'symbol': sym,
         'c0': c0,
+        'day_chg': day_chg0,
         'buy_lo': buy_lo,
         'buy_hi': buy_hi,
         'buy_mid': buy_mid,
@@ -823,13 +826,33 @@ def html_td(bp):
 
 
 def xlsx_fields(bp):
-    """返回 Excel 9 列元组：(单票参考仓位, 参考买点区间, 隔日S2止盈卖点, 隔日竞价截断卖点, 破位防守位, 放弃追高线, 买点锚点依据, 动态5日线, 上次涨停均价)。"""
+    """自适应兼容 V2(6列) 与 V3.5+(9列) Excel 表头，防止旧版 gen_daily_all.py 未替换时列宽错位。"""
+    is_legacy_27 = False
+    try:
+        caller_hdrs = sys._getframe(1).f_locals.get('hdrs1')
+        if isinstance(caller_hdrs, (list, tuple)) and len(caller_hdrs) == 27:
+            is_legacy_27 = True
+    except Exception:
+        pass
+
     if not bp:
-        return ('', '', '', '', '', '', '', '', '')
+        return ('', '', '', '', '', '') if is_legacy_27 else ('', '', '', '', '', '', '', '', '')
+
     tp_str = bp.get('tp_range_str') or ('%.2f ~ %.2f' % (round(bp['buy_lo'] * 1.04, 2), round(bp['buy_hi'] * 1.06, 2)))
     cut_px = bp.get('d2_cut_px') or round((bp['buy_lo'] + bp['buy_hi']) / 2.0 * 0.97, 2)
+    s_pos = bp.get('single_pos') or '15%~20%'
+
+    if is_legacy_27:
+        return (
+            '%s (%s) | 仓位:%s' % (bp['buy_range_str'], bp['buy_pct_str'], s_pos),
+            '%s | 止盈:%s' % (bp['anchor_type'], tp_str),
+            bp['ma5_next'],
+            bp['zt_avg'] if bp.get('zt_avg') is not None else '—',
+            bp['chase_max'],
+            '%s %.2f | D2<%.2f' % (bp['stop_lbl'], bp['stop_px'], cut_px),
+        )
     return (
-        bp.get('single_pos') or '15%~20%',
+        s_pos,
         '%s (%s)' % (bp['buy_range_str'], bp['buy_pct_str']),
         '%s (+4%%~+6%%)' % tp_str,
         'D2<%.2f (-3%%)' % cut_px,

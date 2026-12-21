@@ -188,7 +188,7 @@ def load_all_yesterday_picks(today_d):
         c = clean_code(code_or_sym or '')
         if not c or len(c) != 6 or not c.isdigit():
             return
-        entry = yest_map.setdefault(c, {'in_battle': False, 'has_news': False, 'inc_days': 0, 'news_themes': [], 'battle_track': '', 'tags': []})
+        entry = yest_map.setdefault(c, {'in_battle': False, 'has_news': False, 'inc_days': 0, 'inc_2nd': False, 'news_themes': [], 'battle_track': '', 'tags': []})
         if in_battle:
             entry['in_battle'] = True
             entry['battle_track'] = b_track
@@ -283,8 +283,11 @@ def load_all_yesterday_picks(today_d):
                 c_k = clean_code(r.get('code') or r.get('symbol'))
                 if c_k:
                     age_n = int(r.get('age_days') or 1) + 1
-                    _rec(c_k, '⏳孵化第%d日蓄势' % age_n)
+                    is_2w = (r.get('stage') == 'SECOND_WAVE')
+                    _rec(c_k, '🔁老票板后二波蓄势' if is_2w else ('⏳老票孵化第%d日' % age_n))
                     yest_map[c_k]['inc_days'] = max(yest_map[c_k].get('inc_days', 0), age_n)
+                    if is_2w:
+                        yest_map[c_k]['inc_2nd'] = True
         except Exception:
             pass
 
@@ -854,6 +857,7 @@ def screen_full_market_auction_grab(today_d, quotes, is_pure_today_auc, universe
             'in_battle': bool(yp and yp.get('in_battle')),
             'has_news': bool(yp and yp.get('has_news')),
             'inc_days': int((yp or {}).get('inc_days') or 0),
+            'inc_2nd': bool(yp and yp.get('inc_2nd')),
             'yest_tags': (yp or {}).get('tags') or [],
             'grab_power': round(grab_power, 2),
         })
@@ -893,8 +897,10 @@ def screen_full_market_auction_grab(today_d, quotes, is_pure_today_auc, universe
                     r['emphasis_badge'] = '★★★ 皇牌着重·联播风口+昨选抢筹'
                 elif r.get('in_battle'):
                     r['emphasis_badge'] = '★★★ 王牌着重·作战卡重复'
+                elif r.get('inc_2nd'):
+                    r['emphasis_badge'] = '★★ 特级着重·老票板后二波点火'
                 elif (r.get('inc_days') or 0) >= 2:
-                    r['emphasis_badge'] = '★★ 特级着重·孵化%d日点火' % r['inc_days']
+                    r['emphasis_badge'] = '★★ 特级着重·老票孵化%d日点火' % r['inc_days']
                 else:
                     r['emphasis_badge'] = '★★ 特级着重·昨选重复'
             elif live_m:
@@ -1167,7 +1173,7 @@ def main():
             continue
         amt_yi = q['amt_wan'] / 10000.0
         g_lab, g_sc, band_id = gap_band_info(q['gap'], q['open'], q['prev'])
-        a_sc, auc_ratio = amt_score_dual(amt_yi, stt.get('amt'))
+        a_sc, auc_ratio = amt_score_dual(amt_yi, stt.get('amt')) if is_pure_today_auc else (0, None)
         z_sc = 1 if stt['zt20'] >= 3 else (-1 if stt['zt20'] == 0 else 0)
         bt_hint = lookup_bt_hint(bt_data, infer_family(stt.get('tasks')), band_id, stt['zt20'])
 
@@ -1350,8 +1356,8 @@ def main():
             idx_pills.append(
                 '<div class="idx-box"><div class="idx-nm">%s</div>'
                 '<div class="idx-pt"><b>%.2f</b> <span class="%s">%s%%</span></div>'
-                '<div class="sub">09:25竞价额 <b>%.2f亿</b></div></div>'
-                % (s_label, iq['open'], g_c, arrow(iq['gap']), iq.get('amt_yi') or 0.0)
+                '<div class="sub">%s <b>%.2f亿</b></div></div>'
+                % (s_label, iq['open'], g_c, arrow(iq['gap']), ('09:25竞价额' if is_pure_today_auc else '当前累计额'), iq.get('amt_yi') or 0.0)
             )
     vx_txt = ('<b>%.2f 倍</b>' % ir['vol_ratio_x']) if ir.get('vol_ratio_x') is not None else '—'
     idx_pills.append(
@@ -1387,7 +1393,7 @@ def main():
             h_trs.append(
                 '<tr>'
                 '<td class="tl"><b>%s</b> <span class="mono sub">%s</span><br><span class="sub">● 持仓 <b>%s</b> ● · 成本 %s</span></td>'
-                '<td><b>%.2f</b> (<span class="%s">%s%%</span>)<br><span class="sub">竞价 %.0f万%s</span></td>'
+                '<td><b>%.2f</b> (<span class="%s">%s%%</span>)<br><span class="sub">%s %.0f万%s</span></td>'
                 '<td><b class="%s" style="font-size:13.5px">%+.2f%%</b></td>'
                 '<td><span class="%s">%s</span></td>'
                 '<td class="tl"><span class="tp-live">【止盈压力】%.2f ~ %.2f</span><br>'
@@ -1395,7 +1401,7 @@ def main():
                 '<td class="tl" style="font-size:12px">%s</td>'
                 '</tr>'
                 % (h['name'], h['code'], h['pos_str'], h['cost_str'],
-                   h['open'], g_c, arrow(h['gap']), h['amt_wan'], vx_s,
+                   h['open'], g_c, arrow(h['gap']), ('竞价' if is_pure_today_auc else '当前额'), h['amt_wan'], vx_s,
                    p_c, h['live_pnl'], h['act_cls'], h['act_tag'],
                    h['tp1'], h['tp2'], h['guard_lbl'], h['guard_px'], h['ma5_next'], h['act_tip'])
             )

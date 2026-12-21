@@ -266,6 +266,34 @@ def main():
     if not qual_pool:
         qual_pool = load_fallback_3080_candidates(trade_d, trade_mmdd, base_sym_set, sw_cache)
 
+    # V3.7 晚间联播唤醒近 10 日留存老票：若前期洗盘老票恰逢当晚《新闻联播》催化，允许提拔回流进明日作战卡！
+    inc_fn = 'incubation_%s.json' % trade_mmdd
+    if os.path.exists(inc_fn):
+        try:
+            q_seen = {x['symbol'] for x in qual_pool} | set(base_sym_set)
+            for ir in (json.load(open(inc_fn, encoding='utf-8')).get('active_pool') or []):
+                if ir['symbol'] in q_seen or not ir.get('bp'):
+                    continue
+                q_seen.add(ir['symbol'])
+                ibp = ir['bp']
+                qual_pool.append({
+                    'symbol': ir['symbol'], 'code': ir['code'], 'name': ir['name'],
+                    'mktcap_yi': ir.get('mktcap_yi'), 'in_3080': ir.get('in_3080', True),
+                    'amount_yi': ir.get('amount_yi') or 0.0,
+                    'close': ir['close'], 'chg': ir['chg'],
+                    'industry': ir.get('industry') or sw_cache.get(ir['symbol'], '—'),
+                    'hot_rank': 1, 'n_families': 2,
+                    'labels': ['📺老票%d日迎联播唤醒' % ir['age_days']] + (ir.get('seed_tags') or [])[:2],
+                    'track': 'DEFENSE', 'track_label': '🛡️ 三锚低吸防守轨',
+                    'auc_rule': '09:25不破防守位 %.2f 即有效；看同主题中军风向，高开>+3.5%%不追' % ibp['stop_px'],
+                    'intra_rule': '老票迎晚间催化，盘中依托 %s 低吸承接' % ibp['buy_range_str'],
+                    'env_w3': None, 'zt_rate_hist': None, 'touch_130': 2,
+                    'bp': ibp, 'score': round(float(ir.get('score') or 78.0), 1),
+                    'awakened_old_pick': True,
+                })
+        except Exception:
+            pass
+
     for x in base_picks + qual_pool:
         x.pop('news_themes', None)
         x.pop('promoted_by_news', None)
