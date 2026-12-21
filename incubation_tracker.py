@@ -195,6 +195,7 @@ def collect_past_10d_seeds(window_days, run_d):
         ('greentrend', '①绿柱稳步', 'T1'),
         ('wave_descent', '③峰谷规律', 'T3'),
         ('volume_surge_sh', '沪1.3x良性放量', 'VS'),
+        ('volume_surge_sz', '深1.3x良性放量', 'VS'),
         ('longgreen', '②零轴转红', 'T2'),
         ('near_zero', '⑩贴零轴', 'T10'),
     ]
@@ -212,7 +213,7 @@ def collect_past_10d_seeds(window_days, run_d):
                         continue
                     if pref == 'wave_descent' and (h.get('cv_down') or 1.0) > 0.62:
                         continue
-                    if pref == 'volume_surge_sh' and not h.get('quality_ok', (h.get('chg') or 0) > 0):
+                    if pref in ('volume_surge_sh', 'volume_surge_sz') and not h.get('quality_ok', (h.get('chg') or 0) > 0):
                         continue
                     _add(h.get('symbol') or h.get('sym') or h.get('code'), h.get('name', ''), d_str, lbl, tk, 1)
             except Exception:
@@ -269,7 +270,8 @@ def main():
     active_pool = []
     ready_ambush = []
     today_zt_grads = []
-    kicked_stats = {'broken': 0, 'graduated_zt': 0, 'overextended': 0, 'cap_out': 0, 'stale_7_10': 0}
+    today_blown_warns = []
+    kicked_stats = {'broken': 0, 'graduated_zt': 0, 'overextended': 0, 'cap_out': 0, 'stale_7_10': 0, 'blown_trap': 0}
 
     for s, seed in seeds.items():
         q = hq.get(s) or {}
@@ -312,36 +314,53 @@ def main():
         ma20_5ago = sum(float(b['close']) for b in kl[-25:-5]) / 20.0 if len(kl) >= 25 else ma20_now
         ma20_rising = (ma20_now >= ma20_5ago)
 
-        # --- 入选后逐日扫描：涨停次数、首板详情与破位检查 ---
-        zt_indices = []
+        # --- V3.8 严格剥离「真封板(收盘封死)」与「炸板长上影诱多(冲板回落>=3%)」 ---
+        sealed_zt_indices = []
+        toxic_blown_indices = []
         broken_post = False
         for k in range(idx0 + 1, len(kl)):
             pc = float(kl[k - 1]['close'])
             hc = float(kl[k]['high'])
             cc = float(kl[k]['close'])
             vc = float(kl[k]['volume'])
-            if pc > 0 and hc >= limit_px_10(pc) - 1e-6:
-                zt_indices.append(k)
-            if pc > 0 and ((cc / pc - 1.0) * 100.0 < -5.5) and (vc > v0 * 1.25):
-                broken_post = True
-                break
+            if pc > 0:
+                lp_k = limit_px_10(pc)
+                if hc >= lp_k - 1e-6:
+                    if cc >= lp_k - 1e-6:
+                        sealed_zt_indices.append(k)
+                    elif ((hc - cc) / pc * 100.0) >= 3.0:
+                        toxic_blown_indices.append(k)
+                if ((cc / pc - 1.0) * 100.0 < -5.5) and (vc > v0 * 1.25):
+                    broken_post = True
+                    break
 
         if broken_post or cur_c < bp['stop_px']:
             kicked_stats['broken'] += 1
             continue
+
+        unreclaimed_blown_high = None
+        if toxic_blown_indices:
+            mx_bh = max(float(kl[bi]['high']) for bi in toxic_blown_indices)
+            if cur_c < mx_bh - 1e-6:
+                unreclaimed_blown_high = round(mx_bh, 2)
+                if (len(kl) - 1) in toxic_blown_indices:
+                    today_blown_warns.append({
+                        'code': seed['code'], 'name': seed['name'] or q.get('name') or seed['code'],
+                        'age_days': age_days, 'blown_high': unreclaimed_blown_high,
+                        'close': round(cur_c, 2), 'cum_ret': round(cum_ret, 2),
+                    })
 
         is_second_wave = False
         days_since_zt = 0
         zt_vol_post = v0
         zt_avg_post = bp.get('zt_avg')
 
-        if len(zt_indices) >= 2:
+        if len(sealed_zt_indices) >= 2:
             kicked_stats['graduated_zt'] += 1
             continue
-        elif len(zt_indices) == 1:
-            z_idx = zt_indices[0]
+        elif len(sealed_zt_indices) == 1:
+            z_idx = sealed_zt_indices[0]
             if z_idx == len(kl) - 1:
-                # 今日刚刚拉出涨停兑现毕业！记录进今日孵化毕业喜报池，不混入明日待买池
                 kicked_stats['graduated_zt'] += 1
                 today_zt_grads.append({
                     'code': seed['code'], 'name': seed['name'] or q.get('name') or seed['code'],
@@ -349,7 +368,6 @@ def main():
                     'cum_ret': round(cum_ret, 2), 'tags': seed['tags'][:3],
                 })
                 continue
-            # 检查是否符合『🔁 板后回马枪·二波低吸』（首板后缩量回踩 1~5 日守住板底）
             days_since_zt = (len(kl) - 1) - z_idx
             zb = kl[z_idx]
             zc_post = float(zb['close'])
@@ -359,7 +377,8 @@ def main():
             pb_from_zt = (cur_c / zc_post - 1.0) * 100.0 if zc_post > 0 else 0.0
             shrink_vs_zt = (cur_v / zt_vol_post) if zt_vol_post > 0 else 1.0
 
-            if (1 <= days_since_zt <= 5
+            if (unreclaimed_blown_high is None
+                    and 1 <= days_since_zt <= 5
                     and cur_c >= zl_post * 0.992
                     and -6.8 <= pb_from_zt <= 2.5
                     and cum_ret <= 11.5
@@ -413,9 +432,13 @@ def main():
             and (0.0 <= day_chg <= 5.8)
         )
 
-        if is_second_wave:
+        if unreclaimed_blown_high is not None:
+            kicked_stats['blown_trap'] += 1
+            stage = 'BLOWN_CAUTION'
+            stage_label = '⚠️ 曾炸板长上影·禁左侧接刀(等反包%.2f)' % unreclaimed_blown_high
+        elif is_second_wave:
             stage = 'SECOND_WAVE'
-            stage_label = '🔁 板后%d日回马枪·二波低吸' % days_since_zt
+            stage_label = '🔁 真封板后%d日回马枪·二波低吸' % days_since_zt
         elif is_squat_ready:
             stage = 'READY_AMBUSH'
             stage_label = '🎯 缩量蹲坑·潜伏就绪'
@@ -427,7 +450,7 @@ def main():
             stage_label = '👀 留存洗盘·实时盯买点'
 
         inc_score = (
-            (34.0 if stage == 'SECOND_WAVE' else (30.0 if stage == 'READY_AMBUSH' else (20.0 if stage == 'CROSS_RESONANCE' else 8.0)))
+            (-10.0 if stage == 'BLOWN_CAUTION' else (34.0 if stage == 'SECOND_WAVE' else (30.0 if stage == 'READY_AMBUSH' else (20.0 if stage == 'CROSS_RESONANCE' else 8.0))))
             + (12.0 if in_3080 else 0.0)
             + (12.0 if bp.get('is_resonance') else 0.0)
             + (8.0 if seed.get('ever_in_battle') else 0.0)
@@ -463,6 +486,7 @@ def main():
             'prev_vol_hand': max(100.0, _to_hand(prev_v)),
             'zt_vol_hand': max(100.0, _to_hand(zt_vol_post)),
             'zt_avg_post': zt_avg_post,
+            'blown_high': unreclaimed_blown_high,
             'single_pos': tplan['single_pos'],
             'tp_range_str': tplan['tp_range_str'],
             'd2_cut_px': tplan['d2_cut_px'],
@@ -485,6 +509,7 @@ def main():
         'total_seeds': len(seeds),
         'kicked_stats': kicked_stats,
         'today_zt_grads': today_zt_grads,
+        'today_blown_warns': today_blown_warns,
         'n_active': len(active_pool),
         'n_ready': len(ready_ambush),
         'ready_ambush': ready_ambush[:15],
@@ -543,6 +568,7 @@ def _build_radar_js_items(pool_items):
             'stop_lbl': bp.get('stop_lbl', '防守'),
             'ma5': bp.get('ma5_next', 0),
             'zt_avg': r.get('zt_avg_post') or bp.get('zt_avg') or 0,
+            'blown_hi': r.get('blown_high') or 0,
             'is_res': bool(bp.get('is_resonance')),
             'pos': r.get('single_pos', '15%~20%'),
             'tp_str': r.get('tp_range_str', '—'),
@@ -559,13 +585,21 @@ def render_live_radar_fragment(payload, tag, max_default_rows=14):
         return ''
     js_data = json.dumps(_build_radar_js_items(pool_items), ensure_ascii=False)
     grads = payload.get('today_zt_grads') or []
-    grad_html = ''
+    bwarns = payload.get('today_blown_warns') or []
+    grad_parts = []
     if grads:
         g_chips = ' 、 '.join(
-            '<b>%s(%s)</b>[潜伏%d日今日封板/触板, 较首入%+.1f%%]' % (g['name'], g['code'], g['age_days'], g['cum_ret'])
-            for g in grads[:5]
+            '<b>%s(%s)</b>[潜伏%d日今日真封板毕业, 较首入%+.1f%%]' % (g['name'], g['code'], g['age_days'], g['cum_ret'])
+            for g in grads[:6]
         )
-        grad_html = '<div class="olr-grad-bar">🔥 <b>往期老票今日涨停毕业喜报（共 %d 只）：</b>%s</div>' % (len(grads), g_chips)
+        grad_parts.append('<div class="olr-grad-bar">🔥 <b>往期老票今日「真封板收盘」毕业喜报（共 %d 只）：</b>%s</div>' % (len(grads), g_chips))
+    if bwarns:
+        bw_chips = ' 、 '.join(
+            '<b>%s(%s)</b>[冲板%.2f炸板回落至%.2f, 禁左侧低吸]' % (w['name'], w['code'], w['blown_high'], w['close'])
+            for w in bwarns[:4]
+        )
+        grad_parts.append('<div class="olr-grad-bar" style="background:#fffbeb;border-bottom-color:#fde68a;color:#92400e">⚠️ <b>冲板炸板长上影排雷（已剥离出喜报与左侧低吸池，共 %d 只）：</b>%s</div>' % (len(bwarns), bw_chips))
+    grad_html = ''.join(grad_parts)
 
     span_txt = ('%s ~ %s' % (payload['window_days'][0][5:], payload['window_days'][-1][5:])
                 if payload.get('window_days') else '近10日')
@@ -663,6 +697,10 @@ def render_live_radar_fragment(payload, tag, max_default_rows=14):
     let prio = 5, sigCls = 'sig-wait', sigTxt = it.st_lbl, actTriggered = false;
     if (px < it.stop || (chg <= -5.0 && vrPrev >= 1.25)) {
       prio = 9; sigCls = 'sig-brk'; sigTxt = '🛑 破防守线·规避';
+    } else if (it.blown_hi > 0 && px < it.blown_hi) {
+      prio = 8; sigCls = 'sig-near'; sigTxt = '⚠️ 曾炸板压制(需放量反包' + it.blown_hi.toFixed(2) + ')';
+    } else if (it.blown_hi > 0 && px >= it.blown_hi && vrPrev >= 1.30 && px <= it.chase) {
+      prio = 2; sigCls = 'sig-fire'; sigTxt = '🔴 放量反包前炸板顶·转强'; actTriggered = true;
     } else if (it.stage === 'SECOND_WAVE' && ((px >= it.buy_lo && px <= it.buy_hi * 1.012) || (it.zt_avg > 0 && Math.abs(px / it.zt_avg - 1) <= 0.016)) && vrZt <= 0.78) {
       prio = 1; sigCls = 'sig-2nd'; sigTxt = '🔁 回马枪到价·二波可吸'; actTriggered = true;
     } else if (((px >= it.buy_lo && px <= it.buy_hi) || (low <= it.buy_hi && px >= low * 1.004 && px <= it.buy_hi * 1.008)) && vrEntry <= 0.92 && chg > -4.8) {
@@ -810,7 +848,7 @@ def render_html(payload):
     ready_trs = _rows(payload['ready_ambush']) or (
         '<tr><td colspan="8" style="padding:20px;color:#64748b">收盘静态截面暂无同时满足极值蹲坑/回马枪条件标的，交易时段上方实时雷达将每 30 秒自动捕捉盘中回踩到价机会。</td></tr>'
     )
-    watch_only = [x for x in payload['active_pool'] if x['stage'] == 'HOLD_WATCH']
+    watch_only = [x for x in payload['active_pool'] if x['stage'] in ('HOLD_WATCH', 'BLOWN_CAUTION')]
     watch_trs = _rows(watch_only) or (
         '<tr><td colspan="8" style="padding:18px;color:#64748b">当前留存活票已全部列于上方就绪池。</td></tr>'
     )

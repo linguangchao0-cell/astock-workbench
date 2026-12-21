@@ -335,8 +335,8 @@ def replay_day(d_str, prev_d_str, sh_kl, pool, kc, lu_by_day):
                 r9.update({'name': name, 'amount_yi': amt_yi, 'turn': turn})
                 h_t9.append(r9)
 
-        # 沪主板 1.3 倍放量 (30-80亿，非当日涨停)
-        if sym.startswith('sh60') and kl[-2]['day'] == prev_d_str and vols[-2] > 0:
+        # 沪主板 1.3 倍放量 (sh60 独立报表原口径) + V3.8 深主板 (sz00 + 3%~18%换手) 1.3 倍良性放量伴侣
+        if (sym.startswith('sh60') or sym.startswith('sz00')) and kl[-2]['day'] == prev_d_str and vols[-2] > 0:
             if chg < 9.8 and cur < limit_px_10(prev_c) - 0.001:
                 v_ratio = vols[-1] / vols[-2]
                 if v_ratio >= 1.3 and 30.0 <= mc_yi <= 80.0:
@@ -344,12 +344,16 @@ def replay_day(d_str, prev_d_str, sh_kl, pool, kc, lu_by_day):
                     wick_ok = ((cur - l_last) / (h_last - l_last) >= 0.55) if h_last > l_last else True
                     q_ok = (chg > 0 and cur >= o_last and cur >= ma20 and wick_ok and v_ratio <= 3.8)
                     q_tag = '良性进攻' if q_ok else ('放量收阴·防派发' if chg <= 0 else '长上影/巨量分歧')
-                    h_vs.append({
+                    item_vs = {
                         'quality_ok': q_ok, 'quality_tag': q_tag,
                         'name': name, 'symbol': sym, 'code': code, 'trade': round(cur, 2),
                         'chg': chg, 'ratio': round(v_ratio, 2), 'amount_yi': amt_yi,
                         'mktcap_yi': mc_yi, 'turn': turn,
-                    })
+                    }
+                    if sym.startswith('sh60'):
+                        h_vs.append(item_vs)
+                    elif q_ok and (turn <= 0 or 3.0 <= turn <= 18.0):
+                        h_vs_sz.append(dict(item_vs, quality_tag='良性进攻(深活跃换手)'))
 
     # 排序并落盘各模型 JSON
     if mkt_cn == '空头':
@@ -373,6 +377,7 @@ def replay_day(d_str, prev_d_str, sh_kl, pool, kc, lu_by_day):
     for arr in (h_t5, h_t7, h_t8, h_t9, h_t10):
         arr.sort(key=lambda x: -x['amount_yi'])
     h_vs.sort(key=lambda x: (0 if x.get('quality_ok') else 1, -x['ratio'], -x['amount_yi']))
+    h_vs_sz.sort(key=lambda x: (-x['ratio'], -x['amount_yi']))
 
     json.dump({'date': d_str, 'market': mkt_obj, 'hits': h_t1}, open('greentrend_%s.json' % mmdd, 'w', encoding='utf-8'), ensure_ascii=False)
     json.dump({'date': d_str, 'market': mkt_obj, 'hits': h_t2}, open('longgreen_%s.json' % mmdd, 'w', encoding='utf-8'), ensure_ascii=False)
@@ -388,6 +393,8 @@ def replay_day(d_str, prev_d_str, sh_kl, pool, kc, lu_by_day):
     json.dump({'date': d_str, 'market': mkt_obj, 'hits': h_t10}, open('near_zero_%s.json' % mmdd, 'w', encoding='utf-8'), ensure_ascii=False)
     json.dump({'date': d_str, 'today': d_str, 'yest_day': prev_d_str, 'ratio_min': 1.3, 'mktcap_range': [30.0, 80.0], 'pool': len(pool), 'hits': h_vs},
               open('volume_surge_sh_%s.json' % mmdd, 'w', encoding='utf-8'), ensure_ascii=False)
+    json.dump({'date': d_str, 'today': d_str, 'yest_day': prev_d_str, 'ratio_min': 1.3, 'turn_range': [3.0, 18.0], 'mktcap_range': [30.0, 80.0], 'pool': len(pool), 'hits': h_vs_sz},
+              open('volume_surge_sz_%s.json' % mmdd, 'w', encoding='utf-8'), ensure_ascii=False)
 
 
 def build_limitup_history(replay_days, pool, kc):

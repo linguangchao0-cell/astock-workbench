@@ -294,7 +294,7 @@ footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:20px}
     <h1>A股技术形态 · 实战浓缩作战舱（%(target)s）</h1>
     <p>已去芜存菁（剔⑨负期望/⑦未确认/多头期④逆势噪音）· 最近刷新：北京时间 %(upd_ts)s</p>
   </div>
-  <span class="v-pill">V3.7 老票30秒实时雷达·作战卡复盘·准点三班版</span>
+  <span class="v-pill">V3.8 真封板排雷·竞价合力·全主板放量定型版</span>
 </header>
 %(nav_bar)s
 %(weekend_pin)s
@@ -315,14 +315,120 @@ footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:20px}
     )
 
 
-def write_github_step_summary(target, entries, pages_url):
+def build_actionable_briefing(target, tag, pages_url):
+    """V3.8 四时段自适应带价实战简报（支持企业微信/飞书/钉钉锁屏5秒直看 + GitHub Actions 顶栏速览）。"""
+    lines = ['【A股实战作战舱 V3.8 · %s】' % target]
+    now = DU.bj_now()
+    hm = now.hour * 60 + now.minute
+
+    def _fresh(fn, mins=35):
+        return os.path.exists(fn) and (os.path.getmtime(fn) > (now.timestamp() - mins * 60))
+
+    auc_fn = os.path.join(HERE, '竞价分析_%s.json' % tag)
+    bp_fn = os.path.join(HERE, 'battle_plan_%s.json' % tag)
+    inc_fn = os.path.join(HERE, 'incubation_%s.json' % tag)
+    hp_fn = os.path.join(HERE, 'holdings_plan_%s.json' % tag)
+    reh_fn = os.path.join(HERE, 'rehearsal_%s.json' % tag)
+    brv_fn = os.path.join(HERE, 'battle_review_%s.json' % tag)
+    zp_fn = os.path.join(HERE, '涨停潜力_%s.json' % tag)
+
+    try:
+        if _fresh(auc_fn, 25) or (9 * 60 + 20 <= hm <= 9 * 60 + 45 and os.path.exists(auc_fn)):
+            ad = json.load(open(auc_fn, encoding='utf-8'))
+            ir = ad.get('index_radar') or {}
+            if ir.get('badge'):
+                vx = (' · 量比%.2fx' % ir['vol_ratio_x']) if ir.get('vol_ratio_x') else ''
+                lines.append('📊 指数竞价: %s%s' % (ir['badge'], vx))
+                lines.append('🎯 盘中仓位: %s' % ir.get('pos_mod', '按分轨执行'))
+            for h in (ad.get('holding_alerts') or []):
+                lines.append('💼 持仓 %s(%s)[%s·成本%s]: 开%.2f(%+.2f%%, 浮盈%+.2f%%) -> %s | 止盈%.2f~%.2f / 守%.2f'
+                             % (h['name'], h['code'], h['pos_str'], h.get('cost_str', h['cost']),
+                                h['open'], h['gap'], h['live_pnl'], h['act_tag'], h['tp1'], h['tp2'], h['guard_px']))
+            grab = ad.get('auction_grab') or {}
+            hsecs = grab.get('hot_sectors') or []
+            if hsecs:
+                lines.append('🔥 板块竞价合力: ' + '、'.join('%s(%d只)' % (s['industry'], s['count']) for s in hsecs[:3]))
+            g_rows = [r for r in (grab.get('rows') or []) if r.get('emphasis_tier', 0) >= 1][:4]
+            if g_rows:
+                lines.append('⚡ 早盘着重抢筹前排:')
+                for r in g_rows:
+                    bpo = r.get('bp') or {}
+                    trap = ' ⚠️卖一压单勿秒追' if r.get('ask_wall_trap') else ''
+                    b_rng = bpo.get('buy_range_str', '—')
+                    tp_s = ('%.2f~%.2f' % (round(r['open'] * 1.04, 2), round(r['open'] * 1.06, 2)))
+                    cut_s = ('%.2f' % round(r['open'] * 0.97, 2))
+                    lines.append(' • %s %s(%s) 开%.2f(%+.2f%%)%s | 买%s | 盈%s | 损D2<%s'
+                                 % (r['emphasis_badge'][:3], r['name'], r['code'], r['open'], r['gap'], trap, b_rng, tp_s, cut_s))
+        else:
+            if os.path.exists(hp_fn):
+                for h in (json.load(open(hp_fn, encoding='utf-8')).get('holdings') or []):
+                    lines.append('💼 持仓 %s(%s)[%s·成本%s]: 现%.2f(浮盈%+.2f%%) -> %s | 动作:%s | 止盈%.2f / 守%.2f'
+                                 % (h['name'], h['code'], h['pos_str'], h['buy_price'], h['cur_px'],
+                                    h['pnl_pct'], h['warn_badge'], h['pos_action'], h['tp1_px'], h['guard_px']))
+
+            if _fresh(reh_fn, 30) or (hm >= 20 * 60 + 30 and os.path.exists(reh_fn)):
+                rd = json.load(open(reh_fn, encoding='utf-8'))
+                ths = [t['theme'] + ('(连%d晚)' % t['ep_count'] if t.get('ep_count', 1) >= 2 else '')
+                       for t in (rd.get('themes') or [])[:4]]
+                if ths:
+                    lines.append('📺 联播催化风口: ' + '、'.join(ths))
+                for d in (rd.get('dual_resonance') or [])[:4]:
+                    bpo = d.get('bp') or {}
+                    lines.append(' • %s %s(%s) [%s] | 买%s(不追>%.2f) | 盈%s'
+                                 % (d.get('role_tag', '★')[:3], d['name'], d['code'],
+                                    '/'.join((d.get('news_themes') or [])[:1]),
+                                    bpo.get('buy_range_str', '—'), bpo.get('chase_max') or 0,
+                                    bpo.get('tp_range_str', '—')))
+            elif (14 * 60 + 25 <= hm <= 14 * 60 + 55) and os.path.exists(inc_fn):
+                inc_d = json.load(open(inc_fn, encoding='utf-8'))
+                rdy = (inc_d.get('ready_ambush') or [])[:3]
+                if rdy:
+                    lines.append('🎯 14:30 老票蹲坑/回马枪就绪:')
+                    for r in rdy:
+                        bpo = r.get('bp') or {}
+                        lines.append(' • %s(%s) 现%.2f(缩量%.2fx·%s) [仓位%s] | 买%s | 盈%s'
+                                     % (r['name'], r['code'], r['close'], r['shrink_ratio'], r['stage_label'][:6],
+                                        r.get('single_pos', '15%~20%'), bpo.get('buy_range_str', '—'), r.get('tp_range_str', '—')))
+                if os.path.exists(zp_fn):
+                    zpg = (json.load(open(zp_fn, encoding='utf-8')).get('groups') or {})
+                    z_top = ((zpg.get('g1') or []) + (zpg.get('g2') or []))[:3]
+                    if z_top:
+                        lines.append('⚡ 14:30 涨停潜力前排: ' + '、'.join('%s(%s, %+.1f%%)' % (x['name'], x['code'], x['chg']) for x in z_top))
+            elif os.path.exists(bp_fn):
+                bpd = json.load(open(bp_fn, encoding='utf-8'))
+                em = bpd.get('emotion') or {}
+                lines.append('🧭 明日环境: %s | 🎯总仓红线: %s' % (em.get('phase', '—'), em.get('pos_guide', '—')))
+                for p in (bpd.get('picks') or [])[:6]:
+                    bpo = p.get('bp') or {}
+                    trk = '进攻' if p.get('track') == 'ATTACK' else '低吸'
+                    lines.append(' • [%s·%s] %s(%s) | 【买】%s(不追>%.2f) | 【盈】%s | 【损】D2<%.2f'
+                                 % (trk, p.get('single_pos', '15%~20%'), p['name'], p['code'],
+                                    bpo.get('buy_range_str', '—'), bpo.get('chase_max') or 0,
+                                    p.get('tp_range_str') or bpo.get('tp_range_str', '—'),
+                                    p.get('d2_cut_px') or bpo.get('d2_cut_px') or bpo.get('stop_px') or 0))
+                if os.path.exists(brv_fn):
+                    brv = json.load(open(brv_fn, encoding='utf-8'))
+                    if brv.get('s2_win_rate') is not None:
+                        lines.append('📈 近5日作战卡实盘复盘: S2胜率 %.1f%% (抓板 %d 只 · 避坑 %d 只)'
+                                     % (brv['s2_win_rate'], brv.get('zt_count', 0), brv.get('saved_pits', 0)))
+    except Exception as _be:
+        print('[briefing] 摘要构建降级:', _be)
+
+    if pages_url:
+        lines.append('👉 打开一屏实时作战舱: %s' % pages_url)
+    return '\n'.join(lines)
+
+
+def write_github_step_summary(target, tag, entries, pages_url):
     summary_path = os.environ.get('GITHUB_STEP_SUMMARY')
     if not summary_path:
         return
-    lines = ['## 🎯 A股实战浓缩作战舱 V3.0 · 云端运行完成（%s）' % target, '']
+    brief = build_actionable_briefing(target, tag, pages_url)
+    lines = ['## 🎯 A股实战浓缩作战舱 V3.8 · 云端运行完成（%s）' % target, '']
     if pages_url:
         lines.append('> 🔗 **永久固定作战舱网址**：[%s](%s)' % (pages_url, pages_url))
         lines.append('')
+    lines.extend(['```text', brief, '```', ''])
     lines.append('| 类别 | 报告名称 | 文件名 | 大小 |')
     lines.append('|---|---|---|---|')
     for e in entries:
@@ -332,7 +438,7 @@ def write_github_step_summary(target, entries, pages_url):
         sf.write('\n'.join(lines) + '\n')
 
 
-def maybe_push_webhook(target, core_entries, pages_url):
+def maybe_push_webhook(target, tag, core_entries, pages_url):
     url = (os.environ.get('WEBHOOK_URL') or '').strip()
     if not url and os.path.exists(os.path.join(HERE, 'config.json')):
         try:
@@ -341,12 +447,7 @@ def maybe_push_webhook(target, core_entries, pages_url):
             url = ''
     if not url:
         return
-    lines = ['【A股实战作战舱 · %s 已更新】' % target]
-    if pages_url:
-        lines.append('👉 打开一屏作战卡: %s' % pages_url)
-    for e in core_entries[:5]:
-        lines.append('• %s' % e['section'])
-    text = '\n'.join(lines)
+    text = build_actionable_briefing(target, tag, pages_url)
     payload = ({'msg_type': 'text', 'content': {'text': text}}
                if ('feishu.cn' in url or 'larksuite.com' in url)
                else {'msgtype': 'text', 'text': {'content': text}})
@@ -425,9 +526,9 @@ def main():
 
     pages_url = compute_pages_url()
     print('V3作战舱导航日: %s | 核心卡 %d 份 + 折叠归档 %d 份' % (primary_day, len(p_core), len(p_arch)))
-    write_github_step_summary(primary_day, all_ready, pages_url)
+    write_github_step_summary(primary_day, primary_tag, all_ready, pages_url)
     if not no_push:
-        maybe_push_webhook(primary_day, p_core, pages_url)
+        maybe_push_webhook(primary_day, primary_tag, p_core, pages_url)
 
 
 if __name__ == '__main__':

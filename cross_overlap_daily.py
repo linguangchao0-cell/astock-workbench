@@ -125,15 +125,15 @@ def main():
                 p = ensure(sym, h.get('name', ''))
                 p['labels'].add('埋伏T%d' % (pi + 1))
                 p['sources'].add('HW')
-    # 沪主板放量
-    fn = 'volume_surge_sh_%s.json'
-    if os.path.exists(fn % tag):
-        d = json.load(open(fn % tag, encoding='utf-8'))
-        for h in d.get('hits', []) or []:
-            sym = h['symbol']
-            p = ensure(sym, h.get('name', ''))
-            p['labels'].add(VOL_LABEL)
-            p['sources'].add('VS')
+    # 沪主板放量 + V3.8 深主板活跃良性放量（共用量能族 VS 来源，不虚增同源重合度）
+    for _vpat, _vlbl in (('volume_surge_sh_%s.json', VOL_LABEL), ('volume_surge_sz_%s.json', '深放量')):
+        if os.path.exists(_vpat % tag):
+            d = json.load(open(_vpat % tag, encoding='utf-8'))
+            for h in d.get('hits', []) or []:
+                sym = h['symbol']
+                p = ensure(sym, h.get('name', ''))
+                p['labels'].add(_vlbl)
+                p['sources'].add('VS')
 
     hq = W.load_hq(run_d)
     # 增量补齐申万行业：当日选票 ∪ 近 5 个交易日涨停票

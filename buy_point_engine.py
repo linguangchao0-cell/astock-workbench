@@ -176,6 +176,7 @@ def extract_anchors_at(kl, idx, sym, lookback_zt=40):
     # 回溯最近一次涨停（优先收盘实封涨停；若无则记录盘中触板试盘）
     zt_info = None
     touch_info = None
+    blown_info = None
     lo_k = max(1, idx - lookback_zt)
     for k in range(idx, lo_k - 1, -1):
         pc = float(kl[k - 1]['close'])
@@ -194,13 +195,24 @@ def extract_anchors_at(kl, idx, sym, lookback_zt=40):
                 'close': round(ck, 2), 'low': round(lk, 2), 'open': round(ok, 2),
             }
             break
-        elif touch_info is None and hk >= lp - 1e-6:
-            zt_avg = (ok + hk + lk + ck) / 4.0
-            touch_info = {
-                'kind': '触板', 'day': bk['day'][:10], 'gap_days': idx - k,
-                'avg': round(zt_avg, 2), 'mid': round((ok + hk) / 2.0, 2),
-                'close': round(ck, 2), 'low': round(lk, 2), 'open': round(ok, 2),
-            }
+        elif hk >= lp - 1e-6:
+            blown_drop_pct = ((hk - ck) / pc * 100.0) if pc > 0 else 0.0
+            # V3.8 剥离真封板与炸板诱多：冲板回落>=3%且当前股价仍被压在炸板高点下方时，属套牢抛压区而非支撑锚
+            if blown_drop_pct < 3.0 or c0 >= hk - 1e-6:
+                if touch_info is None:
+                    zt_avg = (ok + hk + lk + ck) / 4.0
+                    touch_info = {
+                        'kind': '试盘触板', 'day': bk['day'][:10], 'gap_days': idx - k,
+                        'avg': round(zt_avg, 2), 'mid': round((ok + hk) / 2.0, 2),
+                        'close': round(ck, 2), 'low': round(lk, 2), 'open': round(ok, 2),
+                    }
+            else:
+                if blown_info is None:
+                    blown_info = {
+                        'day': bk['day'][:10], 'gap_days': idx - k,
+                        'high': round(hk, 2), 'close': round(ck, 2),
+                        'drop_pct': round(blown_drop_pct, 1),
+                    }
 
     zt = zt_info or touch_info
     return {
@@ -213,6 +225,7 @@ def extract_anchors_at(kl, idx, sym, lookback_zt=40):
         'dist_ma5_pct': round((c0 / ma5_next - 1.0) * 100.0, 2),
         'dist_ma20_pct': round((c0 / ma20 - 1.0) * 100.0, 2),
         'zt': zt,
+        'blown': blown_info,
     }
 
 
@@ -740,6 +753,8 @@ def calc_stock_buy_point(sym, kl, run_d=None, primary_task='T1'):
         'zt_day': zt['day'] if zt else None,
         'zt_gap': zt['gap_days'] if zt else None,
         'zt_kind': zt['kind'] if zt else None,
+        'blown_high': (anc.get('blown') or {}).get('high'),
+        'blown_day': (anc.get('blown') or {}).get('day'),
         'chase_max': chase_max,
         'chase_pct': round((chase_max / c0 - 1.0) * 100.0, 1),
         'stop_px': stop_px,
@@ -794,11 +809,13 @@ def html_td(bp):
     tip_parts = [
         '【单票参考仓位】%s（环境总仓参考：%s）' % (s_pos, bp.get('total_pos', '50%~60%')),
         '【低吸买点】%s（%s ｜ %s）' % (bp['buy_range_str'], bp['buy_pct_str'], bp['anchor_type']),
-        '【隔日S2止盈卖点】%s（+4%%~+6%%分批止盈；若封板留至断板）' % tp_str,
+        '【隔日S2分批止盈】%s（冲高+4%%~6%%先锁半仓，余仓站稳分时均线格局/封板留断板）' % tp_str,
         '【止损与追高红线】隔日竞价破 %.2f(-3%%)截断 ｜ 形态防守：%s %.2f ｜ 放弃追高 >%.2f' % (
             cut_px, bp['stop_lbl'], bp['stop_px'], bp['chase_max']),
         '【均线与前板】动态5日线 %.2f ｜ MA20 %.2f ｜ %s' % (bp['ma5_next'], bp['ma20'], zt_txt),
     ]
+    if bp.get('blown_high'):
+        tip_parts.append('⚠️【上方炸板抛压警示】%s 曾冲板炸板留上影（最高 %.2f），未带量反包前谨防抛压' % (bp.get('blown_day', ''), bp['blown_high']))
     if bp.get('hist_win') is not None:
         tip_parts.append('【历史回溯】触及率 %.1f%% · 成交后T+1止盈胜率 %.1f%% (n=%d)'
                          % (bp['hist_fill'] or 0, bp['hist_win'], bp['hist_n']))
@@ -814,7 +831,7 @@ def html_td(bp):
         '<td style="text-align:left;white-space:nowrap;line-height:1.52;background:#fffdf5;border-left:3px solid #d97706;padding:7px 9px" title="%s">'
         '<span style="background:#fef2f2;color:#b91c1c;border:1.5px solid #fca5a5;padding:1px 6px;border-radius:4px;font-weight:800;font-size:12px">【买】%s</span> '
         '<span style="background:%s;color:#fff;padding:1px 6px;border-radius:4px;font-weight:700;font-size:10.5px">● 仓位 %s ●</span>%s<br>'
-        '<span style="background:#fff1f2;color:#be123c;padding:1px 5px;border-radius:4px;font-weight:700;font-size:11px">【止盈】%s (+4%%~6%%)</span> '
+        '<span style="background:#fff1f2;color:#be123c;padding:1px 5px;border-radius:4px;font-weight:700;font-size:11px">【止盈】%s (半仓锁利/余仓看均线)</span> '
         '<span style="font-size:10.5px;color:#475569">MA5 %.2f·%s</span><br>'
         '<span style="background:#ecfdf5;color:#047857;padding:1px 5px;border-radius:4px;font-weight:700;font-size:10.5px">【止损】D2&lt;%.2f(-3%%) · 防守%.2f</span> '
         '<span style="font-size:10.5px;color:#991b1b;font-weight:700">🚫不追&gt;%.2f</span>'

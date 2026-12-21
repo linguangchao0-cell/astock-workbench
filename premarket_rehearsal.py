@@ -330,6 +330,7 @@ def main():
     emo = bp_payload.get('emotion') or {}
     promo_quota = 1 if emo.get('phase_code') == 'DEFENSE' else 3
     promoted_cnt = 0
+    ind_promo_cnt = collections.Counter(x.get('industry') for x in upgraded_picks if x.get('industry') not in (None, '', '—'))
     seen_all = set(base_sym_set)
     for cand in qual_pool:
         if cand['symbol'] in seen_all:
@@ -346,15 +347,19 @@ def main():
                 if l_nm not in ldrs:
                     ldrs.append(l_nm)
         scens = build_three_scenarios(cand, ldrs)
+        c_ind = cand.get('industry') or ''
+        can_promo = (promoted_cnt < promo_quota) and (c_ind in ('', '—') or ind_promo_cnt[c_ind] < 2)
         dual_item = {
             **cand,
-            'role_tag': ('★★ 晚间联播提拔进卡' if promoted_cnt < promo_quota else '★ 选票池联播共振观察'),
+            'role_tag': ('★★ 晚间联播提拔进卡' if can_promo else '★ 选票池联播共振观察'),
             'guard_leaders': ldrs,
             'scenarios': scens,
         }
         dual_resonance_list.append(dual_item)
-        if promoted_cnt < promo_quota:
+        if can_promo:
             upgraded_picks.append(cand)
+            if c_ind not in ('', '—'):
+                ind_promo_cnt[c_ind] += 1
             promoted_cnt += 1
 
     upgraded_picks.sort(key=lambda r: (

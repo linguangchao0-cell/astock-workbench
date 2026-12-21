@@ -166,7 +166,7 @@ def cleanup_temp_and_prune_snapshots():
             os.remove('today_bar.json')
         except Exception:
             pass
-    for pref, keep_n in (('daily_review', 5), ('pick_daily_track', 5), ('auction_snap', 10), ('incubation', 12), ('holdings_plan', 6), ('battle_review', 6)):
+    for pref, keep_n in (('daily_review', 5), ('pick_daily_track', 5), ('auction_snap', 10), ('incubation', 12), ('holdings_plan', 6), ('battle_review', 6), ('volume_surge_sz', 15)):
         items = DU.list_dated_jsons(pref, directory=HERE)
         if len(items) > keep_n:
             for _d, _mm, fp in items[:-keep_n]:
@@ -233,7 +233,7 @@ def main():
     mode, site_dir, is_scheduled = resolve_mode()
     now = DU.bj_now()
     print('==========================================================')
-    print('  A股选股云端作战舱 V3.7 · 模式=%s | 北京时间=%s | 定时=%s'
+    print('  A股选股云端作战舱 V3.8 · 模式=%s | 北京时间=%s | 定时=%s'
           % (mode, now.strftime('%Y-%m-%d %H:%M:%S'), is_scheduled))
     print('==========================================================', flush=True)
 

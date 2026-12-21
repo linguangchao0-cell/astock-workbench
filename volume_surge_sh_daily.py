@@ -160,7 +160,78 @@ def main():
     hfn = os.path.join(HERE, '沪主板放量_%s.html' % mmdd)
     open(hfn, 'w', encoding='utf-8').write(html)
     print('[输出] %s / %s | 命中 %d 只 | 大盘%s' % (jfn, hfn, len(hits), state or '未知'))
+    try:
+        _build_sz_benign_surge(pool, d_today, d_yest, mmdd, work)
+    except Exception as _sze:
+        print('[sz-companion] 跳过:', _sze, flush=True)
 
+
+
+def _build_sz_benign_surge(pool, d_today, d_yest, mmdd, work_fn):
+    """V3.8 后台共振伴侣：在不改变独立《沪主板放量》sh60 原表口径的前提下，
+    同步扫描深市主板（sz00：000/001/002/003 非ST）30~80亿 + 3%~18%活跃换手 + 1.3~3.8倍阳线良性放量，
+    输出 volume_surge_sz_MMDD.json 供作战卡、涨停潜力表、30-80亿主表与10日老票雷达消除沪深偏科。"""
+    sz_cands = {}
+    for s, it in pool.items():
+        if not s.startswith('sz00') or P.is_st(it.get('name', '')):
+            continue
+        mc = round(float(it.get('mktcap', 0) or 0) / 1e4, 1)
+        chg = float(it.get('changepercent', 0) or 0)
+        turn = float(it.get('turnoverratio', 0) or 0)
+        if not (MKTCAP_MIN <= mc <= MKTCAP_MAX):
+            continue
+        if not (0.0 < chg < ZT_CHG):
+            continue
+        if not (3.0 <= turn <= 18.0):
+            continue
+        sz_cands[s] = it
+
+    sz_hits = []
+    if sz_cands:
+        raw_sz = {}
+        with ThreadPoolExecutor(max_workers=16) as ex:
+            for f in as_completed([ex.submit(work_fn, s) for s in sz_cands]):
+                s, r = f.result()
+                if r:
+                    raw_sz[s] = r
+        for sym, (vol, close, bar_map, ma20_v) in raw_sz.items():
+            if d_today not in vol or d_yest not in vol or vol[d_yest] <= 0:
+                continue
+            if d_yest in close and d_today in close and close[d_today] >= round(close[d_yest] * 1.1, 2) - 0.001:
+                continue
+            ratio = vol[d_today] / vol[d_yest]
+            if not (RATIO_MIN <= ratio <= 3.8):
+                continue
+            it = sz_cands[sym]
+            b_td = bar_map.get(d_today) or {}
+            o_p = float(b_td.get('open') or close[d_today])
+            h_p = float(b_td.get('high') or close[d_today])
+            l_p = float(b_td.get('low') or close[d_today])
+            c_p = close[d_today]
+            wick_ok = ((c_p - l_p) / (h_p - l_p) >= 0.55) if h_p > l_p else True
+            above_ma20 = (ma20_v is None) or (c_p >= ma20_v)
+            if not (c_p >= o_p and above_ma20 and wick_ok):
+                continue
+            sz_hits.append({
+                'quality_ok': True, 'quality_tag': '良性进攻(深活跃换手)',
+                'name': it.get('name', ''), 'symbol': sym, 'code': sym[2:],
+                'trade': float(it.get('trade', 0) or 0),
+                'chg': round(float(it.get('changepercent', 0) or 0), 2),
+                'ratio': round(ratio, 2),
+                'amount_yi': round(float(it.get('amount', 0) or 0) / 1e8, 2),
+                'mktcap_yi': round(float(it.get('mktcap', 0) or 0) / 1e4, 1),
+                'turn': round(float(it.get('turnoverratio', 0) or 0), 2),
+            })
+        sz_hits.sort(key=lambda x: (-x['ratio'], -x['amount_yi']))
+
+    sz_fn = os.path.join(HERE, 'volume_surge_sz_%s.json' % mmdd)
+    json.dump({
+        'date': d_today, 'today': d_today, 'yest_day': d_yest,
+        'ratio_min': RATIO_MIN, 'turn_range': [3.0, 18.0],
+        'mktcap_range': [MKTCAP_MIN, MKTCAP_MAX],
+        'pool': len(sz_cands), 'hits': sz_hits,
+    }, open(sz_fn, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print('[sz-companion] 输出 %s | 深主板良性活跃放量 %d 只' % (sz_fn, len(sz_hits)), flush=True)
 
 CSS = """
 *{box-sizing:border-box;}body{margin:0;padding:24px;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;background:#f5f6f8;color:#1f2329;line-height:1.6;}

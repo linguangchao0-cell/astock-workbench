@@ -214,6 +214,7 @@ def load_all_yesterday_picks(today_d):
         ('longgreen',       'hits',  '②零轴转红'),
         ('near_zero',       'hits',  '⑩贴零轴'),
         ('volume_surge_sh', 'hits',  '沪1.3x放量'),
+        ('volume_surge_sz', 'hits',  '深1.3x放量'),
         ('dormant',         'hits',  '⑧地量放量'),
         ('oversold',        'items', '④超跌回踩'),
     ]
@@ -234,7 +235,7 @@ def load_all_yesterday_picks(today_d):
             for h in items:
                 if pref == 'reversal' and h.get('tier') and h.get('tier') != '核心档':
                     continue
-                if pref == 'volume_surge_sh' and not h.get('quality_ok', (h.get('chg') or 0) > 0):
+                if pref in ('volume_surge_sh', 'volume_surge_sz') and not h.get('quality_ok', (h.get('chg') or 0) > 0):
                     continue
                 _rec(h.get('symbol') or h.get('sym') or h.get('code'), lbl)
         except Exception:
@@ -796,9 +797,12 @@ def screen_full_market_auction_grab(today_d, quotes, is_pure_today_auc, universe
             vol_surge_x = round(t_vol / max(y_vol, 100.0), 1)
             amt_surge_x = round(t_amt_wan / max(y_amt_wan, 15.0), 1)
 
-        # 买一未成交抢筹托单强度
+        # 买一未成交抢筹托单强度 vs V3.8 卖一巨单压顶排雷（竞价净托压比 <0.35 且卖一压单 ≥300万）
         bid_unfilled_wan = round(open_px * bid1_vol * 100.0 / 10000.0, 1) if bid1_vol > 0 else 0.0
+        ask_unfilled_wan = round(open_px * ask1_vol * 100.0 / 10000.0, 1) if ask1_vol > 0 else 0.0
+        net_bid_ask_ratio = round(bid1_vol / (ask1_vol + 1.0), 2)
         strong_bid_wall = (bid1_vol >= max(ask1_vol * 1.8, 500.0) and bid_unfilled_wan >= 200.0)
+        ask_wall_trap = bool(is_pure_today_auc and ask_unfilled_wan >= 300.0 and net_bid_ask_ratio < 0.35)
 
         # 三大抢筹触发通道核验
         grab_reasons = []
@@ -826,13 +830,14 @@ def screen_full_market_auction_grab(today_d, quotes, is_pure_today_auc, universe
         if not grab_reasons:
             continue
 
-        # 计算纯抢筹资金强度分
+        # 计算纯抢筹资金强度分（触发卖一巨单压顶时自动扣分降权）
         grab_power = (
             min(auc_day_ratio or 3.0, 20.0) * 1.5
             + min(vol_surge_x or 1.0, 15.0) * 1.2
             + (6.0 if strong_bid_wall else 0.0)
             + (6.0 if 1.2 <= gap <= 5.8 else 0.0)
             + (5.0 if in_3080 else 0.0)
+            - (12.0 if ask_wall_trap else 0.0)
         )
         raw_cands.append({
             'code': code,
@@ -846,7 +851,10 @@ def screen_full_market_auction_grab(today_d, quotes, is_pure_today_auc, universe
             'auc_day_ratio': round(auc_day_ratio, 1) if auc_day_ratio is not None else None,
             'auc_turn': round(auc_turn, 2),
             'bid_unfilled_wan': bid_unfilled_wan,
+            'ask_unfilled_wan': ask_unfilled_wan,
+            'net_bid_ask_ratio': net_bid_ask_ratio,
             'strong_bid_wall': strong_bid_wall,
+            'ask_wall_trap': ask_wall_trap,
             'grab_reasons': grab_reasons,
             'mktcap_yi': mc,
             'in_3080': in_3080,
@@ -862,8 +870,44 @@ def screen_full_market_auction_grab(today_d, quotes, is_pure_today_auc, universe
             'grab_power': round(grab_power, 2),
         })
 
-    # 先取前 75 只最强抢筹候选（确保所有昨选重复抢筹票全部保留），批量拉/读日K做实时模型检验与三锚买点计算
-    raw_cands.sort(key=lambda r: (0 if r['is_repeat'] else 1, 0 if r['in_3080'] else 1, -r['grab_power']))
+    # V3.8 统计今早 09:25 板块竞价联动合力（同一申万二级行业 >=2 只主板股票同步抢筹）
+    from collections import defaultdict as _dd
+    sec_stats = _dd(lambda: {'cnt': 0, 'amt_wan': 0.0, 'has_leader': False, 'names': []})
+    for r in raw_cands:
+        ind_v = r.get('ind') or ''
+        if ind_v and ind_v not in ('—', '未知'):
+            st_slot = sec_stats[ind_v]
+            st_slot['cnt'] += 1
+            st_slot['amt_wan'] += float(r.get('today_amt_wan') or 0.0)
+            if r.get('is_leader_cap'):
+                st_slot['has_leader'] = True
+            if len(st_slot['names']) < 3:
+                st_slot['names'].append(r['name'])
+
+    hot_sectors = []
+    for ind_k, st_v in sorted(sec_stats.items(), key=lambda kv: (-kv[1]['cnt'], -kv[1]['amt_wan'])):
+        if st_v['cnt'] >= 2:
+            hot_sectors.append({
+                'industry': ind_k, 'count': st_v['cnt'],
+                'amt_yi': round(st_v['amt_wan'] / 10000.0, 2),
+                'has_leader': st_v['has_leader'], 'sample_names': st_v['names'],
+            })
+
+    for r in raw_cands:
+        st_v = sec_stats.get(r.get('ind') or '')
+        if st_v and st_v['cnt'] >= 2:
+            r['sector_resonance'] = st_v['cnt']
+            r['sector_has_leader'] = st_v['has_leader']
+            r['sector_tag'] = '🔥板块合力:%s×%d只%s' % (
+                r['ind'], st_v['cnt'], '·含中军' if st_v['has_leader'] else '')
+            r['grab_power'] = round(
+                r['grab_power'] + (15.0 if st_v['has_leader'] else 10.0) + min(st_v['cnt'] - 2, 4) * 2.0, 2)
+        else:
+            r['sector_resonance'] = 0
+            r['sector_has_leader'] = False
+            r['sector_tag'] = ''
+
+    raw_cands.sort(key=lambda r: (0 if r['is_repeat'] else 1, 0 if not r.get('ask_wall_trap') else 1, 0 if r['in_3080'] else 1, -r['grab_power']))
     inspect_pool = raw_cands[:75]
 
     if inspect_pool:
@@ -913,8 +957,10 @@ def screen_full_market_auction_grab(today_d, quotes, is_pure_today_auc, universe
     # 最终排序：作战卡重复 -> 前日模型重复(★★) -> 今开实时符模型(★) -> 30-80亿核心市值 -> 抢筹资金强度分
     inspect_pool.sort(key=lambda r: (
         -r.get('emphasis_tier', 0),
+        0 if not r.get('ask_wall_trap') else 1,
         0 if r.get('has_news') else 1,
         0 if r.get('in_battle') else 1,
+        0 if (r.get('sector_resonance') or 0) >= 2 else 1,
         0 if r['in_3080'] else 1,
         -r['grab_power'],
         -r['today_amt_wan'],
@@ -933,14 +979,25 @@ def screen_full_market_auction_grab(today_d, quotes, is_pure_today_auc, universe
     n_live = sum(1 for r in inspect_pool if r.get('emphasis_tier') == 1)
 
     mode = 'EXACT_2DAY_GRAB' if prev_data else 'FIRST_DAY_GRAB'
+    sec_banner = ''
+    if hot_sectors:
+        s_chips = ' 、 '.join(
+            '<b style="color:#b91c1c">%s(%d只%s·%.2f亿)</b>'
+            % (hs['industry'], hs['count'], '含中军' if hs['has_leader'] else '抢筹', hs['amt_yi'])
+            for hs in hot_sectors[:4]
+        )
+        sec_banner = '<br>🔥 <b>今早 09:25 板块竞价合力主线：</b>' + s_chips
+    n_traps = sum(1 for r in top_rows if r.get('ask_wall_trap'))
+    trap_txt = (' ｜ ⚠️ 已标出卖一巨单压顶隐患 <b>%d</b> 只' % n_traps) if n_traps else ''
     note = (
         '全市场主板共扫出 <b>%d</b> 只早盘真金白银抢筹股 ｜ 其中 <b style="color:#b91c1c">★★前日选票重复着重 %d 只</b>、'
-        '<b style="color:#c2410c">★今开实时符模型 %d 只</b>（表内展示前 %d 只；红底金边 + <code>●价格●</code> 圆点着重号＝本系策略与主力早盘抢筹双重确认）'
-        % (len(raw_cands), n_rep, n_live, len(top_rows))
+        '<b style="color:#c2410c">★今开实时符模型 %d 只</b>%s（表内展示前 %d 只；红底金边 + <code>●价格●</code> 圆点着重号＝本系策略与主力早盘抢筹双重确认）%s'
+        % (len(raw_cands), n_rep, n_live, trap_txt, len(top_rows), sec_banner)
     )
     return {
         'mode': mode, 'prev_date': prev_d, 'note': note,
         'total_hit': len(raw_cands), 'n_repeat': n_rep, 'n_live_model': n_live,
+        'hot_sectors': hot_sectors,
         'rows': top_rows,
     }
 
@@ -1155,6 +1212,7 @@ def main():
         today_d, quotes, is_pure_today_auc, universe, yest_picks, sw_map, zt_map, max_out=35
     )
     grab_code_set = {r['code'] for r in (grab_res.get('rows') or [])}
+    hot_sec_map = {hs['industry']: hs['count'] for hs in (grab_res.get('hot_sectors') or [])}
     _pd, prev_snap_data = load_prev_pure_auction_snap(today_d)
     index_radar = analyze_index_auction_radar(
         today_d, tag, quotes, is_pure_today_auc, universe, today_compact, allow_stale=allow_stale
@@ -1190,9 +1248,18 @@ def main():
             elif q['open'] > bp['buy_hi']: bp_status = '⚡高于买点·等回踩'
             else: bp_status = '👀低于买点·看承接'
 
+        ask_w_wan2 = round(q['open'] * float(q.get('ask1_vol') or 0) * 100.0 / 10000.0, 1)
+        net_ba2 = round(float(q.get('bid1_vol') or 0) / (float(q.get('ask1_vol') or 0) + 1.0), 2)
+        ask_trap2 = bool(is_pure_today_auc and ask_w_wan2 >= 300.0 and net_ba2 < 0.35)
+        sec_res_n2 = hot_sec_map.get(stt['ind'], 0)
+
         emp_adj = bp_adj - (1 if bt_hint.get('warn') else 0) + (1 if ((bt_hint.get('win') or 0) >= 58.0 and (bt_hint.get('n') or 0) >= 8) else 0)
         if in_grab or (auc_vol_x is not None and auc_vol_x >= 3.0 and (y_auc_wan or 0) <= 800 and 0.5 <= q['gap'] <= 7.2):
             emp_adj += 1
+        if sec_res_n2 >= 2:
+            emp_adj += 1
+        if ask_trap2:
+            emp_adj -= 2
 
         tasks_str = ','.join(stt['tasks'])
         is_bp_atk = ('作战卡·进攻轨' in tasks_str)
@@ -1202,6 +1269,8 @@ def main():
         sig = g_sc + a_sc + z_sc + emp_adj
         if band_id in ('ONEWORD', 'DEEP_LOW'):
             verdict = '放弃/证伪'
+        elif ask_trap2:
+            verdict = '⚠️卖一压单%.0f万·勿秒追' % ask_w_wan2
         elif is_bp_atk:
             if 1.0 <= q['gap'] <= 6.0 and (a_sc >= 1 or in_grab or (auc_vol_x or 0) >= 3.0):
                 verdict = '✅进攻轨抢筹达标' if in_grab else '✅进攻轨达标'
@@ -1226,7 +1295,7 @@ def main():
             in_grab=in_grab, zt20=stt['zt20'], turn=stt['turn'] or 0.0, ind=stt['ind'],
             tasks=tasks_str or '动态选票池',
             bt_win=bt_hint.get('win'), bt_n=bt_hint.get('n', 0), bt_exit=bt_hint.get('exit'),
-            bt_warn=bt_hint.get('warn', ''), bp=bp, bp_status=bp_status, sig=sig, verdict=verdict))
+            bt_warn=bt_hint.get('warn', ''), ask_trap=ask_trap2, ask_wan=ask_w_wan2, sec_res=sec_res_n2, bp=bp, bp_status=bp_status, sig=sig, verdict=verdict))
     rows.sort(key=lambda r: (0 if r['in_grab'] else 1, -r['sig'], -r['amt']))
 
     json.dump({
@@ -1254,10 +1323,16 @@ def main():
         elif r.get('is_leader_cap'):
             nm_html += ' <span class="leader-tag">🏛️容量中军</span>'
 
-        # 抢筹特征列
+        # 抢筹特征列 + 板块竞价合力 + 卖一巨单压顶排雷
         g_tags = ' · '.join(r.get('grab_reasons') or [])
         y_sub = ('昨竞%.0f万 → ' % r['yest_amt_wan']) if r.get('yest_amt_wan') is not None else ''
-        amt_html = '<b>%.0f万</b><br><span class="sub">%s%s</span>' % (r['today_amt_wan'], y_sub, g_tags)
+        extra_chips = ''
+        if r.get('sector_tag'):
+            extra_chips += '<br><span class="sec-res-chip">%s</span>' % r['sector_tag']
+        if r.get('ask_wall_trap'):
+            extra_chips += '<br><span class="warn-tag">⚠️卖一压单%.0f万未清(托压比%.2f)·勿秒追</span>' % (
+                r.get('ask_unfilled_wan', 0), r.get('net_bid_ask_ratio', 0))
+        amt_html = '<b>%.0f万</b><br><span class="sub">%s%s</span>%s' % (r['today_amt_wan'], y_sub, g_tags, extra_chips)
 
         # 模型契合 & 昨选重复明细列
         m_parts = []
@@ -1271,10 +1346,10 @@ def main():
 
         bp_obj = r.get('bp')
         if bp_obj:
-            can_act = (tier >= 1) and (r['open'] <= bp_obj['chase_max'])
+            can_act = (tier >= 1) and (r['open'] <= bp_obj['chase_max']) and (not r.get('ask_wall_trap'))
             tplan = BP.calc_trade_plan(bp_obj, entry_px=r['open'], phase_code=eff_phase_code,
                                        is_core=(tier == 2), actionable=can_act)
-            pos_lbl = tplan['single_pos'] if can_act else ('0% 超上限勿追' if tier >= 1 else '0% 仅观风向')
+            pos_lbl = tplan['single_pos'] if can_act else ('0%~10% 等卖一压单消化' if (tier >= 1 and r.get('ask_wall_trap')) else ('0% 超上限勿追' if tier >= 1 else '0% 仅观风向'))
             pos_c = 'pos-live-ok' if can_act else 'pos-live-no'
             bp_td = (
                 '<b>%s</b> <span class="%s">● 仓位 %s ●</span><br>'
@@ -1439,7 +1514,8 @@ tr.hi{background:#eaf7ef}tr.mid{background:#ffffff}tr.lo{color:#9aa6b2;backgroun
 .px-emp-mid{display:inline-block;background:#fff7ed;color:#c2410c;border:1px solid #fb923c;font-family:"SF Mono",Menlo,monospace;font-weight:800;font-size:12.5px;padding:1px 6px;border-radius:6px}
 .rep-chip{display:inline-block;background:#fee2e2;color:#991b1b;font-size:11px;font-weight:700;padding:2px 6px;border-radius:4px;margin:1px 0}
 .live-chip{display:inline-block;background:#fef3c7;color:#92400e;font-size:11px;font-weight:700;padding:2px 6px;border-radius:4px;margin:1px 0}
-.warn-tag{display:inline-block;background:#fee2e2;color:#991b1b;font-size:10.5px;padding:1px 5px;border-radius:4px;font-weight:600}
+.warn-tag{display:inline-block;background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;font-size:10.5px;padding:1px 5px;border-radius:4px;font-weight:700;margin-top:2px}
+.sec-res-chip{display:inline-block;background:#ffedd5;color:#9a3412;border:1px solid #fdba74;font-size:10.5px;padding:1px 6px;border-radius:4px;font-weight:800;margin-top:2px}
 .cap-tag{display:inline-block;background:#dbeafe;color:#1d4ed8;font-size:10.5px;padding:1px 5px;border-radius:4px;font-weight:700}
 .leader-tag{display:inline-block;background:#ede9fe;color:#6d28d9;border:1px solid #ddd6fe;font-size:10.5px;padding:1px 5px;border-radius:4px;font-weight:700}
 .down{color:#15803d;font-weight:700}

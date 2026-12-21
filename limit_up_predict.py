@@ -57,19 +57,27 @@ def day_chg(closes, i):
 
 
 def elapsed_frac(bj_dt=None):
+    """V3.8 A股分时累计成交 U 型分布权重 F(M)，与 10 日老票实时雷达统一（10:00=0.22, 11:30=0.55, 14:30=0.82）。"""
     dt = bj_dt or DU.bj_now()
     hm = dt.hour * 60 + dt.minute
     if hm <= 9 * 60 + 30:
-        return 0.05
-    if hm <= 11 * 60 + 30:
-        traded = hm - (9 * 60 + 30)
-    elif hm < 13 * 60:
-        traded = 120
-    elif hm < 15 * 60:
-        traded = 120 + (hm - 13 * 60)
-    else:
+        return 0.015
+    if hm >= 15 * 60:
         return 1.0
-    return max(0.05, min(1.0, traded / 240.0))
+    if hm <= 11 * 60 + 30:
+        m = max(1, hm - (9 * 60 + 30))
+    elif hm < 13 * 60:
+        m = 120
+    else:
+        m = 120 + min(120, hm - 13 * 60)
+    pts = [(0, 0.015), (15, 0.13), (30, 0.22), (60, 0.38), (90, 0.47),
+           (120, 0.55), (150, 0.67), (180, 0.75), (210, 0.82), (240, 1.00)]
+    for i in range(1, len(pts)):
+        if m <= pts[i][0]:
+            m0, f0 = pts[i - 1]
+            m1, f1 = pts[i]
+            return round(f0 + (f1 - f0) * (m - m0) / float(m1 - m0), 4)
+    return 1.0
 
 
 def classify(f):
@@ -181,7 +189,7 @@ SIGNAL_SOURCES = [
     ('①', 'greentrend', 'hits'), ('②', 'longgreen', 'hits'), ('③', 'wave_descent', 'hits'),
     ('④', 'oversold', 'items'), ('⑤', 'first_zt_pb', 'hits'), ('⑥', 'reversal', 'hits'),
     ('⑧', 'dormant', 'hits'),
-    ('⑩', 'near_zero', 'hits'), ('放量', 'volume_surge_sh', 'hits'),
+    ('⑩', 'near_zero', 'hits'), ('放量', 'volume_surge_sh', 'hits'), ('深放量', 'volume_surge_sz', 'hits'),
 ]
 
 

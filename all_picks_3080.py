@@ -242,12 +242,12 @@ def main():
                 p['labels'].add(AMB_LABEL[part])
                 if p['amb_env'] is None:
                     p['amb_env'] = h
-    # 放量
-    fn = 'volume_surge_sh_%s.json' % tag
-    if os.path.exists(fn):
-        d = json.load(open(fn))
-        for h in d.get('hits', []) or []:
-            ensure(h['symbol'], h.get('name', ''))['labels'].add(VOL_LABEL)
+    # 放量（沪主板放量 + V3.8 深主板活跃良性放量伴侣）
+    for _vfn, _vlbl in (('volume_surge_sh_%s.json' % tag, VOL_LABEL), ('volume_surge_sz_%s.json' % tag, '深放量')):
+        if os.path.exists(_vfn):
+            d = json.load(open(_vfn, encoding='utf-8'))
+            for h in d.get('hits', []) or []:
+                ensure(h['symbol'], h.get('name', ''))['labels'].add(_vlbl)
 
     hq = W.load_hq(run_d)
     rows = []

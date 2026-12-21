@@ -295,12 +295,44 @@ def main():
     for h in load_confirmed_plat7(mmdd, run_d):
         add_hit(h['symbol'], h.get('name', ''), '⑦平台涨停确认', 'F_T7C', 'ATTACK', 'T6', 18.0)
 
-    # 8) 沪主板 1.3 倍放量（仅纳入绿牌「良性进攻」阳线放量，剔除放量收阴派发盘）
+    # 8) 沪深全主板 1.3 倍良性放量（叠加 3%~18% 活跃换手率过滤，补齐深市 000/002 活跃票）
     fn_vs = 'volume_surge_sh_%s.json' % mmdd
     if os.path.exists(fn_vs):
         for h in json.load(open(fn_vs, encoding='utf-8')).get('hits') or []:
             if h.get('quality_ok', h.get('chg', 0) > 0):
-                add_hit(h['symbol'], h.get('name', ''), '沪1.3x良性放量', 'F_VS', 'ATTACK', 'VS', 10.0)
+                tn = float(h.get('turn') or (hq.get(h['symbol']) or {}).get('turn') or 0.0)
+                if tn > 0 and (tn < 1.5 or tn > 22.0):
+                    continue
+                sc_vs = 10.0 + (4.0 if 3.0 <= tn <= 18.0 else 0.0)
+                add_hit(h['symbol'], h.get('name', ''), '沪1.3x良性放量', 'F_VS', 'ATTACK', 'VS', sc_vs)
+
+    fn_vsz = 'volume_surge_sz_%s.json' % mmdd
+    if os.path.exists(fn_vsz):
+        for h in json.load(open(fn_vsz, encoding='utf-8')).get('hits') or []:
+            if h.get('quality_ok', True):
+                tn = float(h.get('turn') or (hq.get(h['symbol']) or {}).get('turn') or 0.0)
+                if tn > 0 and not (3.0 <= tn <= 18.0):
+                    continue
+                add_hit(h['symbol'], h.get('name', ''), '深1.3x良性放量', 'F_VS', 'ATTACK', 'VS', 14.0)
+    elif os.path.exists('profile_kline_cache.json') and hq:
+        try:
+            _kc_loc = json.load(open('profile_kline_cache.json', encoding='utf-8'))
+            for _s, _q in hq.items():
+                if not _s.startswith('sz00') or 'ST' in (_q.get('name') or '').upper():
+                    continue
+                _mc, _chg, _tn = _q.get('mktcap_yi'), _q.get('chg') or 0.0, _q.get('turn') or 0.0
+                if not (_mc and 30.0 <= _mc <= 80.0 and 0.0 < _chg < 9.75 and 3.0 <= _tn <= 18.0):
+                    continue
+                _arr = [b for b in (_kc_loc.get(_s) or []) if b['day'][:10] <= run_d]
+                if len(_arr) >= 20 and _arr[-1]['day'][:10] == run_d and float(_arr[-2]['volume']) > 0:
+                    _vr = float(_arr[-1]['volume']) / float(_arr[-2]['volume'])
+                    _c, _o, _h, _l = float(_arr[-1]['close']), float(_arr[-1]['open']), float(_arr[-1]['high']), float(_arr[-1]['low'])
+                    _m20 = sum(float(x['close']) for x in _arr[-20:]) / 20.0
+                    _wk = ((_c - _l) / (_h - _l) >= 0.55) if _h > _l else True
+                    if 1.3 <= _vr <= 3.8 and _c >= _o and _c >= _m20 and _wk:
+                        add_hit(_s, _q.get('name', ''), '深1.3x良性放量', 'F_VS', 'ATTACK', 'VS', 14.0)
+        except Exception:
+            pass
 
     # 9) ⑧地量放量（仅作辅助共振加分，不单独刷主位）
     fn8 = 'dormant_%s.json' % mmdd
@@ -463,28 +495,39 @@ def main():
 
     qualified.sort(key=lambda r: (-r['score'], -r['n_families'], -r['amount_yi']))
 
-    # 控制进攻轨与防守轨均衡配比，选出最终 Top max_picks（常规 5~8 只，防守期最多 4 只）
+    # 控制进攻轨/防守轨均衡配比 + V3.8 单行业集中度上限（同一申万行业最多入选 2 只，防单一板块退潮集中回撤）
+    MAX_PER_IND = 2
     max_n = emo['max_picks']
     max_atk = 1 if emo['phase_code'] == 'DEFENSE' else (2 if emo['phase_code'] == 'SELECTIVE' else 4)
     selected = []
     atk_cnt = 0
+    ind_cnt = defaultdict(int)
     for r in qualified:
         if len(selected) >= max_n:
             break
+        ind_k = r.get('industry') or ''
+        if ind_k not in ('', '—', '未知') and ind_cnt[ind_k] >= MAX_PER_IND:
+            continue
         if r['track'] == 'ATTACK':
             if atk_cnt >= max_atk:
                 continue
             atk_cnt += 1
         selected.append(r)
+        if ind_k not in ('', '—', '未知'):
+            ind_cnt[ind_k] += 1
 
-    # 若进攻轨名额限制导致未满且还有高分防守轨票，补齐至上限
     if len(selected) < max_n:
         sel_syms = {x['symbol'] for x in selected}
         for r in qualified:
             if len(selected) >= max_n:
                 break
+            ind_k = r.get('industry') or ''
+            if ind_k not in ('', '—', '未知') and ind_cnt[ind_k] >= MAX_PER_IND:
+                continue
             if r['symbol'] not in sel_syms and r['track'] == 'DEFENSE':
                 selected.append(r)
+                if ind_k not in ('', '—', '未知'):
+                    ind_cnt[ind_k] += 1
 
     payload = {
         'date': run_d,
@@ -553,7 +596,7 @@ def render_battle_card_fragment(payload):
             '<td class="c-bp">%s<span class="buy-emp-box">【买】%s</span> <span class="c-sub">(%s)</span><br>'
             '<span class="nochase-pill">🚫不追 &gt; %.2f</span> <span class="c-sub">%s · MA5 %.2f · %s</span></td>'
             '<td class="c-sell">'
-            '<div class="tp-line"><span class="tp-emp-box">【止盈】%s</span> <span class="c-sub">(+4%%~6%%/封板留)</span></div>'
+            '<div class="tp-line"><span class="tp-emp-box">【止盈】%s</span> <span class="c-sub">(半仓锁利·余仓破均线出/封板留)</span></div>'
             '<div class="sl-line"><span class="sl-emp-box">【截断】D2&lt;%.2f</span> <span class="c-sub">(-3%%)</span> · '
             '<span class="stop-pill">破 %.2f 防守(%s)</span></div></td>'
             '<td class="c-tl"><div class="rule-line"><b>竞价：</b>%s</div>'
@@ -602,7 +645,7 @@ def render_battle_card_fragment(payload):
     <div class="cp-bar">
       <span class="tot-pos-banner">🎯 <b>参考总仓位红线：%(pos)s</b></span>
       <span><b>执行总纲：</b>%(tr_rule)s</span>
-      <span><b>漏斗浓缩：</b>海选 %(raw_n)d 条信号 → 剔负期望/冷门票 → <b>精选 %(sel_n)d 只</b></span>
+      <span><b>漏斗浓缩：</b>海选 %(raw_n)d 条 → <b>精选 %(sel_n)d 只（同行业限≤2只防集中回撤）</b></span>
     </div>
     %(reh_bar)s
   </div>
@@ -616,7 +659,7 @@ def render_battle_card_fragment(payload):
     </table>
   </div>
   <div class="cp-foot">
-    <b>隔日 T+1 标准出场纪律（S2）：</b>买入当日(D1)若封死涨停则留至断板日；未封板标的，次日(D2) 09:25 竞价若低开触及成本 <b>-3.0%%</b> 直接截断止损，平开/高开则在盘中挂 <b>+4.0%%~+6.0%%</b> 分批止盈（封板撤卖单），收盘不强腾出资金。全部为客观规则推演，不构成买卖建议。
+    <b>隔日 T+1 标准出场纪律（S2）：</b>买入当日(D1)若封死涨停则留至断板日；未封板标的，次日(D2) 09:25 竞价若低开触及成本 <b>-3.0%%</b> 直接截断止损，平开/高开冲至 <b>+4.0%%~+6.0%%</b> 建议先止盈 <b>1/2 半仓</b>（勿提前死挂全仓限价单卖飞主升板），余下半仓站稳黄色分时均价线继续格局、有效跌破均价线或炸板不回封再清，收盘不强腾出资金。全部为客观规则推演，不构成买卖建议。
   </div>
 </div>""" % dict(
         ph_cls=ph_cls, ph_icon=ph_icon, phase=emo['phase'], date=payload['date'],
