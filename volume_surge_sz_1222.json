@@ -1,0 +1,95 @@
+{
+ "date": "2026-12-22",
+ "today": "2026-12-22",
+ "yest_day": "2026-12-21",
+ "ratio_min": 1.3,
+ "turn_range": [
+  3.0,
+  18.0
+ ],
+ "mktcap_range": [
+  30.0,
+  80.0
+ ],
+ "pool": 26,
+ "hits": [
+  {
+   "quality_ok": true,
+   "quality_tag": "良性进攻(深活跃换手)",
+   "name": "甘源食品",
+   "symbol": "sz002991",
+   "code": "002991",
+   "trade": 42.52,
+   "chg": 4.01,
+   "ratio": 2.75,
+   "amount_yi": 0.77,
+   "mktcap_yi": 39.6,
+   "turn": 3.65
+  },
+  {
+   "quality_ok": true,
+   "quality_tag": "良性进攻(深活跃换手)",
+   "name": "青岛食品",
+   "symbol": "sz001219",
+   "code": "001219",
+   "trade": 16.58,
+   "chg": 4.47,
+   "ratio": 1.87,
+   "amount_yi": 5.26,
+   "mktcap_yi": 32.3,
+   "turn": 17.08
+  },
+  {
+   "quality_ok": true,
+   "quality_tag": "良性进攻(深活跃换手)",
+   "name": "世联行",
+   "symbol": "sz002285",
+   "code": "002285",
+   "trade": 2.42,
+   "chg": 2.98,
+   "ratio": 1.57,
+   "amount_yi": 1.97,
+   "mktcap_yi": 48.2,
+   "turn": 4.17
+  },
+  {
+   "quality_ok": true,
+   "quality_tag": "良性进攻(深活跃换手)",
+   "name": "中通客车",
+   "symbol": "sz000957",
+   "code": "000957",
+   "trade": 9.55,
+   "chg": 2.25,
+   "ratio": 1.54,
+   "amount_yi": 1.99,
+   "mktcap_yi": 56.6,
+   "turn": 3.5
+  },
+  {
+   "quality_ok": true,
+   "quality_tag": "良性进攻(深活跃换手)",
+   "name": "拓山重工",
+   "symbol": "sz001226",
+   "code": "001226",
+   "trade": 44.42,
+   "chg": 1.6,
+   "ratio": 1.42,
+   "amount_yi": 0.63,
+   "mktcap_yi": 33.2,
+   "turn": 4.06
+  },
+  {
+   "quality_ok": true,
+   "quality_tag": "良性进攻(深活跃换手)",
+   "name": "金财互联",
+   "symbol": "sz002530",
+   "code": "002530",
+   "trade": 7.4,
+   "chg": 3.21,
+   "ratio": 1.38,
+   "amount_yi": 6.83,
+   "mktcap_yi": 57.7,
+   "turn": 13.15
+  }
+ ]
+}

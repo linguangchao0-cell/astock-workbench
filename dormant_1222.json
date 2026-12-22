@@ -8,19 +8,34 @@
  },
  "hits": [
   {
+   "name": "吉大正元",
+   "symbol": "sz003029",
+   "code": "003029",
+   "board": "主板",
+   "trade": 24.5,
+   "chg": 3.51,
+   "vr_y": 0.3,
+   "expand": 5.72,
+   "drawdown": -5.44,
+   "day": "2026-12-22",
+   "amount_yi": 12.95,
+   "turn": 30.09,
+   "mktcap_yi": 47.4
+  },
+  {
    "name": "信雅达",
    "symbol": "sh600571",
    "code": "600571",
    "board": "主板",
-   "trade": 11.56,
-   "chg": 3.77,
+   "trade": 11.29,
+   "chg": 1.35,
    "vr_y": 0.48,
-   "expand": 3.2,
-   "drawdown": -3.18,
+   "expand": 4.61,
+   "drawdown": -5.44,
    "day": "2026-12-22",
-   "amount_yi": 6.17,
-   "turn": 11.93,
-   "mktcap_yi": 53.9
+   "amount_yi": 8.94,
+   "turn": 17.18,
+   "mktcap_yi": 52.6
   }
  ]
 }

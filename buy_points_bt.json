@@ -1,60 +1,60 @@
 {
- "date": "2026-12-21",
- "matured_signals": 8276,
+ "date": "2026-12-22",
+ "matured_signals": 8581,
  "anchor_summary": {
   "DUAL_RES": {
-   "eligible": 816,
-   "n_fill": 562,
-   "fill_rate": 68.9,
-   "s2_win": 47.2,
-   "s2_avg": 0.03,
-   "d3_win": 45.8,
-   "d3_avg": -0.11,
-   "zt1_rate": 3.7,
+   "eligible": 847,
+   "n_fill": 587,
+   "fill_rate": 69.3,
+   "s2_win": 47.0,
+   "s2_avg": 0.06,
+   "d3_win": 45.4,
+   "d3_avg": -0.16,
+   "zt1_rate": 3.6,
    "label": "★ 5日线 × 上次涨停均价「双锚共振」低吸"
   },
   "ZT_AVG_DIP": {
-   "eligible": 1519,
-   "n_fill": 753,
-   "fill_rate": 49.6,
-   "s2_win": 44.9,
-   "s2_avg": -0.43,
+   "eligible": 1580,
+   "n_fill": 777,
+   "fill_rate": 49.2,
+   "s2_win": 45.3,
+   "s2_avg": -0.39,
    "d3_win": 42.1,
-   "d3_avg": -0.82,
-   "zt1_rate": 4.0,
+   "d3_avg": -0.78,
+   "zt1_rate": 3.9,
    "label": "回踩上次涨停均价 / 前板顶底位低吸"
   },
   "MA5_DIP": {
-   "eligible": 5607,
-   "n_fill": 3963,
-   "fill_rate": 70.7,
+   "eligible": 5759,
+   "n_fill": 4096,
+   "fill_rate": 71.1,
    "s2_win": 50.0,
-   "s2_avg": 0.14,
-   "d3_win": 48.5,
-   "d3_avg": 0.07,
+   "s2_avg": 0.15,
+   "d3_win": 48.3,
+   "d3_avg": 0.06,
    "zt1_rate": 1.0,
    "label": "回踩动态 5 日线（MA5）低吸"
   },
   "MICRO_DIP": {
-   "eligible": 8276,
-   "n_fill": 5098,
-   "fill_rate": 61.6,
-   "s2_win": 52.8,
-   "s2_avg": 0.24,
-   "d3_win": 49.6,
-   "d3_avg": -0.06,
-   "zt1_rate": 1.1,
+   "eligible": 8581,
+   "n_fill": 5241,
+   "fill_rate": 61.1,
+   "s2_win": 53.1,
+   "s2_avg": 0.26,
+   "d3_win": 49.7,
+   "d3_avg": -0.04,
+   "zt1_rate": 1.0,
    "label": "通用分时微回踩挂单（昨收 -1.2% 附近）"
   },
   "CHASE_HIGH": {
-   "eligible": 8276,
-   "n_fill": 1480,
-   "fill_rate": 17.9,
-   "s2_win": 43.2,
-   "s2_avg": -0.02,
-   "d3_win": 41.5,
-   "d3_avg": -0.31,
-   "zt1_rate": 14.5,
+   "eligible": 8581,
+   "n_fill": 1527,
+   "fill_rate": 17.8,
+   "s2_win": 42.9,
+   "s2_avg": -0.03,
+   "d3_win": 41.1,
+   "d3_avg": -0.32,
+   "zt1_rate": 14.7,
    "label": "对照：盘中/竞价追高（+3.5% 以上追入）"
   }
  },
@@ -67,12 +67,12 @@
    "opt_hi_pct": -0.8,
    "chase_max_pct": 3.0,
    "stats": {
-    "eligible": 1166,
-    "n_fill": 903,
-    "fill_rate": 77.4,
-    "s2_win": 53.5,
-    "s2_avg": 0.12,
-    "d3_win": 52.7,
+    "eligible": 1212,
+    "n_fill": 940,
+    "fill_rate": 77.6,
+    "s2_win": 53.9,
+    "s2_avg": 0.16,
+    "d3_win": 52.3,
     "d3_avg": 0.17,
     "zt1_rate": 1.2
    }
@@ -85,13 +85,13 @@
    "opt_hi_pct": -0.8,
    "chase_max_pct": 3.0,
    "stats": {
-    "eligible": 1718,
-    "n_fill": 1311,
-    "fill_rate": 76.3,
-    "s2_win": 52.8,
-    "s2_avg": 0.32,
-    "d3_win": 50.2,
-    "d3_avg": 0.24,
+    "eligible": 1741,
+    "n_fill": 1330,
+    "fill_rate": 76.4,
+    "s2_win": 52.9,
+    "s2_avg": 0.33,
+    "d3_win": 50.6,
+    "d3_avg": 0.26,
     "zt1_rate": 0.4
    }
   },
@@ -103,14 +103,14 @@
    "opt_hi_pct": 1.2,
    "chase_max_pct": 3.0,
    "stats": {
-    "eligible": 488,
-    "n_fill": 440,
-    "fill_rate": 90.2,
-    "s2_win": 39.5,
-    "s2_avg": -1.1,
-    "d3_win": 37.2,
-    "d3_avg": -1.95,
-    "zt1_rate": 3.4
+    "eligible": 535,
+    "n_fill": 484,
+    "fill_rate": 90.5,
+    "s2_win": 43.0,
+    "s2_avg": -0.85,
+    "d3_win": 40.7,
+    "d3_avg": -1.68,
+    "zt1_rate": 3.5
    }
   },
   "T4": {
@@ -121,11 +121,11 @@
    "opt_hi_pct": -0.8,
    "chase_max_pct": 2.0,
    "stats": {
-    "eligible": 62,
-    "n_fill": 42,
-    "fill_rate": 67.7,
-    "s2_win": 61.9,
-    "s2_avg": 0.62,
+    "eligible": 63,
+    "n_fill": 43,
+    "fill_rate": 68.3,
+    "s2_win": 62.8,
+    "s2_avg": 0.77,
     "d3_win": 47.6,
     "d3_avg": 1.66,
     "zt1_rate": 0.0
@@ -143,9 +143,9 @@
     "n_fill": 3,
     "fill_rate": 75.0,
     "s2_win": 33.3,
-    "s2_avg": -0.81,
-    "d3_win": 50.0,
-    "d3_avg": 6.77,
+    "s2_avg": -0.56,
+    "d3_win": 33.3,
+    "d3_avg": 1.99,
     "zt1_rate": 0.0
    }
   },
@@ -175,13 +175,13 @@
    "opt_hi_pct": -0.8,
    "chase_max_pct": 3.0,
    "stats": {
-    "eligible": 182,
-    "n_fill": 145,
-    "fill_rate": 79.7,
-    "s2_win": 46.9,
-    "s2_avg": -0.25,
-    "d3_win": 36.4,
-    "d3_avg": -0.85,
+    "eligible": 184,
+    "n_fill": 146,
+    "fill_rate": 79.3,
+    "s2_win": 46.6,
+    "s2_avg": -0.24,
+    "d3_win": 37.9,
+    "d3_avg": -0.79,
     "zt1_rate": 0.0
    }
   },
@@ -193,14 +193,14 @@
    "opt_hi_pct": 0.2,
    "chase_max_pct": 4.5,
    "stats": {
-    "eligible": 85,
-    "n_fill": 63,
-    "fill_rate": 74.1,
-    "s2_win": 57.1,
-    "s2_avg": 1.09,
-    "d3_win": 46.7,
-    "d3_avg": 0.6,
-    "zt1_rate": 9.5
+    "eligible": 89,
+    "n_fill": 66,
+    "fill_rate": 74.2,
+    "s2_win": 56.1,
+    "s2_avg": 0.98,
+    "d3_win": 46.0,
+    "d3_avg": 0.52,
+    "zt1_rate": 9.1
    }
   },
   "T9": {
@@ -211,14 +211,14 @@
    "opt_hi_pct": -0.8,
    "chase_max_pct": 3.0,
    "stats": {
-    "eligible": 283,
-    "n_fill": 214,
+    "eligible": 287,
+    "n_fill": 217,
     "fill_rate": 75.6,
-    "s2_win": 49.5,
-    "s2_avg": 0.28,
-    "d3_win": 47.1,
-    "d3_avg": -0.33,
-    "zt1_rate": 1.9
+    "s2_win": 49.8,
+    "s2_avg": 0.25,
+    "d3_win": 47.2,
+    "d3_avg": -0.3,
+    "zt1_rate": 1.8
    }
   },
   "T10": {
@@ -229,13 +229,13 @@
    "opt_hi_pct": -0.8,
    "chase_max_pct": 3.0,
    "stats": {
-    "eligible": 959,
-    "n_fill": 719,
+    "eligible": 989,
+    "n_fill": 742,
     "fill_rate": 75.0,
-    "s2_win": 54.7,
+    "s2_win": 54.4,
     "s2_avg": 0.32,
-    "d3_win": 54.7,
-    "d3_avg": 0.43,
+    "d3_win": 54.8,
+    "d3_avg": 0.42,
     "zt1_rate": 0.1
    }
   },
@@ -247,13 +247,13 @@
    "opt_hi_pct": -0.8,
    "chase_max_pct": 4.5,
    "stats": {
-    "eligible": 3323,
-    "n_fill": 2624,
-    "fill_rate": 79.0,
-    "s2_win": 54.5,
-    "s2_avg": 0.57,
+    "eligible": 3471,
+    "n_fill": 2706,
+    "fill_rate": 78.0,
+    "s2_win": 54.6,
+    "s2_avg": 0.6,
     "d3_win": 50.1,
-    "d3_avg": 0.11,
+    "d3_avg": 0.13,
     "zt1_rate": 2.0
    }
   }
