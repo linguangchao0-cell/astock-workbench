@@ -1,0 +1,26 @@
+{
+ "today": "2026-12-22",
+ "date": "2026-12-22",
+ "rule": {
+  "vr_dormant": 0.7,
+  "expand_min": 2.0,
+  "look": 30
+ },
+ "hits": [
+  {
+   "name": "信雅达",
+   "symbol": "sh600571",
+   "code": "600571",
+   "board": "主板",
+   "trade": 11.56,
+   "chg": 3.77,
+   "vr_y": 0.48,
+   "expand": 3.2,
+   "drawdown": -3.18,
+   "day": "2026-12-22",
+   "amount_yi": 6.17,
+   "turn": 11.93,
+   "mktcap_yi": 53.9
+  }
+ ]
+}
