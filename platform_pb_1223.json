@@ -1,0 +1,71 @@
+{
+ "today": "2026-12-23",
+ "hits": [
+  {
+   "name": "人民网",
+   "symbol": "sh603000",
+   "code": "603000",
+   "board": "主板",
+   "trade": 16.07,
+   "chg": -1.29,
+   "kind": "长阳型",
+   "burst_day": "2026-12-21",
+   "burst_vr": 3.73,
+   "vol_shrink": 0.176,
+   "glue": 2.3,
+   "rng60": 22.17,
+   "pos60": 64.1,
+   "ma5": 15.97,
+   "ma20": 15.62,
+   "amount_yi": 1.39,
+   "turn": 0.78,
+   "mktcap_yi": 177.7
+  },
+  {
+   "name": "锦江在线",
+   "symbol": "sh600650",
+   "code": "600650",
+   "board": "主板",
+   "trade": 9.92,
+   "chg": 0.92,
+   "kind": "长阳型",
+   "burst_day": "2026-12-21",
+   "burst_vr": 5.85,
+   "vol_shrink": 0.641,
+   "glue": 2.31,
+   "rng60": 22.34,
+   "pos60": 55.8,
+   "ma5": 9.66,
+   "ma20": 9.44,
+   "amount_yi": 1.04,
+   "turn": 2.65,
+   "mktcap_yi": 54.7
+  },
+  {
+   "name": "申通地铁",
+   "symbol": "sh600834",
+   "code": "600834",
+   "board": "主板",
+   "trade": 7.35,
+   "chg": 0.41,
+   "kind": "长阳型",
+   "burst_day": "2026-12-21",
+   "burst_vr": 5.25,
+   "vol_shrink": 0.302,
+   "glue": 2.8,
+   "rng60": 13.78,
+   "pos60": 56.4,
+   "ma5": 7.31,
+   "ma20": 7.11,
+   "amount_yi": 0.33,
+   "turn": 0.95,
+   "mktcap_yi": 35.1
+  }
+ ],
+ "pool_total": 3052,
+ "rule": {
+  "rng60": 25.0,
+  "glue": 4.0,
+  "shrink_to": 0.8
+ }
+}

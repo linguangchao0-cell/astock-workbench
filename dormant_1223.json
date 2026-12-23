@@ -1,0 +1,26 @@
+{
+ "today": "2026-12-23",
+ "date": "2026-12-23",
+ "rule": {
+  "vr_dormant": 0.7,
+  "expand_min": 2.0,
+  "look": 30
+ },
+ "hits": [
+  {
+   "name": "广田集团",
+   "symbol": "sz002482",
+   "code": "002482",
+   "board": "主板",
+   "trade": 1.08,
+   "chg": 0.93,
+   "vr_y": 0.5,
+   "expand": 5.09,
+   "drawdown": -7.69,
+   "day": "2026-12-23",
+   "amount_yi": 3.8,
+   "turn": 9.18,
+   "mktcap_yi": 40.5
+  }
+ ]
+}

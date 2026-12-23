@@ -1,0 +1,222 @@
+{
+ "date": "2026-12-23",
+ "market": {
+  "state": "bear",
+  "sh_close": 3591.56,
+  "ma20": 3622.78,
+  "chg": -0.32,
+  "date": "2026-12-23"
+ },
+ "market_down": true,
+ "n": 4,
+ "n_strong": 4,
+ "n_weak": 0,
+ "items": [
+  {
+   "last_day": "2026-12-23",
+   "close": 23.4,
+   "hist": -0.8687,
+   "green_days": 6,
+   "ma20": 24.9,
+   "dev": -6.01,
+   "ma20_slope": 6.54,
+   "seg": {
+    "n_seg": 6,
+    "lens": [
+     17,
+     22,
+     36,
+     8,
+     12,
+     6
+    ],
+    "red": 65,
+    "grn": 36,
+    "cv": 0.6,
+    "bal": 44.6
+   },
+   "seg_ok": true,
+   "chg_prev": -6.4,
+   "name": "宁波东力",
+   "symbol": "sz002164",
+   "chg": -6.4
+  },
+  {
+   "last_day": "2026-12-23",
+   "close": 22.71,
+   "hist": -0.5529,
+   "green_days": 4,
+   "ma20": 25.52,
+   "dev": -11.02,
+   "ma20_slope": 4.39,
+   "seg": {
+    "n_seg": 6,
+    "lens": [
+     6,
+     15,
+     14,
+     10,
+     13,
+     4
+    ],
+    "red": 33,
+    "grn": 29,
+    "cv": 0.398,
+    "bal": 12.1
+   },
+   "seg_ok": true,
+   "chg_prev": -5.85,
+   "name": "宇晶股份",
+   "symbol": "sz002943",
+   "chg": -5.846
+  },
+  {
+   "last_day": "2026-12-23",
+   "close": 9.36,
+   "hist": -0.2445,
+   "green_days": 6,
+   "ma20": 10.3,
+   "dev": -9.12,
+   "ma20_slope": 1.49,
+   "seg": {
+    "n_seg": 6,
+    "lens": [
+     10,
+     16,
+     11,
+     4,
+     14,
+     6
+    ],
+    "red": 35,
+    "grn": 26,
+    "cv": 0.411,
+    "bal": 25.7
+   },
+   "seg_ok": true,
+   "chg_prev": -5.26,
+   "name": "哈三联",
+   "symbol": "sz002900",
+   "chg": -5.263
+  },
+  {
+   "last_day": "2026-12-23",
+   "close": 27.56,
+   "hist": -0.8723,
+   "green_days": 5,
+   "ma20": 28.45,
+   "dev": -3.14,
+   "ma20_slope": 7.07,
+   "seg": {
+    "n_seg": 6,
+    "lens": [
+     40,
+     19,
+     16,
+     7,
+     13,
+     5
+    ],
+    "red": 69,
+    "grn": 31,
+    "cv": 0.69,
+    "bal": 55.1
+   },
+   "seg_ok": true,
+   "chg_prev": -5.23,
+   "name": "光洋股份",
+   "symbol": "sz002708",
+   "chg": -5.227
+  }
+ ],
+ "n_near": 3,
+ "near": [
+  {
+   "last_day": "2026-12-23",
+   "close": 11.06,
+   "hist": -0.4114,
+   "green_days": 3,
+   "ma20": 12.53,
+   "dev": -11.71,
+   "ma20_slope": 4.16,
+   "seg": {
+    "n_seg": 6,
+    "lens": [
+     2,
+     2,
+     1,
+     27,
+     28,
+     3
+    ],
+    "red": 31,
+    "grn": 32,
+    "cv": 1.146,
+    "bal": 3.1
+   },
+   "seg_ok": false,
+   "chg_prev": -6.82,
+   "name": "长鸿高科",
+   "symbol": "sh605008",
+   "chg": -6.824
+  },
+  {
+   "last_day": "2026-12-23",
+   "close": 51.2,
+   "hist": -2.164,
+   "green_days": 9,
+   "ma20": 56.97,
+   "dev": -10.13,
+   "ma20_slope": 0.19,
+   "seg": {
+    "n_seg": 6,
+    "lens": [
+     11,
+     1,
+     1,
+     34,
+     23,
+     9
+    ],
+    "red": 35,
+    "grn": 44,
+    "cv": 0.903,
+    "bal": 20.5
+   },
+   "seg_ok": false,
+   "chg_prev": -5.26,
+   "name": "立航科技",
+   "symbol": "sh603261",
+   "chg": -5.255
+  },
+  {
+   "last_day": "2026-12-23",
+   "close": 27.26,
+   "hist": -0.8557,
+   "green_days": 4,
+   "ma20": 30.24,
+   "dev": -9.85,
+   "ma20_slope": 3.2,
+   "seg": {
+    "n_seg": 6,
+    "lens": [
+     20,
+     5,
+     9,
+     2,
+     4,
+     4
+    ],
+    "red": 33,
+    "grn": 11,
+    "cv": 0.824,
+    "bal": 66.7
+   },
+   "seg_ok": false,
+   "chg_prev": -6.39,
+   "name": "亿嘉和",
+   "symbol": "sh603666",
+   "chg": -6.387
+  }
+ ]
+}
