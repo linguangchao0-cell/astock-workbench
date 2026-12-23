@@ -1,45 +1,42 @@
 {
  "date": "2026-12-23",
- "latest_news_date": "2026-12-22",
+ "latest_news_date": "2026-12-23",
  "meta": {
-  "updated_at": "2026-12-23 15:21",
+  "updated_at": "2026-12-23 21:26",
   "trade_date": "2026-12-23",
-  "latest_news_date": "2026-12-22",
+  "latest_news_date": "2026-12-23",
   "ep_dates": [
-   "2026-12-22"
+   "2026-12-23"
   ],
-  "ep_span": "2026-12-22（暂借上期预演）",
+  "ep_span": "2026-12-23",
   "n_episodes": 1,
-  "n_themes": 4,
-  "n_dual_resonance": 12,
+  "n_themes": 5,
+  "n_dual_resonance": 19,
   "n_promoted": 1,
   "next_session_lbl": "明日",
   "rehearsal_html": "盘前催化预演_1223.html"
  },
  "catalyzed_map": {
-  "002567": {
-   "name": "唐人神",
-   "themes": [
-    "粮食安全·种植"
-   ],
-   "role_tag": "★★★ 作战卡×联播双共振",
-   "guard_leaders": [
-    "牧原股份(002714)",
-    "盐湖股份(000792)"
-   ]
-  },
   "600189": {
    "name": "泉阳泉",
    "themes": [
-    "消费·进口·外贸",
-    "粮食安全·种植"
+    "消费·进口·外贸"
    ],
    "role_tag": "★★★ 作战卡×联播双共振",
    "guard_leaders": [
     "贵州茅台(600519)",
-    "五 粮 液(000858)",
-    "牧原股份(002714)",
-    "盐湖股份(000792)"
+    "五 粮 液(000858)"
+   ]
+  },
+  "600868": {
+   "name": "梅雁吉祥",
+   "themes": [
+    "电力·供暖·能源保供"
+   ],
+   "role_tag": "★★ 晚间联播提拔进卡",
+   "guard_leaders": [
+    "中国神华(601088)",
+    "长江电力(600900)"
    ]
   },
   "002482": {
@@ -47,7 +44,7 @@
    "themes": [
     "基建·交通"
    ],
-   "role_tag": "★★ 晚间联播提拔进卡",
+   "role_tag": "★ 选票池联播共振观察",
    "guard_leaders": [
     "中国建筑(601668)",
     "中国中铁(601390)"
@@ -86,6 +83,17 @@
     "五 粮 液(000858)"
    ]
   },
+  "601528": {
+   "name": "瑞丰银行",
+   "themes": [
+    "金融·资本市场"
+   ],
+   "role_tag": "★ 选票池联播共振观察",
+   "guard_leaders": [
+    "工商银行(601398)",
+    "建设银行(601939)"
+   ]
+  },
   "600059": {
    "name": "古越龙山",
    "themes": [
@@ -119,6 +127,39 @@
     "五 粮 液(000858)"
    ]
   },
+  "603898": {
+   "name": "好莱客",
+   "themes": [
+    "地产·城市更新"
+   ],
+   "role_tag": "★ 选票池联播共振观察",
+   "guard_leaders": [
+    "保利发展(600048)",
+    "张江高科(600895)"
+   ]
+  },
+  "600780": {
+   "name": "通宝能源",
+   "themes": [
+    "电力·供暖·能源保供"
+   ],
+   "role_tag": "★ 选票池联播共振观察",
+   "guard_leaders": [
+    "中国神华(601088)",
+    "长江电力(600900)"
+   ]
+  },
+  "600830": {
+   "name": "香溢融通",
+   "themes": [
+    "金融·资本市场"
+   ],
+   "role_tag": "★ 选票池联播共振观察",
+   "guard_leaders": [
+    "工商银行(601398)",
+    "建设银行(601939)"
+   ]
+  },
   "600694": {
    "name": "大商股份",
    "themes": [
@@ -128,6 +169,28 @@
    "guard_leaders": [
     "贵州茅台(600519)",
     "五 粮 液(000858)"
+   ]
+  },
+  "605169": {
+   "name": "洪通燃气",
+   "themes": [
+    "电力·供暖·能源保供"
+   ],
+   "role_tag": "★ 选票池联播共振观察",
+   "guard_leaders": [
+    "中国神华(601088)",
+    "长江电力(600900)"
+   ]
+  },
+  "002853": {
+   "name": "皮阿诺",
+   "themes": [
+    "地产·城市更新"
+   ],
+   "role_tag": "★ 选票池联播共振观察",
+   "guard_leaders": [
+    "保利发展(600048)",
+    "张江高科(600895)"
    ]
   },
   "603886": {
@@ -141,112 +204,33 @@
     "五 粮 液(000858)"
    ]
   },
+  "603600": {
+   "name": "永艺股份",
+   "themes": [
+    "地产·城市更新"
+   ],
+   "role_tag": "★ 选票池联播共振观察",
+   "guard_leaders": [
+    "保利发展(600048)",
+    "张江高科(600895)"
+   ]
+  },
   "600381": {
    "name": "青海春天",
    "themes": [
-    "消费·进口·外贸"
+    "消费·进口·外贸",
+    "电力·供暖·能源保供"
    ],
    "role_tag": "★ 选票池联播共振观察",
    "guard_leaders": [
     "贵州茅台(600519)",
-    "五 粮 液(000858)"
+    "五 粮 液(000858)",
+    "中国神华(601088)",
+    "长江电力(600900)"
    ]
   }
  },
  "dual_resonance": [
-  {
-   "symbol": "sz002567",
-   "code": "002567",
-   "name": "唐人神",
-   "mktcap_yi": null,
-   "in_3080": false,
-   "amount_yi": 0.0,
-   "close": 3.99,
-   "chg": 0.0,
-   "industry": "饲料",
-   "hot_rank": 0,
-   "n_families": 3,
-   "labels": [
-    "①绿柱1天·稳步",
-    "②零轴转红",
-    "⑩贴零轴",
-    "③峰谷CV0.54"
-   ],
-   "track": "DEFENSE",
-   "track_label": "🛡️ 三锚低吸防守轨",
-   "single_pos": "≤10% 轻仓试错",
-   "pos_tier": "DEF",
-   "tp_range_str": "4.14 ~ 4.22",
-   "d2_cut_px": 3.86,
-   "auc_rule": "09:25不深低开(>-3%)且不破防守位 3.83 即有效；高开>+3.0%不追",
-   "intra_rule": "盘中挂 3.96 ~ 3.99（回踩5日线低吸）等分时下探低吸，不到不追",
-   "exit_rule": "止盈 4.14 ~ 4.22 (+4%~+6%) / D2破 3.86 (-3%)截断",
-   "env_w3": null,
-   "zt_rate_hist": null,
-   "profile": "活跃股性",
-   "touch_130": 2,
-   "families_list": [
-    "F_T1",
-    "F_T3",
-    "F_ZERO"
-   ],
-   "evo_boost": 13.5,
-   "is_icebreaker": false,
-   "hot_cap_exempt": false,
-   "bp": {
-    "symbol": "sz002567",
-    "c0": 3.99,
-    "day_chg": -0.75,
-    "buy_lo": 3.96,
-    "buy_hi": 3.99,
-    "buy_mid": 3.98,
-    "buy_range_str": "3.96 ~ 3.99",
-    "buy_pct_str": "-0.8%~+0.0%",
-    "anchor_type": "回踩5日线低吸",
-    "is_resonance": false,
-    "ma5": 4.05,
-    "ma5_next": 4.02,
-    "ma20": 3.96,
-    "zt_avg": null,
-    "zt_close": null,
-    "zt_low": null,
-    "zt_day": null,
-    "zt_gap": null,
-    "zt_kind": null,
-    "blown_high": null,
-    "blown_day": null,
-    "chase_max": 4.11,
-    "chase_pct": 3.0,
-    "stop_px": 3.83,
-    "stop_lbl": "买点-3.2%",
-    "hist_win": 48.8,
-    "hist_fill": 71.8,
-    "hist_n": 4298,
-    "phase_code": "DEFENSE",
-    "total_pos": "0% ~ 20%",
-    "tp_lo": 4.14,
-    "tp_hi": 4.22,
-    "tp_range_str": "4.14 ~ 4.22",
-    "d2_cut_px": 3.86,
-    "single_pos": "≤10% 轻仓试错",
-    "pos_tier": "DEF"
-   },
-   "score": 99.5,
-   "news_themes": [
-    "粮食安全·种植"
-   ],
-   "promoted_by_news": false,
-   "role_tag": "★★★ 作战卡×联播双共振",
-   "guard_leaders": [
-    "牧原股份(002714)",
-    "盐湖股份(000792)"
-   ],
-   "scenarios": {
-    "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【牧原股份(002714) / 盐湖股份(000792)】红盘护航 → 不必追高急拉，观察早盘回踩 3.96 ~ 3.99 企稳低吸",
-    "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 3.83 → 利好未透支高开溢价，挂三锚买点【3.96 ~ 3.99】等分时下探低吸",
-    "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >4.11 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
-   }
-  },
   {
    "symbol": "sh600189",
    "code": "600189",
@@ -324,21 +308,106 @@
    },
    "score": 98.4,
    "news_themes": [
-    "消费·进口·外贸",
-    "粮食安全·种植"
+    "消费·进口·外贸"
    ],
    "promoted_by_news": false,
    "role_tag": "★★★ 作战卡×联播双共振",
    "guard_leaders": [
     "贵州茅台(600519)",
-    "五 粮 液(000858)",
-    "牧原股份(002714)",
-    "盐湖股份(000792)"
+    "五 粮 液(000858)"
    ],
    "scenarios": {
     "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【贵州茅台(600519) / 五 粮 液(000858)】红盘护航 → 不必追高急拉，观察早盘回踩 8.64 ~ 8.87 企稳低吸",
     "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 8.36 → 利好未透支高开溢价，挂三锚买点【8.64 ~ 8.87】等分时下探低吸",
     "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >9.41 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+   }
+  },
+  {
+   "symbol": "sh600868",
+   "code": "600868",
+   "name": "梅雁吉祥",
+   "mktcap_yi": 47.5,
+   "in_3080": true,
+   "amount_yi": 2.47,
+   "close": 2.5,
+   "chg": 0.4,
+   "industry": "水电",
+   "hot_rank": 0,
+   "n_families": 1,
+   "labels": [
+    "🔁老票板后3日回马枪(缩量0.46x)"
+   ],
+   "track": "DEFENSE",
+   "track_label": "🛡️ 三锚低吸防守轨",
+   "single_pos": "≤10% 轻仓试错",
+   "pos_tier": "DEF",
+   "tp_range_str": "2.58 ~ 2.63",
+   "d2_cut_px": 2.41,
+   "auc_rule": "09:25不深低开(>-3%)且不破防守位 2.32 即有效；高开>+3.0%不追",
+   "intra_rule": "盘中挂 2.45 ~ 2.51（★5日线×前板均价共振）等分时下探低吸，不到不追",
+   "exit_rule": "止盈 2.58 ~ 2.63 (+4%~+6%) / D2破 2.41 (-3%)截断",
+   "env_w3": null,
+   "zt_rate_hist": null,
+   "profile": "活跃股性",
+   "touch_130": 2,
+   "families_list": [
+    "F_INC"
+   ],
+   "evo_boost": 13.5,
+   "is_icebreaker": false,
+   "hot_cap_exempt": false,
+   "bp": {
+    "symbol": "sh600868",
+    "c0": 2.5,
+    "day_chg": 0.4,
+    "buy_lo": 2.45,
+    "buy_hi": 2.51,
+    "buy_mid": 2.48,
+    "buy_range_str": "2.45 ~ 2.51",
+    "buy_pct_str": "-2.0%~+0.4%",
+    "anchor_type": "★5日线×前板均价共振",
+    "is_resonance": true,
+    "ma5": 2.51,
+    "ma5_next": 2.54,
+    "ma20": 2.39,
+    "zt_avg": 2.47,
+    "zt_close": 2.6,
+    "zt_low": 2.34,
+    "zt_day": "2026-12-18",
+    "zt_gap": 3,
+    "zt_kind": "实封",
+    "blown_high": null,
+    "blown_day": null,
+    "chase_max": 2.58,
+    "chase_pct": 3.2,
+    "stop_px": 2.32,
+    "stop_lbl": "前板最低",
+    "hist_win": 44.9,
+    "hist_fill": 70.6,
+    "hist_n": 628,
+    "phase_code": "DEFENSE",
+    "total_pos": "0% ~ 20%",
+    "tp_lo": 2.58,
+    "tp_hi": 2.63,
+    "tp_range_str": "2.58 ~ 2.63",
+    "d2_cut_px": 2.41,
+    "single_pos": "≤10% 轻仓试错",
+    "pos_tier": "DEF"
+   },
+   "score": 87.5,
+   "news_themes": [
+    "电力·供暖·能源保供"
+   ],
+   "promoted_by_news": true,
+   "role_tag": "★★ 晚间联播提拔进卡",
+   "guard_leaders": [
+    "中国神华(601088)",
+    "长江电力(600900)"
+   ],
+   "scenarios": {
+    "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【中国神华(601088) / 长江电力(600900)】红盘护航 → 不必追高急拉，观察早盘回踩 2.45 ~ 2.51 企稳低吸",
+    "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 2.32 → 利好未透支高开溢价，挂三锚买点【2.45 ~ 2.51】等分时下探低吸",
+    "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >2.58 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
    }
   },
   {
@@ -420,7 +489,7 @@
     "基建·交通"
    ],
    "promoted_by_news": true,
-   "role_tag": "★★ 晚间联播提拔进卡",
+   "role_tag": "★ 选票池联播共振观察",
    "guard_leaders": [
     "中国建筑(601668)",
     "中国中铁(601390)"
@@ -698,6 +767,97 @@
    }
   },
   {
+   "symbol": "sh601528",
+   "code": "601528",
+   "name": "瑞丰银行",
+   "mktcap_yi": 108.3,
+   "in_3080": false,
+   "amount_yi": 1.02,
+   "close": 5.52,
+   "chg": 2.22,
+   "industry": "银行",
+   "hot_rank": 0,
+   "n_families": 2,
+   "labels": [
+    "①绿柱4天·稳步",
+    "②零轴转红",
+    "⑩贴零轴"
+   ],
+   "track": "DEFENSE",
+   "track_label": "🛡️ 三锚低吸防守轨",
+   "single_pos": "≤10% 轻仓试错",
+   "pos_tier": "DEF",
+   "tp_range_str": "5.65 ~ 5.76",
+   "d2_cut_px": 5.27,
+   "auc_rule": "09:25不深低开(>-3%)且不破防守位 5.23 即有效；高开>+3.0%不追",
+   "intra_rule": "盘中挂 5.40 ~ 5.46（回踩5日线低吸）等分时下探低吸，不到不追",
+   "exit_rule": "止盈 5.65 ~ 5.76 (+4%~+6%) / D2破 5.27 (-3%)截断",
+   "env_w3": null,
+   "zt_rate_hist": null,
+   "profile": "形态共振",
+   "touch_130": 0,
+   "families_list": [
+    "F_T1",
+    "F_ZERO"
+   ],
+   "evo_boost": 13.0,
+   "is_icebreaker": false,
+   "hot_cap_exempt": false,
+   "bp": {
+    "symbol": "sh601528",
+    "c0": 5.5,
+    "day_chg": 1.85,
+    "buy_lo": 5.4,
+    "buy_hi": 5.46,
+    "buy_mid": 5.43,
+    "buy_range_str": "5.40 ~ 5.46",
+    "buy_pct_str": "-1.8%~-0.7%",
+    "anchor_type": "回踩5日线低吸",
+    "is_resonance": false,
+    "ma5": 5.42,
+    "ma5_next": 5.44,
+    "ma20": 5.4,
+    "zt_avg": null,
+    "zt_close": null,
+    "zt_low": null,
+    "zt_day": null,
+    "zt_gap": null,
+    "zt_kind": null,
+    "blown_high": null,
+    "blown_day": null,
+    "chase_max": 5.67,
+    "chase_pct": 3.1,
+    "stop_px": 5.23,
+    "stop_lbl": "买点-3.2%",
+    "hist_win": 48.8,
+    "hist_fill": 71.8,
+    "hist_n": 4298,
+    "phase_code": "DEFENSE",
+    "total_pos": "0% ~ 20%",
+    "tp_lo": 5.65,
+    "tp_hi": 5.76,
+    "tp_range_str": "5.65 ~ 5.76",
+    "d2_cut_px": 5.27,
+    "single_pos": "≤10% 轻仓试错",
+    "pos_tier": "DEF"
+   },
+   "score": 71.0,
+   "news_themes": [
+    "金融·资本市场"
+   ],
+   "promoted_by_news": true,
+   "role_tag": "★ 选票池联播共振观察",
+   "guard_leaders": [
+    "工商银行(601398)",
+    "建设银行(601939)"
+   ],
+   "scenarios": {
+    "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【工商银行(601398) / 建设银行(601939)】红盘护航 → 不必追高急拉，观察早盘回踩 5.40 ~ 5.46 企稳低吸",
+    "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 5.23 → 利好未透支高开溢价，挂三锚买点【5.40 ~ 5.46】等分时下探低吸",
+    "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >5.67 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+   }
+  },
+  {
    "symbol": "sh600059",
    "code": "600059",
    "name": "古越龙山",
@@ -945,6 +1105,242 @@
    }
   },
   {
+   "symbol": "sh603898",
+   "code": "603898",
+   "name": "好莱客",
+   "mktcap_yi": 43.6,
+   "in_3080": true,
+   "amount_yi": 0.43,
+   "close": 14.47,
+   "chg": 0.21,
+   "industry": "家具",
+   "hot_rank": 1,
+   "n_families": 2,
+   "labels": [
+    "📺老票8日迎联播唤醒",
+    "多模共振×2",
+    "埋伏T+7★"
+   ],
+   "track": "DEFENSE",
+   "track_label": "🛡️ 三锚低吸防守轨",
+   "auc_rule": "09:25不破防守位 13.82 即有效；看同主题中军风向，高开>+3.5%不追",
+   "intra_rule": "老票迎晚间催化，盘中依托 14.28 ~ 14.47 低吸承接",
+   "env_w3": null,
+   "zt_rate_hist": null,
+   "touch_130": 2,
+   "bp": {
+    "symbol": "sh603898",
+    "c0": 14.47,
+    "day_chg": 0.21,
+    "buy_lo": 14.28,
+    "buy_hi": 14.47,
+    "buy_mid": 14.38,
+    "buy_range_str": "14.28 ~ 14.47",
+    "buy_pct_str": "-1.3%~+0.0%",
+    "anchor_type": "回踩5日线低吸",
+    "is_resonance": false,
+    "ma5": 14.33,
+    "ma5_next": 14.45,
+    "ma20": 14.45,
+    "zt_avg": null,
+    "zt_close": null,
+    "zt_low": null,
+    "zt_day": null,
+    "zt_gap": null,
+    "zt_kind": null,
+    "blown_high": null,
+    "blown_day": null,
+    "chase_max": 14.9,
+    "chase_pct": 3.0,
+    "stop_px": 13.82,
+    "stop_lbl": "买点-3.2%",
+    "hist_win": 48.8,
+    "hist_fill": 71.8,
+    "hist_n": 4298,
+    "phase_code": "DEFENSE",
+    "total_pos": "0% ~ 20%",
+    "tp_lo": 14.96,
+    "tp_hi": 15.24,
+    "tp_range_str": "14.96 ~ 15.24",
+    "d2_cut_px": 13.95,
+    "single_pos": "≤10% 轻仓试错",
+    "pos_tier": "DEF"
+   },
+   "score": 73.8,
+   "awakened_old_pick": true,
+   "news_themes": [
+    "地产·城市更新"
+   ],
+   "promoted_by_news": true,
+   "role_tag": "★ 选票池联播共振观察",
+   "guard_leaders": [
+    "保利发展(600048)",
+    "张江高科(600895)"
+   ],
+   "scenarios": {
+    "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【保利发展(600048) / 张江高科(600895)】红盘护航 → 不必追高急拉，观察早盘回踩 14.28 ~ 14.47 企稳低吸",
+    "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 13.82 → 利好未透支高开溢价，挂三锚买点【14.28 ~ 14.47】等分时下探低吸",
+    "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >14.90 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+   }
+  },
+  {
+   "symbol": "sh600780",
+   "code": "600780",
+   "name": "通宝能源",
+   "mktcap_yi": 66.8,
+   "in_3080": true,
+   "amount_yi": 0.37,
+   "close": 5.82,
+   "chg": -0.51,
+   "industry": "火电",
+   "hot_rank": 1,
+   "n_families": 2,
+   "labels": [
+    "📺老票8日迎联播唤醒",
+    "沪1.3x良性放量",
+    "今复选:沪1.3x良性放量"
+   ],
+   "track": "DEFENSE",
+   "track_label": "🛡️ 三锚低吸防守轨",
+   "auc_rule": "09:25不破防守位 5.58 即有效；看同主题中军风向，高开>+3.5%不追",
+   "intra_rule": "老票迎晚间催化，盘中依托 5.76 ~ 5.82 低吸承接",
+   "env_w3": null,
+   "zt_rate_hist": null,
+   "touch_130": 2,
+   "bp": {
+    "symbol": "sh600780",
+    "c0": 5.82,
+    "day_chg": -0.51,
+    "buy_lo": 5.76,
+    "buy_hi": 5.82,
+    "buy_mid": 5.79,
+    "buy_range_str": "5.76 ~ 5.82",
+    "buy_pct_str": "-1.0%~+0.0%",
+    "anchor_type": "回踩5日线低吸",
+    "is_resonance": false,
+    "ma5": 5.86,
+    "ma5_next": 5.85,
+    "ma20": 5.8,
+    "zt_avg": null,
+    "zt_close": null,
+    "zt_low": null,
+    "zt_day": null,
+    "zt_gap": null,
+    "zt_kind": null,
+    "blown_high": null,
+    "blown_day": null,
+    "chase_max": 6.08,
+    "chase_pct": 4.5,
+    "stop_px": 5.58,
+    "stop_lbl": "买点-3.2%",
+    "hist_win": 48.8,
+    "hist_fill": 71.8,
+    "hist_n": 4298,
+    "phase_code": "DEFENSE",
+    "total_pos": "0% ~ 20%",
+    "tp_lo": 6.02,
+    "tp_hi": 6.14,
+    "tp_range_str": "6.02 ~ 6.14",
+    "d2_cut_px": 5.62,
+    "single_pos": "≤10% 轻仓试错",
+    "pos_tier": "DEF"
+   },
+   "score": 71.4,
+   "awakened_old_pick": true,
+   "news_themes": [
+    "电力·供暖·能源保供"
+   ],
+   "promoted_by_news": true,
+   "role_tag": "★ 选票池联播共振观察",
+   "guard_leaders": [
+    "中国神华(601088)",
+    "长江电力(600900)"
+   ],
+   "scenarios": {
+    "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【中国神华(601088) / 长江电力(600900)】红盘护航 → 不必追高急拉，观察早盘回踩 5.76 ~ 5.82 企稳低吸",
+    "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 5.58 → 利好未透支高开溢价，挂三锚买点【5.76 ~ 5.82】等分时下探低吸",
+    "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >6.08 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+   }
+  },
+  {
+   "symbol": "sh600830",
+   "code": "600830",
+   "name": "香溢融通",
+   "mktcap_yi": 35.8,
+   "in_3080": true,
+   "amount_yi": 0.26,
+   "close": 7.85,
+   "chg": -1.38,
+   "industry": "—",
+   "hot_rank": 1,
+   "n_families": 2,
+   "labels": [
+    "📺老票9日迎联播唤醒",
+    "沪1.3x良性放量"
+   ],
+   "track": "DEFENSE",
+   "track_label": "🛡️ 三锚低吸防守轨",
+   "auc_rule": "09:25不破防守位 7.64 即有效；看同主题中军风向，高开>+3.5%不追",
+   "intra_rule": "老票迎晚间催化，盘中依托 7.78 ~ 7.85 低吸承接",
+   "env_w3": null,
+   "zt_rate_hist": null,
+   "touch_130": 2,
+   "bp": {
+    "symbol": "sh600830",
+    "c0": 7.85,
+    "day_chg": -1.38,
+    "buy_lo": 7.78,
+    "buy_hi": 7.85,
+    "buy_mid": 7.81,
+    "buy_range_str": "7.78 ~ 7.85",
+    "buy_pct_str": "-0.9%~+0.0%",
+    "anchor_type": "回踩5日线低吸",
+    "is_resonance": false,
+    "ma5": 7.91,
+    "ma5_next": 7.91,
+    "ma20": 7.7,
+    "zt_avg": null,
+    "zt_close": null,
+    "zt_low": null,
+    "zt_day": null,
+    "zt_gap": null,
+    "zt_kind": null,
+    "blown_high": null,
+    "blown_day": null,
+    "chase_max": 8.2,
+    "chase_pct": 4.5,
+    "stop_px": 7.64,
+    "stop_lbl": "MA20破位",
+    "hist_win": 48.8,
+    "hist_fill": 71.8,
+    "hist_n": 4298,
+    "phase_code": "DEFENSE",
+    "total_pos": "0% ~ 20%",
+    "tp_lo": 8.12,
+    "tp_hi": 8.28,
+    "tp_range_str": "8.12 ~ 8.28",
+    "d2_cut_px": 7.58,
+    "single_pos": "≤10% 轻仓试错",
+    "pos_tier": "DEF"
+   },
+   "score": 70.4,
+   "awakened_old_pick": true,
+   "news_themes": [
+    "金融·资本市场"
+   ],
+   "promoted_by_news": true,
+   "role_tag": "★ 选票池联播共振观察",
+   "guard_leaders": [
+    "工商银行(601398)",
+    "建设银行(601939)"
+   ],
+   "scenarios": {
+    "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【工商银行(601398) / 建设银行(601939)】红盘护航 → 不必追高急拉，观察早盘回踩 7.78 ~ 7.85 企稳低吸",
+    "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 7.64 → 利好未透支高开溢价，挂三锚买点【7.78 ~ 7.85】等分时下探低吸",
+    "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >8.20 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+   }
+  },
+  {
    "symbol": "sh600694",
    "code": "600694",
    "name": "大商股份",
@@ -1021,6 +1417,164 @@
     "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【贵州茅台(600519) / 五 粮 液(000858)】红盘护航 → 不必追高急拉，观察早盘回踩 14.87 ~ 15.03 企稳低吸",
     "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 14.52 → 利好未透支高开溢价，挂三锚买点【14.87 ~ 15.03】等分时下探低吸",
     "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >15.48 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+   }
+  },
+  {
+   "symbol": "sh605169",
+   "code": "605169",
+   "name": "洪通燃气",
+   "mktcap_yi": 35.9,
+   "in_3080": true,
+   "amount_yi": 0.43,
+   "close": 12.23,
+   "chg": -2.0,
+   "industry": "燃气",
+   "hot_rank": 1,
+   "n_families": 2,
+   "labels": [
+    "📺老票8日迎联播唤醒",
+    "★曾入作战卡",
+    "沪1.3x良性放量"
+   ],
+   "track": "DEFENSE",
+   "track_label": "🛡️ 三锚低吸防守轨",
+   "auc_rule": "09:25不破防守位 11.67 即有效；看同主题中军风向，高开>+3.5%不追",
+   "intra_rule": "老票迎晚间催化，盘中依托 12.12 ~ 12.29 低吸承接",
+   "env_w3": null,
+   "zt_rate_hist": null,
+   "touch_130": 2,
+   "bp": {
+    "symbol": "sh605169",
+    "c0": 12.23,
+    "day_chg": -2.0,
+    "buy_lo": 12.12,
+    "buy_hi": 12.29,
+    "buy_mid": 12.2,
+    "buy_range_str": "12.12 ~ 12.29",
+    "buy_pct_str": "-0.9%~+0.5%",
+    "anchor_type": "★5日线×前板最低位共振",
+    "is_resonance": true,
+    "ma5": 12.26,
+    "ma5_next": 12.31,
+    "ma20": 11.76,
+    "zt_avg": 12.91,
+    "zt_close": 13.55,
+    "zt_low": 12.21,
+    "zt_day": "2026-11-12",
+    "zt_gap": 29,
+    "zt_kind": "实封",
+    "blown_high": 14.91,
+    "blown_day": "2026-11-13",
+    "chase_max": 12.78,
+    "chase_pct": 4.5,
+    "stop_px": 11.67,
+    "stop_lbl": "MA20破位",
+    "hist_win": 44.9,
+    "hist_fill": 70.6,
+    "hist_n": 628,
+    "phase_code": "DEFENSE",
+    "total_pos": "0% ~ 20%",
+    "tp_lo": 12.69,
+    "tp_hi": 12.93,
+    "tp_range_str": "12.69 ~ 12.93",
+    "d2_cut_px": 11.83,
+    "single_pos": "≤10% 轻仓试错",
+    "pos_tier": "DEF"
+   },
+   "score": 68.0,
+   "awakened_old_pick": true,
+   "news_themes": [
+    "电力·供暖·能源保供"
+   ],
+   "promoted_by_news": true,
+   "role_tag": "★ 选票池联播共振观察",
+   "guard_leaders": [
+    "中国神华(601088)",
+    "长江电力(600900)"
+   ],
+   "scenarios": {
+    "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【中国神华(601088) / 长江电力(600900)】红盘护航 → 不必追高急拉，观察早盘回踩 12.12 ~ 12.29 企稳低吸",
+    "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 11.67 → 利好未透支高开溢价，挂三锚买点【12.12 ~ 12.29】等分时下探低吸",
+    "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >12.78 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+   }
+  },
+  {
+   "symbol": "sz002853",
+   "code": "002853",
+   "name": "皮阿诺",
+   "mktcap_yi": 35.5,
+   "in_3080": true,
+   "amount_yi": 0.11,
+   "close": 19.29,
+   "chg": -1.08,
+   "industry": "家具",
+   "hot_rank": 1,
+   "n_families": 2,
+   "labels": [
+    "📺老票2日迎联播唤醒",
+    "⑩贴零轴",
+    "多模共振×2"
+   ],
+   "track": "DEFENSE",
+   "track_label": "🛡️ 三锚低吸防守轨",
+   "auc_rule": "09:25不破防守位 18.47 即有效；看同主题中军风向，高开>+3.5%不追",
+   "intra_rule": "老票迎晚间催化，盘中依托 19.08 ~ 19.29 低吸承接",
+   "env_w3": null,
+   "zt_rate_hist": null,
+   "touch_130": 2,
+   "bp": {
+    "symbol": "sz002853",
+    "c0": 19.29,
+    "day_chg": -1.08,
+    "buy_lo": 19.08,
+    "buy_hi": 19.29,
+    "buy_mid": 19.18,
+    "buy_range_str": "19.08 ~ 19.29",
+    "buy_pct_str": "-1.1%~+0.0%",
+    "anchor_type": "回踩5日线低吸",
+    "is_resonance": false,
+    "ma5": 19.36,
+    "ma5_next": 19.36,
+    "ma20": 19.5,
+    "zt_avg": 20.76,
+    "zt_close": 21.77,
+    "zt_low": 19.6,
+    "zt_day": "2026-11-13",
+    "zt_gap": 28,
+    "zt_kind": "实封",
+    "blown_high": 23.95,
+    "blown_day": "2026-11-16",
+    "chase_max": 19.87,
+    "chase_pct": 3.0,
+    "stop_px": 18.47,
+    "stop_lbl": "买点-3.2%",
+    "hist_win": 48.8,
+    "hist_fill": 71.8,
+    "hist_n": 4298,
+    "phase_code": "DEFENSE",
+    "total_pos": "0% ~ 20%",
+    "tp_lo": 19.95,
+    "tp_hi": 20.33,
+    "tp_range_str": "19.95 ~ 20.33",
+    "d2_cut_px": 18.6,
+    "single_pos": "≤10% 轻仓试错",
+    "pos_tier": "DEF"
+   },
+   "score": 67.8,
+   "awakened_old_pick": true,
+   "news_themes": [
+    "地产·城市更新"
+   ],
+   "promoted_by_news": true,
+   "role_tag": "★ 选票池联播共振观察",
+   "guard_leaders": [
+    "保利发展(600048)",
+    "张江高科(600895)"
+   ],
+   "scenarios": {
+    "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【保利发展(600048) / 张江高科(600895)】红盘护航 → 不必追高急拉，观察早盘回踩 19.08 ~ 19.29 企稳低吸",
+    "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 18.47 → 利好未透支高开溢价，挂三锚买点【19.08 ~ 19.29】等分时下探低吸",
+    "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >19.87 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
    }
   },
   {
@@ -1103,6 +1657,84 @@
    }
   },
   {
+   "symbol": "sh603600",
+   "code": "603600",
+   "name": "永艺股份",
+   "mktcap_yi": 40.5,
+   "in_3080": true,
+   "amount_yi": 0.39,
+   "close": 12.27,
+   "chg": -0.24,
+   "industry": "家具",
+   "hot_rank": 1,
+   "n_families": 2,
+   "labels": [
+    "📺老票7日迎联播唤醒",
+    "沪1.3x良性放量"
+   ],
+   "track": "DEFENSE",
+   "track_label": "🛡️ 三锚低吸防守轨",
+   "auc_rule": "09:25不破防守位 11.66 即有效；看同主题中军风向，高开>+3.5%不追",
+   "intra_rule": "老票迎晚间催化，盘中依托 12.11 ~ 12.27 低吸承接",
+   "env_w3": null,
+   "zt_rate_hist": null,
+   "touch_130": 2,
+   "bp": {
+    "symbol": "sh603600",
+    "c0": 12.27,
+    "day_chg": -0.24,
+    "buy_lo": 12.11,
+    "buy_hi": 12.27,
+    "buy_mid": 12.19,
+    "buy_range_str": "12.11 ~ 12.27",
+    "buy_pct_str": "-1.3%~+0.0%",
+    "anchor_type": "回踩5日线低吸",
+    "is_resonance": false,
+    "ma5": 12.24,
+    "ma5_next": 12.25,
+    "ma20": 11.75,
+    "zt_avg": null,
+    "zt_close": null,
+    "zt_low": null,
+    "zt_day": null,
+    "zt_gap": null,
+    "zt_kind": null,
+    "blown_high": null,
+    "blown_day": null,
+    "chase_max": 12.82,
+    "chase_pct": 4.5,
+    "stop_px": 11.66,
+    "stop_lbl": "MA20破位",
+    "hist_win": 48.8,
+    "hist_fill": 71.8,
+    "hist_n": 4298,
+    "phase_code": "DEFENSE",
+    "total_pos": "0% ~ 20%",
+    "tp_lo": 12.68,
+    "tp_hi": 12.92,
+    "tp_range_str": "12.68 ~ 12.92",
+    "d2_cut_px": 11.82,
+    "single_pos": "≤10% 轻仓试错",
+    "pos_tier": "DEF"
+   },
+   "score": 67.2,
+   "awakened_old_pick": true,
+   "news_themes": [
+    "地产·城市更新"
+   ],
+   "promoted_by_news": true,
+   "role_tag": "★ 选票池联播共振观察",
+   "guard_leaders": [
+    "保利发展(600048)",
+    "张江高科(600895)"
+   ],
+   "scenarios": {
+    "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【保利发展(600048) / 张江高科(600895)】红盘护航 → 不必追高急拉，观察早盘回踩 12.11 ~ 12.27 企稳低吸",
+    "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 11.66 → 利好未透支高开溢价，挂三锚买点【12.11 ~ 12.27】等分时下探低吸",
+    "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >12.82 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+   }
+  },
+  {
    "symbol": "sh600381",
    "code": "600381",
    "name": "青海春天",
@@ -1167,13 +1799,16 @@
    "score": 65.8,
    "awakened_old_pick": true,
    "news_themes": [
-    "消费·进口·外贸"
+    "消费·进口·外贸",
+    "电力·供暖·能源保供"
    ],
    "promoted_by_news": true,
    "role_tag": "★ 选票池联播共振观察",
    "guard_leaders": [
     "贵州茅台(600519)",
-    "五 粮 液(000858)"
+    "五 粮 液(000858)",
+    "中国神华(601088)",
+    "长江电力(600900)"
    ],
    "scenarios": {
     "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【贵州茅台(600519) / 五 粮 液(000858)】红盘护航 → 不必追高急拉，观察早盘回踩 5.27 ~ 5.34 企稳低吸",
@@ -1184,14 +1819,150 @@
  ],
  "themes": [
   {
-   "theme": "消费·进口·外贸",
+   "theme": "基建·交通",
    "ep_dates": [
-    "2026-12-22"
+    "2026-12-23"
    ],
    "ep_count": 1,
    "headlines": [
-    "[12-22 #13] 我国消费品品种总量超2.6亿款",
-    "[12-22 #15] 前11个月上海浦东新区进出口总值突破3万亿元"
+    "[12-23 #15] 全国老旧水库改造首批项目开工",
+    "[12-23 #16] 胶州湾第二海底隧道服务隧道贯通"
+   ],
+   "industries": [
+    "公路桥梁",
+    "建筑建材",
+    "水泥行业"
+   ],
+   "leaders": [
+    {
+     "code": "601668",
+     "name": "中国建筑",
+     "board": "主板",
+     "hy": "建筑建材",
+     "chg": 0.21,
+     "mktcap_yi": 1958.59,
+     "amt_yi": 7.42
+    },
+    {
+     "code": "601390",
+     "name": "中国中铁",
+     "board": "主板",
+     "hy": "建筑建材",
+     "chg": -0.46,
+     "mktcap_yi": 1067.11,
+     "amt_yi": 2.79
+    },
+    {
+     "code": "601800",
+     "name": "中国交建",
+     "board": "主板",
+     "hy": "建筑建材",
+     "chg": -1.39,
+     "mktcap_yi": 1031.45,
+     "amt_yi": 2.55
+    }
+   ],
+   "matched_pioneers": [
+    {
+     "symbol": "sz002482",
+     "code": "002482",
+     "name": "广田集团",
+     "mktcap_yi": null,
+     "in_3080": false,
+     "amount_yi": 0.0,
+     "close": 1.12,
+     "chg": 0.0,
+     "industry": "装修装饰",
+     "hot_rank": 0,
+     "n_families": 2,
+     "labels": [
+      "⑧地量倍量点火",
+      "埋伏T+1★"
+     ],
+     "track": "DEFENSE",
+     "track_label": "🛡️ 三锚低吸防守轨",
+     "single_pos": "≤10% 轻仓试错",
+     "pos_tier": "DEF",
+     "tp_range_str": "1.12 ~ 1.14",
+     "d2_cut_px": 1.05,
+     "auc_rule": "09:25不深低开(>-3%)且不破防守位 1.04 即有效；高开>+3.0%不追",
+     "intra_rule": "盘中挂 1.07 ~ 1.10（回踩前板均价支撑）等分时下探低吸，不到不追",
+     "exit_rule": "止盈 1.12 ~ 1.14 (+4%~+6%) / D2破 1.05 (-3%)截断",
+     "env_w3": null,
+     "zt_rate_hist": null,
+     "profile": "活跃股性",
+     "touch_130": 4,
+     "families_list": [
+      "F_HW",
+      "F_T8"
+     ],
+     "evo_boost": 4.5,
+     "is_icebreaker": false,
+     "hot_cap_exempt": false,
+     "bp": {
+      "symbol": "sz002482",
+      "c0": 1.12,
+      "day_chg": 4.67,
+      "buy_lo": 1.07,
+      "buy_hi": 1.1,
+      "buy_mid": 1.08,
+      "buy_range_str": "1.07 ~ 1.10",
+      "buy_pct_str": "-4.5%~-1.8%",
+      "anchor_type": "回踩前板均价支撑",
+      "is_resonance": false,
+      "ma5": 1.0,
+      "ma5_next": 1.03,
+      "ma20": 0.97,
+      "zt_avg": 1.07,
+      "zt_close": 1.07,
+      "zt_low": 1.07,
+      "zt_day": "2026-12-22",
+      "zt_gap": 1,
+      "zt_kind": "实封",
+      "blown_high": 1.18,
+      "blown_day": "2026-12-23",
+      "chase_max": 1.17,
+      "chase_pct": 4.5,
+      "stop_px": 1.04,
+      "stop_lbl": "买点-3.2%",
+      "hist_win": 43.9,
+      "hist_fill": 49.6,
+      "hist_n": 814,
+      "phase_code": "DEFENSE",
+      "total_pos": "0% ~ 20%",
+      "tp_lo": 1.12,
+      "tp_hi": 1.14,
+      "tp_range_str": "1.12 ~ 1.14",
+      "d2_cut_px": 1.05,
+      "single_pos": "≤10% 轻仓试错",
+      "pos_tier": "DEF"
+     },
+     "score": 75.5,
+     "news_themes": [
+      "基建·交通"
+     ],
+     "promoted_by_news": true,
+     "role_tag": "★ 选票池联播共振观察",
+     "guard_leaders": [
+      "中国建筑(601668)",
+      "中国中铁(601390)"
+     ],
+     "scenarios": {
+      "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【中国建筑(601668) / 中国中铁(601390)】红盘护航 → 不必追高急拉，观察早盘回踩 1.07 ~ 1.10 企稳低吸",
+      "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 1.04 → 利好未透支高开溢价，挂三锚买点【1.07 ~ 1.10】等分时下探低吸",
+      "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >1.17 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+     }
+    }
+   ]
+  },
+  {
+   "theme": "消费·进口·外贸",
+   "ep_dates": [
+    "2026-12-23"
+   ],
+   "ep_count": 1,
+   "headlines": [
+    "[12-23 #10] 今年以来消费品以旧换新政策惠及超3亿人次"
    ],
    "industries": [
     "商业百货",
@@ -1205,27 +1976,27 @@
      "name": "贵州茅台",
      "board": "主板",
      "hy": "酿酒行业",
-     "chg": 1.94,
-     "mktcap_yi": 19126.25,
-     "amt_yi": 56.85
+     "chg": 0.38,
+     "mktcap_yi": 19199.25,
+     "amt_yi": 46.68
     },
     {
      "code": "000858",
      "name": "五 粮 液",
      "board": "主板",
      "hy": "酿酒行业",
-     "chg": 1.65,
-     "mktcap_yi": 2964.0,
-     "amt_yi": 22.0
+     "chg": -0.01,
+     "mktcap_yi": 2963.61,
+     "amt_yi": 22.94
     },
     {
      "code": "600887",
      "name": "伊利股份",
      "board": "主板",
      "hy": "食品行业",
-     "chg": 0.83,
-     "mktcap_yi": 2148.73,
-     "amt_yi": 15.33
+     "chg": -0.74,
+     "mktcap_yi": 2132.91,
+     "amt_yi": 13.75
     }
    ],
    "matched_pioneers": [
@@ -1306,16 +2077,13 @@
      },
      "score": 98.4,
      "news_themes": [
-      "消费·进口·外贸",
-      "粮食安全·种植"
+      "消费·进口·外贸"
      ],
      "promoted_by_news": false,
      "role_tag": "★★★ 作战卡×联播双共振",
      "guard_leaders": [
       "贵州茅台(600519)",
-      "五 粮 液(000858)",
-      "牧原股份(002714)",
-      "盐湖股份(000792)"
+      "五 粮 液(000858)"
      ],
      "scenarios": {
       "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【贵州茅台(600519) / 五 粮 液(000858)】红盘护航 → 不必追高急拉，观察早盘回踩 8.64 ~ 8.87 企稳低吸",
@@ -2059,13 +2827,16 @@
      "score": 65.8,
      "awakened_old_pick": true,
      "news_themes": [
-      "消费·进口·外贸"
+      "消费·进口·外贸",
+      "电力·供暖·能源保供"
      ],
      "promoted_by_news": true,
      "role_tag": "★ 选票池联播共振观察",
      "guard_leaders": [
       "贵州茅台(600519)",
-      "五 粮 液(000858)"
+      "五 粮 液(000858)",
+      "中国神华(601088)",
+      "长江电力(600900)"
      ],
      "scenarios": {
       "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【贵州茅台(600519) / 五 粮 液(000858)】红盘护航 → 不必追高急拉，观察早盘回踩 5.27 ~ 5.34 企稳低吸",
@@ -2076,101 +2847,175 @@
    ]
   },
   {
-   "theme": "粮食安全·种植",
+   "theme": "电力·供暖·能源保供",
    "ep_dates": [
-    "2026-12-22"
+    "2026-12-23"
    ],
    "ep_count": 1,
    "headlines": [
-    "[12-22 #7] 各地冬季农业生产有序推进"
+    "[12-23 #18] 今起新一轮寒潮影响我国大部地区"
    ],
    "industries": [
-    "农林牧渔",
-    "农药化肥"
+    "供水供气",
+    "煤炭行业",
+    "电力行业"
    ],
    "leaders": [
     {
-     "code": "002714",
-     "name": "牧原股份",
+     "code": "601088",
+     "name": "中国神华",
      "board": "主板",
-     "hy": "农林牧渔",
-     "chg": -0.09,
-     "mktcap_yi": 2451.21,
-     "amt_yi": 10.69
+     "hy": "煤炭行业",
+     "chg": 1.74,
+     "mktcap_yi": 11363.99,
+     "amt_yi": 17.37
     },
     {
-     "code": "000792",
-     "name": "盐湖股份",
+     "code": "600900",
+     "name": "长江电力",
      "board": "主板",
-     "hy": "农药化肥",
-     "chg": 0.04,
-     "mktcap_yi": 1256.75,
-     "amt_yi": 6.4
+     "hy": "电力行业",
+     "chg": 0.59,
+     "mktcap_yi": 7516.64,
+     "amt_yi": 29.94
     },
     {
-     "code": "002311",
-     "name": "海大集团",
+     "code": "601225",
+     "name": "陕西煤业",
      "board": "主板",
-     "hy": "农林牧渔",
-     "chg": 0.91,
-     "mktcap_yi": 808.9,
-     "amt_yi": 4.59
+     "hy": "煤炭行业",
+     "chg": 0.61,
+     "mktcap_yi": 2858.09,
+     "amt_yi": 8.84
     }
    ],
    "matched_pioneers": [
     {
-     "symbol": "sz002567",
-     "code": "002567",
-     "name": "唐人神",
-     "mktcap_yi": null,
-     "in_3080": false,
-     "amount_yi": 0.0,
-     "close": 3.99,
-     "chg": 0.0,
-     "industry": "饲料",
+     "symbol": "sh600868",
+     "code": "600868",
+     "name": "梅雁吉祥",
+     "mktcap_yi": 47.5,
+     "in_3080": true,
+     "amount_yi": 2.47,
+     "close": 2.5,
+     "chg": 0.4,
+     "industry": "水电",
      "hot_rank": 0,
-     "n_families": 3,
+     "n_families": 1,
      "labels": [
-      "①绿柱1天·稳步",
-      "②零轴转红",
-      "⑩贴零轴",
-      "③峰谷CV0.54"
+      "🔁老票板后3日回马枪(缩量0.46x)"
      ],
      "track": "DEFENSE",
      "track_label": "🛡️ 三锚低吸防守轨",
      "single_pos": "≤10% 轻仓试错",
      "pos_tier": "DEF",
-     "tp_range_str": "4.14 ~ 4.22",
-     "d2_cut_px": 3.86,
-     "auc_rule": "09:25不深低开(>-3%)且不破防守位 3.83 即有效；高开>+3.0%不追",
-     "intra_rule": "盘中挂 3.96 ~ 3.99（回踩5日线低吸）等分时下探低吸，不到不追",
-     "exit_rule": "止盈 4.14 ~ 4.22 (+4%~+6%) / D2破 3.86 (-3%)截断",
+     "tp_range_str": "2.58 ~ 2.63",
+     "d2_cut_px": 2.41,
+     "auc_rule": "09:25不深低开(>-3%)且不破防守位 2.32 即有效；高开>+3.0%不追",
+     "intra_rule": "盘中挂 2.45 ~ 2.51（★5日线×前板均价共振）等分时下探低吸，不到不追",
+     "exit_rule": "止盈 2.58 ~ 2.63 (+4%~+6%) / D2破 2.41 (-3%)截断",
      "env_w3": null,
      "zt_rate_hist": null,
      "profile": "活跃股性",
      "touch_130": 2,
      "families_list": [
-      "F_T1",
-      "F_T3",
-      "F_ZERO"
+      "F_INC"
      ],
      "evo_boost": 13.5,
      "is_icebreaker": false,
      "hot_cap_exempt": false,
      "bp": {
-      "symbol": "sz002567",
-      "c0": 3.99,
-      "day_chg": -0.75,
-      "buy_lo": 3.96,
-      "buy_hi": 3.99,
-      "buy_mid": 3.98,
-      "buy_range_str": "3.96 ~ 3.99",
-      "buy_pct_str": "-0.8%~+0.0%",
+      "symbol": "sh600868",
+      "c0": 2.5,
+      "day_chg": 0.4,
+      "buy_lo": 2.45,
+      "buy_hi": 2.51,
+      "buy_mid": 2.48,
+      "buy_range_str": "2.45 ~ 2.51",
+      "buy_pct_str": "-2.0%~+0.4%",
+      "anchor_type": "★5日线×前板均价共振",
+      "is_resonance": true,
+      "ma5": 2.51,
+      "ma5_next": 2.54,
+      "ma20": 2.39,
+      "zt_avg": 2.47,
+      "zt_close": 2.6,
+      "zt_low": 2.34,
+      "zt_day": "2026-12-18",
+      "zt_gap": 3,
+      "zt_kind": "实封",
+      "blown_high": null,
+      "blown_day": null,
+      "chase_max": 2.58,
+      "chase_pct": 3.2,
+      "stop_px": 2.32,
+      "stop_lbl": "前板最低",
+      "hist_win": 44.9,
+      "hist_fill": 70.6,
+      "hist_n": 628,
+      "phase_code": "DEFENSE",
+      "total_pos": "0% ~ 20%",
+      "tp_lo": 2.58,
+      "tp_hi": 2.63,
+      "tp_range_str": "2.58 ~ 2.63",
+      "d2_cut_px": 2.41,
+      "single_pos": "≤10% 轻仓试错",
+      "pos_tier": "DEF"
+     },
+     "score": 87.5,
+     "news_themes": [
+      "电力·供暖·能源保供"
+     ],
+     "promoted_by_news": true,
+     "role_tag": "★★ 晚间联播提拔进卡",
+     "guard_leaders": [
+      "中国神华(601088)",
+      "长江电力(600900)"
+     ],
+     "scenarios": {
+      "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【中国神华(601088) / 长江电力(600900)】红盘护航 → 不必追高急拉，观察早盘回踩 2.45 ~ 2.51 企稳低吸",
+      "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 2.32 → 利好未透支高开溢价，挂三锚买点【2.45 ~ 2.51】等分时下探低吸",
+      "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >2.58 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+     }
+    },
+    {
+     "symbol": "sh600780",
+     "code": "600780",
+     "name": "通宝能源",
+     "mktcap_yi": 66.8,
+     "in_3080": true,
+     "amount_yi": 0.37,
+     "close": 5.82,
+     "chg": -0.51,
+     "industry": "火电",
+     "hot_rank": 1,
+     "n_families": 2,
+     "labels": [
+      "📺老票8日迎联播唤醒",
+      "沪1.3x良性放量",
+      "今复选:沪1.3x良性放量"
+     ],
+     "track": "DEFENSE",
+     "track_label": "🛡️ 三锚低吸防守轨",
+     "auc_rule": "09:25不破防守位 5.58 即有效；看同主题中军风向，高开>+3.5%不追",
+     "intra_rule": "老票迎晚间催化，盘中依托 5.76 ~ 5.82 低吸承接",
+     "env_w3": null,
+     "zt_rate_hist": null,
+     "touch_130": 2,
+     "bp": {
+      "symbol": "sh600780",
+      "c0": 5.82,
+      "day_chg": -0.51,
+      "buy_lo": 5.76,
+      "buy_hi": 5.82,
+      "buy_mid": 5.79,
+      "buy_range_str": "5.76 ~ 5.82",
+      "buy_pct_str": "-1.0%~+0.0%",
       "anchor_type": "回踩5日线低吸",
       "is_resonance": false,
-      "ma5": 4.05,
-      "ma5_next": 4.02,
-      "ma20": 3.96,
+      "ma5": 5.86,
+      "ma5_next": 5.85,
+      "ma20": 5.8,
       "zt_avg": null,
       "zt_close": null,
       "zt_low": null,
@@ -2179,52 +3024,540 @@
       "zt_kind": null,
       "blown_high": null,
       "blown_day": null,
-      "chase_max": 4.11,
-      "chase_pct": 3.0,
-      "stop_px": 3.83,
+      "chase_max": 6.08,
+      "chase_pct": 4.5,
+      "stop_px": 5.58,
       "stop_lbl": "买点-3.2%",
       "hist_win": 48.8,
       "hist_fill": 71.8,
       "hist_n": 4298,
       "phase_code": "DEFENSE",
       "total_pos": "0% ~ 20%",
-      "tp_lo": 4.14,
-      "tp_hi": 4.22,
-      "tp_range_str": "4.14 ~ 4.22",
-      "d2_cut_px": 3.86,
+      "tp_lo": 6.02,
+      "tp_hi": 6.14,
+      "tp_range_str": "6.02 ~ 6.14",
+      "d2_cut_px": 5.62,
       "single_pos": "≤10% 轻仓试错",
       "pos_tier": "DEF"
      },
-     "score": 99.5,
+     "score": 71.4,
+     "awakened_old_pick": true,
      "news_themes": [
-      "粮食安全·种植"
+      "电力·供暖·能源保供"
      ],
-     "promoted_by_news": false,
-     "role_tag": "★★★ 作战卡×联播双共振",
+     "promoted_by_news": true,
+     "role_tag": "★ 选票池联播共振观察",
      "guard_leaders": [
-      "牧原股份(002714)",
-      "盐湖股份(000792)"
+      "中国神华(601088)",
+      "长江电力(600900)"
      ],
      "scenarios": {
-      "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【牧原股份(002714) / 盐湖股份(000792)】红盘护航 → 不必追高急拉，观察早盘回踩 3.96 ~ 3.99 企稳低吸",
-      "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 3.83 → 利好未透支高开溢价，挂三锚买点【3.96 ~ 3.99】等分时下探低吸",
-      "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >4.11 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+      "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【中国神华(601088) / 长江电力(600900)】红盘护航 → 不必追高急拉，观察早盘回踩 5.76 ~ 5.82 企稳低吸",
+      "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 5.58 → 利好未透支高开溢价，挂三锚买点【5.76 ~ 5.82】等分时下探低吸",
+      "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >6.08 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
      }
     },
     {
-     "symbol": "sh600189",
-     "code": "600189",
-     "name": "泉阳泉",
-     "mktcap_yi": 65.5,
+     "symbol": "sh605169",
+     "code": "605169",
+     "name": "洪通燃气",
+     "mktcap_yi": 35.9,
      "in_3080": true,
-     "amount_yi": 2.93,
-     "close": 9.16,
-     "chg": -0.11,
-     "industry": "软饮料",
+     "amount_yi": 0.43,
+     "close": 12.23,
+     "chg": -2.0,
+     "industry": "燃气",
+     "hot_rank": 1,
+     "n_families": 2,
+     "labels": [
+      "📺老票8日迎联播唤醒",
+      "★曾入作战卡",
+      "沪1.3x良性放量"
+     ],
+     "track": "DEFENSE",
+     "track_label": "🛡️ 三锚低吸防守轨",
+     "auc_rule": "09:25不破防守位 11.67 即有效；看同主题中军风向，高开>+3.5%不追",
+     "intra_rule": "老票迎晚间催化，盘中依托 12.12 ~ 12.29 低吸承接",
+     "env_w3": null,
+     "zt_rate_hist": null,
+     "touch_130": 2,
+     "bp": {
+      "symbol": "sh605169",
+      "c0": 12.23,
+      "day_chg": -2.0,
+      "buy_lo": 12.12,
+      "buy_hi": 12.29,
+      "buy_mid": 12.2,
+      "buy_range_str": "12.12 ~ 12.29",
+      "buy_pct_str": "-0.9%~+0.5%",
+      "anchor_type": "★5日线×前板最低位共振",
+      "is_resonance": true,
+      "ma5": 12.26,
+      "ma5_next": 12.31,
+      "ma20": 11.76,
+      "zt_avg": 12.91,
+      "zt_close": 13.55,
+      "zt_low": 12.21,
+      "zt_day": "2026-11-12",
+      "zt_gap": 29,
+      "zt_kind": "实封",
+      "blown_high": 14.91,
+      "blown_day": "2026-11-13",
+      "chase_max": 12.78,
+      "chase_pct": 4.5,
+      "stop_px": 11.67,
+      "stop_lbl": "MA20破位",
+      "hist_win": 44.9,
+      "hist_fill": 70.6,
+      "hist_n": 628,
+      "phase_code": "DEFENSE",
+      "total_pos": "0% ~ 20%",
+      "tp_lo": 12.69,
+      "tp_hi": 12.93,
+      "tp_range_str": "12.69 ~ 12.93",
+      "d2_cut_px": 11.83,
+      "single_pos": "≤10% 轻仓试错",
+      "pos_tier": "DEF"
+     },
+     "score": 68.0,
+     "awakened_old_pick": true,
+     "news_themes": [
+      "电力·供暖·能源保供"
+     ],
+     "promoted_by_news": true,
+     "role_tag": "★ 选票池联播共振观察",
+     "guard_leaders": [
+      "中国神华(601088)",
+      "长江电力(600900)"
+     ],
+     "scenarios": {
+      "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【中国神华(601088) / 长江电力(600900)】红盘护航 → 不必追高急拉，观察早盘回踩 12.12 ~ 12.29 企稳低吸",
+      "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 11.67 → 利好未透支高开溢价，挂三锚买点【12.12 ~ 12.29】等分时下探低吸",
+      "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >12.78 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+     }
+    },
+    {
+     "symbol": "sh600381",
+     "code": "600381",
+     "name": "青海春天",
+     "mktcap_yi": 31.9,
+     "in_3080": true,
+     "amount_yi": 1.82,
+     "close": 5.38,
+     "chg": 1.51,
+     "industry": "食品综合",
+     "hot_rank": 1,
+     "n_families": 2,
+     "labels": [
+      "📺老票1日迎联播唤醒",
+      "多模共振×2",
+      "③峰谷规律"
+     ],
+     "track": "DEFENSE",
+     "track_label": "🛡️ 三锚低吸防守轨",
+     "auc_rule": "09:25不破防守位 5.06 即有效；看同主题中军风向，高开>+3.5%不追",
+     "intra_rule": "老票迎晚间催化，盘中依托 5.27 ~ 5.34 低吸承接",
+     "env_w3": null,
+     "zt_rate_hist": null,
+     "touch_130": 2,
+     "bp": {
+      "symbol": "sh600381",
+      "c0": 5.38,
+      "day_chg": 1.51,
+      "buy_lo": 5.27,
+      "buy_hi": 5.34,
+      "buy_mid": 5.3,
+      "buy_range_str": "5.27 ~ 5.34",
+      "buy_pct_str": "-2.0%~-0.7%",
+      "anchor_type": "回踩前板均价支撑",
+      "is_resonance": false,
+      "ma5": 5.51,
+      "ma5_next": 5.48,
+      "ma20": 5.15,
+      "zt_avg": 5.3,
+      "zt_close": 5.51,
+      "zt_low": 5.1,
+      "zt_day": "2026-12-17",
+      "zt_gap": 4,
+      "zt_kind": "实封",
+      "blown_high": null,
+      "blown_day": null,
+      "chase_max": 5.54,
+      "chase_pct": 3.0,
+      "stop_px": 5.06,
+      "stop_lbl": "前板最低",
+      "hist_win": 43.9,
+      "hist_fill": 49.6,
+      "hist_n": 814,
+      "phase_code": "DEFENSE",
+      "total_pos": "0% ~ 20%",
+      "tp_lo": 5.51,
+      "tp_hi": 5.62,
+      "tp_range_str": "5.51 ~ 5.62",
+      "d2_cut_px": 5.14,
+      "single_pos": "≤10% 轻仓试错",
+      "pos_tier": "DEF"
+     },
+     "score": 65.8,
+     "awakened_old_pick": true,
+     "news_themes": [
+      "消费·进口·外贸",
+      "电力·供暖·能源保供"
+     ],
+     "promoted_by_news": true,
+     "role_tag": "★ 选票池联播共振观察",
+     "guard_leaders": [
+      "贵州茅台(600519)",
+      "五 粮 液(000858)",
+      "中国神华(601088)",
+      "长江电力(600900)"
+     ],
+     "scenarios": {
+      "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【贵州茅台(600519) / 五 粮 液(000858)】红盘护航 → 不必追高急拉，观察早盘回踩 5.27 ~ 5.34 企稳低吸",
+      "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 5.06 → 利好未透支高开溢价，挂三锚买点【5.27 ~ 5.34】等分时下探低吸",
+      "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >5.54 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+     }
+    }
+   ]
+  },
+  {
+   "theme": "地产·城市更新",
+   "ep_dates": [
+    "2026-12-23"
+   ],
+   "ep_count": 1,
+   "headlines": [
+    "[12-23 #4] 【新思想引领新征程】城市更新 让生活更美好"
+   ],
+   "industries": [
+    "家具行业",
+    "开发区",
+    "房地产"
+   ],
+   "leaders": [
+    {
+     "code": "600048",
+     "name": "保利发展",
+     "board": "主板",
+     "hy": "房地产",
+     "chg": -1.46,
+     "mktcap_yi": 648.8,
+     "amt_yi": 4.46
+    },
+    {
+     "code": "600895",
+     "name": "张江高科",
+     "board": "主板",
+     "hy": "开发区",
+     "chg": 2.53,
+     "mktcap_yi": 451.75,
+     "amt_yi": 23.1
+    },
+    {
+     "code": "600663",
+     "name": "陆家嘴",
+     "board": "主板",
+     "hy": "房地产",
+     "chg": -0.44,
+     "mktcap_yi": 342.89,
+     "amt_yi": 0.75
+    }
+   ],
+   "matched_pioneers": [
+    {
+     "symbol": "sh603898",
+     "code": "603898",
+     "name": "好莱客",
+     "mktcap_yi": 43.6,
+     "in_3080": true,
+     "amount_yi": 0.43,
+     "close": 14.47,
+     "chg": 0.21,
+     "industry": "家具",
+     "hot_rank": 1,
+     "n_families": 2,
+     "labels": [
+      "📺老票8日迎联播唤醒",
+      "多模共振×2",
+      "埋伏T+7★"
+     ],
+     "track": "DEFENSE",
+     "track_label": "🛡️ 三锚低吸防守轨",
+     "auc_rule": "09:25不破防守位 13.82 即有效；看同主题中军风向，高开>+3.5%不追",
+     "intra_rule": "老票迎晚间催化，盘中依托 14.28 ~ 14.47 低吸承接",
+     "env_w3": null,
+     "zt_rate_hist": null,
+     "touch_130": 2,
+     "bp": {
+      "symbol": "sh603898",
+      "c0": 14.47,
+      "day_chg": 0.21,
+      "buy_lo": 14.28,
+      "buy_hi": 14.47,
+      "buy_mid": 14.38,
+      "buy_range_str": "14.28 ~ 14.47",
+      "buy_pct_str": "-1.3%~+0.0%",
+      "anchor_type": "回踩5日线低吸",
+      "is_resonance": false,
+      "ma5": 14.33,
+      "ma5_next": 14.45,
+      "ma20": 14.45,
+      "zt_avg": null,
+      "zt_close": null,
+      "zt_low": null,
+      "zt_day": null,
+      "zt_gap": null,
+      "zt_kind": null,
+      "blown_high": null,
+      "blown_day": null,
+      "chase_max": 14.9,
+      "chase_pct": 3.0,
+      "stop_px": 13.82,
+      "stop_lbl": "买点-3.2%",
+      "hist_win": 48.8,
+      "hist_fill": 71.8,
+      "hist_n": 4298,
+      "phase_code": "DEFENSE",
+      "total_pos": "0% ~ 20%",
+      "tp_lo": 14.96,
+      "tp_hi": 15.24,
+      "tp_range_str": "14.96 ~ 15.24",
+      "d2_cut_px": 13.95,
+      "single_pos": "≤10% 轻仓试错",
+      "pos_tier": "DEF"
+     },
+     "score": 73.8,
+     "awakened_old_pick": true,
+     "news_themes": [
+      "地产·城市更新"
+     ],
+     "promoted_by_news": true,
+     "role_tag": "★ 选票池联播共振观察",
+     "guard_leaders": [
+      "保利发展(600048)",
+      "张江高科(600895)"
+     ],
+     "scenarios": {
+      "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【保利发展(600048) / 张江高科(600895)】红盘护航 → 不必追高急拉，观察早盘回踩 14.28 ~ 14.47 企稳低吸",
+      "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 13.82 → 利好未透支高开溢价，挂三锚买点【14.28 ~ 14.47】等分时下探低吸",
+      "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >14.90 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+     }
+    },
+    {
+     "symbol": "sz002853",
+     "code": "002853",
+     "name": "皮阿诺",
+     "mktcap_yi": 35.5,
+     "in_3080": true,
+     "amount_yi": 0.11,
+     "close": 19.29,
+     "chg": -1.08,
+     "industry": "家具",
+     "hot_rank": 1,
+     "n_families": 2,
+     "labels": [
+      "📺老票2日迎联播唤醒",
+      "⑩贴零轴",
+      "多模共振×2"
+     ],
+     "track": "DEFENSE",
+     "track_label": "🛡️ 三锚低吸防守轨",
+     "auc_rule": "09:25不破防守位 18.47 即有效；看同主题中军风向，高开>+3.5%不追",
+     "intra_rule": "老票迎晚间催化，盘中依托 19.08 ~ 19.29 低吸承接",
+     "env_w3": null,
+     "zt_rate_hist": null,
+     "touch_130": 2,
+     "bp": {
+      "symbol": "sz002853",
+      "c0": 19.29,
+      "day_chg": -1.08,
+      "buy_lo": 19.08,
+      "buy_hi": 19.29,
+      "buy_mid": 19.18,
+      "buy_range_str": "19.08 ~ 19.29",
+      "buy_pct_str": "-1.1%~+0.0%",
+      "anchor_type": "回踩5日线低吸",
+      "is_resonance": false,
+      "ma5": 19.36,
+      "ma5_next": 19.36,
+      "ma20": 19.5,
+      "zt_avg": 20.76,
+      "zt_close": 21.77,
+      "zt_low": 19.6,
+      "zt_day": "2026-11-13",
+      "zt_gap": 28,
+      "zt_kind": "实封",
+      "blown_high": 23.95,
+      "blown_day": "2026-11-16",
+      "chase_max": 19.87,
+      "chase_pct": 3.0,
+      "stop_px": 18.47,
+      "stop_lbl": "买点-3.2%",
+      "hist_win": 48.8,
+      "hist_fill": 71.8,
+      "hist_n": 4298,
+      "phase_code": "DEFENSE",
+      "total_pos": "0% ~ 20%",
+      "tp_lo": 19.95,
+      "tp_hi": 20.33,
+      "tp_range_str": "19.95 ~ 20.33",
+      "d2_cut_px": 18.6,
+      "single_pos": "≤10% 轻仓试错",
+      "pos_tier": "DEF"
+     },
+     "score": 67.8,
+     "awakened_old_pick": true,
+     "news_themes": [
+      "地产·城市更新"
+     ],
+     "promoted_by_news": true,
+     "role_tag": "★ 选票池联播共振观察",
+     "guard_leaders": [
+      "保利发展(600048)",
+      "张江高科(600895)"
+     ],
+     "scenarios": {
+      "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【保利发展(600048) / 张江高科(600895)】红盘护航 → 不必追高急拉，观察早盘回踩 19.08 ~ 19.29 企稳低吸",
+      "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 18.47 → 利好未透支高开溢价，挂三锚买点【19.08 ~ 19.29】等分时下探低吸",
+      "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >19.87 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+     }
+    },
+    {
+     "symbol": "sh603600",
+     "code": "603600",
+     "name": "永艺股份",
+     "mktcap_yi": 40.5,
+     "in_3080": true,
+     "amount_yi": 0.39,
+     "close": 12.27,
+     "chg": -0.24,
+     "industry": "家具",
+     "hot_rank": 1,
+     "n_families": 2,
+     "labels": [
+      "📺老票7日迎联播唤醒",
+      "沪1.3x良性放量"
+     ],
+     "track": "DEFENSE",
+     "track_label": "🛡️ 三锚低吸防守轨",
+     "auc_rule": "09:25不破防守位 11.66 即有效；看同主题中军风向，高开>+3.5%不追",
+     "intra_rule": "老票迎晚间催化，盘中依托 12.11 ~ 12.27 低吸承接",
+     "env_w3": null,
+     "zt_rate_hist": null,
+     "touch_130": 2,
+     "bp": {
+      "symbol": "sh603600",
+      "c0": 12.27,
+      "day_chg": -0.24,
+      "buy_lo": 12.11,
+      "buy_hi": 12.27,
+      "buy_mid": 12.19,
+      "buy_range_str": "12.11 ~ 12.27",
+      "buy_pct_str": "-1.3%~+0.0%",
+      "anchor_type": "回踩5日线低吸",
+      "is_resonance": false,
+      "ma5": 12.24,
+      "ma5_next": 12.25,
+      "ma20": 11.75,
+      "zt_avg": null,
+      "zt_close": null,
+      "zt_low": null,
+      "zt_day": null,
+      "zt_gap": null,
+      "zt_kind": null,
+      "blown_high": null,
+      "blown_day": null,
+      "chase_max": 12.82,
+      "chase_pct": 4.5,
+      "stop_px": 11.66,
+      "stop_lbl": "MA20破位",
+      "hist_win": 48.8,
+      "hist_fill": 71.8,
+      "hist_n": 4298,
+      "phase_code": "DEFENSE",
+      "total_pos": "0% ~ 20%",
+      "tp_lo": 12.68,
+      "tp_hi": 12.92,
+      "tp_range_str": "12.68 ~ 12.92",
+      "d2_cut_px": 11.82,
+      "single_pos": "≤10% 轻仓试错",
+      "pos_tier": "DEF"
+     },
+     "score": 67.2,
+     "awakened_old_pick": true,
+     "news_themes": [
+      "地产·城市更新"
+     ],
+     "promoted_by_news": true,
+     "role_tag": "★ 选票池联播共振观察",
+     "guard_leaders": [
+      "保利发展(600048)",
+      "张江高科(600895)"
+     ],
+     "scenarios": {
+      "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【保利发展(600048) / 张江高科(600895)】红盘护航 → 不必追高急拉，观察早盘回踩 12.11 ~ 12.27 企稳低吸",
+      "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 11.66 → 利好未透支高开溢价，挂三锚买点【12.11 ~ 12.27】等分时下探低吸",
+      "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >12.82 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+     }
+    }
+   ]
+  },
+  {
+   "theme": "金融·资本市场",
+   "ep_dates": [
+    "2026-12-23"
+   ],
+   "ep_count": 1,
+   "headlines": [
+    "[12-23 #14] 保险业已赔付甘肃会宁地震灾害损失超3100万元"
+   ],
+   "industries": [
+    "金融行业"
+   ],
+   "leaders": [
+    {
+     "code": "601398",
+     "name": "工商银行",
+     "board": "主板",
+     "hy": "金融行业",
+     "chg": 0.92,
+     "mktcap_yi": 31399.39,
+     "amt_yi": 34.84
+    },
+    {
+     "code": "601939",
+     "name": "建设银行",
+     "board": "主板",
+     "hy": "金融行业",
+     "chg": 1.21,
+     "mktcap_yi": 30633.4,
+     "amt_yi": 16.63
+    },
+    {
+     "code": "601288",
+     "name": "农业银行",
+     "board": "主板",
+     "hy": "金融行业",
+     "chg": 1.21,
+     "mktcap_yi": 26283.73,
+     "amt_yi": 23.51
+    }
+   ],
+   "matched_pioneers": [
+    {
+     "symbol": "sh601528",
+     "code": "601528",
+     "name": "瑞丰银行",
+     "mktcap_yi": 108.3,
+     "in_3080": false,
+     "amount_yi": 1.02,
+     "close": 5.52,
+     "chg": 2.22,
+     "industry": "银行",
      "hot_rank": 0,
      "n_families": 2,
      "labels": [
-      "①绿柱1天·稳步",
+      "①绿柱4天·稳步",
       "②零轴转红",
       "⑩贴零轴"
      ],
@@ -2232,15 +3565,15 @@
      "track_label": "🛡️ 三锚低吸防守轨",
      "single_pos": "≤10% 轻仓试错",
      "pos_tier": "DEF",
-     "tp_range_str": "9.10 ~ 9.28",
-     "d2_cut_px": 8.49,
-     "auc_rule": "09:25不深低开(>-3%)且不破防守位 8.36 即有效；高开>+3.0%不追",
-     "intra_rule": "盘中挂 8.64 ~ 8.87（回踩前板均价支撑）等分时下探低吸，不到不追",
-     "exit_rule": "止盈 9.10 ~ 9.28 (+4%~+6%) / D2破 8.49 (-3%)截断",
-     "env_w3": 52.7,
-     "zt_rate_hist": 0.4,
-     "profile": "活跃股性",
-     "touch_130": 5,
+     "tp_range_str": "5.65 ~ 5.76",
+     "d2_cut_px": 5.27,
+     "auc_rule": "09:25不深低开(>-3%)且不破防守位 5.23 即有效；高开>+3.0%不追",
+     "intra_rule": "盘中挂 5.40 ~ 5.46（回踩5日线低吸）等分时下探低吸，不到不追",
+     "exit_rule": "止盈 5.65 ~ 5.76 (+4%~+6%) / D2破 5.27 (-3%)截断",
+     "env_w3": null,
+     "zt_rate_hist": null,
+     "profile": "形态共振",
+     "touch_130": 0,
      "families_list": [
       "F_T1",
       "F_ZERO"
@@ -2249,283 +3582,187 @@
      "is_icebreaker": false,
      "hot_cap_exempt": false,
      "bp": {
-      "symbol": "sh600189",
-      "c0": 9.14,
-      "day_chg": -0.33,
-      "buy_lo": 8.64,
-      "buy_hi": 8.87,
-      "buy_mid": 8.75,
-      "buy_range_str": "8.64 ~ 8.87",
-      "buy_pct_str": "-5.5%~-3.0%",
-      "anchor_type": "回踩前板均价支撑",
+      "symbol": "sh601528",
+      "c0": 5.5,
+      "day_chg": 1.85,
+      "buy_lo": 5.4,
+      "buy_hi": 5.46,
+      "buy_mid": 5.43,
+      "buy_range_str": "5.40 ~ 5.46",
+      "buy_pct_str": "-1.8%~-0.7%",
+      "anchor_type": "回踩5日线低吸",
       "is_resonance": false,
-      "ma5": 9.26,
-      "ma5_next": 9.21,
-      "ma20": 9.09,
-      "zt_avg": 8.67,
-      "zt_close": 8.87,
-      "zt_low": 8.45,
-      "zt_day": "2026-11-24",
-      "zt_gap": 21,
-      "zt_kind": "实封",
+      "ma5": 5.42,
+      "ma5_next": 5.44,
+      "ma20": 5.4,
+      "zt_avg": null,
+      "zt_close": null,
+      "zt_low": null,
+      "zt_day": null,
+      "zt_gap": null,
+      "zt_kind": null,
       "blown_high": null,
       "blown_day": null,
-      "chase_max": 9.41,
-      "chase_pct": 3.0,
-      "stop_px": 8.36,
+      "chase_max": 5.67,
+      "chase_pct": 3.1,
+      "stop_px": 5.23,
       "stop_lbl": "买点-3.2%",
-      "hist_win": 43.9,
-      "hist_fill": 49.6,
-      "hist_n": 814,
+      "hist_win": 48.8,
+      "hist_fill": 71.8,
+      "hist_n": 4298,
       "phase_code": "DEFENSE",
       "total_pos": "0% ~ 20%",
-      "tp_lo": 9.1,
-      "tp_hi": 9.28,
-      "tp_range_str": "9.10 ~ 9.28",
-      "d2_cut_px": 8.49,
+      "tp_lo": 5.65,
+      "tp_hi": 5.76,
+      "tp_range_str": "5.65 ~ 5.76",
+      "d2_cut_px": 5.27,
       "single_pos": "≤10% 轻仓试错",
       "pos_tier": "DEF"
      },
-     "score": 98.4,
+     "score": 71.0,
      "news_themes": [
-      "消费·进口·外贸",
-      "粮食安全·种植"
+      "金融·资本市场"
      ],
-     "promoted_by_news": false,
-     "role_tag": "★★★ 作战卡×联播双共振",
+     "promoted_by_news": true,
+     "role_tag": "★ 选票池联播共振观察",
      "guard_leaders": [
-      "贵州茅台(600519)",
-      "五 粮 液(000858)",
-      "牧原股份(002714)",
-      "盐湖股份(000792)"
+      "工商银行(601398)",
+      "建设银行(601939)"
      ],
      "scenarios": {
-      "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【贵州茅台(600519) / 五 粮 液(000858)】红盘护航 → 不必追高急拉，观察早盘回踩 8.64 ~ 8.87 企稳低吸",
-      "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 8.36 → 利好未透支高开溢价，挂三锚买点【8.64 ~ 8.87】等分时下探低吸",
-      "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >9.41 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+      "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【工商银行(601398) / 建设银行(601939)】红盘护航 → 不必追高急拉，观察早盘回踩 5.40 ~ 5.46 企稳低吸",
+      "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 5.23 → 利好未透支高开溢价，挂三锚买点【5.40 ~ 5.46】等分时下探低吸",
+      "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >5.67 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
      }
-    }
-   ]
-  },
-  {
-   "theme": "基建·交通",
-   "ep_dates": [
-    "2026-12-22"
-   ],
-   "ep_count": 1,
-   "headlines": [
-    "[12-22 #17] 贵州安盘高速川坝大桥顺利贯通"
-   ],
-   "industries": [
-    "公路桥梁",
-    "建筑建材",
-    "水泥行业"
-   ],
-   "leaders": [
-    {
-     "code": "601668",
-     "name": "中国建筑",
-     "board": "主板",
-     "hy": "建筑建材",
-     "chg": 1.28,
-     "mktcap_yi": 1954.45,
-     "amt_yi": 8.06
     },
     {
-     "code": "601390",
-     "name": "中国中铁",
-     "board": "主板",
-     "hy": "建筑建材",
-     "chg": 0.23,
-     "mktcap_yi": 1072.02,
-     "amt_yi": 3.11
-    },
-    {
-     "code": "601800",
-     "name": "中国交建",
-     "board": "主板",
-     "hy": "建筑建材",
-     "chg": 1.73,
-     "mktcap_yi": 1045.97,
-     "amt_yi": 2.75
-    }
-   ],
-   "matched_pioneers": [
-    {
-     "symbol": "sz002482",
-     "code": "002482",
-     "name": "广田集团",
-     "mktcap_yi": null,
-     "in_3080": false,
-     "amount_yi": 0.0,
-     "close": 1.12,
-     "chg": 0.0,
-     "industry": "装修装饰",
-     "hot_rank": 0,
+     "symbol": "sh600830",
+     "code": "600830",
+     "name": "香溢融通",
+     "mktcap_yi": 35.8,
+     "in_3080": true,
+     "amount_yi": 0.26,
+     "close": 7.85,
+     "chg": -1.38,
+     "industry": "—",
+     "hot_rank": 1,
      "n_families": 2,
      "labels": [
-      "⑧地量倍量点火",
-      "埋伏T+1★"
+      "📺老票9日迎联播唤醒",
+      "沪1.3x良性放量"
      ],
      "track": "DEFENSE",
      "track_label": "🛡️ 三锚低吸防守轨",
-     "single_pos": "≤10% 轻仓试错",
-     "pos_tier": "DEF",
-     "tp_range_str": "1.12 ~ 1.14",
-     "d2_cut_px": 1.05,
-     "auc_rule": "09:25不深低开(>-3%)且不破防守位 1.04 即有效；高开>+3.0%不追",
-     "intra_rule": "盘中挂 1.07 ~ 1.10（回踩前板均价支撑）等分时下探低吸，不到不追",
-     "exit_rule": "止盈 1.12 ~ 1.14 (+4%~+6%) / D2破 1.05 (-3%)截断",
+     "auc_rule": "09:25不破防守位 7.64 即有效；看同主题中军风向，高开>+3.5%不追",
+     "intra_rule": "老票迎晚间催化，盘中依托 7.78 ~ 7.85 低吸承接",
      "env_w3": null,
      "zt_rate_hist": null,
-     "profile": "活跃股性",
-     "touch_130": 4,
-     "families_list": [
-      "F_HW",
-      "F_T8"
-     ],
-     "evo_boost": 4.5,
-     "is_icebreaker": false,
-     "hot_cap_exempt": false,
+     "touch_130": 2,
      "bp": {
-      "symbol": "sz002482",
-      "c0": 1.12,
-      "day_chg": 4.67,
-      "buy_lo": 1.07,
-      "buy_hi": 1.1,
-      "buy_mid": 1.08,
-      "buy_range_str": "1.07 ~ 1.10",
-      "buy_pct_str": "-4.5%~-1.8%",
-      "anchor_type": "回踩前板均价支撑",
+      "symbol": "sh600830",
+      "c0": 7.85,
+      "day_chg": -1.38,
+      "buy_lo": 7.78,
+      "buy_hi": 7.85,
+      "buy_mid": 7.81,
+      "buy_range_str": "7.78 ~ 7.85",
+      "buy_pct_str": "-0.9%~+0.0%",
+      "anchor_type": "回踩5日线低吸",
       "is_resonance": false,
-      "ma5": 1.0,
-      "ma5_next": 1.03,
-      "ma20": 0.97,
-      "zt_avg": 1.07,
-      "zt_close": 1.07,
-      "zt_low": 1.07,
-      "zt_day": "2026-12-22",
-      "zt_gap": 1,
-      "zt_kind": "实封",
-      "blown_high": 1.18,
-      "blown_day": "2026-12-23",
-      "chase_max": 1.17,
+      "ma5": 7.91,
+      "ma5_next": 7.91,
+      "ma20": 7.7,
+      "zt_avg": null,
+      "zt_close": null,
+      "zt_low": null,
+      "zt_day": null,
+      "zt_gap": null,
+      "zt_kind": null,
+      "blown_high": null,
+      "blown_day": null,
+      "chase_max": 8.2,
       "chase_pct": 4.5,
-      "stop_px": 1.04,
-      "stop_lbl": "买点-3.2%",
-      "hist_win": 43.9,
-      "hist_fill": 49.6,
-      "hist_n": 814,
+      "stop_px": 7.64,
+      "stop_lbl": "MA20破位",
+      "hist_win": 48.8,
+      "hist_fill": 71.8,
+      "hist_n": 4298,
       "phase_code": "DEFENSE",
       "total_pos": "0% ~ 20%",
-      "tp_lo": 1.12,
-      "tp_hi": 1.14,
-      "tp_range_str": "1.12 ~ 1.14",
-      "d2_cut_px": 1.05,
+      "tp_lo": 8.12,
+      "tp_hi": 8.28,
+      "tp_range_str": "8.12 ~ 8.28",
+      "d2_cut_px": 7.58,
       "single_pos": "≤10% 轻仓试错",
       "pos_tier": "DEF"
      },
-     "score": 75.5,
+     "score": 70.4,
+     "awakened_old_pick": true,
      "news_themes": [
-      "基建·交通"
+      "金融·资本市场"
      ],
      "promoted_by_news": true,
-     "role_tag": "★★ 晚间联播提拔进卡",
+     "role_tag": "★ 选票池联播共振观察",
      "guard_leaders": [
-      "中国建筑(601668)",
-      "中国中铁(601390)"
+      "工商银行(601398)",
+      "建设银行(601939)"
      ],
      "scenarios": {
-      "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【中国建筑(601668) / 中国中铁(601390)】红盘护航 → 不必追高急拉，观察早盘回踩 1.07 ~ 1.10 企稳低吸",
-      "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 1.04 → 利好未透支高开溢价，挂三锚买点【1.07 ~ 1.10】等分时下探低吸",
-      "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >1.17 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+      "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【工商银行(601398) / 建设银行(601939)】红盘护航 → 不必追高急拉，观察早盘回踩 7.78 ~ 7.85 企稳低吸",
+      "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 7.64 → 利好未透支高开溢价，挂三锚买点【7.78 ~ 7.85】等分时下探低吸",
+      "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >8.20 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
      }
     }
    ]
-  },
-  {
-   "theme": "船舶·海洋经济",
-   "ep_dates": [
-    "2026-12-22"
-   ],
-   "ep_count": 1,
-   "headlines": [
-    "[12-22 #14] 到2028年重点港口基本实现货运火车直接进港"
-   ],
-   "industries": [
-    "船舶制造"
-   ],
-   "leaders": [
-    {
-     "code": "600150",
-     "name": "中国船舶",
-     "board": "主板",
-     "hy": "船舶制造",
-     "chg": 1.19,
-     "mktcap_yi": 2758.89,
-     "amt_yi": 18.66
-    },
-    {
-     "code": "600685",
-     "name": "中船防务",
-     "board": "主板",
-     "hy": "船舶制造",
-     "chg": -0.08,
-     "mktcap_yi": 347.02,
-     "amt_yi": 2.01
-    },
-    {
-     "code": "600072",
-     "name": "中船科技",
-     "board": "主板",
-     "hy": "船舶制造",
-     "chg": 0.75,
-     "mktcap_yi": 120.8,
-     "amt_yi": 0.99
-    }
-   ],
-   "matched_pioneers": []
   }
  ],
  "timeline_news": [
   {
-   "date": "2026-12-22",
-   "no": 7,
-   "text": "各地冬季农业生产有序推进",
+   "date": "2026-12-23",
+   "no": 4,
+   "text": "【新思想引领新征程】城市更新 让生活更美好",
    "themes": [
-    "粮食安全·种植"
+    "地产·城市更新"
    ]
   },
   {
-   "date": "2026-12-22",
-   "no": 13,
-   "text": "我国消费品品种总量超2.6亿款",
+   "date": "2026-12-23",
+   "no": 10,
+   "text": "今年以来消费品以旧换新政策惠及超3亿人次",
    "themes": [
     "消费·进口·外贸"
    ]
   },
   {
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "no": 14,
-   "text": "到2028年重点港口基本实现货运火车直接进港",
+   "text": "保险业已赔付甘肃会宁地震灾害损失超3100万元",
    "themes": [
-    "船舶·海洋经济"
+    "金融·资本市场"
    ]
   },
   {
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "no": 15,
-   "text": "前11个月上海浦东新区进出口总值突破3万亿元",
-   "themes": [
-    "消费·进口·外贸"
-   ]
-  },
-  {
-   "date": "2026-12-22",
-   "no": 17,
-   "text": "贵州安盘高速川坝大桥顺利贯通",
+   "text": "全国老旧水库改造首批项目开工",
    "themes": [
     "基建·交通"
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "no": 16,
+   "text": "胶州湾第二海底隧道服务隧道贯通",
+   "themes": [
+    "基建·交通"
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "no": 18,
+   "text": "今起新一轮寒潮影响我国大部地区",
+   "themes": [
+    "电力·供暖·能源保供"
    ]
   }
  ]
