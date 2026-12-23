@@ -56,6 +56,7 @@ JOBS = [
         ['buy_point_engine.py'],
         ['cross_overlap_daily.py'],
         ['incubation_tracker.py'],
+        ['missed_zt_attribution.py'],
         ['battle_plan_daily.py'],
         ['battle_review_tracker.py'],
         ['holdings_monitor.py'],

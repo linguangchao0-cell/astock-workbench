@@ -97,7 +97,7 @@ def get_trading_calendar(run_d):
     return [run_d]
 
 
-def collect_past_10d_seeds(window_days, run_d):
+def collect_past_10d_seeds(window_days, run_d, hq_map=None):
     """收集过去 1~10 个交易日（不含今日 run_d）入选过的全部核心种子股。"""
     win_set = set(window_days)
     seeds = {}
@@ -113,6 +113,8 @@ def collect_past_10d_seeds(window_days, run_d):
             'first_date': d_str, 'last_pick_date': d_str,
             'pick_dates': set(), 'tags': [], 'primary_tk': primary_tk, 'max_prio': priority,
             'ever_in_battle': False,
+            'is_hard_zt_seed': False,
+            'hard_zt_lbc': 0,
         })
         if name and not rec['name']:
             rec['name'] = name
@@ -219,6 +221,56 @@ def collect_past_10d_seeds(window_days, run_d):
             except Exception:
                 pass
 
+    # 5) V3.9 新增：近 8 个交易日《每日涨停榜》30~80 亿主板「10:30前硬封零炸板」首板/二板种子
+    #    专门补齐涨停次日冲高破前高（未命中⑤严格孕线）、随后缩量回踩 5 日线 × 板均价的强势二波回马枪机会！
+    zt_seed_win = set(window_days[-8:])
+    for d_str, _mm, fp in DU.list_dated_jsons('daily_limitup', min_date=min_d, before_date=run_d, directory=HERE):
+        if d_str not in zt_seed_win:
+            continue
+        try:
+            lu_hits = json.load(open(fp, encoding='utf-8')).get('hits') or []
+            for h in lu_hits:
+                code = clean_code(h.get('code') or '')
+                name = h.get('name') or ''
+                s = to_sym(code)
+                if not s or not is_valid_mainboard(s, name):
+                    continue
+                lbc = int(h.get('lbc') or 1)
+                if lbc not in (1, 2):
+                    continue  # 严格限定首板/二板，规避三板以上高位退潮A杀
+                if int(h.get('zbc') or 0) != 0:
+                    continue  # 必须全天零炸板硬封锁筹
+
+                fbt_raw = int(h.get('fbt_raw') or 0)
+                fbt_str = str(h.get('fbt') or '')
+                is_synth = (fbt_raw == 140000 and h.get('hy') == '主板' and fbt_str == '14:00:00')
+                hs_val = float(h.get('hs') or 0.0)
+                amt_val = float(h.get('amount_yi') or 0.0)
+
+                if not is_synth:
+                    if not (0 < fbt_raw <= 103000):
+                        continue  # 仅取早盘 10:30:00 前硬封板
+                    if fbt_raw <= 92505 and hs_val < 1.2 and amt_val < 0.60:
+                        continue  # 剔除无换手纯死一字板（板上无筹码交换支撑）
+                else:
+                    if amt_val < 1.0:
+                        continue
+
+                mc_lu = (float(h.get('tshare_yi') or 0.0)
+                         or float(((hq_map or {}).get(s) or {}).get('mktcap_yi') or 0.0)
+                         or float(h.get('ltsz_yi') or 0.0))
+                if mc_lu > 0 and not (30.0 <= mc_lu <= 80.0):
+                    continue
+
+                b_lbl = '二板' if lbc == 2 else '首板'
+                tag_zt = ('🔥涨停%s种子' % b_lbl) if is_synth else ('🔥硬%s(%s零炸)' % (b_lbl, fbt_str[:5] or '早封'))
+                _add(s, name, d_str, tag_zt, 'T5', 3)
+                if s in seeds:
+                    seeds[s]['is_hard_zt_seed'] = True
+                    seeds[s]['hard_zt_lbc'] = max(seeds[s].get('hard_zt_lbc', 0), lbc)
+        except Exception:
+            pass
+
     # 检查今日是否再次被主模型复选（跨日复选共振）
     mm_today = DU.mmdd_of(run_d)
     for pref, lbl, _tk in SINGLE_SPECS:
@@ -243,6 +295,98 @@ def _to_hand(vol_raw):
     return round(v / 100.0, 1) if v >= 500000.0 else round(v, 1)
 
 
+
+def merge_morning_auction_movers(payload, auc_fn, today_d=None):
+    """V4.0 将当日 09:25 集合竞价选出的抢筹异动股（★★★/★★重复抢筹 & ★今开实时符模型，非一字/非卖一压单）
+    无缝合流注入 10 日盘中 30 秒实时进场雷达，打通 09:25 竞价异动 -> 全天分时盯盘抓买点！"""
+    if not payload or not auc_fn or not os.path.exists(auc_fn):
+        return payload
+    try:
+        ad = json.load(open(auc_fn, encoding='utf-8'))
+    except Exception:
+        return payload
+    auc_d = DU.normalize_date_str(ad.get('date')) or today_d or payload.get('date')
+    if today_d and auc_d and auc_d != today_d:
+        return payload
+
+    pool = list(payload.get('active_pool') or [])
+    by_code = {str(x.get('code')): x for x in pool}
+    phase_info = BP.detect_market_phase(auc_d)
+    added_n = 0
+
+    for gr in ((ad.get('auction_grab') or {}).get('rows') or []):
+        tier = int(gr.get('emphasis_tier') or 0)
+        if tier < 1 or gr.get('ask_wall_trap'):
+            continue
+        code = clean_code(gr.get('code') or '')
+        s = to_sym(code)
+        nm = gr.get('name') or code
+        if not s or not is_valid_mainboard(s, nm):
+            continue
+        open_px = float(gr.get('open') or 0)
+        prev_px = float(gr.get('prev') or 0)
+        gap = float(gr.get('gap') or 0)
+        if open_px <= 0 or (prev_px > 0 and open_px >= limit_px_10(prev_px) - 1e-6):
+            continue  # 一字涨停开盘买不进，直接跳过
+
+        auc_tag = '⚡今早09:25抢筹(%+.1f%%)' % gap
+        if code in by_code:
+            ex = by_code[code]
+            ex['auc_open'] = round(open_px, 2)
+            ex['auc_gap'] = round(gap, 2)
+            if not any('今早09:25' in tg for tg in (ex.get('seed_tags') or [])):
+                ex['seed_tags'] = [auc_tag] + (ex.get('seed_tags') or [])[:3]
+            if ex.get('stage') != 'BLOWN_CAUTION':
+                ex['score'] = round(float(ex.get('score') or 20.0) + 10.0, 1)
+            added_n += 1
+            continue
+
+        mc = gr.get('mktcap_yi')
+        if mc is not None and not (24.0 <= float(mc) <= 115.0):
+            continue
+        bpo = gr.get('bp')
+        if not bpo:
+            continue
+        tplan = BP.calc_trade_plan(bpo, entry_px=open_px, phase_code=phase_info['phase_code'],
+                                   is_core=(tier == 2), is_squat=False, actionable=(open_px <= bpo['chase_max']))
+        live_m = (gr.get('live_models') or [])[:2]
+        y_tgs = (gr.get('yest_tags') or [])[:2]
+        pool.append({
+            'symbol': s, 'code': code, 'name': nm,
+            'industry': gr.get('ind') or '—',
+            'mktcap_yi': mc, 'in_3080': bool(gr.get('in_3080')),
+            'amount_yi': round(float(gr.get('today_amt_wan') or 0) / 10000.0, 2),
+            'first_date': auc_d or payload.get('date', ''),
+            'age_days': 0, 'days_since_zt': 0, 'n_consec_zt': 0,
+            'is_hard_zt_seed': False, 'n_pick_days': 1,
+            'ever_in_battle': bool(gr.get('in_battle')),
+            'seed_tags': [auc_tag] + (y_tgs if y_tgs else live_m),
+            'entry_close': round(prev_px or open_px, 2),
+            'close': round(open_px, 2), 'chg': round(gap, 2), 'cum_ret': round(gap, 2),
+            'shrink_ratio': 1.0, 'anchor_dist_pct': 0.0, 'macd_turn_up': True,
+            'ref_vol_hand': 5000.0, 'prev_vol_hand': 5000.0, 'zt_vol_hand': 5000.0,
+            'zt_avg_post': bpo.get('zt_avg'), 'blown_high': bpo.get('blown_high'),
+            'auc_open': round(open_px, 2), 'auc_gap': round(gap, 2),
+            'single_pos': tplan['single_pos'],
+            'tp_range_str': tplan['tp_range_str'],
+            'd2_cut_px': tplan['d2_cut_px'],
+            'stage': 'AUCTION_MOVER',
+            'stage_label': '⚡ 今早09:25竞价异动·盯承接',
+            'bp': bpo,
+            'score': round(32.0 + (12.0 if gr.get('in_3080') else 0.0) + (8.0 if tier == 2 else 0.0), 1),
+        })
+        by_code[code] = pool[-1]
+        added_n += 1
+
+    if added_n > 0:
+        pool.sort(key=lambda x: (-float(x.get('score') or 0), 0 if x.get('in_3080') else 1, float(x.get('anchor_dist_pct') or 0)))
+        payload = dict(payload)
+        payload['active_pool'] = pool[:48]
+        payload['n_active'] = len(payload['active_pool'])
+        payload['n_auc_movers'] = added_n
+    return payload
+
+
 def main():
     run_d = None
     for a in sys.argv[1:]:
@@ -255,12 +399,13 @@ def main():
         run_d = d_lat or DU.bj_today_str('%Y-%m-%d')
     mmdd = DU.mmdd_of(run_d)
 
-    cal = get_trading_calendar(run_d)
-    prior_days = [d for d in cal if d < run_d][-10:]
-    seeds = collect_past_10d_seeds(prior_days, run_d)
-
     hq_files = sorted(glob.glob('hq_cache_*.json'))
     hq = json.load(open(hq_files[-1], encoding='utf-8')) if hq_files else {}
+
+    cal = get_trading_calendar(run_d)
+    prior_days = [d for d in cal if d < run_d][-10:]
+    seeds = collect_past_10d_seeds(prior_days, run_d, hq_map=hq)
+    n_hard_zt_seeds = sum(1 for v in seeds.values() if v.get('is_hard_zt_seed'))
     sw_map = BSW.load_cache()
     phase_info = BP.detect_market_phase(run_d)
 
@@ -314,8 +459,14 @@ def main():
         ma20_5ago = sum(float(b['close']) for b in kl[-25:-5]) / 20.0 if len(kl) >= 25 else ma20_now
         ma20_rising = (ma20_now >= ma20_5ago)
 
-        # --- V3.8 严格剥离「真封板(收盘封死)」与「炸板长上影诱多(冲板回落>=3%)」 ---
-        sealed_zt_indices = []
+        # --- V3.9 兼容「选票后出首板」与「涨停榜早封硬首板/二板直入种子」的统一真板/炸板追踪 ---
+        entry_is_zt = (idx0 >= 1 and float(kl[idx0 - 1]['close']) > 0
+                       and c0 >= limit_px_10(float(kl[idx0 - 1]['close'])) - 1e-6)
+        prev_before_idx0_zt = (entry_is_zt and idx0 >= 2 and float(kl[idx0 - 2]['close']) > 0
+                               and float(kl[idx0 - 1]['close']) >= limit_px_10(float(kl[idx0 - 2]['close'])) - 1e-6)
+
+        window_sealed_zts = ([idx0 - 1, idx0] if prev_before_idx0_zt else ([idx0] if entry_is_zt else []))
+        post_sealed_zts = []
         toxic_blown_indices = []
         broken_post = False
         for k in range(idx0 + 1, len(kl)):
@@ -327,7 +478,8 @@ def main():
                 lp_k = limit_px_10(pc)
                 if hc >= lp_k - 1e-6:
                     if cc >= lp_k - 1e-6:
-                        sealed_zt_indices.append(k)
+                        window_sealed_zts.append(k)
+                        post_sealed_zts.append(k)
                     elif ((hc - cc) / pc * 100.0) >= 3.0:
                         toxic_blown_indices.append(k)
                 if ((cc / pc - 1.0) * 100.0 < -5.5) and (vc > v0 * 1.25):
@@ -351,39 +503,72 @@ def main():
                     })
 
         is_second_wave = False
+        is_zt_wash_watch = False
+        n_consec_zt = 0
         days_since_zt = 0
         zt_vol_post = v0
         zt_avg_post = bp.get('zt_avg')
 
-        if len(sealed_zt_indices) >= 2:
+        # 1) 三板及以上高位妖股（或已走出 N 字二波第二板）：鱼身兑现完毕，直接踢出防高位接刀
+        if len(window_sealed_zts) >= 3:
             kicked_stats['graduated_zt'] += 1
             continue
-        elif len(sealed_zt_indices) == 1:
-            z_idx = sealed_zt_indices[0]
-            if z_idx == len(kl) - 1:
-                kicked_stats['graduated_zt'] += 1
+        elif len(window_sealed_zts) == 2 and (window_sealed_zts[1] - window_sealed_zts[0] > 1):
+            # 非连板的「首板 -> 洗盘 -> 二波板」：今日若刚封二波板记入喜报，否则已毕业出池
+            if window_sealed_zts[1] == len(kl) - 1:
                 today_zt_grads.append({
                     'code': seed['code'], 'name': seed['name'] or q.get('name') or seed['code'],
                     'first_date': seed['first_date'], 'age_days': age_days,
                     'cum_ret': round(cum_ret, 2), 'tags': seed['tags'][:3],
                 })
+            kicked_stats['graduated_zt'] += 1
+            continue
+        elif len(window_sealed_zts) in (1, 2):
+            n_consec_zt = len(window_sealed_zts)
+            z_first, z_last = window_sealed_zts[0], window_sealed_zts[-1]
+            if z_last == len(kl) - 1:
+                # 今日正在封板：若是潜伏老票今日首板（或断板后再板）记入毕业喜报；若昨首板今连二板则明起按二板种子跟踪断板回踩
+                kicked_stats['graduated_zt'] += 1
+                if (not entry_is_zt) or (z_last > idx0 + 1):
+                    today_zt_grads.append({
+                        'code': seed['code'], 'name': seed['name'] or q.get('name') or seed['code'],
+                        'first_date': seed['first_date'], 'age_days': age_days,
+                        'cum_ret': round(cum_ret, 2), 'tags': seed['tags'][:3],
+                    })
                 continue
-            days_since_zt = (len(kl) - 1) - z_idx
-            zb = kl[z_idx]
+
+            days_since_zt = (len(kl) - 1) - z_last
+            zb = kl[z_last]
             zc_post = float(zb['close'])
             zl_post = float(zb['low'])
-            zt_vol_post = float(zb['volume']) or v0
+            zt_vol_post = max(float(kl[zi]['volume']) for zi in window_sealed_zts) or v0
             zt_avg_post = round((float(zb['open']) + float(zb['high']) + zl_post + zc_post) / 4.0, 2)
+            floor_px = (min(zl_post, float(kl[z_first]['close'])) if n_consec_zt == 2 else zl_post) * 0.992
             pb_from_zt = (cur_c / zc_post - 1.0) * 100.0 if zc_post > 0 else 0.0
             shrink_vs_zt = (cur_v / zt_vol_post) if zt_vol_post > 0 else 1.0
+            max_wash_d = 5 if n_consec_zt == 2 else 6
+            min_pb_pct = -8.5 if n_consec_zt == 2 else -7.5
 
+            if cur_c < floor_px or cur_c < ma20_now * 0.995:
+                kicked_stats['broken'] += 1
+                continue
+            if days_since_zt < 1 or days_since_zt > max_wash_d or pb_from_zt < min_pb_pct or pb_from_zt > 5.5:
+                kicked_stats['graduated_zt'] += 1
+                continue
+
+            near_zt_anchor = (
+                (bp['buy_lo'] * 0.99 <= cur_c <= bp['buy_hi'] * 1.028)
+                or (zt_avg_post > 0 and abs(cur_c / zt_avg_post - 1.0) * 100.0 <= 2.8)
+            )
             if (unreclaimed_blown_high is None
-                    and 1 <= days_since_zt <= 5
-                    and cur_c >= zl_post * 0.992
-                    and -6.8 <= pb_from_zt <= 2.5
-                    and cum_ret <= 11.5
-                    and shrink_vs_zt <= 0.75):
+                    and ma20_rising
+                    and pb_from_zt <= 2.5
+                    and shrink_vs_zt <= 0.75
+                    and near_zt_anchor):
                 is_second_wave = True
+            elif unreclaimed_blown_high is None and shrink_vs_zt <= 1.45:
+                # 断板初期（如 T+1 冲高换手消化、尚未缩至 <=0.75x 或尚未回踩到锚点）：保留在实时雷达与次日竞价池盯盘！
+                is_zt_wash_watch = True
             else:
                 kicked_stats['graduated_zt'] += 1
                 continue
@@ -432,25 +617,34 @@ def main():
             and (0.0 <= day_chg <= 5.8)
         )
 
+        b_kind_lbl = ('硬二板' if n_consec_zt == 2 else ('硬首板' if seed.get('is_hard_zt_seed') else '真封板'))
         if unreclaimed_blown_high is not None:
             kicked_stats['blown_trap'] += 1
             stage = 'BLOWN_CAUTION'
             stage_label = '⚠️ 曾炸板长上影·禁左侧接刀(等反包%.2f)' % unreclaimed_blown_high
         elif is_second_wave:
             stage = 'SECOND_WAVE'
-            stage_label = '🔁 真封板后%d日回马枪·二波低吸' % days_since_zt
+            stage_label = '🔁 %s断板%d日回马枪·二波低吸' % (b_kind_lbl, days_since_zt)
         elif is_squat_ready:
             stage = 'READY_AMBUSH'
             stage_label = '🎯 缩量蹲坑·潜伏就绪'
         elif is_cross_strong:
             stage = 'CROSS_RESONANCE'
             stage_label = '⚡ 跨日复选·蓄势转强'
+        elif is_zt_wash_watch:
+            stage = 'ZT_WASH_WATCH'
+            stage_label = '👀 %s断板%d日·盯缩量回踩' % (b_kind_lbl, days_since_zt)
         else:
             stage = 'HOLD_WATCH'
             stage_label = '👀 留存洗盘·实时盯买点'
 
         inc_score = (
-            (-10.0 if stage == 'BLOWN_CAUTION' else (34.0 if stage == 'SECOND_WAVE' else (30.0 if stage == 'READY_AMBUSH' else (20.0 if stage == 'CROSS_RESONANCE' else 8.0))))
+            (-10.0 if stage == 'BLOWN_CAUTION'
+             else (36.0 if (stage == 'SECOND_WAVE' and seed.get('is_hard_zt_seed'))
+                   else (34.0 if stage == 'SECOND_WAVE'
+                         else (30.0 if stage == 'READY_AMBUSH'
+                               else (20.0 if stage == 'CROSS_RESONANCE'
+                                     else (16.0 if stage == 'ZT_WASH_WATCH' else 8.0))))))
             + (12.0 if in_3080 else 0.0)
             + (12.0 if bp.get('is_resonance') else 0.0)
             + (8.0 if seed.get('ever_in_battle') else 0.0)
@@ -472,6 +666,8 @@ def main():
             'first_date': seed['first_date'],
             'age_days': age_days,
             'days_since_zt': days_since_zt,
+            'n_consec_zt': n_consec_zt,
+            'is_hard_zt_seed': bool(seed.get('is_hard_zt_seed')),
             'n_pick_days': n_pick_days,
             'ever_in_battle': seed.get('ever_in_battle', False),
             'seed_tags': seed['tags'][:4],
@@ -507,18 +703,22 @@ def main():
         'mmdd': mmdd,
         'window_days': prior_days,
         'total_seeds': len(seeds),
+        'hard_zt_seeds': n_hard_zt_seeds,
         'kicked_stats': kicked_stats,
         'today_zt_grads': today_zt_grads,
         'today_blown_warns': today_blown_warns,
         'n_active': len(active_pool),
         'n_ready': len(ready_ambush),
         'ready_ambush': ready_ambush[:15],
-        'active_pool': active_pool[:36],
+        'active_pool': active_pool[:45],
     }
+    auc_today_fn = '竞价分析_%s.json' % mmdd
+    if os.path.exists(auc_today_fn):
+        payload = merge_morning_auction_movers(payload, auc_today_fn, today_d=run_d)
     json.dump(payload, open('incubation_%s.json' % mmdd, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     open('蓄势孵化跟踪_%s.html' % mmdd, 'w', encoding='utf-8').write(render_html(payload))
-    print('[incubation-v37] 近10日种子 %d 只 -> 淘汰(破位%d/已板毕业%d[今日板%d]/超幅%d/超时弱势%d) -> 留存活票 %d 只(🎯进场就绪 %d 只)'
-          % (len(seeds), kicked_stats['broken'], kicked_stats['graduated_zt'], len(today_zt_grads),
+    print('[incubation-v39] 近10日种子 %d 只(含涨停早封硬板%d只) -> 淘汰(破位%d/已板毕业%d[今日板%d]/超幅%d/超时弱势%d) -> 留存活票 %d 只(🎯进场就绪 %d 只)'
+          % (len(seeds), n_hard_zt_seeds, kicked_stats['broken'], kicked_stats['graduated_zt'], len(today_zt_grads),
              kicked_stats['overextended'], kicked_stats['stale_7_10'], len(active_pool), len(ready_ambush)), flush=True)
 
 
@@ -569,6 +769,8 @@ def _build_radar_js_items(pool_items):
             'ma5': bp.get('ma5_next', 0),
             'zt_avg': r.get('zt_avg_post') or bp.get('zt_avg') or 0,
             'blown_hi': r.get('blown_high') or 0,
+            'auc_open': r.get('auc_open') or 0,
+            'auc_gap': r.get('auc_gap') or 0,
             'is_res': bool(bp.get('is_resonance')),
             'pos': r.get('single_pos', '15%~20%'),
             'tp_str': r.get('tp_range_str', '—'),
@@ -608,7 +810,7 @@ def render_live_radar_fragment(payload, tag, max_default_rows=14):
   <div class="olr-head">
     <div>
       <h2>🎯 往期老票（近 10 日 __SPAN__）全天候进场机会雷达 · 留存活票 __N_ACT__ 只（就绪 __N_RDY__ 只）</h2>
-      <div class="olr-sub">已踢破位/透支废票 · 特留「🔁首板后回马枪」与「🎯缩量蹲坑」· 交易时段每 30 秒实时对比盘口价格与 U 型动态量比抓买点</div>
+      <div class="olr-sub">已纳近8日「🔥30~80亿早盘10:30前硬封首板/二板」种子 · 剥离炸板诱多 · 特盯断板缩量回踩双锚二波· 交易时段每 30 秒实时对比盘口价格与 U 型动态量比抓买点</div>
     </div>
     <div class="olr-ctrl">
       <span id="olr_ts" style="font-size:11.5px;color:#fef08a;font-weight:700">准备拉取实时盘口...</span>
@@ -670,8 +872,8 @@ def render_live_radar_fragment(payload, tag, max_default_rows=14):
 
   function evalLiveRow(it) {
     const raw = window['v_' + it.sym] || '';
-    let px = it.close, prev = it.close / (1 + it.chg/100 || 1), high = px, low = px, chg = it.chg, vh = 0, ts = '';
-    let hasLive = false;
+    let px = it.close, prev = it.close / (1 + it.chg/100 || 1), openPx = px, high = px, low = px, chg = it.chg, vh = 0, ts = '';
+    let bid1 = 100, ask1 = 100, hasLive = false;
     if (raw && raw.indexOf('~') > 0) {
       const f = raw.split('~');
       const lp = parseFloat(f[3] || 0);
@@ -679,6 +881,9 @@ def render_live_radar_fragment(payload, tag, max_default_rows=14):
         hasLive = true;
         px = lp;
         prev = parseFloat(f[4] || prev);
+        openPx = parseFloat(f[5] || px) || px;
+        bid1 = parseFloat(f[10] || 0);
+        ask1 = parseFloat(f[20] || 0);
         high = parseFloat(f[33] || px) || px;
         low = parseFloat(f[34] || px) || px;
         chg = parseFloat(f[32] || 0);
@@ -686,6 +891,11 @@ def render_live_radar_fragment(payload, tag, max_default_rows=14):
         ts = String(f[30] || '');
       }
     }
+    const limPx = prev > 0 ? (Math.round((prev * 1.10 + 1e-8) * 100) / 100) : (px * 1.10);
+    const isOneword = (prev > 0 && openPx >= limPx - 0.008 && low >= limPx - 0.008 && px >= limPx - 0.008);
+    const isSealed = (prev > 0 && px >= limPx - 0.008) || (hasLive && ask1 === 0 && bid1 > 0 && chg >= 9.4) || (chg >= 9.82);
+    const isBlownToday = (prev > 0 && high >= limPx - 0.005 && px < limPx - 0.005);
+
     const cum = it.c0 > 0 ? ((px / it.c0 - 1) * 100) : it.cum;
     const uf = hasLive ? uCurveFactor(ts) : 1.0;
     const projVh = (hasLive && vh > 0) ? (vh / Math.max(0.015, uf)) : 0;
@@ -695,21 +905,33 @@ def render_live_radar_fragment(payload, tag, max_default_rows=14):
     const candlePos = (high > low) ? ((px - low) / (high - low)) : 0.5;
 
     let prio = 5, sigCls = 'sig-wait', sigTxt = it.st_lbl, actTriggered = false;
-    if (px < it.stop || (chg <= -5.0 && vrPrev >= 1.25)) {
+    if (isOneword) {
+      prio = 9; sigCls = 'sig-brk'; sigTxt = '⚪ 一字涨停(不可买)';
+    } else if (isSealed) {
+      prio = 8; sigCls = 'sig-brk'; sigTxt = '⚪ 已封死涨停(不可买)';
+    } else if (isBlownToday) {
+      prio = 8; sigCls = 'sig-near'; sigTxt = '⚠️ 今日冲板炸开·禁追';
+    } else if (px < it.stop || (chg <= -5.0 && vrPrev >= 1.25)) {
       prio = 9; sigCls = 'sig-brk'; sigTxt = '🛑 破防守线·规避';
+    } else if (it.auc_open > 0 && px < it.auc_open * 0.965 && chg < -1.5) {
+      prio = 8; sigCls = 'sig-brk'; sigTxt = '🛑 早盘抢筹砸破证伪';
     } else if (it.blown_hi > 0 && px < it.blown_hi) {
       prio = 8; sigCls = 'sig-near'; sigTxt = '⚠️ 曾炸板压制(需放量反包' + it.blown_hi.toFixed(2) + ')';
     } else if (it.blown_hi > 0 && px >= it.blown_hi && vrPrev >= 1.30 && px <= it.chase) {
       prio = 2; sigCls = 'sig-fire'; sigTxt = '🔴 放量反包前炸板顶·转强'; actTriggered = true;
-    } else if (it.stage === 'SECOND_WAVE' && ((px >= it.buy_lo && px <= it.buy_hi * 1.012) || (it.zt_avg > 0 && Math.abs(px / it.zt_avg - 1) <= 0.016)) && vrZt <= 0.78) {
+    } else if ((it.stage === 'SECOND_WAVE' || it.stage === 'ZT_WASH_WATCH') && ((px >= it.buy_lo && px <= it.buy_hi * 1.012) || (it.zt_avg > 0 && Math.abs(px / it.zt_avg - 1) <= 0.016)) && vrZt <= 0.78) {
       prio = 1; sigCls = 'sig-2nd'; sigTxt = '🔁 回马枪到价·二波可吸'; actTriggered = true;
+    } else if (it.auc_open > 0 && px >= it.auc_open * 0.988 && px <= Math.max(it.buy_hi * 1.012, it.auc_open * 1.010) && px <= it.chase && chg >= 0.0 && chg <= 5.8) {
+      prio = 1; sigCls = 'sig-buy'; sigTxt = '🟢 早盘抢筹回踩承接·可吸'; actTriggered = true;
     } else if (((px >= it.buy_lo && px <= it.buy_hi) || (low <= it.buy_hi && px >= low * 1.004 && px <= it.buy_hi * 1.008)) && vrEntry <= 0.92 && chg > -4.8) {
       prio = 1; sigCls = 'sig-buy'; sigTxt = '🟢 触达买点·左侧可进场'; actTriggered = true;
+    } else if (it.auc_open > 0 && chg >= 1.8 && chg <= 6.8 && px > it.auc_open * 1.008 && px <= it.chase && candlePos >= 0.62) {
+      prio = 2; sigCls = 'sig-fire'; sigTxt = '🔴 早盘抢筹二次拉升·转强'; actTriggered = true;
     } else if (chg >= 1.5 && chg <= 5.8 && px <= it.chase && vrPrev >= 1.35 && candlePos >= 0.60) {
       prio = 2; sigCls = 'sig-fire'; sigTxt = '🔴 盘中放量点火·右侧启动'; actTriggered = true;
     } else if (px > it.buy_hi && px <= it.buy_hi * 1.010 && vrEntry <= 0.95) {
       prio = 3; sigCls = 'sig-near'; sigTxt = '🟡 逼近买点(差' + ((px/it.buy_hi - 1)*100).toFixed(1) + '%)'; actTriggered = true;
-    } else if (it.stage === 'SECOND_WAVE' || it.stage === 'READY_AMBUSH' || it.stage === 'CROSS_RESONANCE') {
+    } else if (it.stage === 'SECOND_WAVE' || it.stage === 'READY_AMBUSH' || it.stage === 'CROSS_RESONANCE' || it.stage === 'AUCTION_MOVER') {
       prio = 4; sigCls = (it.stage === 'SECOND_WAVE' ? 'sig-2nd' : 'sig-wait'); sigTxt = it.st_lbl;
     }
 
@@ -725,7 +947,9 @@ def render_live_radar_fragment(payload, tag, max_default_rows=14):
     for (let i = 0; i < syms.length; i += 40) {
       await loadQt('https://qt.gtimg.cn/q=' + syms.slice(i, i + 40).join(','));
     }
-    let rows = OLR_ITEMS.map(evalLiveRow);
+    let allRows = OLR_ITEMS.map(evalLiveRow);
+    const hiddenZtCnt = allRows.filter(x => x.sigTxt.indexOf('涨停(不可买)') >= 0).length;
+    let rows = allRows.filter(x => x.sigTxt.indexOf('涨停(不可买)') < 0);
     rows.sort((a, b) => (a.prio - b.prio) || ((a.it.in3080 ? 0 : 1) - (b.it.in3080 ? 0 : 1)));
     const trigCnt = rows.filter(x => x.actTriggered).length;
     let disp = olrOnlyTrig ? rows.filter(x => x.actTriggered) : rows.slice(0, MAX_DEF);
@@ -738,13 +962,13 @@ def render_live_radar_fragment(payload, tag, max_default_rows=14):
         const it = r.it;
         const cCls = r.chg >= 0 ? 'up' : 'down';
         const resB = it.is_res ? '<span class="res-anc" style="margin-right:3px">★双锚</span>' : '';
-        const posB = r.prio === 9 ? '<span class="c-sub">0% 禁买</span>' : ('<span class="pos-emp-mid">● 单票 ' + it.pos + ' ●</span>');
+        const posB = r.prio >= 8 ? '<span class="c-sub">0% 不可买/禁追</span>' : ('<span class="pos-emp-mid">● 单票 ' + it.pos + ' ●</span>');
         const bgStyle = r.prio <= 2 ? ' style="background:#f0fdf4"' : (r.prio === 3 ? ' style="background:#fffbeb"' : '');
         return '<tr' + bgStyle + '>' +
           '<td><b>' + (idx + 1) + '</b></td>' +
           '<td><span class="' + r.sigCls + '">' + r.sigTxt + '</span><br>' + posB + '</td>' +
           '<td class="tl"><b>' + it.name + '</b> <span class="c-code">' + it.code + '</span><br><span class="c-sub">' + (it.mc ? it.mc.toFixed(1)+'亿' : '—') + ' · ' + it.ind + '</span></td>' +
-          '<td><b>第 ' + it.age + ' 天</b><br><span class="c-sub">首入' + it.fdate + ' · ' + it.tags + '</span></td>' +
+          '<td>' + (it.age === 0 ? '<b style="color:#c2410c">今早竞价</b>' : ('<b>第 ' + it.age + ' 天</b>')) + '<br><span class="c-sub">首入' + it.fdate + ' · ' + it.tags + '</span></td>' +
           '<td><b>' + r.px.toFixed(2) + '</b> (<span class="' + cCls + '">' + (r.chg>=0?'+':'') + r.chg.toFixed(2) + '%</span>)<br><span class="c-sub">较首入 ' + (r.cum>=0?'+':'') + r.cum.toFixed(1) + '%</span></td>' +
           '<td><b>' + r.vrEntry.toFixed(2) + 'x</b><br><span class="c-sub">较昨 ' + r.vrPrev.toFixed(2) + 'x</span></td>' +
           '<td class="c-bp">' + resB + '<span class="buy-emp-box">【买】' + it.buy_str + '</span> <span class="nochase-pill">🚫不追&gt;' + it.chase.toFixed(2) + '</span><br>' +
@@ -754,7 +978,7 @@ def render_live_radar_fragment(payload, tag, max_default_rows=14):
     }
     const sampleTs = (rows.find(x => x.ts && x.ts.length >= 14) || {}).ts || '';
     const tsFmt = sampleTs ? (sampleTs.slice(8,10)+':'+sampleTs.slice(10,12)+':'+sampleTs.slice(12,14)) : '静态收盘快照';
-    document.getElementById('olr_ts').textContent = '实时信号 ' + trigCnt + ' 只 · 盘口时间 ' + tsFmt;
+    document.getElementById('olr_ts').textContent = '可买信号 ' + trigCnt + ' 只' + (hiddenZtCnt > 0 ? (' · 已自动净池剔除已涨停 ' + hiddenZtCnt + ' 只') : '') + ' · 盘口 ' + tsFmt;
   }
 
   window.olrRefreshNow = refreshRadar;
@@ -805,7 +1029,7 @@ def render_html(payload):
         out = []
         for idx, r in enumerate(lst, 1):
             bp = r['bp']
-            st_cls = ('st-2nd' if r['stage'] == 'SECOND_WAVE'
+            st_cls = ('st-2nd' if r['stage'] in ('SECOND_WAVE', 'ZT_WASH_WATCH')
                       else ('st-ready' if r['stage'] == 'READY_AMBUSH'
                             else ('st-cross' if r['stage'] == 'CROSS_RESONANCE' else 'st-watch')))
             cap_b = ('<b>%.1f亿</b> <span class="cap-b">30-80亿</span>' % r['mktcap_yi']
@@ -821,7 +1045,7 @@ def render_html(payload):
                 '<td>%d</td>'
                 '<td><span class="%s">%s</span><br><span class="%s">%s</span></td>'
                 '<td class="tl"><b>%s</b> <span class="mono">%s</span><br><span class="sub">%s · %s</span></td>'
-                '<td><b>第 %d 天</b><br><span class="sub">首入 %s · 命中%d次</span></td>'
+                '<td><b>%s</b><br><span class="sub">首入 %s · 命中%d次</span></td>'
                 '<td class="tl"><span class="sub">%s</span></td>'
                 '<td><b>%.2f</b> (<span class="%s">%+.2f%%</span>)<br><span class="sub">较首入 %+.2f%%</span></td>'
                 '<td><b>%.2f 倍</b><br><span class="sub">%s</span></td>'
@@ -834,7 +1058,7 @@ def render_html(payload):
                 % (
                     idx, st_cls, r['stage_label'], pos_cls, pos_txt,
                     r['name'], r['code'], cap_b, r['industry'],
-                    r['age_days'], r['first_date'][5:], r['n_pick_days'],
+                    ('今早竞价' if r['age_days'] == 0 else ('第 %d 天' % r['age_days'])), r['first_date'][5:], r['n_pick_days'],
                     ' + '.join(r['seed_tags']),
                     r['close'], 'up' if r['chg'] >= 0 else 'down', r['chg'], r['cum_ret'],
                     r['shrink_ratio'], '地量衰竭' if r['shrink_ratio'] <= 0.65 else '温和换手',
@@ -848,7 +1072,7 @@ def render_html(payload):
     ready_trs = _rows(payload['ready_ambush']) or (
         '<tr><td colspan="8" style="padding:20px;color:#64748b">收盘静态截面暂无同时满足极值蹲坑/回马枪条件标的，交易时段上方实时雷达将每 30 秒自动捕捉盘中回踩到价机会。</td></tr>'
     )
-    watch_only = [x for x in payload['active_pool'] if x['stage'] in ('HOLD_WATCH', 'BLOWN_CAUTION')]
+    watch_only = [x for x in payload['active_pool'] if x['stage'] in ('AUCTION_MOVER', 'ZT_WASH_WATCH', 'HOLD_WATCH', 'BLOWN_CAUTION')]
     watch_trs = _rows(watch_only) or (
         '<tr><td colspan="8" style="padding:18px;color:#64748b">当前留存活票已全部列于上方就绪池。</td></tr>'
     )

@@ -188,7 +188,7 @@ def load_all_yesterday_picks(today_d):
         c = clean_code(code_or_sym or '')
         if not c or len(c) != 6 or not c.isdigit():
             return
-        entry = yest_map.setdefault(c, {'in_battle': False, 'has_news': False, 'inc_days': 0, 'inc_2nd': False, 'news_themes': [], 'battle_track': '', 'tags': []})
+        entry = yest_map.setdefault(c, {'in_battle': False, 'has_news': False, 'inc_days': 0, 'inc_2nd': False, 'inc_hard_zt': False, 'news_themes': [], 'battle_track': '', 'tags': []})
         if in_battle:
             entry['in_battle'] = True
             entry['battle_track'] = b_track
@@ -282,13 +282,18 @@ def load_all_yesterday_picks(today_d):
         try:
             for r in json.load(open(inc_fn, encoding='utf-8')).get('active_pool') or []:
                 c_k = clean_code(r.get('code') or r.get('symbol'))
-                if c_k:
+                if c_k and r.get('stage') != 'BLOWN_CAUTION':
                     age_n = int(r.get('age_days') or 1) + 1
-                    is_2w = (r.get('stage') == 'SECOND_WAVE')
-                    _rec(c_k, '🔁老票板后二波蓄势' if is_2w else ('⏳老票孵化第%d日' % age_n))
+                    is_2w = (r.get('stage') in ('SECOND_WAVE', 'ZT_WASH_WATCH'))
+                    is_hzt = bool(r.get('is_hard_zt_seed'))
+                    _lbl_inc = ('🔥硬板断板回马枪蓄势' if (is_2w and is_hzt)
+                                else ('🔁老票板后二波蓄势' if is_2w else ('⏳老票孵化第%d日' % age_n)))
+                    _rec(c_k, _lbl_inc)
                     yest_map[c_k]['inc_days'] = max(yest_map[c_k].get('inc_days', 0), age_n)
                     if is_2w:
                         yest_map[c_k]['inc_2nd'] = True
+                    if is_hzt:
+                        yest_map[c_k]['inc_hard_zt'] = True
         except Exception:
             pass
 
@@ -866,6 +871,7 @@ def screen_full_market_auction_grab(today_d, quotes, is_pure_today_auc, universe
             'has_news': bool(yp and yp.get('has_news')),
             'inc_days': int((yp or {}).get('inc_days') or 0),
             'inc_2nd': bool(yp and yp.get('inc_2nd')),
+            'inc_hard_zt': bool(yp and yp.get('inc_hard_zt')),
             'yest_tags': (yp or {}).get('tags') or [],
             'grab_power': round(grab_power, 2),
         })
@@ -941,6 +947,8 @@ def screen_full_market_auction_grab(today_d, quotes, is_pure_today_auc, universe
                     r['emphasis_badge'] = '★★★ 皇牌着重·联播风口+昨选抢筹'
                 elif r.get('in_battle'):
                     r['emphasis_badge'] = '★★★ 王牌着重·作战卡重复'
+                elif r.get('inc_2nd') and r.get('inc_hard_zt'):
+                    r['emphasis_badge'] = '★★ 特级着重·硬板回马枪点火'
                 elif r.get('inc_2nd'):
                     r['emphasis_badge'] = '★★ 特级着重·老票板后二波点火'
                 elif (r.get('inc_days') or 0) >= 2:

@@ -22,6 +22,7 @@ import battle_plan_daily as BPD
 import holdings_monitor as HM
 import incubation_tracker as INC
 import battle_review_tracker as BRV
+import missed_zt_attribution as MZA
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.chdir(HERE)
@@ -32,14 +33,15 @@ CORE_SPECS = [
     ('★ 联播风口 × 下一交易日盘前催化预演（20:42）', '盘前催化预演_%s.html', 'HTML', '常态化融合晚间/周末联播+三锚买点+09:25三剧本'),
     ('★ 明日实战浓缩作战卡（独立打印/分享页）', '明日作战卡_%s.html', 'HTML', '海选浓缩5~8只 · 进攻/防守双轨红线'),
     ('① 09:26 全市场竞价抢筹 × 昨选重复着重榜', '竞价分析_%s.html', 'HTML', '全市场扫主力抢筹 · 昨选重复与符模型标★★着重号'),
-    ('② 14:30 尾盘先手 / 收盘涨停潜力表', '涨停潜力_%s.html', 'HTML', '30-80亿 · 剔无基因冷门票 · 热门风口置顶'),
-    ('③ 🎯 近10日往期老票全天候实时进场雷达', '蓄势孵化跟踪_%s.html', 'HTML', '盘中每30秒盯盘口买点 · 含首板后回马枪二波与缩量蹲坑'),
+    ('② ⚡ 盘中五档实时未板抓板台 / 涨停潜力表', '涨停潜力_%s.html', 'HTML', '每20秒实时剔除已涨停/卖一归零股 · 昨选+09:25竞价异动合流'),
+    ('③ 🎯 近10日老票 & 早封硬板二波实时雷达', '蓄势孵化跟踪_%s.html', 'HTML', '含近8日30-80亿10:30前零炸硬板种子 · 盘中30秒盯断板回踩二波'),
     ('④ 30-80 亿多源共振 & 三锚买点主表', '全选票30-80亿_%s.html', 'HTML', '已剔⑨与⑦未确认噪音 · 含T+1~T+7对口胜率'),
     ('⑤ 当日涨停板块梯队统计（15:05）', '涨停统计_%s.html', 'HTML', '识别主线板块合力、最高连板与炸板率'),
     ('⑥ 新闻联播产业链风口梳理（20:40）', '新闻联播产业链_%s.html', 'HTML', '每日晚间政策催化映射行业龙头'),
     ('⑦ 📈 作战卡近 5 日 T+1 实盘复盘成绩单', '作战卡实盘复盘_%s.html', 'HTML', '严守A股T+1实盘成交 · 检验S2胜率/抓板并直连老票雷达'),
     ('⑧ 📊 全模型每日选股回测复盘明细', '选股复盘_%s.html', 'HTML', '10大底层模型逐日胜率校准底座 · 动态驱动选票过滤'),
     ('⑨ 🗓️ 历史选票逐日跟踪全景矩阵', '选票逐日跟踪_%s.html', 'HTML', '全历史老票入选后 D+1~D+N 每天涨跌与触板全记录'),
+    ('⑩ 🧬 全选票涨停漏板回溯 & 作战卡进化账本', '涨停漏板回溯与作战卡进化_%s.html', 'HTML', '每天逐只解剖涨停选票为何未进作战卡 · 自动提权丰富明日选股'),
 ]
 
 # 第三层：底层明细、Excel与回测归档抽屉（默认折叠收起，随查随开）
@@ -140,42 +142,66 @@ def collect_split_entries(site_dir, tag):
     return core_ready, arch_ready, missing
 
 
-def load_holdings_card_html(tag):
-    hp_json = os.path.join(HERE, 'holdings_plan_%s.json' % tag)
-    payload = {'date': '', 'mmdd': tag, 'holdings': []}
-    if os.path.exists(hp_json):
+def _resolve_latest_or_tag_json(prefix, tag, target_d):
+    exact = os.path.join(HERE, '%s_%s.json' % (prefix, tag))
+    if os.path.exists(exact):
+        return exact, tag
+    _d, fb_mm, fb_p = DU.latest_json(prefix, max_date=target_d, directory=HERE)
+    if fb_p and os.path.exists(fb_p):
+        return fb_p, (fb_mm or tag)
+    return None, tag
+
+
+def load_holdings_card_html(tag, target_d=None):
+    hp_json, use_tag = _resolve_latest_or_tag_json('holdings_plan', tag, target_d)
+    payload = {'date': '', 'mmdd': use_tag, 'holdings': []}
+    if hp_json:
         try:
             payload = json.load(open(hp_json, encoding='utf-8'))
         except Exception:
             pass
-    return HM.render_holdings_card_fragment(payload, tag)
+    return HM.render_holdings_card_fragment(payload, use_tag)
 
 
-def load_live_radar_html(tag):
-    inc_json = os.path.join(HERE, 'incubation_%s.json' % tag)
-    if os.path.exists(inc_json):
+def load_live_radar_html(tag, target_d=None):
+    inc_json, use_tag = _resolve_latest_or_tag_json('incubation', tag, target_d)
+    if inc_json:
         try:
             payload = json.load(open(inc_json, encoding='utf-8'))
-            return INC.render_live_radar_fragment(payload, tag, max_default_rows=12)
+            auc_today = os.path.join(HERE, '竞价分析_%s.json' % tag)
+            if os.path.exists(auc_today):
+                payload = INC.merge_morning_auction_movers(payload, auc_today, today_d=target_d)
+            return INC.render_live_radar_fragment(payload, use_tag, max_default_rows=14)
         except Exception:
             pass
     return ''
 
 
-def load_battle_review_html(tag):
-    brv_json = os.path.join(HERE, 'battle_review_%s.json' % tag)
-    if os.path.exists(brv_json):
+def load_attribution_html(tag, target_d=None):
+    mza_json, use_tag = _resolve_latest_or_tag_json('missed_zt_attr', tag, target_d)
+    if mza_json:
+        try:
+            payload = json.load(open(mza_json, encoding='utf-8'))
+            return MZA.render_attribution_fragment(payload, use_tag, max_rows=10)
+        except Exception:
+            pass
+    return ''
+
+
+def load_battle_review_html(tag, target_d=None):
+    brv_json, use_tag = _resolve_latest_or_tag_json('battle_review', tag, target_d)
+    if brv_json:
         try:
             payload = json.load(open(brv_json, encoding='utf-8'))
-            return BRV.render_battle_review_fragment(payload, tag, max_rows=12)
+            return BRV.render_battle_review_fragment(payload, use_tag, max_rows=12)
         except Exception:
             pass
     return ''
 
 
-def load_battle_card_html(tag):
-    bp_json = os.path.join(HERE, 'battle_plan_%s.json' % tag)
-    if os.path.exists(bp_json):
+def load_battle_card_html(tag, target_d=None):
+    bp_json, _use_tag = _resolve_latest_or_tag_json('battle_plan', tag, target_d)
+    if bp_json:
         try:
             payload = json.load(open(bp_json, encoding='utf-8'))
             return BPD.render_battle_card_fragment(payload)
@@ -202,10 +228,11 @@ def render_portal(target, tag, core_entries, arch_entries, missing, recent_dates
             '<b>查看政策×形态双共振与09:25三剧本 →</b></a>' % (target_href, nd_str)
         )
 
-    battle_html = load_battle_card_html(tag)
-    holdings_html = load_holdings_card_html(tag)
-    radar_html = load_live_radar_html(tag)
-    breview_html = load_battle_review_html(tag)
+    battle_html = load_battle_card_html(tag, target)
+    holdings_html = load_holdings_card_html(tag, target)
+    radar_html = load_live_radar_html(tag, target)
+    breview_html = load_battle_review_html(tag, target)
+    mza_html = load_attribution_html(tag, target)
 
     core_cards = []
     for e in core_entries:
@@ -287,6 +314,7 @@ footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:20px}
 %(hm_css)s
 %(inc_css)s
 %(brv_css)s
+%(mza_css)s
 @media(max-width:760px){body{padding:10px}header{padding:16px}}
 </style></head><body><div class="wrap">
 <header>
@@ -294,13 +322,14 @@ footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:20px}
     <h1>A股技术形态 · 实战浓缩作战舱（%(target)s）</h1>
     <p>已去芜存菁（剔⑨负期望/⑦未确认/多头期④逆势噪音）· 最近刷新：北京时间 %(upd_ts)s</p>
   </div>
-  <span class="v-pill">V3.8 真封板排雷·竞价合力·全主板放量定型版</span>
+  <span class="v-pill">V4.1 盘中实时净池抓板·全选票漏板自进化定型版</span>
 </header>
 %(nav_bar)s
 %(weekend_pin)s
 %(holdings_html)s
 %(battle_html)s
 %(radar_html)s
+%(mza_html)s
 %(breview_html)s
 <div class="sec-hd">日常核心看盘区（按早盘 → 尾盘 → 盘后作息精简）</div>
 <div class="grid">%(core_cards)s</div>
@@ -310,14 +339,14 @@ footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:20px}
 </div></body></html>""" % dict(
         target=target, upd_ts=upd_ts, nav_bar=nav_bar, weekend_pin=weekend_pin,
         battle_html=battle_html, core_cards=''.join(core_cards),
-        arch_drawer=arch_drawer, miss=miss_html, bp_css=BPD.BATTLE_CARD_CSS, hm_css=HM.HOLDINGS_CARD_CSS, inc_css=INC.LIVE_RADAR_CSS, brv_css=BRV.BATTLE_REVIEW_CSS,
+        arch_drawer=arch_drawer, miss=miss_html, bp_css=BPD.BATTLE_CARD_CSS, hm_css=HM.HOLDINGS_CARD_CSS, inc_css=INC.LIVE_RADAR_CSS, brv_css=BRV.BATTLE_REVIEW_CSS, mza_css=MZA.ATTRIBUTION_CSS, mza_html=mza_html,
         holdings_html=holdings_html, radar_html=radar_html, breview_html=breview_html,
     )
 
 
 def build_actionable_briefing(target, tag, pages_url):
     """V3.8 四时段自适应带价实战简报（支持企业微信/飞书/钉钉锁屏5秒直看 + GitHub Actions 顶栏速览）。"""
-    lines = ['【A股实战作战舱 V3.8 · %s】' % target]
+    lines = ['【A股实战作战舱 V4.1 · %s】' % target]
     now = DU.bj_now()
     hm = now.hour * 60 + now.minute
 
@@ -424,7 +453,7 @@ def write_github_step_summary(target, tag, entries, pages_url):
     if not summary_path:
         return
     brief = build_actionable_briefing(target, tag, pages_url)
-    lines = ['## 🎯 A股实战浓缩作战舱 V3.8 · 云端运行完成（%s）' % target, '']
+    lines = ['## 🎯 A股实战浓缩作战舱 V4.1 · 云端运行完成（%s）' % target, '']
     if pages_url:
         lines.append('> 🔗 **永久固定作战舱网址**：[%s](%s)' % (pages_url, pages_url))
         lines.append('')

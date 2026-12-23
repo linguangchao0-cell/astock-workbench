@@ -172,6 +172,33 @@ def load_confirmed_plat7(mmdd, run_d):
     return out
 
 
+
+def load_evolution_tuning(run_d):
+    default_cfg = {
+        'unlock_standalone_t8': True,
+        'unlock_icebreaker_first_zt': True,
+        'unlock_tight_incubation_watch': True,
+        'expand_hot_cap_band': [22.0, 115.0],
+        'super_sector_cap': 2,
+        'enrichment_quota': 2,
+        'family_boosts': {},
+        'evolution_notes': [],
+    }
+    fn = 'battle_card_tuning.json'
+    if os.path.exists(fn):
+        try:
+            d = json.load(open(fn, encoding='utf-8'))
+            ud = d.get('updated_date') or ''
+            if not ud or ud <= run_d:
+                default_cfg.update(d)
+            else:
+                default_cfg['family_boosts'] = {}
+                default_cfg['enrichment_quota'] = 1
+        except Exception:
+            pass
+    return default_cfg
+
+
 def main():
     run_d = None
     for a in sys.argv[1:]:
@@ -185,6 +212,8 @@ def main():
     mmdd = DU.mmdd_of(run_d)
 
     emo = calc_emotion_and_regime(mmdd, run_d)
+    tuning = load_evolution_tuning(run_d)
+    fam_boosts = tuning.get('family_boosts') or {}
     is_bear = emo['is_bear']
     top3_sec, top5_sec, sec_counts, sw_map = load_hot_sectors(run_d)
 
@@ -334,11 +363,13 @@ def main():
         except Exception:
             pass
 
-    # 9) ⑧地量放量（仅作辅助共振加分，不单独刷主位）
+    # 9) V4.1 漏板进化解锁：⑧地量倍量（本身具备近9日涨停基因+10日地量+倍量阳线）允许独立直通候选池！
     fn8 = 'dormant_%s.json' % mmdd
     if os.path.exists(fn8):
         for h in json.load(open(fn8, encoding='utf-8')).get('hits') or []:
-            if h['symbol'] in pool:
+            if tuning.get('unlock_standalone_t8', True):
+                add_hit(h['symbol'], h.get('name', ''), '⑧地量倍量点火', 'F_T8', 'ATTACK', 'T8', 13.0)
+            elif h['symbol'] in pool:
                 add_hit(h['symbol'], h.get('name', ''), '⑧地量倍量(辅)', 'F_T8_AUX', 'ATTACK', 'T8', 5.0)
 
     # 10) 七窗口高胜率埋伏（★核心档高权重，●备选档次之）
@@ -354,16 +385,23 @@ def main():
                 add_hit(sym, h.get('name', ''), lbl, 'F_HW', 'DEFENSE', h.get('task', 'T1'),
                         12.0 if is_core else 5.0)
 
-    # 11) V3.7 近 10 日老票全天候雷达「板后回马枪 / 缩量蹲坑 / 跨日复选」回流注入
+    # 11) V4.1 近 10 日老票与早封硬板雷达（就绪前 8 只 + 紧贴双锚买点 ≤1.8% 的硬板断板蓄势票一并回流！）
     fn_inc = 'incubation_%s.json' % mmdd
     if os.path.exists(fn_inc):
         try:
             inc_d = json.load(open(fn_inc, encoding='utf-8'))
-            for r in (inc_d.get('ready_ambush') or [])[:6]:
+            seen_inc = set()
+            for r in (inc_d.get('ready_ambush') or [])[:8]:
                 stg = r.get('stage', '')
+                seen_inc.add(r['symbol'])
                 if stg == 'SECOND_WAVE':
-                    lbl = '🔁老票板后%d日回马枪(缩量%.2fx)' % (r.get('days_since_zt', r['age_days']), r['shrink_ratio'])
-                    b_sc = 18.0
+                    if r.get('is_hard_zt_seed'):
+                        _bk = '硬二板' if r.get('n_consec_zt') == 2 else '硬首板'
+                        lbl = '🔁%s断板%d日回马枪(缩量%.2fx)' % (_bk, r.get('days_since_zt', r['age_days']), r['shrink_ratio'])
+                        b_sc = 19.5
+                    else:
+                        lbl = '🔁老票板后%d日回马枪(缩量%.2fx)' % (r.get('days_since_zt', r['age_days']), r['shrink_ratio'])
+                        b_sc = 18.0
                 elif stg == 'READY_AMBUSH':
                     lbl = '🎯老票%d日蹲坑(缩量%.2fx)' % (r['age_days'], r['shrink_ratio'])
                     b_sc = 16.0
@@ -371,6 +409,12 @@ def main():
                     lbl = '⚡老票%d日跨日复选' % r['age_days']
                     b_sc = 11.5
                 add_hit(r['symbol'], r.get('name', ''), lbl, 'F_INC', 'DEFENSE', 'T1', b_sc)
+            if tuning.get('unlock_tight_incubation_watch', True):
+                for r in (inc_d.get('active_pool') or []):
+                    if r['symbol'] in seen_inc or r.get('stage') not in ('ZT_WASH_WATCH', 'HOLD_WATCH'):
+                        continue
+                    if float(r.get('anchor_dist_pct') or 9.0) <= 1.8 and float(r.get('shrink_ratio') or 2.0) <= 0.78:
+                        add_hit(r['symbol'], r.get('name', ''), '🔥硬板/老票贴锚蓄势', 'F_INC', 'DEFENSE', 'T1', 12.5)
         except Exception:
             pass
 
@@ -406,45 +450,53 @@ def main():
         if chg >= 9.75 and 'F_T6' not in p['families'] and 'F_T7C' not in p['families']:
             continue
 
-        # 市值漏斗：核心锁定 30~80 亿；仅当 >=2 个独立策略族强共振时放宽容忍至 22~120 亿
-        n_fam = len([f for f in p['families'] if f != 'F_T8_AUX'])
-        in_3080 = (mc is not None and 30.0 <= mc <= 80.0)
-        in_wide = (mc is not None and 22.0 <= mc <= 120.0)
-        if mc is not None:
-            if not in_3080 and not (in_wide and n_fam >= 2):
-                continue
+        ind = sw_map.get(sym) or '—'
+        hot_rank = (top3_sec.index(ind) + 1) if ind in top3_sec else (4 if ind in top5_sec else 0)
+        turn_val = float(q.get('turn') or 0.0)
 
         dna_obj = DNA.dna_info(sym) or {}
         touch_130 = dna_obj.get('count') or 0
         zp_info = zt_pred_map.get(sym) or {}
         zt60 = ((zp_info.get('f') or {}).get('zt60')) or (1 if bp.get('zt_avg') else 0)
 
-        # 基因与共振硬门槛：杜绝「单模型 + 无涨停基因」的死鱼冷门票混入浓缩池！
-        if zt60 == 0 and touch_130 == 0 and n_fam < 2:
-            continue
+        n_fam = len([f for f in p['families'] if f != 'F_T8_AUX'])
+        cap_lo, cap_hi = (tuning.get('expand_hot_cap_band') or [22.0, 115.0])[:2]
+        in_3080 = (mc is not None and 30.0 <= mc <= 80.0)
+        in_wide = (mc is not None and cap_lo <= mc <= 120.0)
+        hot_cap_exempt = bool(mc is not None and cap_lo <= mc <= cap_hi and hot_rank in (1, 2, 3)
+                              and (bp.get('is_resonance') or 'F_VS' in p['families']) and (zt60 >= 1 or touch_130 >= 1))
+        if mc is not None:
+            if not in_3080 and not (in_wide and n_fam >= 2) and not hot_cap_exempt:
+                continue
 
-        # 确定执行轨道：退潮/空头防守期自动关闭追涨进攻轨（除非是⑥深跌反包核心档且仅作分歧观察）
-        is_attack = (p['attack_votes'] > p['defense_votes']) or ('F_T6' in p['families']) or ('F_T5' in p['families'])
+        is_icebreaker = bool(tuning.get('unlock_icebreaker_first_zt', True)
+                             and 'F_VS' in p['families'] and hot_rank in (1, 2, 3)
+                             and (turn_val <= 0 or 3.5 <= turn_val <= 16.5))
+        if zt60 == 0 and touch_130 == 0 and n_fam < 2:
+            if not is_icebreaker:
+                continue
+            if '🔥风口放量破冰' not in p['labels']:
+                p['labels'].append('🔥风口放量破冰')
+
+        is_attack = (p['attack_votes'] > p['defense_votes']) or ('F_T6' in p['families']) or ('F_T5' in p['families']) or ('F_T8' in p['families'])
         if emo['phase_code'] == 'DEFENSE' and is_attack and ('F_T6' not in p['families']):
-            # 退潮期将普通追涨票自动转为等回踩5日线/前板均价防守低吸，不追高开
             is_attack = False
 
         track = 'ATTACK' if is_attack else 'DEFENSE'
         track_label = '⚔️ 早盘竞价进攻轨' if is_attack else '🛡️ 三锚低吸防守轨'
-
-        ind = sw_map.get(sym) or '—'
-        hot_rank = (top3_sec.index(ind) + 1) if ind in top3_sec else (4 if ind in top5_sec else 0)
 
         ap_row = ap_map.get(sym) or {}
         env_w3 = ap_row.get('env_cur_w') or ap_row.get('w3')
         zt_rate_hist = zp_info.get('hist_rate') or ap_row.get('z1')
         prof_name = zp_info.get('profile') or ('活跃股性' if touch_130 >= 2 else '形态共振')
 
-        # 综合实战优先级评分（用于从 20~30 只合格票里优中选优挑出 Top 5~8）
-        score = p['bonus']
+        evo_boost = max([float(fam_boosts.get(fk) or 0.0) for fk in p['families']], default=0.0)
+        score = p['bonus'] + evo_boost
         score += n_fam * 16.0
         if in_3080:
             score += 18.0
+        elif hot_cap_exempt:
+            score += 10.0
         if hot_rank in (1, 2, 3):
             score += 16.0
         elif hot_rank == 4:
@@ -490,13 +542,20 @@ def main():
             'exit_rule': '止盈 %s (+4%%~+6%%) / D2破 %.2f (-3%%)截断' % (tplan['tp_range_str'], tplan['d2_cut_px']),
             'env_w3': env_w3, 'zt_rate_hist': zt_rate_hist,
             'profile': prof_name, 'touch_130': touch_130,
+            'families_list': sorted(p['families']),
+            'evo_boost': round(evo_boost, 1),
+            'is_icebreaker': is_icebreaker,
+            'hot_cap_exempt': hot_cap_exempt,
             'bp': bp, 'score': round(score, 1),
         })
 
     qualified.sort(key=lambda r: (-r['score'], -r['n_families'], -r['amount_yi']))
 
-    # 控制进攻轨/防守轨均衡配比 + V3.8 单行业集中度上限（同一申万行业最多入选 2 只，防单一板块退潮集中回撤）
     MAX_PER_IND = 2
+    super_ind = top3_sec[0] if (top3_sec and tuning.get('super_sector_cap', 2) >= 3) else None
+    def _ind_lim(ik):
+        return 3 if (super_ind and ik == super_ind) else MAX_PER_IND
+
     max_n = emo['max_picks']
     max_atk = 1 if emo['phase_code'] == 'DEFENSE' else (2 if emo['phase_code'] == 'SELECTIVE' else 4)
     selected = []
@@ -506,7 +565,7 @@ def main():
         if len(selected) >= max_n:
             break
         ind_k = r.get('industry') or ''
-        if ind_k not in ('', '—', '未知') and ind_cnt[ind_k] >= MAX_PER_IND:
+        if ind_k not in ('', '—', '未知') and ind_cnt[ind_k] >= _ind_lim(ind_k):
             continue
         if r['track'] == 'ATTACK':
             if atk_cnt >= max_atk:
@@ -522,12 +581,43 @@ def main():
             if len(selected) >= max_n:
                 break
             ind_k = r.get('industry') or ''
-            if ind_k not in ('', '—', '未知') and ind_cnt[ind_k] >= MAX_PER_IND:
+            if ind_k not in ('', '—', '未知') and ind_cnt[ind_k] >= _ind_lim(ind_k):
                 continue
             if r['symbol'] not in sel_syms and r['track'] == 'DEFENSE':
                 selected.append(r)
                 if ind_k not in ('', '—', '未知'):
                     ind_cnt[ind_k] += 1
+
+    enrich_quota = 1 if emo['phase_code'] == 'DEFENSE' else int(tuning.get('enrichment_quota') or 2)
+    sel_syms = {x['symbol'] for x in selected}
+    enrichment_picks = []
+    for r in qualified:
+        if len(enrichment_picks) >= enrich_quota:
+            break
+        if r['symbol'] in sel_syms:
+            continue
+        ind_k = r.get('industry') or ''
+        if ind_k not in ('', '—', '未知') and ind_cnt[ind_k] >= _ind_lim(ind_k):
+            continue
+        fams = set(r.get('families_list') or [])
+        reason = ''
+        if 'F_T8' in fams:
+            reason = '⑧地量倍量漏板通道补位'
+        elif r.get('is_icebreaker'):
+            reason = '主线风口放量首板破冰补位'
+        elif r.get('hot_cap_exempt'):
+            reason = '主线弹性市值带双锚补位'
+        elif r.get('evo_boost', 0) >= 4.0:
+            reason = '近10日高频出板模型(+%.0f分)补位' % r['evo_boost']
+        elif ('F_VS' in fams or 'F_INC' in fams or 'F_ZERO' in fams) and (r.get('hot_rank') in (1, 2, 3) or r['bp'].get('is_resonance')):
+            reason = '风口/双锚高爆潜力遗珠补位'
+        if reason:
+            r_cp = dict(r, is_enriched=True, enrich_reason=reason)
+            selected.append(r_cp)
+            enrichment_picks.append(r_cp)
+            sel_syms.add(r['symbol'])
+            if ind_k not in ('', '—', '未知'):
+                ind_cnt[ind_k] += 1
 
     payload = {
         'date': run_d,
@@ -536,6 +626,8 @@ def main():
         'unique_clean_pool': len(pool),
         'qualified_count': len(qualified),
         'selected_count': len(selected),
+        'enriched_count': len(enrichment_picks),
+        'evolution_notes': (tuning.get('evolution_notes') or [])[:3],
         'emotion': emo,
         'top3_sectors': top3_sec,
         'picks': selected,
@@ -572,6 +664,8 @@ def render_battle_card_fragment(payload):
             hot_badge += ' <span class="news-ind">📺联播:%s</span>' % ('/'.join(r['news_themes'][:2]))
         if r.get('promoted_by_news'):
             hot_badge += ' <span class="prom-ind">★晚间提拔</span>'
+        if r.get('is_enriched'):
+            hot_badge += ' <span class="prom-ind" style="background:#fae8ff;color:#86198f">🧬%s</span>' % r.get('enrich_reason', '漏板进化补位')
         cap_badge = ('<b>%.1f亿</b>' % r['mktcap_yi']) if r['in_3080'] else ('%.1f亿' % (r['mktcap_yi'] or 0))
         res_badge = '<span class="res-anc">★双锚共振</span> ' if bp.get('is_resonance') else ''
         zt_s = ('前板均%.2f' % bp['zt_avg']) if bp.get('zt_avg') else '无近期板'
@@ -620,10 +714,17 @@ def render_battle_card_fragment(payload):
             '今日处于极弱退潮/空头过滤态，四层漏斗未筛出符合正期望标准的标的（空仓休息本身就是高胜率策略的一部分）。</td></tr>'
         )
 
+    evo_notes = payload.get('evolution_notes') or []
+    evo_bar = ''
+    if evo_notes:
+        evo_bar = ('<div class="cp-rehearsal" style="background:rgba(243,232,255,.96);color:#4c1d95">'
+                   '<span>🧬 <b>全选票涨停回溯自进化已注入本卡（含靶向补位 %d 只）</b>：%s</span>'
+                   '<a href="涨停漏板回溯与作战卡进化_%s.html" target="_blank" style="color:#5b21b6;background:#ede9fe;border-color:#c4b5fd">查看漏板原因解剖 →</a></div>'
+                   % (payload.get('enriched_count', 0), ' ｜ '.join(evo_notes[:2]), payload.get('mmdd', '')))
     reh = payload.get('rehearsal_meta')
-    reh_bar = ''
+    reh_bar = evo_bar
     if reh:
-        reh_bar = (
+        reh_bar = evo_bar + (
             '<div class="cp-rehearsal">'
             '<span>📺 <b>晚间《新闻联播》盘前预演已融合</b>：覆盖 <b>%s</b>（%d 期联播 · 催化 %d 个主题）｜ '
             '政策×形态双共振 <b>%d 只</b>（其中晚间提拔补位 %d 只）</span>'

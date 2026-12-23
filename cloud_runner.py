@@ -149,6 +149,10 @@ def warm_hq_cache_from_pool():
             m[sym] = {
                 'name': r.get('name', ''),
                 'trade': float(r['trade']) if r.get('trade') not in (None, '') else None,
+                'prev': float(r['settlement']) if r.get('settlement') not in (None, '') else None,
+                'open': float(r['open']) if r.get('open') not in (None, '') else None,
+                'high': float(r['high']) if r.get('high') not in (None, '') else None,
+                'low': float(r['low']) if r.get('low') not in (None, '') else None,
                 'chg': float(r['changepercent']) if r.get('changepercent') not in (None, '') else None,
                 'amount_yi': round(float(r['amount']) / 1e8, 2) if r.get('amount') else None,
                 'mktcap_yi': round(float(r['mktcap']) / 1e4, 1) if r.get('mktcap') else None,
@@ -166,7 +170,7 @@ def cleanup_temp_and_prune_snapshots():
             os.remove('today_bar.json')
         except Exception:
             pass
-    for pref, keep_n in (('daily_review', 5), ('pick_daily_track', 5), ('auction_snap', 10), ('incubation', 12), ('holdings_plan', 6), ('battle_review', 6), ('volume_surge_sz', 15)):
+    for pref, keep_n in (('daily_review', 5), ('pick_daily_track', 5), ('auction_snap', 10), ('incubation', 12), ('holdings_plan', 6), ('battle_review', 6), ('volume_surge_sz', 15), ('missed_zt_attr', 8)):
         items = DU.list_dated_jsons(pref, directory=HERE)
         if len(items) > keep_n:
             for _d, _mm, fp in items[:-keep_n]:
@@ -233,7 +237,7 @@ def main():
     mode, site_dir, is_scheduled = resolve_mode()
     now = DU.bj_now()
     print('==========================================================')
-    print('  A股选股云端作战舱 V3.8 · 模式=%s | 北京时间=%s | 定时=%s'
+    print('  A股选股云端作战舱 V4.1 · 模式=%s | 北京时间=%s | 定时=%s'
           % (mode, now.strftime('%Y-%m-%d %H:%M:%S'), is_scheduled))
     print('==========================================================', flush=True)
 
@@ -242,6 +246,7 @@ def main():
         run_py(['t1_auction_backtest.py'])
         run_py(['buy_point_engine.py'])
         run_py(['incubation_tracker.py'])
+        run_py(['missed_zt_attribution.py'])
         run_py(['battle_plan_daily.py'])
         run_py(['battle_review_tracker.py'])
         if glob.glob(os.path.join(HERE, 'news_chain_*.json')):
@@ -256,6 +261,7 @@ def main():
         run_py(['t1_auction_backtest.py'])
         run_py(['buy_point_engine.py'])
         run_py(['incubation_tracker.py'])
+        run_py(['missed_zt_attribution.py'])
         run_py(['battle_plan_daily.py'])
         run_py(['battle_review_tracker.py'])
         if glob.glob(os.path.join(HERE, 'news_chain_*.json')):
@@ -345,6 +351,7 @@ def main():
         run_py(['buy_point_engine.py'])
         run_py(['cross_overlap_daily.py'])
         run_py(['incubation_tracker.py'])
+        run_py(['missed_zt_attribution.py'])
         run_py(['battle_plan_daily.py'])
         run_py(['battle_review_tracker.py'])
         if mode == 'close_and_news':

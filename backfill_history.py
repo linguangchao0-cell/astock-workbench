@@ -491,6 +491,10 @@ def main():
         hq_map[sym] = {
             'name': r.get('name', ''),
             'trade': float(r['trade']) if r.get('trade') not in (None, '') else None,
+            'prev': float(r['settlement']) if r.get('settlement') not in (None, '') else None,
+            'open': float(r['open']) if r.get('open') not in (None, '') else None,
+            'high': float(r['high']) if r.get('high') not in (None, '') else None,
+            'low': float(r['low']) if r.get('low') not in (None, '') else None,
             'chg': float(r['changepercent']) if r.get('changepercent') not in (None, '') else None,
             'amount_yi': round(float(r['amount']) / 1e8, 2) if r.get('amount') else None,
             'mktcap_yi': round(float(r['mktcap']) / 1e4, 1) if r.get('mktcap') else None,
@@ -536,9 +540,12 @@ def main():
     run_step('交叉重合与申万热门板块', ['cross_overlap_daily.py', '--date=%s' % latest_d])
     run_step('近6日选票蓄势孵化跟踪', ['incubation_tracker.py', '--date=%s' % latest_d])
     # 先回补近5日作战卡与老票雷达底座，确保首日即有完整 5 日实盘复盘成绩单
-    for _d5 in replay_days[-6:]:
+    for _d5 in replay_days[-7:-1]:
         run_step('老票雷达(%s)' % _d5, ['incubation_tracker.py', '--date=%s' % _d5])
         run_step('实战作战卡(%s)' % _d5, ['battle_plan_daily.py', '--date=%s' % _d5])
+    run_step('老票雷达(%s)' % latest_d, ['incubation_tracker.py', '--date=%s' % latest_d])
+    run_step('全选票涨停漏板回溯与作战卡自进化', ['missed_zt_attribution.py', '--date=%s' % latest_d])
+    run_step('明日实战浓缩作战卡(进化版)', ['battle_plan_daily.py', '--date=%s' % latest_d])
     run_step('近5日作战卡T+1实盘复盘成绩单', ['battle_review_tracker.py', '--date=%s' % latest_d])
     run_step('新闻联播产业链梳理', ['news_chain.py'])
     run_step('联播风口×下一交易日盘前预演', ['premarket_rehearsal.py'])
