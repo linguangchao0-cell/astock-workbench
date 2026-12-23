@@ -8,19 +8,34 @@
  },
  "hits": [
   {
+   "name": "横店影视",
+   "symbol": "sh603103",
+   "code": "603103",
+   "board": "主板",
+   "trade": 18.64,
+   "chg": 3.5,
+   "vr_y": 0.69,
+   "expand": 2.22,
+   "drawdown": -11.24,
+   "day": "2026-12-23",
+   "amount_yi": 5.13,
+   "turn": 4.22,
+   "mktcap_yi": 118.8
+  },
+  {
    "name": "广田集团",
    "symbol": "sz002482",
    "code": "002482",
    "board": "主板",
-   "trade": 1.08,
-   "chg": 0.93,
+   "trade": 1.12,
+   "chg": 4.67,
    "vr_y": 0.5,
-   "expand": 5.09,
-   "drawdown": -7.69,
+   "expand": 5.74,
+   "drawdown": -4.27,
    "day": "2026-12-23",
-   "amount_yi": 3.8,
-   "turn": 9.18,
-   "mktcap_yi": 40.5
+   "amount_yi": 4.29,
+   "turn": 10.37,
+   "mktcap_yi": 42.0
   }
  ]
 }
