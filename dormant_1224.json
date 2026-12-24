@@ -6,5 +6,21 @@
   "expand_min": 2.0,
   "look": 30
  },
- "hits": []
+ "hits": [
+  {
+   "name": "高新发展",
+   "symbol": "sz000628",
+   "code": "000628",
+   "board": "主板",
+   "trade": 45.41,
+   "chg": 10.0,
+   "vr_y": 0.34,
+   "expand": 2.74,
+   "drawdown": -18.61,
+   "day": "2026-12-24",
+   "amount_yi": 7.75,
+   "turn": 9.15,
+   "mktcap_yi": 160.0
+  }
+ ]
 }

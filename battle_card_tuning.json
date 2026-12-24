@@ -1,5 +1,5 @@
 {
-  "updated_date": "2026-12-23",
+  "updated_date": "2026-12-24",
   "window_days": 10,
   "unlock_standalone_t8": true,
   "unlock_icebreaker_first_zt": true,
@@ -11,32 +11,32 @@
   "super_sector_cap": 2,
   "enrichment_quota": 2,
   "family_boosts": {
-    "F_T1": 13.0,
+    "F_T1": 8.5,
     "F_ZERO": 4.5,
-    "F_T3": 13.5,
+    "F_T3": 14.0,
     "F_T6": 14.0,
     "F_T8": 4.5,
     "F_VS": 14.0,
     "F_INC": 13.5
   },
   "cause_counts_10d": {
-    "C3_MKTCAP_GATE": 3,
     "C1_UNLINKED_POOL": 21,
-    "C8_SCORE_OUTRANKED": 8,
-    "C2_PREV_ALREADY_ZT": 4,
+    "C8_SCORE_OUTRANKED": 6,
+    "C2_PREV_ALREADY_ZT": 6,
+    "C3_MKTCAP_GATE": 4,
     "C5_ENV_WINRATE": 1
   },
   "top_missed_combos": [
     "沪放量(分歧档) + 涨停潜力池",
+    "⑥洗盘待反包观察",
     "沪放量(分歧档)",
     "沪1.3x放量",
-    "⑥洗盘待反包观察",
-    "⑨首板洗盘"
+    "③峰谷回落"
   ],
   "evolution_notes": [
     "直通解锁：⑧地量倍量(30~80亿)独立入池 + 10日硬板断板紧贴双锚股回流",
     "破冰解锁：主线Top3风口×沪深1.3x活跃良性放量(换手3.5%~16.5%)豁免近60日0板限制",
     "弹性解锁：主线风口+双锚共振强基因票市值容忍带扩展至 22~115 亿",
-    "漏板动态提权：⑥深跌反包(+14.0分)、沪深良性放量(+14.0分)、③峰谷回落(+13.5分)、10日老票/硬板二波(+13.5分)"
+    "漏板动态提权：③峰谷回落(+14.0分)、⑥深跌反包(+14.0分)、沪深良性放量(+14.0分)、10日老票/硬板二波(+13.5分)"
   ]
 }
