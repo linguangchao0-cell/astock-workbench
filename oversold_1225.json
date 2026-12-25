@@ -2,14 +2,14 @@
  "date": "2026-12-25",
  "market": {
   "state": "bear",
-  "sh_close": 3568.51,
-  "ma20": 3625.58,
-  "chg": -0.42,
+  "sh_close": 3557.737,
+  "ma20": 3625.04,
+  "chg": -0.73,
   "date": "2026-12-25"
  },
  "market_down": true,
- "n": 9,
- "n_strong": 9,
+ "n": 12,
+ "n_strong": 12,
  "n_weak": 0,
  "items": [
   {
@@ -23,17 +23,17 @@
    "seg": {
     "n_seg": 6,
     "lens": [
-     13,
-     5,
-     32,
+     4,
+     7,
+     31,
      34,
      29,
      6
     ],
-    "red": 74,
-    "grn": 45,
-    "cv": 0.614,
-    "bal": 39.2
+    "red": 64,
+    "grn": 47,
+    "cv": 0.7,
+    "bal": 26.6
    },
    "seg_ok": true,
    "chg_prev": -10.11,
@@ -43,12 +43,12 @@
   },
   {
    "last_day": "2026-12-25",
-   "close": 8.94,
-   "hist": -0.3924,
+   "close": 8.67,
+   "hist": -0.4269,
    "green_days": 9,
-   "ma20": 9.7,
-   "dev": -7.87,
-   "ma20_slope": 7.52,
+   "ma20": 9.69,
+   "dev": -10.53,
+   "ma20_slope": 7.37,
    "seg": {
     "n_seg": 6,
     "lens": [
@@ -65,135 +65,19 @@
     "bal": 21.3
    },
    "seg_ok": true,
-   "chg_prev": -7.17,
+   "chg_prev": -9.97,
    "name": "证通电子",
    "symbol": "sz002197",
-   "chg": -7.165
+   "chg": -9.969
   },
   {
    "last_day": "2026-12-25",
-   "close": 7.67,
-   "hist": -0.1366,
-   "green_days": 5,
-   "ma20": 8.01,
-   "dev": -4.21,
-   "ma20_slope": 4.35,
-   "seg": {
-    "n_seg": 6,
-    "lens": [
-     2,
-     19,
-     14,
-     9,
-     13,
-     5
-    ],
-    "red": 29,
-    "grn": 33,
-    "cv": 0.552,
-    "bal": 12.1
-   },
-   "seg_ok": true,
-   "chg_prev": -6.8,
-   "name": "黑牡丹",
-   "symbol": "sh600510",
-   "chg": -6.804
-  },
-  {
-   "last_day": "2026-12-25",
-   "close": 19.64,
-   "hist": -0.3085,
-   "green_days": 3,
-   "ma20": 21.94,
-   "dev": -10.47,
-   "ma20_slope": 0.09,
-   "seg": {
-    "n_seg": 6,
-    "lens": [
-     4,
-     6,
-     2,
-     2,
-     2,
-     3
-    ],
-    "red": 8,
-    "grn": 11,
-    "cv": 0.462,
-    "bal": 27.3
-   },
-   "seg_ok": true,
-   "chg_prev": -6.79,
-   "name": "新炬网络",
-   "symbol": "sh605398",
-   "chg": -6.787
-  },
-  {
-   "last_day": "2026-12-25",
-   "close": 5.35,
-   "hist": -0.1496,
+   "close": 1.94,
+   "hist": -0.0645,
    "green_days": 7,
-   "ma20": 5.94,
-   "dev": -9.95,
-   "ma20_slope": 4.58,
-   "seg": {
-    "n_seg": 6,
-    "lens": [
-     10,
-     29,
-     12,
-     9,
-     13,
-     7
-    ],
-    "red": 35,
-    "grn": 45,
-    "cv": 0.545,
-    "bal": 22.2
-   },
-   "seg_ok": true,
-   "chg_prev": -6.3,
-   "name": "黑芝麻",
-   "symbol": "sz000716",
-   "chg": -6.305
-  },
-  {
-   "last_day": "2026-12-25",
-   "close": 27.9,
-   "hist": -0.5721,
-   "green_days": 3,
-   "ma20": 31.56,
-   "dev": -11.61,
-   "ma20_slope": 2.29,
-   "seg": {
-    "n_seg": 6,
-    "lens": [
-     14,
-     20,
-     6,
-     7,
-     17,
-     3
-    ],
-    "red": 37,
-    "grn": 30,
-    "cv": 0.555,
-    "bal": 18.9
-   },
-   "seg_ok": true,
-   "chg_prev": -5.9,
-   "name": "先导基电",
-   "symbol": "sh600641",
-   "chg": -5.902
-  },
-  {
-   "last_day": "2026-12-25",
-   "close": 1.98,
-   "hist": -0.0594,
-   "green_days": 7,
-   "ma20": 2.2,
-   "dev": -9.82,
-   "ma20_slope": 3.34,
+   "ma20": 2.19,
+   "dev": -11.56,
+   "ma20_slope": 3.25,
    "seg": {
     "n_seg": 6,
     "lens": [
@@ -210,48 +94,106 @@
     "bal": 4.0
    },
    "seg_ok": true,
-   "chg_prev": -5.71,
+   "chg_prev": -7.62,
    "name": "星光股份",
    "symbol": "sz002076",
-   "chg": -5.714
+   "chg": -7.619
   },
   {
    "last_day": "2026-12-25",
-   "close": 8.54,
-   "hist": -0.3471,
-   "green_days": 6,
-   "ma20": 9.68,
-   "dev": -11.81,
+   "close": 19.47,
+   "hist": -0.3302,
+   "green_days": 3,
+   "ma20": 21.93,
+   "dev": -11.21,
+   "ma20_slope": 0.05,
+   "seg": {
+    "n_seg": 6,
+    "lens": [
+     4,
+     6,
+     2,
+     2,
+     2,
+     3
+    ],
+    "red": 8,
+    "grn": 11,
+    "cv": 0.462,
+    "bal": 27.3
+   },
+   "seg_ok": true,
+   "chg_prev": -7.59,
+   "name": "新炬网络",
+   "symbol": "sh605398",
+   "chg": -7.594
+  },
+  {
+   "last_day": "2026-12-25",
+   "close": 7.63,
+   "hist": -0.1418,
+   "green_days": 5,
+   "ma20": 8.01,
+   "dev": -4.69,
    "ma20_slope": 4.33,
    "seg": {
     "n_seg": 6,
     "lens": [
-     9,
-     17,
-     9,
-     24,
+     1,
+     19,
      14,
-     6
+     9,
+     13,
+     5
     ],
-    "red": 32,
-    "grn": 47,
-    "cv": 0.459,
-    "bal": 31.9
+    "red": 28,
+    "grn": 33,
+    "cv": 0.586,
+    "bal": 15.2
    },
    "seg_ok": true,
-   "chg_prev": -5.32,
-   "name": "云鼎科技",
-   "symbol": "sz000409",
-   "chg": -5.322
+   "chg_prev": -7.29,
+   "name": "黑牡丹",
+   "symbol": "sh600510",
+   "chg": -7.29
   },
   {
    "last_day": "2026-12-25",
-   "close": 14.48,
-   "hist": -0.0657,
+   "close": 5.3,
+   "hist": -0.156,
+   "green_days": 7,
+   "ma20": 5.94,
+   "dev": -10.75,
+   "ma20_slope": 4.53,
+   "seg": {
+    "n_seg": 6,
+    "lens": [
+     10,
+     29,
+     12,
+     9,
+     13,
+     7
+    ],
+    "red": 35,
+    "grn": 45,
+    "cv": 0.545,
+    "bal": 22.2
+   },
+   "seg_ok": true,
+   "chg_prev": -7.18,
+   "name": "黑芝麻",
+   "symbol": "sz000716",
+   "chg": -7.18
+  },
+  {
+   "last_day": "2026-12-25",
+   "close": 14.29,
+   "hist": -0.0899,
    "green_days": 8,
-   "ma20": 15.4,
-   "dev": -5.97,
-   "ma20_slope": 0.65,
+   "ma20": 15.39,
+   "dev": -7.14,
+   "ma20_slope": 0.59,
    "seg": {
     "n_seg": 6,
     "lens": [
@@ -268,22 +210,167 @@
     "bal": 0.0
    },
    "seg_ok": true,
-   "chg_prev": -5.05,
+   "chg_prev": -6.3,
    "name": "创新医疗",
    "symbol": "sz002173",
-   "chg": -5.049
+   "chg": -6.295
+  },
+  {
+   "last_day": "2026-12-25",
+   "close": 29.63,
+   "hist": -0.3466,
+   "green_days": 3,
+   "ma20": 29.88,
+   "dev": -0.84,
+   "ma20_slope": 4.72,
+   "seg": {
+    "n_seg": 6,
+    "lens": [
+     7,
+     2,
+     8,
+     10,
+     16,
+     3
+    ],
+    "red": 31,
+    "grn": 15,
+    "cv": 0.606,
+    "bal": 51.6
+   },
+   "seg_ok": true,
+   "chg_prev": -5.46,
+   "name": "科森科技",
+   "symbol": "sh603626",
+   "chg": -5.456
+  },
+  {
+   "last_day": "2026-12-25",
+   "close": 24.16,
+   "hist": -0.8324,
+   "green_days": 8,
+   "ma20": 25.16,
+   "dev": -3.97,
+   "ma20_slope": 4.09,
+   "seg": {
+    "n_seg": 6,
+    "lens": [
+     16,
+     22,
+     36,
+     8,
+     12,
+     8
+    ],
+    "red": 64,
+    "grn": 38,
+    "cv": 0.575,
+    "bal": 40.6
+   },
+   "seg_ok": true,
+   "chg_prev": -5.37,
+   "name": "宁波东力",
+   "symbol": "sz002164",
+   "chg": -5.366
+  },
+  {
+   "last_day": "2026-12-25",
+   "close": 28.0,
+   "hist": -0.9213,
+   "green_days": 7,
+   "ma20": 28.85,
+   "dev": -2.94,
+   "ma20_slope": 4.81,
+   "seg": {
+    "n_seg": 6,
+    "lens": [
+     41,
+     19,
+     16,
+     7,
+     13,
+     7
+    ],
+    "red": 70,
+    "grn": 33,
+    "cv": 0.671,
+    "bal": 52.9
+   },
+   "seg_ok": true,
+   "chg_prev": -5.15,
+   "name": "光洋股份",
+   "symbol": "sz002708",
+   "chg": -5.149
+  },
+  {
+   "last_day": "2026-12-25",
+   "close": 1.85,
+   "hist": -0.0546,
+   "green_days": 4,
+   "ma20": 2.04,
+   "dev": -9.36,
+   "ma20_slope": 3.92,
+   "seg": {
+    "n_seg": 6,
+    "lens": [
+     11,
+     14,
+     11,
+     8,
+     15,
+     4
+    ],
+    "red": 37,
+    "grn": 26,
+    "cv": 0.351,
+    "bal": 29.7
+   },
+   "seg_ok": true,
+   "chg_prev": -5.13,
+   "name": "金浦钛业",
+   "symbol": "sz000545",
+   "chg": -5.128
+  },
+  {
+   "last_day": "2026-12-25",
+   "close": 23.13,
+   "hist": -0.3509,
+   "green_days": 3,
+   "ma20": 25.44,
+   "dev": -9.07,
+   "ma20_slope": 0.04,
+   "seg": {
+    "n_seg": 6,
+    "lens": [
+     10,
+     9,
+     2,
+     2,
+     11,
+     3
+    ],
+    "red": 23,
+    "grn": 14,
+    "cv": 0.631,
+    "bal": 39.1
+   },
+   "seg_ok": true,
+   "chg_prev": -5.13,
+   "name": "金辰股份",
+   "symbol": "sh603396",
+   "chg": -5.127
   }
  ],
- "n_near": 7,
+ "n_near": 8,
  "near": [
   {
    "last_day": "2026-12-25",
-   "close": 3.22,
-   "hist": -0.0549,
+   "close": 3.23,
+   "hist": -0.0537,
    "green_days": 3,
    "ma20": 3.49,
-   "dev": -7.63,
-   "ma20_slope": 2.44,
+   "dev": -7.36,
+   "ma20_slope": 2.45,
    "seg": {
     "n_seg": 6,
     "lens": [
@@ -300,44 +387,44 @@
     "bal": 10.3
    },
    "seg_ok": false,
-   "chg_prev": -5.29,
+   "chg_prev": -5.0,
    "name": "华天酒店",
    "symbol": "sz000428",
-   "chg": -5.294
+   "chg": -5.0
   },
   {
    "last_day": "2026-12-25",
-   "close": 15.94,
-   "hist": -0.249,
-   "green_days": 3,
-   "ma20": 18.05,
-   "dev": -11.7,
-   "ma20_slope": 0.57,
+   "close": 7.35,
+   "hist": -0.2042,
+   "green_days": 4,
+   "ma20": 8.3,
+   "dev": -11.5,
+   "ma20_slope": 1.09,
    "seg": {
     "n_seg": 6,
     "lens": [
-     4,
-     24,
-     7,
-     8,
-     16,
-     3
+     11,
+     26,
+     6,
+     3,
+     20,
+     4
     ],
-    "red": 27,
-    "grn": 35,
-    "cv": 0.717,
-    "bal": 22.9
+    "red": 37,
+    "grn": 33,
+    "cv": 0.735,
+    "bal": 10.8
    },
    "seg_ok": false,
-   "chg_prev": -5.96,
-   "name": "联合精密",
-   "symbol": "sz001268",
-   "chg": -5.959
+   "chg_prev": -7.31,
+   "name": "宏辉果蔬",
+   "symbol": "sh603336",
+   "chg": -7.314
   },
   {
    "last_day": "2026-12-25",
    "close": 14.33,
-   "hist": -0.3834,
+   "hist": -0.3835,
    "green_days": 10,
    "ma20": 16.07,
    "dev": -10.85,
@@ -362,6 +449,122 @@
    "name": "皇台酒业",
    "symbol": "sz000995",
    "chg": -5.099
+  },
+  {
+   "last_day": "2026-12-25",
+   "close": 11.17,
+   "hist": -0.2515,
+   "green_days": 4,
+   "ma20": 12.54,
+   "dev": -10.95,
+   "ma20_slope": 1.51,
+   "seg": {
+    "n_seg": 6,
+    "lens": [
+     4,
+     9,
+     14,
+     1,
+     1,
+     4
+    ],
+    "red": 19,
+    "grn": 14,
+    "cv": 0.845,
+    "bal": 26.3
+   },
+   "seg_ok": false,
+   "chg_prev": -5.1,
+   "name": "竞业达",
+   "symbol": "sz003005",
+   "chg": -5.098
+  },
+  {
+   "last_day": "2026-12-25",
+   "close": 6.1,
+   "hist": -0.1053,
+   "green_days": 3,
+   "ma20": 6.55,
+   "dev": -6.88,
+   "ma20_slope": 2.7,
+   "seg": {
+    "n_seg": 6,
+    "lens": [
+     12,
+     39,
+     7,
+     7,
+     17,
+     3
+    ],
+    "red": 36,
+    "grn": 49,
+    "cv": 0.844,
+    "bal": 26.5
+   },
+   "seg_ok": false,
+   "chg_prev": -5.28,
+   "name": "银宝山新",
+   "symbol": "sz002786",
+   "chg": -5.28
+  },
+  {
+   "last_day": "2026-12-25",
+   "close": 8.55,
+   "hist": -0.2363,
+   "green_days": 3,
+   "ma20": 9.5,
+   "dev": -10.05,
+   "ma20_slope": 0.95,
+   "seg": {
+    "n_seg": 6,
+    "lens": [
+     13,
+     24,
+     3,
+     2,
+     25,
+     3
+    ],
+    "red": 41,
+    "grn": 29,
+    "cv": 0.839,
+    "bal": 29.3
+   },
+   "seg_ok": false,
+   "chg_prev": -5.63,
+   "name": "华微电子",
+   "symbol": "sh600360",
+   "chg": -5.629
+  },
+  {
+   "last_day": "2026-12-25",
+   "close": 3.08,
+   "hist": -0.0503,
+   "green_days": 3,
+   "ma20": 3.39,
+   "dev": -9.02,
+   "ma20_slope": 0.58,
+   "seg": {
+    "n_seg": 6,
+    "lens": [
+     8,
+     44,
+     10,
+     4,
+     16,
+     3
+    ],
+    "red": 34,
+    "grn": 51,
+    "cv": 0.989,
+    "bal": 33.3
+   },
+   "seg_ok": false,
+   "chg_prev": -6.1,
+   "name": "广电电气",
+   "symbol": "sh601616",
+   "chg": -6.098
   },
   {
    "last_day": "2026-12-25",
@@ -391,93 +594,6 @@
    "name": "威派格",
    "symbol": "sh603956",
    "chg": -9.933
-  },
-  {
-   "last_day": "2026-12-25",
-   "close": 11.82,
-   "hist": -0.3888,
-   "green_days": 8,
-   "ma20": 12.3,
-   "dev": -3.87,
-   "ma20_slope": 9.08,
-   "seg": {
-    "n_seg": 6,
-    "lens": [
-     5,
-     1,
-     1,
-     1,
-     18,
-     8
-    ],
-    "red": 24,
-    "grn": 10,
-    "cv": 1.077,
-    "bal": 58.3
-   },
-   "seg_ok": false,
-   "chg_prev": -9.98,
-   "name": "荣联科技",
-   "symbol": "sz002642",
-   "chg": -9.977
-  },
-  {
-   "last_day": "2026-12-25",
-   "close": 48.42,
-   "hist": -0.8524,
-   "green_days": 3,
-   "ma20": 51.4,
-   "dev": -5.79,
-   "ma20_slope": 0.71,
-   "seg": {
-    "n_seg": 6,
-    "lens": [
-     2,
-     10,
-     1,
-     1,
-     2,
-     3
-    ],
-    "red": 5,
-    "grn": 14,
-    "cv": 0.989,
-    "bal": 64.3
-   },
-   "seg_ok": false,
-   "chg_prev": -7.95,
-   "name": "福莱新材",
-   "symbol": "sh605488",
-   "chg": -7.947
-  },
-  {
-   "last_day": "2026-12-25",
-   "close": 35.85,
-   "hist": -0.2666,
-   "green_days": 3,
-   "ma20": 37.66,
-   "dev": -4.82,
-   "ma20_slope": 1.04,
-   "seg": {
-    "n_seg": 6,
-    "lens": [
-     7,
-     1,
-     14,
-     3,
-     5,
-     3
-    ],
-    "red": 26,
-    "grn": 7,
-    "cv": 0.77,
-    "bal": 73.1
-   },
-   "seg_ok": false,
-   "chg_prev": -5.01,
-   "name": "世运电路",
-   "symbol": "sh603920",
-   "chg": -5.008
   }
  ]
 }
