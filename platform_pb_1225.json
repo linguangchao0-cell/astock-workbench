@@ -1,0 +1,51 @@
+{
+ "today": "2026-12-25",
+ "hits": [
+  {
+   "name": "人民网",
+   "symbol": "sh603000",
+   "code": "603000",
+   "board": "主板",
+   "trade": 15.89,
+   "chg": -0.38,
+   "kind": "长阳型",
+   "burst_day": "2026-12-21",
+   "burst_vr": 3.73,
+   "vol_shrink": 0.214,
+   "glue": 2.46,
+   "rng60": 22.17,
+   "pos60": 58.3,
+   "ma5": 16.14,
+   "ma20": 15.75,
+   "amount_yi": 1.68,
+   "turn": 0.95,
+   "mktcap_yi": 175.7
+  },
+  {
+   "name": "锦江在线",
+   "symbol": "sh600650",
+   "code": "600650",
+   "board": "主板",
+   "trade": 9.54,
+   "chg": -4.12,
+   "kind": "长阳型",
+   "burst_day": "2026-12-21",
+   "burst_vr": 5.85,
+   "vol_shrink": 0.362,
+   "glue": 3.8,
+   "rng60": 22.34,
+   "pos60": 36.5,
+   "ma5": 9.87,
+   "ma20": 9.51,
+   "amount_yi": 0.57,
+   "turn": 1.5,
+   "mktcap_yi": 52.6
+  }
+ ],
+ "pool_total": 3052,
+ "rule": {
+  "rng60": 25.0,
+  "glue": 4.0,
+  "shrink_to": 0.8
+ }
+}

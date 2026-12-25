@@ -1,0 +1,10 @@
+{
+ "today": "2026-12-25",
+ "date": "2026-12-25",
+ "rule": {
+  "vr_dormant": 0.7,
+  "expand_min": 2.0,
+  "look": 30
+ },
+ "hits": []
+}
