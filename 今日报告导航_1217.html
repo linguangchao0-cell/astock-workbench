@@ -1,0 +1,400 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A股实战浓缩作战舱 · 2026-12-17</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#f1f5f9;color:#1e293b;padding:20px}
+.wrap{max-width:1300px;margin:0 auto}
+header{background:linear-gradient(135deg,#0f172a,#1e3a5f);color:#fff;border-radius:16px;padding:22px 26px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+header h1{font-size:22px;margin-bottom:4px}header p{color:#cbd5e1;font-size:12.5px}
+.v-pill{background:rgba(56,189,248,.18);border:1px solid rgba(56,189,248,.4);color:#e0f2fe;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700}
+.dnav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:10px 16px;margin-bottom:16px}
+.dlbl{font-size:12.5px;color:#64748b;font-weight:600}
+.dpill{text-decoration:none;font-size:12.5px;padding:4px 11px;border-radius:8px;background:#f1f5f9;color:#334155;font-weight:600}
+.dpill:hover{background:#e2e8f0}.dpill.active{background:#1d4ed8;color:#fff}
+.wpin{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;text-decoration:none;background:linear-gradient(90deg,#fff7ed,#ffedd5);border:1px solid #fed7aa;color:#9a3412;border-radius:12px;padding:13px 18px;margin-bottom:16px;font-size:14px}
+.sec-hd{font-size:16px;font-weight:800;color:#0f172a;margin:8px 0 12px;display:flex;align-items:center;gap:8px}
+.sec-hd::before{content:"";width:4px;height:18px;background:#2563eb;border-radius:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:14px;margin-bottom:18px}
+.rcard{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid #dbe3ee;border-radius:13px;padding:16px 18px;transition:transform .12s,box-shadow .12s}
+.rcard:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,23,42,.08);border-color:#60a5fa}
+.core-card{border-left:4px solid #2563eb}
+.rtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.badge{padding:2px 8px;border-radius:6px;font-size:11px;font-weight:700}
+.badge.html{background:#dbeafe;color:#1e40af}.badge.xlsx{background:#dcfce7;color:#166534}.badge.arch{background:#f1f5f9;color:#475569}
+.sz{font-size:11.5px;color:#94a3b8}
+.rtit{font-size:14.5px;font-weight:700;color:#0f172a;margin-bottom:5px;line-height:1.4}
+.rdesc{font-size:12px;color:#475569;margin-bottom:6px;line-height:1.45}
+.rfn{font-size:11.5px;color:#94a3b8;font-family:monospace}
+.arch-drawer{background:#fff;border:1px solid #e2e8f0;border-radius:13px;padding:14px 18px;margin-bottom:16px}
+.arch-drawer summary{cursor:pointer;font-size:13.5px;font-weight:700;color:#475569;list-style:none;display:flex;align-items:center;justify-content:space-between}
+.arch-drawer summary::after{content:"点击展开 ▾";font-size:12px;color:#2563eb;font-weight:600}
+.arch-drawer[open] summary{margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid #eef2f6}
+.arch-drawer[open] summary::after{content:"收起抽屉 ▴"}
+.arch-grid{margin-bottom:4px}
+.mcard{background:#fff;border:1px dashed #cbd5e1;border-radius:12px;padding:14px 18px;color:#64748b;font-size:12.5px}
+.mcard h3{font-size:13.5px;color:#475569;margin-bottom:6px}.mcard li{margin-left:18px;line-height:1.75}
+footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:20px}
+
+.cockpit-box{background:#fff;border-radius:15px;box-shadow:0 6px 24px rgba(15,23,42,.08);border:1px solid #cbd5e1;overflow:hidden;margin-bottom:20px}
+.cp-head{padding:18px 22px;color:#fff}
+.cp-head.bp-atk{background:linear-gradient(135deg,#065f46,#047857)}
+.cp-head.bp-sel{background:linear-gradient(135deg,#1e3a8a,#1d4ed8)}
+.cp-head.bp-def{background:linear-gradient(135deg,#7f1d1d,#991b1b)}
+.cp-title{font-size:19px;font-weight:800;margin-bottom:8px}
+.cp-metrics{display:flex;flex-wrap:wrap;gap:16px;font-size:12.5px;opacity:.95;margin-bottom:8px}
+.cp-bar{display:flex;flex-wrap:wrap;gap:16px;background:rgba(255,255,255,.14);padding:8px 12px;border-radius:8px;font-size:12.5px}
+.cp-tbl-wrap{overflow-x:auto}
+.cp-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.cp-tbl th,.cp-tbl td{padding:10px 9px;border-bottom:1px solid #eef2f6;text-align:center;vertical-align:middle}
+.cp-tbl th{background:#f8fafc;color:#334155;font-weight:700;font-size:11.5px;white-space:nowrap}
+.cp-tbl td.c-tl{text-align:left;min-width:150px}
+.cp-tbl td.c-idx{color:#64748b;font-weight:700;width:32px}
+.cp-tbl td.c-bp{background:#fffbeb;text-align:left;white-space:nowrap;border-left:3px solid #f59e0b}
+.cp-tbl td.c-sell{background:#fff9fa;text-align:left;white-space:nowrap;border-left:3px solid #e11d48}
+.tot-pos-banner{background:#fef08a;color:#713f12;padding:3px 10px;border-radius:6px;font-weight:800;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.pos-emp-top{display:inline-block;margin-top:4px;background:linear-gradient(135deg,#dc2626,#991b1b);color:#fff;padding:2px 8px;border-radius:6px;font-weight:800;font-size:11px;box-shadow:0 2px 5px rgba(220,38,38,.22)}
+.pos-emp-mid{display:inline-block;margin-top:4px;background:#1e3a8a;color:#fff;padding:2px 8px;border-radius:6px;font-weight:800;font-size:11px}
+.pos-emp-def{display:inline-block;margin-top:4px;background:#78350f;color:#fef3c7;padding:2px 8px;border-radius:6px;font-weight:800;font-size:11px}
+.buy-emp-box{display:inline-block;background:#fef2f2;color:#b91c1c;border:1.5px solid #ef4444;padding:1px 7px;border-radius:5px;font-weight:900;font-size:12.5px}
+.nochase-pill{display:inline-block;margin-top:3px;background:#fee2e2;color:#991b1b;padding:1px 6px;border-radius:4px;font-weight:700;font-size:10.5px}
+.tp-line{margin-bottom:4px}
+.tp-emp-box{display:inline-block;background:#fff1f2;color:#be123c;border:1px solid #fda4af;padding:1px 7px;border-radius:5px;font-weight:900;font-size:12px}
+.sl-emp-box{display:inline-block;background:#ecfdf5;color:#047857;border:1px solid #6ee7b7;padding:1px 6px;border-radius:5px;font-weight:800;font-size:11px}
+.stop-pill{display:inline-block;background:#f1f5f9;color:#334155;padding:1px 5px;border-radius:4px;font-weight:700;font-size:10.5px}
+.c-code{font-family:monospace;color:#64748b;font-size:12px}
+.c-sub{color:#64748b;font-size:11px}
+.hot-ind{background:#fee2e2;color:#b91c1c;padding:1px 6px;border-radius:4px;font-size:11px;font-weight:700}
+.norm-ind{background:#f1f5f9;color:#475569;padding:1px 6px;border-radius:4px;font-size:11px}
+.news-ind{background:#fef3c7;color:#92400e;border:1px solid #fde68a;padding:1px 6px;border-radius:4px;font-size:11px;font-weight:700}
+.prom-ind{background:#ede9fe;color:#6d28d9;padding:1px 5px;border-radius:4px;font-size:10.5px;font-weight:700}
+.cp-rehearsal{margin-top:8px;background:rgba(254,243,199,.96);color:#78350f;padding:8px 12px;border-radius:8px;font-size:12.5px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.cp-rehearsal a{color:#9a3412;font-weight:800;text-decoration:none;background:#ffedd5;padding:3px 10px;border-radius:6px;border:1px solid #fdba74}
+.trk-atk{display:inline-block;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;padding:3px 8px;border-radius:6px;font-weight:700;font-size:11.5px;white-space:nowrap}
+.trk-def{display:inline-block;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;padding:3px 8px;border-radius:6px;font-weight:700;font-size:11.5px;white-space:nowrap}
+.res-anc{background:#dc2626;color:#fff;padding:1px 5px;border-radius:4px;font-size:10.5px;font-weight:700}
+.rule-line{font-size:11.5px;line-height:1.5;color:#334155}
+.up{color:#c0392b;font-weight:700}.down{color:#15803d;font-weight:700}
+.cp-foot{background:#f8fafc;padding:11px 18px;font-size:12px;color:#475569;line-height:1.65;border-top:1px solid #e2e8f0}
+
+
+.hd-entry-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;background:linear-gradient(90deg,#f0fdf4,#ecfeff);border:1px solid #99f6e4;border-radius:12px;padding:12px 18px;margin-bottom:16px;font-size:13px;color:#0f172a}
+.hd-entry-bar a{text-decoration:none;background:#0f766e;color:#fff;padding:6px 14px;border-radius:8px;font-weight:700;font-size:12.5px}
+.hd-box{background:#fff;border-radius:15px;box-shadow:0 5px 20px rgba(15,23,42,.07);border:1.5px solid #99f6e4;overflow:hidden;margin-bottom:18px}
+.hd-head{background:linear-gradient(135deg,#134e4a,#0f766e);color:#fff;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.hd-head h2{font-size:17px;margin:0}.hd-head a{color:#fef08a;font-size:12.5px;font-weight:700;text-decoration:none;background:rgba(255,255,255,.15);padding:5px 11px;border-radius:7px}
+.hd-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.hd-tbl th,.hd-tbl td{padding:9px 8px;border-bottom:1px solid #eef2f6;text-align:center;vertical-align:middle}
+.hd-tbl th{background:#f8fafc;color:#334155;font-weight:700;white-space:nowrap}
+.hd-tbl td.tl{text-align:left}
+.wb-cut{display:inline-block;background:#dc2626;color:#fff;padding:2px 8px;border-radius:6px;font-weight:800;font-size:11.5px}
+.wb-trim{display:inline-block;background:#ffedd5;color:#c2410c;border:1px solid #fdba74;padding:2px 8px;border-radius:6px;font-weight:800;font-size:11.5px}
+.wb-lock{display:inline-block;background:#fef3c7;color:#92400e;border:1px solid #fde68a;padding:2px 8px;border-radius:6px;font-weight:800;font-size:11.5px}
+.wb-strong{display:inline-block;background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5;padding:2px 8px;border-radius:6px;font-weight:800;font-size:11.5px}
+.wb-hold{display:inline-block;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;padding:2px 8px;border-radius:6px;font-weight:700;font-size:11.5px}
+
+
+.olr-box{background:#fff;border-radius:15px;box-shadow:0 5px 22px rgba(15,23,42,.07);border:1.5px solid #cbd5e1;overflow:hidden;margin-bottom:18px}
+.olr-head{background:linear-gradient(135deg,#0f172a,#1e3a5f,#0f766e);color:#fff;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.olr-head h2{font-size:17px;margin:0;font-weight:800}
+.olr-sub{font-size:12px;color:#ccfbf1;margin-top:3px}
+.olr-ctrl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.olr-btn{cursor:pointer;border:0;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:800;background:#fef08a;color:#713f12}
+.olr-btn.sec{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.olr-btn.on{background:#22c55e;color:#fff;border-color:#16a34a}
+.olr-grad-bar{background:#fff1f2;border-bottom:1px solid #fecdd3;padding:8px 18px;font-size:12px;color:#9f1239}
+.olr-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.olr-tbl th,.olr-tbl td{padding:9px 8px;border-bottom:1px solid #eef2f6;text-align:center;vertical-align:middle}
+.olr-tbl th{background:#f8fafc;color:#334155;font-weight:700;white-space:nowrap}
+.olr-tbl td.tl{text-align:left}
+.sig-buy{display:inline-block;background:#16a34a;color:#fff;padding:2px 8px;border-radius:6px;font-weight:800;font-size:11.5px}
+.sig-2nd{display:inline-block;background:#7c3aed;color:#fff;padding:2px 8px;border-radius:6px;font-weight:800;font-size:11.5px}
+.sig-fire{display:inline-block;background:#dc2626;color:#fff;padding:2px 8px;border-radius:6px;font-weight:800;font-size:11.5px}
+.sig-near{display:inline-block;background:#fef3c7;color:#92400e;border:1px solid #f59e0b;padding:2px 8px;border-radius:6px;font-weight:800;font-size:11.5px}
+.sig-brk{display:inline-block;background:#e2e8f0;color:#64748b;padding:2px 7px;border-radius:6px;font-weight:700;font-size:11px;text-decoration:line-through}
+.sig-wait{display:inline-block;background:#eff6ff;color:#1d4ed8;padding:2px 7px;border-radius:6px;font-weight:700;font-size:11px}
+
+
+.brv-box{background:#fff;border-radius:15px;box-shadow:0 5px 20px rgba(15,23,42,.07);border:1.5px solid #dbe3ee;overflow:hidden;margin-bottom:20px}
+.brv-head{background:linear-gradient(135deg,#1e1b4b,#312e81,#1e3a8a);color:#fff;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.brv-head h2{font-size:17px;margin:0;font-weight:800}
+.brv-kpis{display:flex;flex-wrap:wrap;gap:12px;background:#f8fafc;padding:10px 18px;border-bottom:1px solid #e2e8f0;font-size:12.5px;color:#334155}
+.brv-kpis span b{font-size:14px}
+.brv-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.brv-tbl th,.brv-tbl td{padding:8px 8px;border-bottom:1px solid #eef2f6;text-align:center;vertical-align:middle}
+.brv-tbl th{background:#f8fafc;color:#334155;font-weight:700;white-space:nowrap}
+.brv-tbl td.tl{text-align:left}
+.rv-zt{display:inline-block;background:#dc2626;color:#fff;padding:2px 8px;border-radius:6px;font-weight:800;font-size:11.5px}
+.rv-win{display:inline-block;background:#dcfce7;color:#166534;border:1px solid #86efac;padding:2px 8px;border-radius:6px;font-weight:800;font-size:11.5px}
+.rv-cut{display:inline-block;background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:6px;font-weight:700;font-size:11px}
+.rv-loss{display:inline-block;background:#f1f5f9;color:#475569;padding:2px 8px;border-radius:6px;font-weight:600;font-size:11px}
+.rv-save{display:inline-block;background:#e0f2fe;color:#0369a1;border:1px solid #bae6fd;padding:2px 7px;border-radius:6px;font-weight:700;font-size:11px}
+.rv-pend{display:inline-block;background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:6px;font-weight:700;font-size:11px}
+.rv-skip{display:inline-block;background:#f8fafc;color:#94a3b8;padding:2px 7px;border-radius:6px;font-size:11px}
+.rad-link{display:inline-block;margin-top:3px;background:#ecfdf5;color:#047857;border:1px solid #6ee7b7;padding:1px 6px;border-radius:4px;font-size:10.5px;font-weight:800;text-decoration:none}
+
+
+.mza-box{background:#fff;border-radius:15px;box-shadow:0 5px 20px rgba(15,23,42,.07);border:1.5px solid #ddd6fe;overflow:hidden;margin-bottom:20px}
+.mza-head{background:linear-gradient(135deg,#3b0764,#5b21b6,#1e3a8a);color:#fff;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.mza-head h2{font-size:17px;margin:0;font-weight:800}
+.mza-evo-bar{background:#faf5ff;border-bottom:1px solid #e9d5ff;padding:10px 18px;font-size:12.5px;color:#4c1d95;line-height:1.65}
+.mza-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.mza-tbl th,.mza-tbl td{padding:8px 8px;border-bottom:1px solid #eef2f6;text-align:center;vertical-align:middle}
+.mza-tbl th{background:#f8fafc;color:#334155;font-weight:700;white-space:nowrap}
+.mza-tbl td.tl{text-align:left}
+.cz-hit{display:inline-block;background:#dc2626;color:#fff;padding:2px 8px;border-radius:6px;font-weight:800;font-size:11px}
+.cz-miss{display:inline-block;background:#fef3c7;color:#92400e;border:1px solid #f59e0b;padding:2px 8px;border-radius:6px;font-weight:800;font-size:11px}
+.cz-auc{display:inline-block;margin-top:3px;background:#fee2e2;color:#b91c1c;padding:1px 6px;border-radius:4px;font-size:10.5px;font-weight:800}
+
+@media(max-width:760px){body{padding:10px}header{padding:16px}}
+</style></head><body><div class="wrap">
+<header>
+  <div>
+    <h1>A股技术形态 · 实战浓缩作战舱（2026-12-17）</h1>
+    <p>已去芜存菁（剔⑨负期望/⑦未确认/多头期④逆势噪音）· 最近刷新：北京时间 2026-12-26 21:13:20</p>
+  </div>
+  <span class="v-pill">V4.1 盘中实时净池抓板·全选票漏板自进化定型版</span>
+</header>
+<div class="dnav"><span class="dlbl">历史日期切换：</span><a class="dpill" href="今日报告导航_1226.html">12-26</a><a class="dpill" href="今日报告导航_1225.html">12-25</a><a class="dpill" href="今日报告导航_1224.html">12-24</a><a class="dpill" href="今日报告导航_1223.html">12-23</a><a class="dpill" href="今日报告导航_1222.html">12-22</a><a class="dpill" href="今日报告导航_1221.html">12-21</a><a class="dpill" href="今日报告导航_1220.html">12-20</a><a class="dpill" href="今日报告导航_1219.html">12-19</a><a class="dpill" href="今日报告导航_1218.html">12-18</a><a class="dpill active" href="今日报告导航_1217.html">12-17</a><a class="dpill" href="今日报告导航_1216.html">12-16</a><a class="dpill" href="今日报告导航_1215.html">12-15</a><a class="dpill" href="今日报告导航_1214.html">12-14</a><a class="dpill" href="今日报告导航_1211.html">12-11</a><a class="dpill" href="今日报告导航_1210.html">12-10</a></div>
+
+<div class="hd-entry-bar"><span>💼 <b>手头持仓明日走势 & 买卖点预警器</b>：随时输入股票代码与买入成本价，1 秒测算明日压力止盈位、保本止损线与 09:25 三套走势剧本（亦可在仓库 <code>my_holdings.json</code> 填入代码开启每日竞价自动报警）</span><a href="持仓走势预警_1217.html" target="_blank">打开持仓走势实时诊断器 →</a></div>
+<div class="cockpit-box">
+  <div class="cp-head bp-sel">
+    <div class="cp-title">🟡 明日实战浓缩作战卡 · 分化震荡精选期（基准日 2026-12-17）</div>
+    <div class="cp-metrics">
+      <span>📊 上证 3616.04 vs MA20 3605.73（多头）</span>
+      <span>🔥 近5日主线风口：<b>汽车零部件、房地产开发、电机</b></span>
+      <span>⚡ 涨停 48 家 / 最高 4 板 / 晋级率 25.0% / 开板率 47.9%</span>
+    </div>
+    <div class="cp-bar">
+      <span class="tot-pos-banner">🎯 <b>参考总仓位红线：20% ~ 40%（单票上限 ≤20%，严控追高）</b></span>
+      <span><b>执行总纲：</b>防守低吸轨为主，进攻轨仅留热门风口+强基因前排1~2只</span>
+      <span><b>漏斗浓缩：</b>海选 137 条 → <b>精选 6 只（同行业限≤2只防集中回撤）</b></span>
+    </div>
+    
+  </div>
+  <div class="cp-tbl-wrap">
+    <table class="cp-tbl">
+      <thead><tr>
+        <th>#</th><th>标的 / 市值·风口</th><th>分轨 & ★着重单票仓位</th><th>共振来源 & 历史底牌</th>
+        <th>今收</th><th>🎯 着重买点区间 & 不追线</th><th>💰 着重卖点 (S2止盈价 / 止损价)</th><th>次日 09:25 竞价 & 盘中纪律</th>
+      </tr></thead>
+      <tbody><tr><td class="c-idx">1</td><td class="c-tl"><b>勤上股份</b> <span class="c-code">002638</span><br><b>65.2亿</b> ·  <span class="norm-ind">其他文化传媒</span></td><td><span class="trk-def">🛡️ 三锚低吸防守轨</span><br><span class="pos-emp-mid">● 单票 15%~20% ●</span></td><td class="c-tl"><span class="src-chip">①绿柱5天·稳步 + ②零轴转红 + ⑩贴零轴</span><br><span class="c-sub">对口T3胜率 <b>51.4%</b> · 画像涨停率 <b>0.3%</b></span></td><td><b>4.54</b><br><span class="up">+3.42%</span></td><td class="c-bp"><span class="res-anc">★双锚共振</span> <span class="buy-emp-box">【买】4.33 ~ 4.45</span> <span class="c-sub">(-4.6%~-2.0%)</span><br><span class="nochase-pill">🚫不追 &gt; 4.68</span> <span class="c-sub">★5日线×前板顶底位共振 · MA5 4.45 · 前板均4.17</span></td><td class="c-sell"><div class="tp-line"><span class="tp-emp-box">【止盈】4.57 ~ 4.65</span> <span class="c-sub">(半仓锁利·余仓破均线出/封板留)</span></div><div class="sl-line"><span class="sl-emp-box">【截断】D2&lt;4.26</span> <span class="c-sub">(-3%)</span> · <span class="stop-pill">破 4.19 防守(买点-3.2%)</span></div></td><td class="c-tl"><div class="rule-line"><b>竞价：</b>09:25不深低开(>-3%)且不破防守位 4.19 即有效；高开>+3.0%不追</div><div class="rule-line"><b>盘中：</b>盘中挂 4.33 ~ 4.45（★5日线×前板顶底位共振）等分时下探低吸，不到不追</div></td></tr><tr><td class="c-idx">2</td><td class="c-tl"><b>嵘泰股份</b> <span class="c-code">605133</span><br><b>72.7亿</b> ·  <span class="hot-ind">🔥汽车零部件</span></td><td><span class="trk-atk">⚔️ 早盘竞价进攻轨</span><br><span class="pos-emp-mid">● 单票 15%~20% ●</span></td><td class="c-tl"><span class="src-chip">沪1.3x良性放量</span><br><span class="c-sub">130日触板 <b>7次</b> · 画像涨停率 <b>14.3%</b></span></td><td><b>25.47</b><br><span class="up">+7.29%</span></td><td class="c-bp"><span class="buy-emp-box">【买】24.10 ~ 24.72</span> <span class="c-sub">(-5.4%~-2.9%)</span><br><span class="nochase-pill">🚫不追 &gt; 26.62</span> <span class="c-sub">回踩5日线低吸 · MA5 24.17 · 前板均22.03</span></td><td class="c-sell"><div class="tp-line"><span class="tp-emp-box">【止盈】25.39 ~ 25.87</span> <span class="c-sub">(半仓锁利·余仓破均线出/封板留)</span></div><div class="sl-line"><span class="sl-emp-box">【截断】D2&lt;23.68</span> <span class="c-sub">(-3%)</span> · <span class="stop-pill">破 22.59 防守(MA20破位)</span></div></td><td class="c-tl"><div class="rule-line"><b>竞价：</b>09:25高开 +1.0%~+5.5% 且竞价占昨≥4%(或较昨竞≥3倍)参与；低开<-1.5%或一字放弃</div><div class="rule-line"><b>盘中：</b>竞价达标看分时均线承接；若平开则等回踩 24.10 ~ 24.72 低吸</div></td></tr><tr><td class="c-idx">3</td><td class="c-tl"><b>美湖股份</b> <span class="c-code">603319</span><br><b>72.6亿</b> ·  <span class="hot-ind">🔥汽车零部件</span></td><td><span class="trk-atk">⚔️ 早盘竞价进攻轨</span><br><span class="pos-emp-mid">● 单票 15%~20% ●</span></td><td class="c-tl"><span class="src-chip">沪1.3x良性放量</span><br><span class="c-sub">130日触板 <b>6次</b> · 画像涨停率 <b>6.5%</b></span></td><td><b>21.35</b><br><span class="up">+6.43%</span></td><td class="c-bp"><span class="buy-emp-box">【买】20.31 ~ 20.77</span> <span class="c-sub">(-4.9%~-2.7%)</span><br><span class="nochase-pill">🚫不追 &gt; 22.31</span> <span class="c-sub">回踩5日线低吸 · MA5 20.37 · 前板均17.58</span></td><td class="c-sell"><div class="tp-line"><span class="tp-emp-box">【止盈】21.36 ~ 21.77</span> <span class="c-sub">(半仓锁利·余仓破均线出/封板留)</span></div><div class="sl-line"><span class="sl-emp-box">【截断】D2&lt;19.92</span> <span class="c-sub">(-3%)</span> · <span class="stop-pill">破 19.66 防守(买点-3.2%)</span></div></td><td class="c-tl"><div class="rule-line"><b>竞价：</b>09:25高开 +1.0%~+5.5% 且竞价占昨≥4%(或较昨竞≥3倍)参与；低开<-1.5%或一字放弃</div><div class="rule-line"><b>盘中：</b>竞价达标看分时均线承接；若平开则等回踩 20.31 ~ 20.77 低吸</div></td></tr><tr><td class="c-idx">4</td><td class="c-tl"><b>麒盛科技</b> <span class="c-code">603610</span><br><b>35.4亿</b> ·  <span class="norm-ind">家具</span></td><td><span class="trk-def">🛡️ 三锚低吸防守轨</span><br><span class="pos-emp-mid">● 单票 15%~20% ●</span></td><td class="c-tl"><span class="src-chip">🎯老票7日蹲坑(缩量0.36x)</span><br><span class="c-sub">130日触板 <b>5次</b></span></td><td><b>10.03</b><br><span class="up">+1.21%</span></td><td class="c-bp"><span class="res-anc">★双锚共振</span> <span class="buy-emp-box">【买】9.84 ~ 10.06</span> <span class="c-sub">(-1.9%~+0.3%)</span><br><span class="nochase-pill">🚫不追 &gt; 10.33</span> <span class="c-sub">★5日线×前板顶底位共振 · MA5 10.17 · 前板均9.39</span></td><td class="c-sell"><div class="tp-line"><span class="tp-emp-box">【止盈】10.35 ~ 10.55</span> <span class="c-sub">(半仓锁利·余仓破均线出/封板留)</span></div><div class="sl-line"><span class="sl-emp-box">【截断】D2&lt;9.65</span> <span class="c-sub">(-3%)</span> · <span class="stop-pill">破 9.48 防守(MA20破位)</span></div></td><td class="c-tl"><div class="rule-line"><b>竞价：</b>09:25不深低开(>-3%)且不破防守位 9.48 即有效；高开>+3.0%不追</div><div class="rule-line"><b>盘中：</b>盘中挂 9.84 ~ 10.06（★5日线×前板顶底位共振）等分时下探低吸，不到不追</div></td></tr><tr><td class="c-idx">5</td><td class="c-tl"><b>红豆股份</b> <span class="c-code">600400</span><br><b>77.2亿</b> ·  <span class="norm-ind">男装</span></td><td><span class="trk-def">🛡️ 三锚低吸防守轨</span><br><span class="pos-emp-mid">● 单票 15%~20% ●</span></td><td class="c-tl"><span class="src-chip">🎯老票5日蹲坑(缩量0.47x)</span><br><span class="c-sub">130日触板 <b>7次</b></span></td><td><b>3.37</b><br><span class="down">-0.88%</span></td><td class="c-bp"><span class="res-anc">★双锚共振</span> <span class="buy-emp-box">【买】3.31 ~ 3.38</span> <span class="c-sub">(-1.8%~+0.3%)</span><br><span class="nochase-pill">🚫不追 &gt; 3.47</span> <span class="c-sub">★5日线×前板最低位共振 · MA5 3.40 · 前板均3.48</span></td><td class="c-sell"><div class="tp-line"><span class="tp-emp-box">【止盈】3.47 ~ 3.54</span> <span class="c-sub">(半仓锁利·余仓破均线出/封板留)</span></div><div class="sl-line"><span class="sl-emp-box">【截断】D2&lt;3.24</span> <span class="c-sub">(-3%)</span> · <span class="stop-pill">破 3.20 防守(买点-3.2%)</span></div></td><td class="c-tl"><div class="rule-line"><b>竞价：</b>09:25不深低开(>-3%)且不破防守位 3.20 即有效；高开>+3.0%不追</div><div class="rule-line"><b>盘中：</b>盘中挂 3.31 ~ 3.38（★5日线×前板最低位共振）等分时下探低吸，不到不追</div></td></tr><tr><td class="c-idx">6</td><td class="c-tl"><b>江苏华辰</b> <span class="c-code">603097</span><br><b>49.6亿</b> ·  <span class="norm-ind">其它电源设备</span></td><td><span class="trk-def">🛡️ 三锚低吸防守轨</span><br><span class="pos-emp-mid">● 单票 15%~20% ●</span></td><td class="c-tl"><span class="src-chip">①绿柱3天</span><br><span class="c-sub">对口T3胜率 <b>46.2%</b> · 画像涨停率 <b>10.7%</b></span></td><td><b>21.59</b><br><span class="up">+0.47%</span></td><td class="c-bp"><span class="res-anc">★双锚共振</span> <span class="buy-emp-box">【买】20.91 ~ 21.35</span> <span class="c-sub">(-3.1%~-1.1%)</span><br><span class="nochase-pill">🚫不追 &gt; 22.24</span> <span class="c-sub">★5日线×前板最低位共振 · MA5 21.35 · 前板均21.96</span></td><td class="c-sell"><div class="tp-line"><span class="tp-emp-box">【止盈】21.98 ~ 22.40</span> <span class="c-sub">(半仓锁利·余仓破均线出/封板留)</span></div><div class="sl-line"><span class="sl-emp-box">【截断】D2&lt;20.50</span> <span class="c-sub">(-3%)</span> · <span class="stop-pill">破 20.24 防守(买点-3.2%)</span></div></td><td class="c-tl"><div class="rule-line"><b>竞价：</b>09:25不深低开(>-3%)且不破防守位 20.24 即有效；高开>+3.0%不追</div><div class="rule-line"><b>盘中：</b>盘中挂 20.91 ~ 21.35（★5日线×前板最低位共振）等分时下探低吸，不到不追</div></td></tr></tbody>
+    </table>
+  </div>
+  <div class="cp-foot">
+    <b>隔日 T+1 标准出场纪律（S2）：</b>买入当日(D1)若封死涨停则留至断板日；未封板标的，次日(D2) 09:25 竞价若低开触及成本 <b>-3.0%</b> 直接截断止损，平开/高开冲至 <b>+4.0%~+6.0%</b> 建议先止盈 <b>1/2 半仓</b>（勿提前死挂全仓限价单卖飞主升板），余下半仓站稳黄色分时均价线继续格局、有效跌破均价线或炸板不回封再清，收盘不强腾出资金。全部为客观规则推演，不构成买卖建议。
+  </div>
+</div>
+<div class="olr-box">
+  <div class="olr-head">
+    <div>
+      <h2>🎯 往期老票（近 10 日 12-03 ~ 12-16）全天候进场机会雷达 · 留存活票 143 只（就绪 96 只）</h2>
+      <div class="olr-sub">已纳近8日「🔥30~80亿早盘10:30前硬封首板/二板」种子 · 剥离炸板诱多 · 特盯断板缩量回踩双锚二波· 交易时段每 30 秒实时对比盘口价格与 U 型动态量比抓买点</div>
+    </div>
+    <div class="olr-ctrl">
+      <span id="olr_ts" style="font-size:11.5px;color:#fef08a;font-weight:700">准备拉取实时盘口...</span>
+      <button class="olr-btn" onclick="window.olrRefreshNow()">⚡ 立即刷新实时买点</button>
+      <button class="olr-btn sec on" id="olr_auto_btn" onclick="window.olrToggleAuto()">⏱️ 30秒盯盘: 开</button>
+      <button class="olr-btn sec" id="olr_flt_btn" onclick="window.olrToggleFilter()">仅看已触发机会: 关</button>
+      <a href="蓄势孵化跟踪_1217.html" target="_blank" style="color:#fff;font-size:12px;font-weight:700;text-decoration:underline">全池明细 →</a>
+    </div>
+  </div>
+  <div class="olr-grad-bar">🔥 <b>往期老票今日「真封板收盘」毕业喜报（共 3 只）：</b><b>美湖股份(603319)</b>[潜伏2日今日真封板毕业, 较首入+5.5%] 、 <b>永茂泰(605208)</b>[潜伏2日今日真封板毕业, 较首入+5.2%] 、 <b>格尔软件(603232)</b>[潜伏1日今日真封板毕业, 较首入+6.7%]</div>
+  <div style="overflow-x:auto">
+    <table class="olr-tbl">
+      <thead><tr>
+        <th>#</th><th>盘中实时进场信号 & 仓位</th><th>往期老票 / 市值·行业</th><th>观察第N天 / 基因</th>
+        <th>实时价 (当日/较首入)</th><th>动态预计量比</th><th>🎯 着重买卖点 (实时买区 / S2止盈价 / 止损线)</th>
+      </tr></thead>
+      <tbody id="olr_tbody"></tbody>
+    </table>
+  </div>
+</div>
+<script>
+(function(){
+  const OLR_ITEMS = [{"sym": "sh600826", "code": "600826", "name": "兰生股份", "ind": "贸易", "mc": 66.0, "in3080": true, "age": 10, "fdate": "12-03", "npick": 3, "tags": "③峰谷规律 + 沪1.3x良性放量 + 今复选:③峰谷规律", "stage": "READY_AMBUSH", "st_lbl": "🎯 缩量蹲坑·潜伏就绪", "c0": 9.05, "close": 9.06, "chg": 0.67, "cum": 0.11, "shrink": 0.24, "ref_vh": 183633.8, "prev_vh": 56604.6, "zt_vh": 183633.8, "buy_lo": 8.91, "buy_hi": 9.09, "buy_str": "8.91 ~ 9.09", "chase": 9.33, "stop": 8.54, "stop_lbl": "MA20破位", "ma5": 9.14, "zt_avg": 8.91, "blown_hi": 0, "auc_open": 0, "auc_gap": 0, "is_res": true, "pos": "15%~20% 潜伏", "tp_str": "9.36 ~ 9.54", "cut_d2": 8.73}, {"sym": "sh600400", "code": "600400", "name": "红豆股份", "ind": "男装", "mc": 75.8, "in3080": true, "age": 5, "fdate": "12-10", "npick": 2, "tags": "★曾入作战卡 + ①绿柱稳步 + ②零轴转红", "stage": "READY_AMBUSH", "st_lbl": "🎯 缩量蹲坑·潜伏就绪", "c0": 3.46, "close": 3.37, "chg": -0.88, "cum": -2.6, "shrink": 0.47, "ref_vh": 453016.4, "prev_vh": 345156.0, "zt_vh": 453016.4, "buy_lo": 3.32, "buy_hi": 3.38, "buy_str": "3.32 ~ 3.38", "chase": 3.52, "stop": 3.21, "stop_lbl": "买点-3.2%", "ma5": 3.4, "zt_avg": 3.48, "blown_hi": 0, "auc_open": 0, "auc_gap": 0, "is_res": true, "pos": "15%~20% 潜伏", "tp_str": "3.48 ~ 3.55", "cut_d2": 3.25}, {"sym": "sh603199", "code": "603199", "name": "九华旅游", "ind": "自然景点", "mc": 39.7, "in3080": true, "age": 8, "fdate": "12-07", "npick": 4, "tags": "③峰谷规律 + 沪1.3x良性放量 + 今复选:③峰谷规律", "stage": "READY_AMBUSH", "st_lbl": "🎯 缩量蹲坑·潜伏就绪", "c0": 35.21, "close": 35.81, "chg": 0.59, "cum": 1.7, "shrink": 0.21, "ref_vh": 23894.9, "prev_vh": 33807.0, "zt_vh": 23894.9, "buy_lo": 34.96, "buy_hi": 35.81, "buy_str": "34.96 ~ 35.81", "chase": 36.88, "stop": 33.84, "stop_lbl": "买点-3.2%", "ma5": 36.3, "zt_avg": 0, "blown_hi": 0, "auc_open": 0, "auc_gap": 0, "is_res": false, "pos": "15%~20% 潜伏", "tp_str": "36.81 ~ 37.51", "cut_d2": 34.33}, {"sym": "sh600626", "code": "600626", "name": "申达股份", "ind": "汽车零部件", "mc": 52.6, "in3080": true, "age": 7, "fdate": "12-08", "npick": 4, "tags": "★曾入作战卡 + 沪1.3x良性放量 + ②零轴转红", "stage": "READY_AMBUSH", "st_lbl": "🎯 缩量蹲坑·潜伏就绪", "c0": 3.74, "close": 3.82, "chg": -0.78, "cum": 2.14, "shrink": 0.48, "ref_vh": 170447.0, "prev_vh": 210536.0, "zt_vh": 170447.0, "buy_lo": 3.74, "buy_hi": 3.79, "buy_str": "3.74 ~ 3.79", "chase": 3.99, "stop": 3.62, "stop_lbl": "买点-3.2%", "ma5": 3.88, "zt_avg": 3.75, "blown_hi": 0, "auc_open": 0, "auc_gap": 0, "is_res": false, "pos": "15%~20% 潜伏", "tp_str": "3.92 ~ 4.00", "cut_d2": 3.66}, {"sym": "sh603610", "code": "603610", "name": "麒盛科技", "ind": "—", "mc": 35.8, "in3080": true, "age": 7, "fdate": "12-08", "npick": 1, "tags": "沪1.3x良性放量", "stage": "READY_AMBUSH", "st_lbl": "🎯 缩量蹲坑·潜伏就绪", "c0": 10.22, "close": 10.03, "chg": 1.21, "cum": -1.86, "shrink": 0.36, "ref_vh": 273249.1, "prev_vh": 127862.9, "zt_vh": 273249.1, "buy_lo": 9.84, "buy_hi": 10.06, "buy_str": "9.84 ~ 10.06", "chase": 10.48, "stop": 9.48, "stop_lbl": "MA20破位", "ma5": 10.17, "zt_avg": 9.39, "blown_hi": 0, "auc_open": 0, "auc_gap": 0, "is_res": true, "pos": "15%~20% 潜伏", "tp_str": "10.35 ~ 10.55", "cut_d2": 9.65}, {"sym": "sh600054", "code": "600054", "name": "黄山旅游", "ind": "自然景点", "mc": 75.0, "in3080": true, "age": 6, "fdate": "12-09", "npick": 2, "tags": "沪1.3x良性放量", "stage": "READY_AMBUSH", "st_lbl": "🎯 缩量蹲坑·潜伏就绪", "c0": 10.11, "close": 10.14, "chg": 0.5, "cum": 0.3, "shrink": 0.2, "ref_vh": 67496.2, "prev_vh": 57772.5, "zt_vh": 67496.2, "buy_lo": 10.06, "buy_hi": 10.14, "buy_str": "10.06 ~ 10.14", "chase": 10.6, "stop": 9.92, "stop_lbl": "MA20破位", "ma5": 10.23, "zt_avg": 0, "blown_hi": 0, "auc_open": 0, "auc_gap": 0, "is_res": false, "pos": "15%~20% 潜伏", "tp_str": "10.50 ~ 10.71", "cut_d2": 9.8}, {"sym": "sz002959", "code": "002959", "name": "小熊电器", "ind": "小家电", "mc": 59.7, "in3080": true, "age": 5, "fdate": "12-10", "npick": 4, "tags": "③峰谷规律 + 今复选:③峰谷规律", "stage": "READY_AMBUSH", "st_lbl": "🎯 缩量蹲坑·潜伏就绪", "c0": 39.45, "close": 38.02, "chg": 1.39, "cum": -3.62, "shrink": 0.45, "ref_vh": 87639.0, "prev_vh": 76189.3, "zt_vh": 87639.0, "buy_lo": 36.48, "buy_hi": 37.53, "buy_str": "36.48 ~ 37.53", "chase": 39.16, "stop": 34.18, "stop_lbl": "前板最低", "ma5": 38.49, "zt_avg": 36.59, "blown_hi": 0, "auc_open": 0, "auc_gap": 0, "is_res": false, "pos": "15%~20% 潜伏", "tp_str": "38.48 ~ 39.22", "cut_d2": 35.89}, {"sym": "sh603336", "code": "603336", "name": "宏辉果蔬", "ind": "其他种植业", "mc": 50.7, "in3080": true, "age": 6, "fdate": "12-09", "npick": 2, "tags": "沪1.3x良性放量", "stage": "READY_AMBUSH", "st_lbl": "🎯 缩量蹲坑·潜伏就绪", "c0": 8.5, "close": 8.46, "chg": 0.36, "cum": -0.47, "shrink": 0.24, "ref_vh": 153509.0, "prev_vh": 89154.0, "zt_vh": 153509.0, "buy_lo": 8.4, "buy_hi": 8.48, "buy_str": "8.40 ~ 8.48", "chase": 8.84, "stop": 8.07, "stop_lbl": "MA20破位", "ma5": 8.56, "zt_avg": 7.7, "blown_hi": 0, "auc_open": 0, "auc_gap": 0, "is_res": false, "pos": "15%~20% 潜伏", "tp_str": "8.78 ~ 8.95", "cut_d2": 8.19}, {"sym": "sh600305", "code": "600305", "name": "恒顺醋业", "ind": "—", "mc": 75.1, "in3080": true, "age": 8, "fdate": "12-07", "npick": 2, "tags": "沪1.3x良性放量", "stage": "READY_AMBUSH", "st_lbl": "🎯 缩量蹲坑·潜伏就绪", "c0": 6.78, "close": 6.8, "chg": -0.73, "cum": 0.29, "shrink": 0.3, "ref_vh": 258502.8, "prev_vh": 137602.3, "zt_vh": 258502.8, "buy_lo": 6.74, "buy_hi": 6.82, "buy_str": "6.74 ~ 6.82", "chase": 7.11, "stop": 6.52, "stop_lbl": "买点-3.2%", "ma5": 6.9, "zt_avg": 0, "blown_hi": 0, "auc_open": 0, "auc_gap": 0, "is_res": false, "pos": "15%~20% 潜伏", "tp_str": "7.05 ~ 7.19", "cut_d2": 6.58}, {"sym": "sz002988", "code": "002988", "name": "豪美新材", "ind": "铝", "mc": 75.5, "in3080": true, "age": 7, "fdate": "12-08", "npick": 2, "tags": "★曾入作战卡 + ③峰谷规律", "stage": "READY_AMBUSH", "st_lbl": "🎯 缩量蹲坑·潜伏就绪", "c0": 29.07, "close": 29.94, "chg": -0.7, "cum": 2.99, "shrink": 0.41, "ref_vh": 46758.0, "prev_vh": 28189.5, "zt_vh": 46758.0, "buy_lo": 28.55, "buy_hi": 29.36, "buy_str": "28.55 ~ 29.36", "chase": 31.29, "stop": 27.64, "stop_lbl": "买点-3.2%", "ma5": 29.99, "zt_avg": 27.39, "blown_hi": 0, "auc_open": 0, "auc_gap": 0, "is_res": false, "pos": "15%~20% 潜伏", "tp_str": "30.11 ~ 30.69", "cut_d2": 28.08}, {"sym": "sh605009", "code": "605009", "name": "豪悦护理", "ind": "—", "mc": 49.2, "in3080": true, "age": 7, "fdate": "12-08", "npick": 2, "tags": "沪1.3x良性放量", "stage": "READY_AMBUSH", "st_lbl": "🎯 缩量蹲坑·潜伏就绪", "c0": 22.48, "close": 22.83, "chg": -0.39, "cum": 1.56, "shrink": 0.25, "ref_vh": 10622.0, "prev_vh": 18920.3, "zt_vh": 10622.0, "buy_lo": 22.11, "buy_hi": 22.65, "buy_str": "22.11 ~ 22.65", "chase": 23.86, "stop": 21.4, "stop_lbl": "买点-3.2%", "ma5": 23.2, "zt_avg": 0, "blown_hi": 0, "auc_open": 0, "auc_gap": 0, "is_res": false, "pos": "15%~20% 潜伏", "tp_str": "23.28 ~ 23.72", "cut_d2": 21.71}, {"sym": "sh603181", "code": "603181", "name": "皇马科技", "ind": "其他化学制品", "mc": 61.3, "in3080": true, "age": 10, "fdate": "12-03", "npick": 1, "tags": "沪1.3x良性放量", "stage": "READY_AMBUSH", "st_lbl": "🎯 缩量蹲坑·潜伏就绪", "c0": 10.84, "close": 10.49, "chg": -0.29, "cum": -3.23, "shrink": 0.17, "ref_vh": 73665.9, "prev_vh": 22036.0, "zt_vh": 73665.9, "buy_lo": 10.39, "buy_hi": 10.49, "buy_str": "10.39 ~ 10.49", "chase": 10.96, "stop": 10.15, "stop_lbl": "MA20破位", "ma5": 10.56, "zt_avg": 0, "blown_hi": 0, "auc_open": 0, "auc_gap": 0, "is_res": false, "pos": "15%~20% 潜伏", "tp_str": "10.86 ~ 11.07", "cut_d2": 10.13}, {"sym": "sz002956", "code": "002956", "name": "西麦食品", "ind": "食品综合", "mc": 65.3, "in3080": true, "age": 1, "fdate": "12-16", "npick": 2, "tags": "③峰谷规律 + 今复选:③峰谷规律", "stage": "READY_AMBUSH", "st_lbl": "🎯 缩量蹲坑·潜伏就绪", "c0": 21.27, "close": 21.25, "chg": -0.09, "cum": -0.09, "shrink": 0.26, "ref_vh": 46002.6, "prev_vh": 46002.6, "zt_vh": 46002.6, "buy_lo": 20.6, "buy_hi": 21.08, "buy_str": "20.60 ~ 21.08", "chase": 21.89, "stop": 19.59, "stop_lbl": "MA20破位", "ma5": 21.47, "zt_avg": 20.66, "blown_hi": 0, "auc_open": 0, "auc_gap": 0, "is_res": false, "pos": "15%~20% 潜伏", "tp_str": "21.67 ~ 22.09", "cut_d2": 20.21}, {"sym": "sz002039", "code": "002039", "name": "黔源电力", "ind": "水电", "mc": 84.5, "in3080": false, "age": 3, "fdate": "12-14", "npick": 4, "tags": "①绿柱稳步 + ②零轴转红 + ⑩贴零轴", "stage": "READY_AMBUSH", "st_lbl": "🎯 缩量蹲坑·潜伏就绪", "c0": 20.05, "close": 19.95, "chg": -0.05, "cum": -0.5, "shrink": 0.37, "ref_vh": 63913.4, "prev_vh": 31980.8, "zt_vh": 63913.4, "buy_lo": 19.73, "buy_hi": 19.95, "buy_str": "19.73 ~ 19.95", "chase": 20.55, "stop": 19.1, "stop_lbl": "买点-3.2%", "ma5": 20.01, "zt_avg": 0, "blown_hi": 0, "auc_open": 0, "auc_gap": 0, "is_res": false, "pos": "15%~20% 潜伏", "tp_str": "20.63 ~ 21.03", "cut_d2": 19.24}, {"sym": "sh603408", "code": "603408", "name": "建霖家居", "ind": "其他家用轻工", "mc": 55.3, "in3080": true, "age": 8, "fdate": "12-07", "npick": 2, "tags": "沪1.3x良性放量", "stage": "READY_AMBUSH", "st_lbl": "🎯 缩量蹲坑·潜伏就绪", "c0": 12.03, "close": 12.21, "chg": -0.25, "cum": 1.5, "shrink": 0.32, "ref_vh": 36463.0, "prev_vh": 28071.5, "zt_vh": 36463.0, "buy_lo": 11.72, "buy_hi": 12.11, "buy_str": "11.72 ~ 12.11", "chase": 12.76, "stop": 11.34, "stop_lbl": "买点-3.2%", "ma5": 12.38, "zt_avg": 0, "blown_hi": 0, "auc_open": 0, "auc_gap": 0, "is_res": false, "pos": "15%~20% 潜伏", "tp_str": "12.39 ~ 12.62", "cut_d2": 11.55}, {"sym": "sh603165", "code": "603165", "name": "荣晟环保", "ind": "—", "mc": 35.2, "in3080": true, "age": 7, "fdate": "12-08", "npick": 1, "tags": "沪1.3x良性放量", "stage": "READY_AMBUSH", "st_lbl": "🎯 缩量蹲坑·潜伏就绪", "c0": 11.06, "close": 11.18, "chg": -0.8, "cum": 1.08, "shrink": 0.25, "ref_vh": 74415.9, "prev_vh": 27994.0, "zt_vh": 74415.9, "buy_lo": 11.1, "buy_hi": 11.2, "buy_str": "11.10 ~ 11.20", "chase": 11.68, "stop": 10.82, "stop_lbl": "MA20破位", "ma5": 11.3, "zt_avg": 0, "blown_hi": 0, "auc_open": 0, "auc_gap": 0, "is_res": false, "pos": "15%~20% 潜伏", "tp_str": "11.60 ~ 11.82", "cut_d2": 10.82}, {"sym": "sh600917", "code": "600917", "name": "重庆燃气", "ind": "燃气", "mc": 66.7, "in3080": true, "age": 2, "fdate": "12-15", "npick": 1, "tags": "沪1.3x良性放量", "stage": "READY_AMBUSH", "st_lbl": "🎯 缩量蹲坑·潜伏就绪", "c0": 4.45, "close": 4.27, "chg": -0.47, "cum": -4.04, "shrink": 0.25, "ref_vh": 170540.7, "prev_vh": 113342.9, "zt_vh": 170540.7, "buy_lo": 4.24, "buy_hi": 4.28, "buy_str": "4.24 ~ 4.28", "chase": 4.46, "stop": 4.1, "stop_lbl": "买点-3.2%", "ma5": 4.32, "zt_avg": 0, "blown_hi": 0, "auc_open": 0, "auc_gap": 0, "is_res": false, "pos": "15%~20% 潜伏", "tp_str": "4.43 ~ 4.52", "cut_d2": 4.13}, {"sym": "sh600810", "code": "600810", "name": "神马股份", "ind": "其他纤维", "mc": 57.2, "in3080": true, "age": 2, "fdate": "12-15", "npick": 1, "tags": "沪1.3x良性放量", "stage": "READY_AMBUSH", "st_lbl": "🎯 缩量蹲坑·潜伏就绪", "c0": 5.19, "close": 5.15, "chg": 2.59, "cum": -0.77, "shrink": 0.67, "ref_vh": 281741.9, "prev_vh": 293734.7, "zt_vh": 281741.9, "buy_lo": 4.99, "buy_hi": 5.1, "buy_str": "4.99 ~ 5.10", "chase": 5.38, "stop": 4.73, "stop_lbl": "MA20破位", "ma5": 5.1, "zt_avg": 4.78, "blown_hi": 0, "auc_open": 0, "auc_gap": 0, "is_res": true, "pos": "15%~20% 潜伏", "tp_str": "5.24 ~ 5.34", "cut_d2": 4.89}, {"sym": "sh603656", "code": "603656", "name": "泰禾智能", "ind": "机械设备", "mc": 31.0, "in3080": true, "age": 5, "fdate": "12-10", "npick": 1, "tags": "沪1.3x良性放量", "stage": "READY_AMBUSH", "st_lbl": "🎯 缩量蹲坑·潜伏就绪", "c0": 16.7, "close": 16.8, "chg": -0.06, "cum": 0.6, "shrink": 0.27, "ref_vh": 38847.0, "prev_vh": 10045.9, "zt_vh": 38847.0, "buy_lo": 16.62, "buy_hi": 16.8, "buy_str": "16.62 ~ 16.80", "chase": 17.56, "stop": 15.86, "stop_lbl": "MA20破位", "ma5": 16.85, "zt_avg": 0, "blown_hi": 0, "auc_open": 0, "auc_gap": 0, "is_res": false, "pos": "15%~20% 潜伏", "tp_str": "17.38 ~ 17.71", "cut_d2": 16.21}, {"sym": "sh600790", "code": "600790", "name": "轻纺城", "ind": "专业市场", "mc": 42.5, "in3080": true, "age": 5, "fdate": "12-10", "npick": 1, "tags": "沪1.3x良性放量", "stage": "READY_AMBUSH", "st_lbl": "🎯 缩量蹲坑·潜伏就绪", "c0": 3.19, "close": 3.13, "chg": -0.63, "cum": -1.88, "shrink": 0.27, "ref_vh": 143507.5, "prev_vh": 57350.0, "zt_vh": 143507.5, "buy_lo": 3.11, "buy_hi": 3.13, "buy_str": "3.11 ~ 3.13", "chase": 3.27, "stop": 3.01, "stop_lbl": "买点-3.2%", "ma5": 3.16, "zt_avg": 0, "blown_hi": 0, "auc_open": 0, "auc_gap": 0, "is_res": false, "pos": "15%~20% 潜伏", "tp_str": "3.24 ~ 3.31", "cut_d2": 3.03}, {"sym": "sh600138", "code": "600138", "name": "中青旅", "ind": "旅游综合", "mc": 45.5, "in3080": true, "age": 5, "fdate": "12-10", "npick": 1, "tags": "沪1.3x良性放量", "stage": "READY_AMBUSH", "st_lbl": "🎯 缩量蹲坑·潜伏就绪", "c0": 6.38, "close": 6.15, "chg": -0.16, "cum": -3.61, "shrink": 0.28, "ref_vh": 194122.8, "prev_vh": 83865.0, "zt_vh": 194122.8, "buy_lo": 6.09, "buy_hi": 6.17, "buy_str": "6.09 ~ 6.17", "chase": 6.43, "stop": 5.9, "stop_lbl": "买点-3.2%", "ma5": 6.25, "zt_avg": 0, "blown_hi": 0, "auc_open": 0, "auc_gap": 0, "is_res": false, "pos": "15%~20% 潜伏", "tp_str": "6.38 ~ 6.50", "cut_d2": 5.95}, {"sym": "sh603262", "code": "603262", "name": "技源集团", "ind": "—", "mc": 56.1, "in3080": true, "age": 5, "fdate": "12-10", "npick": 1, "tags": "沪1.3x良性放量", "stage": "READY_AMBUSH", "st_lbl": "🎯 缩量蹲坑·潜伏就绪", "c0": 14.22, "close": 13.78, "chg": -0.07, "cum": -3.09, "shrink": 0.28, "ref_vh": 33869.5, "prev_vh": 14080.8, "zt_vh": 33869.5, "buy_lo": 13.67, "buy_hi": 13.79, "buy_str": "13.67 ~ 13.79", "chase": 14.4, "stop": 13.42, "stop_lbl": "MA20破位", "ma5": 13.91, "zt_avg": 0, "blown_hi": 0, "auc_open": 0, "auc_gap": 0, "is_res": false, "pos": "15%~20% 潜伏", "tp_str": "14.28 ~ 14.55", "cut_d2": 13.32}, {"sym": "sh601002", "code": "601002", "name": "晋亿实业", "ind": "机械基础件", "mc": 44.4, "in3080": true, "age": 4, "fdate": "12-11", "npick": 1, "tags": "沪1.3x良性放量", "stage": "READY_AMBUSH", "st_lbl": "🎯 缩量蹲坑·潜伏就绪", "c0": 4.6, "close": 4.55, "chg": 0.89, "cum": -1.09, "shrink": 0.28, "ref_vh": 238865.1, "prev_vh": 93342.0, "zt_vh": 238865.1, "buy_lo": 4.5, "buy_hi": 4.55, "buy_str": "4.50 ~ 4.55", "chase": 4.75, "stop": 4.32, "stop_lbl": "MA20破位", "ma5": 4.56, "zt_avg": 0, "blown_hi": 0, "auc_open": 0, "auc_gap": 0, "is_res": false, "pos": "15%~20% 潜伏", "tp_str": "4.71 ~ 4.80", "cut_d2": 4.39}, {"sym": "sh603367", "code": "603367", "name": "辰欣药业", "ind": "医疗器械", "mc": 57.2, "in3080": true, "age": 3, "fdate": "12-14", "npick": 1, "tags": "沪1.3x良性放量", "stage": "READY_AMBUSH", "st_lbl": "🎯 缩量蹲坑·潜伏就绪", "c0": 12.74, "close": 12.51, "chg": -0.56, "cum": -1.81, "shrink": 0.29, "ref_vh": 52625.0, "prev_vh": 27335.0, "zt_vh": 52625.0, "buy_lo": 12.4, "buy_hi": 12.51, "buy_str": "12.40 ~ 12.51", "chase": 13.07, "stop": 12.0, "stop_lbl": "买点-3.2%", "ma5": 12.61, "zt_avg": 0, "blown_hi": 0, "auc_open": 0, "auc_gap": 0, "is_res": false, "pos": "15%~20% 潜伏", "tp_str": "12.96 ~ 13.21", "cut_d2": 12.09}, {"sym": "sh603496", "code": "603496", "name": "恒为科技", "ind": "计算机设备", "mc": 68.8, "in3080": true, "age": 1, "fdate": "12-16", "npick": 2, "tags": "⑩贴零轴 + 今复选:⑩贴零轴", "stage": "READY_AMBUSH", "st_lbl": "🎯 缩量蹲坑·潜伏就绪", "c0": 20.26, "close": 20.98, "chg": 3.55, "cum": 3.55, "shrink": 0.52, "ref_vh": 139829.5, "prev_vh": 139829.5, "zt_vh": 139829.5, "buy_lo": 20.66, "buy_hi": 20.95, "buy_str": "20.66 ~ 20.95", "chase": 21.61, "stop": 20.16, "stop_lbl": "MA20破位", "ma5": 20.87, "zt_avg": 21.89, "blown_hi": 0, "auc_open": 0, "auc_gap": 0, "is_res": false, "pos": "15%~20% 潜伏", "tp_str": "21.63 ~ 22.05", "cut_d2": 20.18}, {"sym": "sh605006", "code": "605006", "name": "山东玻纤", "ind": "—", "mc": 70.7, "in3080": true, "age": 4, "fdate": "12-11", "npick": 1, "tags": "沪1.3x良性放量", "stage": "READY_AMBUSH", "st_lbl": "🎯 缩量蹲坑·潜伏就绪", "c0": 11.04, "close": 10.89, "chg": 0.18, "cum": -1.36, "shrink": 0.32, "ref_vh": 229554.9, "prev_vh": 82128.0, "zt_vh": 229554.9, "buy_lo": 10.76, "buy_hi": 10.89, "buy_str": "10.76 ~ 10.89", "chase": 11.38, "stop": 10.42, "stop_lbl": "买点-3.2%", "ma5": 10.9, "zt_avg": 0, "blown_hi": 0, "auc_open": 0, "auc_gap": 0, "is_res": false, "pos": "15%~20% 潜伏", "tp_str": "11.25 ~ 11.47", "cut_d2": 10.5}, {"sym": "sh603351", "code": "603351", "name": "威尔药业", "ind": "化学原料药", "mc": 35.4, "in3080": true, "age": 3, "fdate": "12-14", "npick": 1, "tags": "沪1.3x良性放量", "stage": "READY_AMBUSH", "st_lbl": "🎯 缩量蹲坑·潜伏就绪", "c0": 26.88, "close": 26.32, "chg": 0.92, "cum": -2.08, "shrink": 0.32, "ref_vh": 17996.0, "prev_vh": 9760.0, "zt_vh": 17996.0, "buy_lo": 26.09, "buy_hi": 26.32, "buy_str": "26.09 ~ 26.32", "chase": 27.5, "stop": 25.4, "stop_lbl": "MA20破位", "ma5": 26.52, "zt_avg": 0, "blown_hi": 0, "auc_open": 0, "auc_gap": 0, "is_res": false, "pos": "15%~20% 潜伏", "tp_str": "27.25 ~ 27.77", "cut_d2": 25.41}, {"sym": "sh603050", "code": "603050", "name": "科林电气", "ind": "—", "mc": 55.7, "in3080": true, "age": 7, "fdate": "12-08", "npick": 1, "tags": "沪1.3x良性放量", "stage": "READY_AMBUSH", "st_lbl": "🎯 缩量蹲坑·潜伏就绪", "c0": 13.25, "close": 13.64, "chg": 0.89, "cum": 2.94, "shrink": 0.33, "ref_vh": 63864.0, "prev_vh": 29534.8, "zt_vh": 63864.0, "buy_lo": 13.48, "buy_hi": 13.64, "buy_str": "13.48 ~ 13.64", "chase": 14.25, "stop": 12.77, "stop_lbl": "MA20破位", "ma5": 13.66, "zt_avg": 0, "blown_hi": 0, "auc_open": 0, "auc_gap": 0, "is_res": false, "pos": "15%~20% 潜伏", "tp_str": "14.10 ~ 14.37", "cut_d2": 13.15}, {"sym": "sh600283", "code": "600283", "name": "钱江水利", "ind": "水务", "mc": 41.1, "in3080": true, "age": 5, "fdate": "12-10", "npick": 1, "tags": "沪1.3x良性放量", "stage": "READY_AMBUSH", "st_lbl": "🎯 缩量蹲坑·潜伏就绪", "c0": 7.22, "close": 7.23, "chg": -0.41, "cum": 0.14, "shrink": 0.33, "ref_vh": 16784.0, "prev_vh": 14187.4, "zt_vh": 16784.0, "buy_lo": 7.17, "buy_hi": 7.23, "buy_str": "7.17 ~ 7.23", "chase": 7.56, "stop": 6.94, "stop_lbl": "买点-3.2%", "ma5": 7.29, "zt_avg": 0, "blown_hi": 0, "auc_open": 0, "auc_gap": 0, "is_res": false, "pos": "15%~20% 潜伏", "tp_str": "7.49 ~ 7.63", "cut_d2": 6.98}, {"sym": "sh603701", "code": "603701", "name": "德宏股份", "ind": "汽车零部件", "mc": 44.6, "in3080": true, "age": 3, "fdate": "12-14", "npick": 1, "tags": "沪1.3x良性放量", "stage": "READY_AMBUSH", "st_lbl": "🎯 缩量蹲坑·潜伏就绪", "c0": 16.89, "close": 17.06, "chg": 0.47, "cum": 1.01, "shrink": 0.33, "ref_vh": 28845.7, "prev_vh": 18514.0, "zt_vh": 28845.7, "buy_lo": 16.83, "buy_hi": 17.06, "buy_str": "16.83 ~ 17.06", "chase": 17.83, "stop": 15.77, "stop_lbl": "MA20破位", "ma5": 17.02, "zt_avg": 15.27, "blown_hi": 0, "auc_open": 0, "auc_gap": 0, "is_res": false, "pos": "15%~20% 潜伏", "tp_str": "17.63 ~ 17.97", "cut_d2": 16.44}, {"sym": "sh600479", "code": "600479", "name": "千金药业", "ind": "—", "mc": 55.5, "in3080": true, "age": 7, "fdate": "12-08", "npick": 1, "tags": "沪1.3x良性放量", "stage": "READY_AMBUSH", "st_lbl": "🎯 缩量蹲坑·潜伏就绪", "c0": 10.98, "close": 11.37, "chg": 1.34, "cum": 3.55, "shrink": 0.34, "ref_vh": 418885.4, "prev_vh": 154752.5, "zt_vh": 418885.4, "buy_lo": 11.22, "buy_hi": 11.37, "buy_str": "11.22 ~ 11.37", "chase": 11.88, "stop": 10.86, "stop_lbl": "买点-3.2%", "ma5": 11.36, "zt_avg": 0, "blown_hi": 0, "auc_open": 0, "auc_gap": 0, "is_res": false, "pos": "15%~20% 潜伏", "tp_str": "11.74 ~ 11.97", "cut_d2": 10.95}, {"sym": "sh603855", "code": "603855", "name": "华荣股份", "ind": "其它专用机械", "mc": 65.1, "in3080": true, "age": 8, "fdate": "12-07", "npick": 1, "tags": "沪1.3x良性放量", "stage": "READY_AMBUSH", "st_lbl": "🎯 缩量蹲坑·潜伏就绪", "c0": 18.7, "close": 19.07, "chg": -1.04, "cum": 1.98, "shrink": 0.35, "ref_vh": 33311.3, "prev_vh": 26931.0, "zt_vh": 33311.3, "buy_lo": 18.91, "buy_hi": 19.07, "buy_str": "18.91 ~ 19.07", "chase": 19.93, "stop": 18.35, "stop_lbl": "MA20破位", "ma5": 19.22, "zt_avg": 0, "blown_hi": 0, "auc_open": 0, "auc_gap": 0, "is_res": false, "pos": "15%~20% 潜伏", "tp_str": "19.75 ~ 20.13", "cut_d2": 18.42}, {"sym": "sh600603", "code": "600603", "name": "广汇物流", "ind": "综合", "mc": 52.4, "in3080": true, "age": 7, "fdate": "12-08", "npick": 1, "tags": "沪1.3x良性放量", "stage": "READY_AMBUSH", "st_lbl": "🎯 缩量蹲坑·潜伏就绪", "c0": 4.48, "close": 4.58, "chg": -1.29, "cum": 2.23, "shrink": 0.35, "ref_vh": 123723.6, "prev_vh": 71721.0, "zt_vh": 123723.6, "buy_lo": 4.53, "buy_hi": 4.58, "buy_str": "4.53 ~ 4.58", "chase": 4.79, "stop": 4.34, "stop_lbl": "MA20破位", "ma5": 4.6, "zt_avg": 0, "blown_hi": 0, "auc_open": 0, "auc_gap": 0, "is_res": false, "pos": "15%~20% 潜伏", "tp_str": "4.73 ~ 4.82", "cut_d2": 4.41}, {"sym": "sh600693", "code": "600693", "name": "东百集团", "ind": "—", "mc": 71.9, "in3080": true, "age": 7, "fdate": "12-08", "npick": 1, "tags": "沪1.3x良性放量", "stage": "READY_AMBUSH", "st_lbl": "🎯 缩量蹲坑·潜伏就绪", "c0": 8.4, "close": 8.06, "chg": 1.13, "cum": -4.05, "shrink": 0.35, "ref_vh": 1002340.8, "prev_vh": 812981.0, "zt_vh": 1002340.8, "buy_lo": 7.96, "buy_hi": 8.06, "buy_str": "7.96 ~ 8.06", "chase": 8.42, "stop": 7.71, "stop_lbl": "买点-3.2%", "ma5": 8.26, "zt_avg": 0, "blown_hi": 0, "auc_open": 0, "auc_gap": 0, "is_res": false, "pos": "15%~20% 潜伏", "tp_str": "8.33 ~ 8.49", "cut_d2": 7.77}, {"sym": "sh605298", "code": "605298", "name": "必得科技", "ind": "铁路设备", "mc": 68.2, "in3080": true, "age": 6, "fdate": "12-09", "npick": 1, "tags": "沪1.3x良性放量", "stage": "READY_AMBUSH", "st_lbl": "🎯 缩量蹲坑·潜伏就绪", "c0": 35.38, "close": 35.89, "chg": -0.86, "cum": 1.44, "shrink": 0.35, "ref_vh": 11490.1, "prev_vh": 5000.8, "zt_vh": 11490.1, "buy_lo": 35.51, "buy_hi": 35.89, "buy_str": "35.51 ~ 35.89", "chase": 37.51, "stop": 33.9, "stop_lbl": "MA20破位", "ma5": 36.03, "zt_avg": 0, "blown_hi": 0, "auc_open": 0, "auc_gap": 0, "is_res": false, "pos": "15%~20% 潜伏", "tp_str": "37.13 ~ 37.84", "cut_d2": 34.63}, {"sym": "sh603170", "code": "603170", "name": "宝立食品", "ind": "调味发酵品", "mc": 56.2, "in3080": true, "age": 5, "fdate": "12-10", "npick": 1, "tags": "沪1.3x良性放量", "stage": "READY_AMBUSH", "st_lbl": "🎯 缩量蹲坑·潜伏就绪", "c0": 14.47, "close": 14.19, "chg": -1.25, "cum": -1.94, "shrink": 0.35, "ref_vh": 77370.2, "prev_vh": 52340.0, "zt_vh": 77370.2, "buy_lo": 14.09, "buy_hi": 14.21, "buy_str": "14.09 ~ 14.21", "chase": 14.83, "stop": 13.71, "stop_lbl": "MA20破位", "ma5": 14.35, "zt_avg": 0, "blown_hi": 0, "auc_open": 0, "auc_gap": 0, "is_res": false, "pos": "15%~20% 潜伏", "tp_str": "14.72 ~ 15.00", "cut_d2": 13.73}];
+  const MAX_DEF = 14;
+  let olrOnlyTrig = false;
+  let olrAutoOn = true;
+  let olrTimer = null;
+
+  function loadQt(url) {
+    return new Promise((res) => {
+      const s = document.createElement('script');
+      s.src = url; s.charset = 'gbk';
+      s.onload = () => { s.remove(); res(true); };
+      s.onerror = () => { s.remove(); res(false); };
+      document.head.appendChild(s);
+    });
+  }
+
+  // A股分时累计成交量 U 型经验权重 F(M)，避免早盘前30分钟天然密集量被线性误判为全天爆量
+  function uCurveFactor(ts) {
+    if (!ts || ts.length < 14) return 1.0;
+    const hh = parseInt(ts.slice(8, 10), 10), mm = parseInt(ts.slice(10, 12), 10);
+    const hm = hh * 60 + mm;
+    if (hm < 9 * 60 + 30) return 0.015;
+    if (hm >= 15 * 60) return 1.0;
+    let m = 0;
+    if (hm <= 11 * 60 + 30) m = Math.max(1, hm - (9 * 60 + 30));
+    else if (hm < 13 * 60) m = 120;
+    else m = 120 + Math.min(120, hm - 13 * 60);
+    const pts = [[0,0.01],[15,0.13],[30,0.22],[60,0.38],[90,0.47],[120,0.55],[150,0.67],[180,0.75],[210,0.82],[240,1.0]];
+    for (let i = 1; i < pts.length; i++) {
+      if (m <= pts[i][0]) {
+        const [m0, f0] = pts[i-1], [m1, f1] = pts[i];
+        return f0 + (f1 - f0) * (m - m0) / (m1 - m0);
+      }
+    }
+    return 1.0;
+  }
+
+  function evalLiveRow(it) {
+    const raw = window['v_' + it.sym] || '';
+    let px = it.close, prev = it.close / (1 + it.chg/100 || 1), openPx = px, high = px, low = px, chg = it.chg, vh = 0, ts = '';
+    let bid1 = 100, ask1 = 100, hasLive = false;
+    if (raw && raw.indexOf('~') > 0) {
+      const f = raw.split('~');
+      const lp = parseFloat(f[3] || 0);
+      if (lp > 0) {
+        hasLive = true;
+        px = lp;
+        prev = parseFloat(f[4] || prev);
+        openPx = parseFloat(f[5] || px) || px;
+        bid1 = parseFloat(f[10] || 0);
+        ask1 = parseFloat(f[20] || 0);
+        high = parseFloat(f[33] || px) || px;
+        low = parseFloat(f[34] || px) || px;
+        chg = parseFloat(f[32] || 0);
+        vh = parseFloat(f[36] || f[6] || 0);
+        ts = String(f[30] || '');
+      }
+    }
+    const limPx = prev > 0 ? (Math.round((prev * 1.10 + 1e-8) * 100) / 100) : (px * 1.10);
+    const isOneword = (prev > 0 && openPx >= limPx - 0.008 && low >= limPx - 0.008 && px >= limPx - 0.008);
+    const isSealed = (prev > 0 && px >= limPx - 0.008) || (hasLive && ask1 === 0 && bid1 > 0 && chg >= 9.4) || (chg >= 9.82);
+    const isBlownToday = (prev > 0 && high >= limPx - 0.005 && px < limPx - 0.005);
+
+    const cum = it.c0 > 0 ? ((px / it.c0 - 1) * 100) : it.cum;
+    const uf = hasLive ? uCurveFactor(ts) : 1.0;
+    const projVh = (hasLive && vh > 0) ? (vh / Math.max(0.015, uf)) : 0;
+    const vrEntry = projVh > 0 ? (projVh / Math.max(100, it.ref_vh)) : it.shrink;
+    const vrPrev = projVh > 0 ? (projVh / Math.max(100, it.prev_vh)) : it.shrink;
+    const vrZt = projVh > 0 ? (projVh / Math.max(100, it.zt_vh)) : it.shrink;
+    const candlePos = (high > low) ? ((px - low) / (high - low)) : 0.5;
+
+    let prio = 5, sigCls = 'sig-wait', sigTxt = it.st_lbl, actTriggered = false;
+    if (isOneword) {
+      prio = 9; sigCls = 'sig-brk'; sigTxt = '⚪ 一字涨停(不可买)';
+    } else if (isSealed) {
+      prio = 8; sigCls = 'sig-brk'; sigTxt = '⚪ 已封死涨停(不可买)';
+    } else if (isBlownToday) {
+      prio = 8; sigCls = 'sig-near'; sigTxt = '⚠️ 今日冲板炸开·禁追';
+    } else if (px < it.stop || (chg <= -5.0 && vrPrev >= 1.25)) {
+      prio = 9; sigCls = 'sig-brk'; sigTxt = '🛑 破防守线·规避';
+    } else if (it.auc_open > 0 && px < it.auc_open * 0.965 && chg < -1.5) {
+      prio = 8; sigCls = 'sig-brk'; sigTxt = '🛑 早盘抢筹砸破证伪';
+    } else if (it.blown_hi > 0 && px < it.blown_hi) {
+      prio = 8; sigCls = 'sig-near'; sigTxt = '⚠️ 曾炸板压制(需放量反包' + it.blown_hi.toFixed(2) + ')';
+    } else if (it.blown_hi > 0 && px >= it.blown_hi && vrPrev >= 1.30 && px <= it.chase) {
+      prio = 2; sigCls = 'sig-fire'; sigTxt = '🔴 放量反包前炸板顶·转强'; actTriggered = true;
+    } else if ((it.stage === 'SECOND_WAVE' || it.stage === 'ZT_WASH_WATCH') && ((px >= it.buy_lo && px <= it.buy_hi * 1.012) || (it.zt_avg > 0 && Math.abs(px / it.zt_avg - 1) <= 0.016)) && vrZt <= 0.78) {
+      prio = 1; sigCls = 'sig-2nd'; sigTxt = '🔁 回马枪到价·二波可吸'; actTriggered = true;
+    } else if (it.auc_open > 0 && px >= it.auc_open * 0.988 && px <= Math.max(it.buy_hi * 1.012, it.auc_open * 1.010) && px <= it.chase && chg >= 0.0 && chg <= 5.8) {
+      prio = 1; sigCls = 'sig-buy'; sigTxt = '🟢 早盘抢筹回踩承接·可吸'; actTriggered = true;
+    } else if (((px >= it.buy_lo && px <= it.buy_hi) || (low <= it.buy_hi && px >= low * 1.004 && px <= it.buy_hi * 1.008)) && vrEntry <= 0.92 && chg > -4.8) {
+      prio = 1; sigCls = 'sig-buy'; sigTxt = '🟢 触达买点·左侧可进场'; actTriggered = true;
+    } else if (it.auc_open > 0 && chg >= 1.8 && chg <= 6.8 && px > it.auc_open * 1.008 && px <= it.chase && candlePos >= 0.62) {
+      prio = 2; sigCls = 'sig-fire'; sigTxt = '🔴 早盘抢筹二次拉升·转强'; actTriggered = true;
+    } else if (chg >= 1.5 && chg <= 5.8 && px <= it.chase && vrPrev >= 1.35 && candlePos >= 0.60) {
+      prio = 2; sigCls = 'sig-fire'; sigTxt = '🔴 盘中放量点火·右侧启动'; actTriggered = true;
+    } else if (px > it.buy_hi && px <= it.buy_hi * 1.010 && vrEntry <= 0.95) {
+      prio = 3; sigCls = 'sig-near'; sigTxt = '🟡 逼近买点(差' + ((px/it.buy_hi - 1)*100).toFixed(1) + '%)'; actTriggered = true;
+    } else if (it.stage === 'SECOND_WAVE' || it.stage === 'READY_AMBUSH' || it.stage === 'CROSS_RESONANCE' || it.stage === 'AUCTION_MOVER') {
+      prio = 4; sigCls = (it.stage === 'SECOND_WAVE' ? 'sig-2nd' : 'sig-wait'); sigTxt = it.st_lbl;
+    }
+
+    const refBuy = actTriggered ? px : ((it.buy_lo + it.buy_hi) / 2);
+    const tpStr = (refBuy * 1.04).toFixed(2) + ' ~ ' + (refBuy * 1.06).toFixed(2);
+    const cutPx = (refBuy * 0.97).toFixed(2);
+    return { it, px, chg, cum, vrEntry, vrPrev, ts, prio, sigCls, sigTxt, actTriggered, tpStr, cutPx };
+  }
+
+  async function refreshRadar() {
+    if (!OLR_ITEMS.length) return;
+    const syms = OLR_ITEMS.map(x => x.sym);
+    for (let i = 0; i < syms.length; i += 40) {
+      await loadQt('https://qt.gtimg.cn/q=' + syms.slice(i, i + 40).join(','));
+    }
+    let allRows = OLR_ITEMS.map(evalLiveRow);
+    const hiddenZtCnt = allRows.filter(x => x.sigTxt.indexOf('涨停(不可买)') >= 0).length;
+    let rows = allRows.filter(x => x.sigTxt.indexOf('涨停(不可买)') < 0);
+    rows.sort((a, b) => (a.prio - b.prio) || ((a.it.in3080 ? 0 : 1) - (b.it.in3080 ? 0 : 1)));
+    const trigCnt = rows.filter(x => x.actTriggered).length;
+    let disp = olrOnlyTrig ? rows.filter(x => x.actTriggered) : rows.slice(0, MAX_DEF);
+
+    const tb = document.getElementById('olr_tbody');
+    if (!disp.length) {
+      tb.innerHTML = '<tr><td colspan="7" style="padding:18px;color:#64748b">当前盘口暂无老票落入实时触发区（可点右上角关闭「仅看已触发」查看全部留存蓄势老票）。</td></tr>';
+    } else {
+      tb.innerHTML = disp.map((r, idx) => {
+        const it = r.it;
+        const cCls = r.chg >= 0 ? 'up' : 'down';
+        const resB = it.is_res ? '<span class="res-anc" style="margin-right:3px">★双锚</span>' : '';
+        const posB = r.prio >= 8 ? '<span class="c-sub">0% 不可买/禁追</span>' : ('<span class="pos-emp-mid">● 单票 ' + it.pos + ' ●</span>');
+        const bgStyle = r.prio <= 2 ? ' style="background:#f0fdf4"' : (r.prio === 3 ? ' style="background:#fffbeb"' : '');
+        return '<tr' + bgStyle + '>' +
+          '<td><b>' + (idx + 1) + '</b></td>' +
+          '<td><span class="' + r.sigCls + '">' + r.sigTxt + '</span><br>' + posB + '</td>' +
+          '<td class="tl"><b>' + it.name + '</b> <span class="c-code">' + it.code + '</span><br><span class="c-sub">' + (it.mc ? it.mc.toFixed(1)+'亿' : '—') + ' · ' + it.ind + '</span></td>' +
+          '<td>' + (it.age === 0 ? '<b style="color:#c2410c">今早竞价</b>' : ('<b>第 ' + it.age + ' 天</b>')) + '<br><span class="c-sub">首入' + it.fdate + ' · ' + it.tags + '</span></td>' +
+          '<td><b>' + r.px.toFixed(2) + '</b> (<span class="' + cCls + '">' + (r.chg>=0?'+':'') + r.chg.toFixed(2) + '%</span>)<br><span class="c-sub">较首入 ' + (r.cum>=0?'+':'') + r.cum.toFixed(1) + '%</span></td>' +
+          '<td><b>' + r.vrEntry.toFixed(2) + 'x</b><br><span class="c-sub">较昨 ' + r.vrPrev.toFixed(2) + 'x</span></td>' +
+          '<td class="c-bp">' + resB + '<span class="buy-emp-box">【买】' + it.buy_str + '</span> <span class="nochase-pill">🚫不追&gt;' + it.chase.toFixed(2) + '</span><br>' +
+          '<span class="tp-emp-box" style="margin-top:3px">【止盈】' + r.tpStr + '</span> · <span class="sl-emp-box">【截断】D2&lt;' + r.cutPx + ' / 防' + it.stop.toFixed(2) + '</span></td>' +
+          '</tr>';
+      }).join('');
+    }
+    const sampleTs = (rows.find(x => x.ts && x.ts.length >= 14) || {}).ts || '';
+    const tsFmt = sampleTs ? (sampleTs.slice(8,10)+':'+sampleTs.slice(10,12)+':'+sampleTs.slice(12,14)) : '静态收盘快照';
+    document.getElementById('olr_ts').textContent = '可买信号 ' + trigCnt + ' 只' + (hiddenZtCnt > 0 ? (' · 已自动净池剔除已涨停 ' + hiddenZtCnt + ' 只') : '') + ' · 盘口 ' + tsFmt;
+  }
+
+  window.olrRefreshNow = refreshRadar;
+  window.olrToggleFilter = function() {
+    olrOnlyTrig = !olrOnlyTrig;
+    const b = document.getElementById('olr_flt_btn');
+    b.textContent = '仅看已触发机会: ' + (olrOnlyTrig ? '开' : '关');
+    b.classList.toggle('on', olrOnlyTrig);
+    refreshRadar();
+  };
+  window.olrToggleAuto = function() {
+    olrAutoOn = !olrAutoOn;
+    const b = document.getElementById('olr_auto_btn');
+    b.textContent = '⏱️ 30秒盯盘: ' + (olrAutoOn ? '开' : '关');
+    b.classList.toggle('on', olrAutoOn);
+  };
+
+  window.addEventListener('DOMContentLoaded', () => {
+    refreshRadar();
+    olrTimer = setInterval(() => {
+      if (!olrAutoOn) return;
+      const d = new Date();
+      const bjH = (d.getUTCHours() + 8) % 24, bjM = d.getUTCMinutes();
+      const hm = bjH * 60 + bjM;
+      if ((hm >= 9*60+24 && hm <= 11*60+32) || (hm >= 12*60+59 && hm <= 15*60+3)) {
+        refreshRadar();
+      }
+    }, 30000);
+  });
+})();
+</script>
+
+
+<div class="sec-hd">日常核心看盘区（按早盘 → 尾盘 → 盘后作息精简）</div>
+<div class="grid"><a class="rcard core-card" href="明日作战卡_1217.html" target="_blank"><div class="rtop"><span class="badge html">核心必看</span><span class="sz">15 KB</span></div><div class="rtit">★ 明日实战浓缩作战卡（独立打印/分享页）</div><div class="rdesc">海选浓缩5~8只 · 进攻/防守双轨红线</div><div class="rfn">明日作战卡_1217.html</div></a><a class="rcard core-card" href="涨停潜力_1217.html" target="_blank"><div class="rtop"><span class="badge html">核心必看</span><span class="sz">106 KB</span></div><div class="rtit">② ⚡ 盘中五档实时未板抓板台 / 涨停潜力表</div><div class="rdesc">每20秒实时剔除已涨停/卖一归零股 · 昨选+09:25竞价异动合流</div><div class="rfn">涨停潜力_1217.html</div></a><a class="rcard core-card" href="蓄势孵化跟踪_1217.html" target="_blank"><div class="rtop"><span class="badge html">核心必看</span><span class="sz">55 KB</span></div><div class="rtit">③ 🎯 近10日老票 & 早封硬板二波实时雷达</div><div class="rdesc">含近8日30-80亿10:30前零炸硬板种子 · 盘中30秒盯断板回踩二波</div><div class="rfn">蓄势孵化跟踪_1217.html</div></a><a class="rcard core-card" href="全选票30-80亿_1217.html" target="_blank"><div class="rtop"><span class="badge html">核心必看</span><span class="sz">151 KB</span></div><div class="rtit">④ 30-80 亿多源共振 & 三锚买点主表</div><div class="rdesc">已剔⑨与⑦未确认噪音 · 含T+1~T+7对口胜率</div><div class="rfn">全选票30-80亿_1217.html</div></a><a class="rcard core-card" href="涨停统计_1217.html" target="_blank"><div class="rtop"><span class="badge html">核心必看</span><span class="sz">46 KB</span></div><div class="rtit">⑤ 当日涨停板块梯队统计（15:05）</div><div class="rdesc">识别主线板块合力、最高连板与炸板率</div><div class="rfn">涨停统计_1217.html</div></a><a class="rcard core-card" href="新闻联播产业链_1217.html" target="_blank"><div class="rtop"><span class="badge html">核心必看</span><span class="sz">13 KB</span></div><div class="rtit">⑥ 新闻联播产业链风口梳理（20:40）</div><div class="rdesc">每日晚间政策催化映射行业龙头</div><div class="rfn">新闻联播产业链_1217.html</div></a><a class="rcard core-card" href="选股复盘_1217.html" target="_blank"><div class="rtop"><span class="badge html">核心必看</span><span class="sz">4804 KB</span></div><div class="rtit">⑧ 📊 全模型每日选股回测复盘明细</div><div class="rdesc">10大底层模型逐日胜率校准底座 · 动态驱动选票过滤</div><div class="rfn">选股复盘_1217.html</div></a><a class="rcard core-card" href="选票逐日跟踪_1217.html" target="_blank"><div class="rtop"><span class="badge html">核心必看</span><span class="sz">12225 KB</span></div><div class="rtit">⑨ 🗓️ 历史选票逐日跟踪全景矩阵</div><div class="rdesc">全历史老票入选后 D+1~D+N 每天涨跌与触板全记录</div><div class="rfn">选票逐日跟踪_1217.html</div></a></div>
+<details class="arch-drawer"><summary>📂 展开底层全量明细、16表 Excel 与专项回测归档库（已折叠收起 10 份，日常看上方作战卡与核心表即可）</summary><div class="grid arch-grid"><a class="rcard arch-card" href="高胜率埋伏_1217.html" target="_blank"><div class="rtop"><span class="badge arch">HTML</span><span class="sz">11 KB</span></div><div class="rtit">高胜率埋伏七窗口（多空对口双档版）</div><div class="rfn">高胜率埋伏_1217.html</div></a><a class="rcard arch-card" href="沪主板放量_1217.html" target="_blank"><div class="rtop"><span class="badge arch">HTML</span><span class="sz">77 KB</span></div><div class="rtit">沪主板 1.3 倍放量（良性进攻分层版）</div><div class="rfn">沪主板放量_1217.html</div></a><a class="rcard arch-card" href="交叉重合汇总_1217.html" target="_blank"><div class="rtop"><span class="badge arch">HTML</span><span class="sz">270 KB</span></div><div class="rtit">交叉重合与近 5 日热门板块汇总</div><div class="rfn">交叉重合汇总_1217.html</div></a><a class="rcard arch-card" href="高胜率总表_1217.html" target="_blank"><div class="rtop"><span class="badge arch">HTML</span><span class="sz">52 KB</span></div><div class="rtit">高胜率总表 30-80 亿</div><div class="rfn">高胜率总表_1217.html</div></a><a class="rcard arch-card" href="选票买点与锚点回溯_1217.html" target="_blank"><div class="rtop"><span class="badge arch">HTML</span><span class="sz">105 KB</span></div><div class="rtit">每日选票参考买点与 5 日线·前板均价回溯</div><div class="rfn">选票买点与锚点回溯_1217.html</div></a><a class="rcard arch-card" href="T1进出场与竞价套路回测_1217.html" target="_blank"><div class="rtop"><span class="badge arch">HTML</span><span class="sz">19 KB</span></div><div class="rtit">T+1 真实进出场与 09:25 竞价套路回测</div><div class="rfn">T1进出场与竞价套路回测_1217.html</div></a><a class="rcard arch-card" href="每日汇总_1217.html" target="_blank"><div class="rtop"><span class="badge arch">HTML</span><span class="sz">5646 KB</span></div><div class="rtit">收盘每日汇总（全量总表 HTML）</div><div class="rfn">每日汇总_1217.html</div></a><a class="rcard arch-card" href="每日汇总_1217.xlsx" target="_blank"><div class="rtop"><span class="badge xlsx">XLSX</span><span class="sz">2010 KB</span></div><div class="rtit">收盘每日汇总（16工作表完整 Excel）</div><div class="rfn">每日汇总_1217.xlsx</div></a><a class="rcard arch-card" href="核心表格_1217.html" target="_blank"><div class="rtop"><span class="badge arch">HTML</span><span class="sz">23 KB</span></div><div class="rtit">收盘每日汇总（核心极简表）</div><div class="rfn">核心表格_1217.html</div></a><a class="rcard arch-card" href="每日汇总_1217_全表网页版.html" target="_blank"><div class="rtop"><span class="badge arch">HTML</span><span class="sz">7423 KB</span></div><div class="rtit">收盘每日汇总（全表平铺版）</div><div class="rfn">每日汇总_1217_全表网页版.html</div></a></div></details>
+<div class="mcard"><h3>当日尚未到点生成的核心任务（5 项）</h3><ul><li>💼 手头持仓买入点录入 & 明日走势预警器（<code>持仓走势预警_1217.html</code>）</li><li>★ 联播风口 × 下一交易日盘前催化预演（20:42）（<code>盘前催化预演_1217.html</code>）</li><li>① 09:26 全市场竞价抢筹 × 昨选重复着重榜（<code>竞价分析_1217.html</code>）</li><li>⑦ 📈 作战卡近 5 日 T+1 实盘复盘成绩单（<code>作战卡实盘复盘_1217.html</code>）</li><li>⑩ 🧬 全选票涨停漏板回溯 & 作战卡进化账本（<code>涨停漏板回溯与作战卡进化_1217.html</code>）</li></ul></div>
+<footer>客观技术形态与滚动回测统计 · 不构成任何买卖建议</footer>
+</div></body></html>
