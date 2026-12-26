@@ -3004,18 +3004,19 @@
   }
  ],
  "rehearsal_meta": {
-  "updated_at": "2026-12-25 21:17",
+  "updated_at": "2026-12-26 21:13",
   "trade_date": "2026-12-25",
-  "latest_news_date": "2026-12-25",
+  "latest_news_date": "2026-12-26",
   "ep_dates": [
-   "2026-12-25"
+   "2026-12-25",
+   "2026-12-26"
   ],
-  "ep_span": "2026-12-25",
-  "n_episodes": 1,
-  "n_themes": 4,
-  "n_dual_resonance": 5,
+  "ep_span": "12-25 ~ 12-26",
+  "n_episodes": 2,
+  "n_themes": 7,
+  "n_dual_resonance": 17,
   "n_promoted": 1,
-  "next_session_lbl": "明日",
+  "next_session_lbl": "下周一",
   "rehearsal_html": "盘前催化预演_1225.html"
  }
 }
