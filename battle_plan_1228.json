@@ -3201,16 +3201,16 @@
   }
  ],
  "rehearsal_meta": {
-  "updated_at": "2026-12-28 16:42",
+  "updated_at": "2026-12-28 21:32",
   "trade_date": "2026-12-28",
-  "latest_news_date": "2026-12-27",
+  "latest_news_date": "2026-12-28",
   "ep_dates": [
-   "2026-12-27"
+   "2026-12-28"
   ],
-  "ep_span": "2026-12-27（暂借上期预演）",
+  "ep_span": "2026-12-28",
   "n_episodes": 1,
-  "n_themes": 4,
-  "n_dual_resonance": 17,
+  "n_themes": 3,
+  "n_dual_resonance": 6,
   "n_promoted": 1,
   "next_session_lbl": "明日",
   "rehearsal_html": "盘前催化预演_1228.html"
