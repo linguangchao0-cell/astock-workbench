@@ -1,0 +1,10 @@
+{
+ "today": "2026-12-28",
+ "hits": [],
+ "pool_total": 3052,
+ "rule": {
+  "rng60": 25.0,
+  "glue": 4.0,
+  "shrink_to": 0.8
+ }
+}

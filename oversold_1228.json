@@ -1,0 +1,164 @@
+{
+ "date": "2026-12-28",
+ "market": {
+  "state": "bear",
+  "sh_close": 3553.67,
+  "ma20": 3619.0,
+  "chg": -0.11,
+  "date": "2026-12-28"
+ },
+ "market_down": true,
+ "n": 3,
+ "n_strong": 3,
+ "n_weak": 0,
+ "items": [
+  {
+   "last_day": "2026-12-28",
+   "close": 9.1,
+   "hist": -0.1289,
+   "green_days": 3,
+   "ma20": 9.84,
+   "dev": -7.5,
+   "ma20_slope": 1.03,
+   "seg": {
+    "n_seg": 6,
+    "lens": [
+     10,
+     19,
+     8,
+     7,
+     17,
+     3
+    ],
+    "red": 35,
+    "grn": 29,
+    "cv": 0.527,
+    "bal": 17.1
+   },
+   "seg_ok": true,
+   "chg_prev": -6.95,
+   "name": "华尔泰",
+   "symbol": "sz001217",
+   "chg": -6.953
+  },
+  {
+   "last_day": "2026-12-28",
+   "close": 7.17,
+   "hist": -0.2535,
+   "green_days": 6,
+   "ma20": 8.01,
+   "dev": -10.5,
+   "ma20_slope": 3.41,
+   "seg": {
+    "n_seg": 6,
+    "lens": [
+     1,
+     19,
+     14,
+     9,
+     13,
+     6
+    ],
+    "red": 28,
+    "grn": 34,
+    "cv": 0.563,
+    "bal": 17.6
+   },
+   "seg_ok": true,
+   "chg_prev": -6.03,
+   "name": "黑牡丹",
+   "symbol": "sh600510",
+   "chg": -6.029
+  },
+  {
+   "last_day": "2026-12-28",
+   "close": 9.88,
+   "hist": -0.3295,
+   "green_days": 4,
+   "ma20": 11.05,
+   "dev": -10.62,
+   "ma20_slope": 3.23,
+   "seg": {
+    "n_seg": 6,
+    "lens": [
+     7,
+     22,
+     5,
+     10,
+     15,
+     4
+    ],
+    "red": 27,
+    "grn": 36,
+    "cv": 0.599,
+    "bal": 25.0
+   },
+   "seg_ok": true,
+   "chg_prev": -5.09,
+   "name": "四方新材",
+   "symbol": "sh605122",
+   "chg": -5.091
+  }
+ ],
+ "n_near": 2,
+ "near": [
+  {
+   "last_day": "2026-12-28",
+   "close": 20.14,
+   "hist": -0.3298,
+   "green_days": 5,
+   "ma20": 21.95,
+   "dev": -8.26,
+   "ma20_slope": 1.22,
+   "seg": {
+    "n_seg": 6,
+    "lens": [
+     27,
+     42,
+     8,
+     9,
+     16,
+     5
+    ],
+    "red": 51,
+    "grn": 56,
+    "cv": 0.728,
+    "bal": 8.9
+   },
+   "seg_ok": false,
+   "chg_prev": -5.09,
+   "name": "西部黄金",
+   "symbol": "sh601069",
+   "chg": -5.09
+  },
+  {
+   "last_day": "2026-12-28",
+   "close": 25.22,
+   "hist": -0.3661,
+   "green_days": 4,
+   "ma20": 27.04,
+   "dev": -6.75,
+   "ma20_slope": 2.23,
+   "seg": {
+    "n_seg": 6,
+    "lens": [
+     29,
+     41,
+     13,
+     3,
+     18,
+     4
+    ],
+    "red": 60,
+    "grn": 48,
+    "cv": 0.751,
+    "bal": 20.0
+   },
+   "seg_ok": false,
+   "chg_prev": -5.86,
+   "name": "盛达资源",
+   "symbol": "sz000603",
+   "chg": -5.86
+  }
+ ]
+}
