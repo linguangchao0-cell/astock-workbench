@@ -1,0 +1,56 @@
+{
+ "today": "2026-12-29",
+ "date": "2026-12-29",
+ "rule": {
+  "vr_dormant": 0.7,
+  "expand_min": 2.0,
+  "look": 30
+ },
+ "hits": [
+  {
+   "name": "恒为科技",
+   "symbol": "sh603496",
+   "code": "603496",
+   "board": "主板",
+   "trade": 21.29,
+   "chg": 10.03,
+   "vr_y": 0.27,
+   "expand": 2.99,
+   "drawdown": -6.46,
+   "day": "2026-12-29",
+   "amount_yi": 3.48,
+   "turn": 5.23,
+   "mktcap_yi": 68.2
+  },
+  {
+   "name": "曲江文旅",
+   "symbol": "sh600706",
+   "code": "600706",
+   "board": "主板",
+   "trade": 6.22,
+   "chg": 10.09,
+   "vr_y": 0.44,
+   "expand": 2.77,
+   "drawdown": -17.72,
+   "day": "2026-12-29",
+   "amount_yi": 1.77,
+   "turn": 11.44,
+   "mktcap_yi": 15.9
+  },
+  {
+   "name": "一彬科技",
+   "symbol": "sz001278",
+   "code": "001278",
+   "board": "主板",
+   "trade": 12.57,
+   "chg": 0.32,
+   "vr_y": 0.35,
+   "expand": 7.55,
+   "drawdown": -18.75,
+   "day": "2026-12-29",
+   "amount_yi": 1.67,
+   "turn": 15.89,
+   "mktcap_yi": 15.5
+  }
+ ]
+}

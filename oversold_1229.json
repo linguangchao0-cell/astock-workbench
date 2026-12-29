@@ -1,0 +1,17 @@
+{
+ "date": "2026-12-29",
+ "market": {
+  "state": "bear",
+  "sh_close": 3561.93,
+  "ma20": 3614.43,
+  "chg": 0.23,
+  "date": "2026-12-29"
+ },
+ "market_down": false,
+ "n": 0,
+ "n_strong": 0,
+ "n_weak": 0,
+ "items": [],
+ "n_near": 0,
+ "near": []
+}
