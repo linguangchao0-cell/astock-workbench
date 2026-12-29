@@ -1,0 +1,1451 @@
+{
+ "date": "2026-12-29",
+ "latest_news_date": "2026-12-28",
+ "meta": {
+  "updated_at": "2026-12-29 16:24",
+  "trade_date": "2026-12-29",
+  "latest_news_date": "2026-12-28",
+  "ep_dates": [
+   "2026-12-28"
+  ],
+  "ep_span": "2026-12-28（暂借上期预演）",
+  "n_episodes": 1,
+  "n_themes": 3,
+  "n_dual_resonance": 7,
+  "n_promoted": 1,
+  "next_session_lbl": "明日",
+  "rehearsal_html": "盘前催化预演_1229.html"
+ },
+ "catalyzed_map": {
+  "600234": {
+   "name": "科新发展",
+   "themes": [
+    "文旅·影视"
+   ],
+   "role_tag": "★★ 晚间联播提拔进卡",
+   "guard_leaders": [
+    "中国中免(601888)",
+    "巨人网络(002558)"
+   ]
+  },
+  "603969": {
+   "name": "银龙股份",
+   "themes": [
+    "基建·交通"
+   ],
+   "role_tag": "★ 选票池联播共振观察",
+   "guard_leaders": [
+    "中国建筑(601668)",
+    "中国中铁(601390)"
+   ]
+  },
+  "002033": {
+   "name": "丽江股份",
+   "themes": [
+    "文旅·影视"
+   ],
+   "role_tag": "★ 选票池联播共振观察",
+   "guard_leaders": [
+    "中国中免(601888)",
+    "巨人网络(002558)"
+   ]
+  },
+  "002159": {
+   "name": "三特索道",
+   "themes": [
+    "文旅·影视"
+   ],
+   "role_tag": "★ 选票池联播共振观察",
+   "guard_leaders": [
+    "中国中免(601888)",
+    "巨人网络(002558)"
+   ]
+  },
+  "603200": {
+   "name": "上海洗霸",
+   "themes": [
+    "环保·生态·双碳"
+   ],
+   "role_tag": "★ 选票池联播共振观察",
+   "guard_leaders": [
+    "电投水电(600292)",
+    "兴蓉环境(000598)"
+   ]
+  },
+  "603279": {
+   "name": "景津装备",
+   "themes": [
+    "环保·生态·双碳"
+   ],
+   "role_tag": "★ 选票池联播共振观察",
+   "guard_leaders": [
+    "电投水电(600292)",
+    "兴蓉环境(000598)"
+   ]
+  },
+  "603098": {
+   "name": "森特股份",
+   "themes": [
+    "基建·交通"
+   ],
+   "role_tag": "★ 选票池联播共振观察",
+   "guard_leaders": [
+    "中国建筑(601668)",
+    "中国中铁(601390)"
+   ]
+  }
+ },
+ "dual_resonance": [
+  {
+   "symbol": "sh600234",
+   "code": "600234",
+   "name": "科新发展",
+   "mktcap_yi": 46.5,
+   "in_3080": true,
+   "amount_yi": 1.91,
+   "close": 17.72,
+   "chg": 0.06,
+   "industry": "综合",
+   "hot_rank": 0,
+   "n_families": 1,
+   "labels": [
+    "沪1.3x良性放量"
+   ],
+   "track": "DEFENSE",
+   "track_label": "🛡️ 三锚低吸防守轨",
+   "single_pos": "≤10% 轻仓试错",
+   "pos_tier": "DEF",
+   "tp_range_str": "18.23 ~ 18.58",
+   "d2_cut_px": 17.0,
+   "auc_rule": "09:25不深低开(>-3%)且不破防守位 16.79 即有效；高开>+3.0%不追",
+   "intra_rule": "盘中挂 17.35 ~ 17.71（★5日线×前板顶底位共振）等分时下探低吸，不到不追",
+   "exit_rule": "止盈 18.23 ~ 18.58 (+4%~+6%) / D2破 17.00 (-3%)截断",
+   "env_w3": null,
+   "zt_rate_hist": 7.0,
+   "profile": "强势加速",
+   "touch_130": 22,
+   "families_list": [
+    "F_VS"
+   ],
+   "evo_boost": 14.0,
+   "is_icebreaker": false,
+   "hot_cap_exempt": false,
+   "bp": {
+    "symbol": "sh600234",
+    "c0": 17.72,
+    "day_chg": 0.06,
+    "buy_lo": 17.35,
+    "buy_hi": 17.71,
+    "buy_mid": 17.53,
+    "buy_range_str": "17.35 ~ 17.71",
+    "buy_pct_str": "-2.1%~-0.1%",
+    "anchor_type": "★5日线×前板顶底位共振",
+    "is_resonance": true,
+    "ma5": 17.29,
+    "ma5_next": 17.43,
+    "ma20": 15.78,
+    "zt_avg": 16.73,
+    "zt_close": 17.71,
+    "zt_low": 15.74,
+    "zt_day": "2026-12-28",
+    "zt_gap": 1,
+    "zt_kind": "实封",
+    "blown_high": null,
+    "blown_day": null,
+    "chase_max": 18.52,
+    "chase_pct": 4.5,
+    "stop_px": 16.79,
+    "stop_lbl": "买点-3.2%",
+    "hist_win": 43.9,
+    "hist_fill": 71.2,
+    "hist_n": 692,
+    "phase_code": "DEFENSE",
+    "total_pos": "0% ~ 20%",
+    "tp_lo": 18.23,
+    "tp_hi": 18.58,
+    "tp_range_str": "18.23 ~ 18.58",
+    "d2_cut_px": 17.0,
+    "single_pos": "≤10% 轻仓试错",
+    "pos_tier": "DEF"
+   },
+   "score": 100.1,
+   "news_themes": [
+    "文旅·影视"
+   ],
+   "promoted_by_news": true,
+   "role_tag": "★★ 晚间联播提拔进卡",
+   "guard_leaders": [
+    "中国中免(601888)",
+    "巨人网络(002558)"
+   ],
+   "scenarios": {
+    "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【中国中免(601888) / 巨人网络(002558)】红盘护航 → 不必追高急拉，观察早盘回踩 17.35 ~ 17.71 企稳低吸",
+    "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 16.79 → 利好未透支高开溢价，挂三锚买点【17.35 ~ 17.71】等分时下探低吸",
+    "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >18.52 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+   }
+  },
+  {
+   "symbol": "sh603969",
+   "code": "603969",
+   "name": "银龙股份",
+   "mktcap_yi": 53.1,
+   "in_3080": true,
+   "amount_yi": 4.53,
+   "close": 6.09,
+   "chg": 7.03,
+   "industry": "金属制品",
+   "hot_rank": 0,
+   "n_families": 1,
+   "labels": [
+    "沪1.3x良性放量"
+   ],
+   "track": "DEFENSE",
+   "track_label": "🛡️ 三锚低吸防守轨",
+   "single_pos": "≤10% 轻仓试错",
+   "pos_tier": "DEF",
+   "tp_range_str": "6.23 ~ 6.35",
+   "d2_cut_px": 5.81,
+   "auc_rule": "09:25不深低开(>-3%)且不破防守位 5.75 即有效；高开>+3.0%不追",
+   "intra_rule": "盘中挂 5.94 ~ 6.04（乖离偏大·等回踩MA5方向）等分时下探低吸，不到不追",
+   "exit_rule": "止盈 6.23 ~ 6.35 (+4%~+6%) / D2破 5.81 (-3%)截断",
+   "env_w3": null,
+   "zt_rate_hist": 13.0,
+   "profile": "强势加速·巨量",
+   "touch_130": 4,
+   "families_list": [
+    "F_VS"
+   ],
+   "evo_boost": 14.0,
+   "is_icebreaker": false,
+   "hot_cap_exempt": false,
+   "bp": {
+    "symbol": "sh603969",
+    "c0": 6.09,
+    "day_chg": 7.03,
+    "buy_lo": 5.94,
+    "buy_hi": 6.04,
+    "buy_mid": 5.99,
+    "buy_range_str": "5.94 ~ 6.04",
+    "buy_pct_str": "-2.5%~-0.8%",
+    "anchor_type": "乖离偏大·等回踩MA5方向",
+    "is_resonance": false,
+    "ma5": 5.41,
+    "ma5_next": 5.63,
+    "ma20": 5.2,
+    "zt_avg": 5.4,
+    "zt_close": 5.69,
+    "zt_low": 5.1,
+    "zt_day": "2026-12-28",
+    "zt_gap": 1,
+    "zt_kind": "实封",
+    "blown_high": null,
+    "blown_day": null,
+    "chase_max": 6.36,
+    "chase_pct": 4.4,
+    "stop_px": 5.75,
+    "stop_lbl": "买点-3.2%",
+    "hist_win": 51.7,
+    "hist_fill": 60.8,
+    "hist_n": 6029,
+    "phase_code": "DEFENSE",
+    "total_pos": "0% ~ 20%",
+    "tp_lo": 6.23,
+    "tp_hi": 6.35,
+    "tp_range_str": "6.23 ~ 6.35",
+    "d2_cut_px": 5.81,
+    "single_pos": "≤10% 轻仓试错",
+    "pos_tier": "DEF"
+   },
+   "score": 86.4,
+   "news_themes": [
+    "基建·交通"
+   ],
+   "promoted_by_news": true,
+   "role_tag": "★ 选票池联播共振观察",
+   "guard_leaders": [
+    "中国建筑(601668)",
+    "中国中铁(601390)"
+   ],
+   "scenarios": {
+    "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【中国建筑(601668) / 中国中铁(601390)】红盘护航 → 不必追高急拉，观察早盘回踩 5.94 ~ 6.04 企稳低吸",
+    "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 5.75 → 利好未透支高开溢价，挂三锚买点【5.94 ~ 6.04】等分时下探低吸",
+    "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >6.36 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+   }
+  },
+  {
+   "symbol": "sz002033",
+   "code": "002033",
+   "name": "丽江股份",
+   "mktcap_yi": 48.2,
+   "in_3080": true,
+   "amount_yi": 0.92,
+   "close": 8.77,
+   "chg": 1.74,
+   "industry": "旅游综合",
+   "hot_rank": 0,
+   "n_families": 2,
+   "labels": [
+    "①绿柱2天·稳步",
+    "②零轴转红",
+    "⑩贴零轴"
+   ],
+   "track": "DEFENSE",
+   "track_label": "🛡️ 三锚低吸防守轨",
+   "single_pos": "≤10% 轻仓试错",
+   "pos_tier": "DEF",
+   "tp_range_str": "9.03 ~ 9.20",
+   "d2_cut_px": 8.42,
+   "auc_rule": "09:25不深低开(>-3%)且不破防守位 8.35 即有效；高开>+3.0%不追",
+   "intra_rule": "盘中挂 8.63 ~ 8.73（回踩5日线低吸）等分时下探低吸，不到不追",
+   "exit_rule": "止盈 9.03 ~ 9.20 (+4%~+6%) / D2破 8.42 (-3%)截断",
+   "env_w3": 52.1,
+   "zt_rate_hist": 0.6,
+   "profile": "形态共振",
+   "touch_130": 0,
+   "families_list": [
+    "F_T1",
+    "F_ZERO"
+   ],
+   "evo_boost": 14.0,
+   "is_icebreaker": false,
+   "hot_cap_exempt": false,
+   "bp": {
+    "symbol": "sz002033",
+    "c0": 8.77,
+    "day_chg": 1.74,
+    "buy_lo": 8.63,
+    "buy_hi": 8.73,
+    "buy_mid": 8.68,
+    "buy_range_str": "8.63 ~ 8.73",
+    "buy_pct_str": "-1.6%~-0.5%",
+    "anchor_type": "回踩5日线低吸",
+    "is_resonance": false,
+    "ma5": 8.68,
+    "ma5_next": 8.7,
+    "ma20": 8.59,
+    "zt_avg": null,
+    "zt_close": null,
+    "zt_low": null,
+    "zt_day": null,
+    "zt_gap": null,
+    "zt_kind": null,
+    "blown_high": null,
+    "blown_day": null,
+    "chase_max": 9.03,
+    "chase_pct": 3.0,
+    "stop_px": 8.35,
+    "stop_lbl": "买点-3.2%",
+    "hist_win": 48.1,
+    "hist_fill": 73.2,
+    "hist_n": 4854,
+    "phase_code": "DEFENSE",
+    "total_pos": "0% ~ 20%",
+    "tp_lo": 9.03,
+    "tp_hi": 9.2,
+    "tp_range_str": "9.03 ~ 9.20",
+    "d2_cut_px": 8.42,
+    "single_pos": "≤10% 轻仓试错",
+    "pos_tier": "DEF"
+   },
+   "score": 81.7,
+   "news_themes": [
+    "文旅·影视"
+   ],
+   "promoted_by_news": true,
+   "role_tag": "★ 选票池联播共振观察",
+   "guard_leaders": [
+    "中国中免(601888)",
+    "巨人网络(002558)"
+   ],
+   "scenarios": {
+    "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【中国中免(601888) / 巨人网络(002558)】红盘护航 → 不必追高急拉，观察早盘回踩 8.63 ~ 8.73 企稳低吸",
+    "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 8.35 → 利好未透支高开溢价，挂三锚买点【8.63 ~ 8.73】等分时下探低吸",
+    "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >9.03 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+   }
+  },
+  {
+   "symbol": "sz002159",
+   "code": "002159",
+   "name": "三特索道",
+   "mktcap_yi": 24.3,
+   "in_3080": false,
+   "amount_yi": 0.55,
+   "close": 13.7,
+   "chg": 2.39,
+   "industry": "旅游综合",
+   "hot_rank": 0,
+   "n_families": 2,
+   "labels": [
+    "①绿柱3天·稳步",
+    "②零轴转红",
+    "⑩贴零轴"
+   ],
+   "track": "DEFENSE",
+   "track_label": "🛡️ 三锚低吸防守轨",
+   "single_pos": "≤10% 轻仓试错",
+   "pos_tier": "DEF",
+   "tp_range_str": "14.01 ~ 14.28",
+   "d2_cut_px": 13.07,
+   "auc_rule": "09:25不深低开(>-3%)且不破防守位 13.21 即有效；高开>+3.0%不追",
+   "intra_rule": "盘中挂 13.41 ~ 13.53（回踩5日线低吸）等分时下探低吸，不到不追",
+   "exit_rule": "止盈 14.01 ~ 14.28 (+4%~+6%) / D2破 13.07 (-3%)截断",
+   "env_w3": null,
+   "zt_rate_hist": null,
+   "profile": "活跃股性",
+   "touch_130": 2,
+   "families_list": [
+    "F_T1",
+    "F_ZERO"
+   ],
+   "evo_boost": 14.0,
+   "is_icebreaker": false,
+   "hot_cap_exempt": false,
+   "bp": {
+    "symbol": "sz002159",
+    "c0": 13.7,
+    "day_chg": 2.39,
+    "buy_lo": 13.41,
+    "buy_hi": 13.53,
+    "buy_mid": 13.47,
+    "buy_range_str": "13.41 ~ 13.53",
+    "buy_pct_str": "-2.1%~-1.2%",
+    "anchor_type": "回踩5日线低吸",
+    "is_resonance": false,
+    "ma5": 13.43,
+    "ma5_next": 13.46,
+    "ma20": 13.32,
+    "zt_avg": null,
+    "zt_close": null,
+    "zt_low": null,
+    "zt_day": null,
+    "zt_gap": null,
+    "zt_kind": null,
+    "blown_high": null,
+    "blown_day": null,
+    "chase_max": 14.11,
+    "chase_pct": 3.0,
+    "stop_px": 13.21,
+    "stop_lbl": "MA20破位",
+    "hist_win": 48.1,
+    "hist_fill": 73.2,
+    "hist_n": 4854,
+    "phase_code": "DEFENSE",
+    "total_pos": "0% ~ 20%",
+    "tp_lo": 14.01,
+    "tp_hi": 14.28,
+    "tp_range_str": "14.01 ~ 14.28",
+    "d2_cut_px": 13.07,
+    "single_pos": "≤10% 轻仓试错",
+    "pos_tier": "DEF"
+   },
+   "score": 75.0,
+   "news_themes": [
+    "文旅·影视"
+   ],
+   "promoted_by_news": true,
+   "role_tag": "★ 选票池联播共振观察",
+   "guard_leaders": [
+    "中国中免(601888)",
+    "巨人网络(002558)"
+   ],
+   "scenarios": {
+    "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【中国中免(601888) / 巨人网络(002558)】红盘护航 → 不必追高急拉，观察早盘回踩 13.41 ~ 13.53 企稳低吸",
+    "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 13.21 → 利好未透支高开溢价，挂三锚买点【13.41 ~ 13.53】等分时下探低吸",
+    "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >14.11 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+   }
+  },
+  {
+   "symbol": "sh603200",
+   "code": "603200",
+   "name": "上海洗霸",
+   "mktcap_yi": 78.8,
+   "in_3080": true,
+   "amount_yi": 6.32,
+   "close": 44.9,
+   "chg": -5.07,
+   "industry": "环保工程及服务",
+   "hot_rank": 1,
+   "n_families": 2,
+   "labels": [
+    "📺老票5日迎联播唤醒",
+    "放量"
+   ],
+   "track": "DEFENSE",
+   "track_label": "🛡️ 三锚低吸防守轨",
+   "auc_rule": "09:25不破防守位 42.41 即有效；看同主题中军风向，高开>+3.5%不追",
+   "intra_rule": "老票迎晚间催化，盘中依托 44.11 ~ 45.03 低吸承接",
+   "env_w3": null,
+   "zt_rate_hist": null,
+   "touch_130": 2,
+   "bp": {
+    "symbol": "sh603200",
+    "c0": 44.9,
+    "day_chg": -5.07,
+    "buy_lo": 44.11,
+    "buy_hi": 45.03,
+    "buy_mid": 44.57,
+    "buy_range_str": "44.11 ~ 45.03",
+    "buy_pct_str": "-1.8%~+0.3%",
+    "anchor_type": "★5日线×前板均价共振",
+    "is_resonance": true,
+    "ma5": 45.45,
+    "ma5_next": 45.51,
+    "ma20": 43.27,
+    "zt_avg": 44.45,
+    "zt_close": 46.16,
+    "zt_low": 42.75,
+    "zt_day": "2026-12-15",
+    "zt_gap": 10,
+    "zt_kind": "实封",
+    "blown_high": null,
+    "blown_day": null,
+    "chase_max": 46.25,
+    "chase_pct": 3.0,
+    "stop_px": 42.41,
+    "stop_lbl": "前板最低",
+    "hist_win": 43.9,
+    "hist_fill": 71.2,
+    "hist_n": 692,
+    "phase_code": "DEFENSE",
+    "total_pos": "0% ~ 20%",
+    "tp_lo": 46.35,
+    "tp_hi": 47.24,
+    "tp_range_str": "46.35 ~ 47.24",
+    "d2_cut_px": 43.23,
+    "single_pos": "≤10% 轻仓试错",
+    "pos_tier": "DEF"
+   },
+   "score": 72.4,
+   "awakened_old_pick": true,
+   "news_themes": [
+    "环保·生态·双碳"
+   ],
+   "promoted_by_news": true,
+   "role_tag": "★ 选票池联播共振观察",
+   "guard_leaders": [
+    "电投水电(600292)",
+    "兴蓉环境(000598)"
+   ],
+   "scenarios": {
+    "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【电投水电(600292) / 兴蓉环境(000598)】红盘护航 → 不必追高急拉，观察早盘回踩 44.11 ~ 45.03 企稳低吸",
+    "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 42.41 → 利好未透支高开溢价，挂三锚买点【44.11 ~ 45.03】等分时下探低吸",
+    "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >46.25 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+   }
+  },
+  {
+   "symbol": "sh603279",
+   "code": "603279",
+   "name": "景津装备",
+   "mktcap_yi": 77.6,
+   "in_3080": true,
+   "amount_yi": 0.46,
+   "close": 13.47,
+   "chg": 0.67,
+   "industry": "环保设备",
+   "hot_rank": 1,
+   "n_families": 2,
+   "labels": [
+    "📺老票6日迎联播唤醒",
+    "①绿柱",
+    "多模共振×2"
+   ],
+   "track": "DEFENSE",
+   "track_label": "🛡️ 三锚低吸防守轨",
+   "auc_rule": "09:25不破防守位 12.86 即有效；看同主题中军风向，高开>+3.5%不追",
+   "intra_rule": "老票迎晚间催化，盘中依托 13.28 ~ 13.47 低吸承接",
+   "env_w3": null,
+   "zt_rate_hist": null,
+   "touch_130": 2,
+   "bp": {
+    "symbol": "sh603279",
+    "c0": 13.47,
+    "day_chg": 0.67,
+    "buy_lo": 13.28,
+    "buy_hi": 13.47,
+    "buy_mid": 13.38,
+    "buy_range_str": "13.28 ~ 13.47",
+    "buy_pct_str": "-1.4%~+0.0%",
+    "anchor_type": "回踩5日线低吸",
+    "is_resonance": false,
+    "ma5": 13.43,
+    "ma5_next": 13.43,
+    "ma20": 13.39,
+    "zt_avg": null,
+    "zt_close": null,
+    "zt_low": null,
+    "zt_day": null,
+    "zt_gap": null,
+    "zt_kind": null,
+    "blown_high": null,
+    "blown_day": null,
+    "chase_max": 13.87,
+    "chase_pct": 3.0,
+    "stop_px": 12.86,
+    "stop_lbl": "买点-3.2%",
+    "hist_win": 48.1,
+    "hist_fill": 73.2,
+    "hist_n": 4854,
+    "phase_code": "DEFENSE",
+    "total_pos": "0% ~ 20%",
+    "tp_lo": 13.92,
+    "tp_hi": 14.18,
+    "tp_range_str": "13.92 ~ 14.18",
+    "d2_cut_px": 12.98,
+    "single_pos": "≤10% 轻仓试错",
+    "pos_tier": "DEF"
+   },
+   "score": 72.2,
+   "awakened_old_pick": true,
+   "news_themes": [
+    "环保·生态·双碳"
+   ],
+   "promoted_by_news": true,
+   "role_tag": "★ 选票池联播共振观察",
+   "guard_leaders": [
+    "电投水电(600292)",
+    "兴蓉环境(000598)"
+   ],
+   "scenarios": {
+    "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【电投水电(600292) / 兴蓉环境(000598)】红盘护航 → 不必追高急拉，观察早盘回踩 13.28 ~ 13.47 企稳低吸",
+    "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 12.86 → 利好未透支高开溢价，挂三锚买点【13.28 ~ 13.47】等分时下探低吸",
+    "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >13.87 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+   }
+  },
+  {
+   "symbol": "sh603098",
+   "code": "603098",
+   "name": "森特股份",
+   "mktcap_yi": 69.5,
+   "in_3080": true,
+   "amount_yi": 0.99,
+   "close": 12.89,
+   "chg": -1.0,
+   "industry": "建筑装饰",
+   "hot_rank": 1,
+   "n_families": 2,
+   "labels": [
+    "📺老票8日迎联播唤醒",
+    "放量",
+    "沪1.3x良性放量"
+   ],
+   "track": "DEFENSE",
+   "track_label": "🛡️ 三锚低吸防守轨",
+   "auc_rule": "09:25不破防守位 12.25 即有效；看同主题中军风向，高开>+3.5%不追",
+   "intra_rule": "老票迎晚间催化，盘中依托 12.65 ~ 12.79 低吸承接",
+   "env_w3": null,
+   "zt_rate_hist": null,
+   "touch_130": 2,
+   "bp": {
+    "symbol": "sh603098",
+    "c0": 12.89,
+    "day_chg": -1.0,
+    "buy_lo": 12.65,
+    "buy_hi": 12.79,
+    "buy_mid": 12.72,
+    "buy_range_str": "12.65 ~ 12.79",
+    "buy_pct_str": "-1.9%~-0.8%",
+    "anchor_type": "回踩5日线低吸",
+    "is_resonance": false,
+    "ma5": 12.59,
+    "ma5_next": 12.74,
+    "ma20": 11.43,
+    "zt_avg": 11.34,
+    "zt_close": 11.95,
+    "zt_low": 10.56,
+    "zt_day": "2026-12-16",
+    "zt_gap": 9,
+    "zt_kind": "实封",
+    "blown_high": null,
+    "blown_day": null,
+    "chase_max": 13.28,
+    "chase_pct": 3.0,
+    "stop_px": 12.25,
+    "stop_lbl": "买点-3.2%",
+    "hist_win": 48.1,
+    "hist_fill": 73.2,
+    "hist_n": 4854,
+    "phase_code": "DEFENSE",
+    "total_pos": "0% ~ 20%",
+    "tp_lo": 13.23,
+    "tp_hi": 13.48,
+    "tp_range_str": "13.23 ~ 13.48",
+    "d2_cut_px": 12.34,
+    "single_pos": "≤10% 轻仓试错",
+    "pos_tier": "DEF"
+   },
+   "score": 70.1,
+   "awakened_old_pick": true,
+   "news_themes": [
+    "基建·交通"
+   ],
+   "promoted_by_news": true,
+   "role_tag": "★ 选票池联播共振观察",
+   "guard_leaders": [
+    "中国建筑(601668)",
+    "中国中铁(601390)"
+   ],
+   "scenarios": {
+    "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【中国建筑(601668) / 中国中铁(601390)】红盘护航 → 不必追高急拉，观察早盘回踩 12.65 ~ 12.79 企稳低吸",
+    "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 12.25 → 利好未透支高开溢价，挂三锚买点【12.65 ~ 12.79】等分时下探低吸",
+    "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >13.28 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+   }
+  }
+ ],
+ "themes": [
+  {
+   "theme": "基建·交通",
+   "ep_dates": [
+    "2026-12-28"
+   ],
+   "ep_count": 1,
+   "headlines": [
+    "[12-28 #8] 全国铁路今起实行新的列车运行图"
+   ],
+   "industries": [
+    "公路桥梁",
+    "建筑建材",
+    "水泥行业"
+   ],
+   "leaders": [
+    {
+     "code": "601668",
+     "name": "中国建筑",
+     "board": "主板",
+     "hy": "建筑建材",
+     "chg": 1.7,
+     "mktcap_yi": 1983.38,
+     "amt_yi": 10.42
+    },
+    {
+     "code": "601390",
+     "name": "中国中铁",
+     "board": "主板",
+     "hy": "建筑建材",
+     "chg": 1.85,
+     "mktcap_yi": 1079.38,
+     "amt_yi": 4.36
+    },
+    {
+     "code": "601800",
+     "name": "中国交建",
+     "board": "主板",
+     "hy": "建筑建材",
+     "chg": 2.86,
+     "mktcap_yi": 1044.36,
+     "amt_yi": 2.46
+    }
+   ],
+   "matched_pioneers": [
+    {
+     "symbol": "sh603969",
+     "code": "603969",
+     "name": "银龙股份",
+     "mktcap_yi": 53.1,
+     "in_3080": true,
+     "amount_yi": 4.53,
+     "close": 6.09,
+     "chg": 7.03,
+     "industry": "金属制品",
+     "hot_rank": 0,
+     "n_families": 1,
+     "labels": [
+      "沪1.3x良性放量"
+     ],
+     "track": "DEFENSE",
+     "track_label": "🛡️ 三锚低吸防守轨",
+     "single_pos": "≤10% 轻仓试错",
+     "pos_tier": "DEF",
+     "tp_range_str": "6.23 ~ 6.35",
+     "d2_cut_px": 5.81,
+     "auc_rule": "09:25不深低开(>-3%)且不破防守位 5.75 即有效；高开>+3.0%不追",
+     "intra_rule": "盘中挂 5.94 ~ 6.04（乖离偏大·等回踩MA5方向）等分时下探低吸，不到不追",
+     "exit_rule": "止盈 6.23 ~ 6.35 (+4%~+6%) / D2破 5.81 (-3%)截断",
+     "env_w3": null,
+     "zt_rate_hist": 13.0,
+     "profile": "强势加速·巨量",
+     "touch_130": 4,
+     "families_list": [
+      "F_VS"
+     ],
+     "evo_boost": 14.0,
+     "is_icebreaker": false,
+     "hot_cap_exempt": false,
+     "bp": {
+      "symbol": "sh603969",
+      "c0": 6.09,
+      "day_chg": 7.03,
+      "buy_lo": 5.94,
+      "buy_hi": 6.04,
+      "buy_mid": 5.99,
+      "buy_range_str": "5.94 ~ 6.04",
+      "buy_pct_str": "-2.5%~-0.8%",
+      "anchor_type": "乖离偏大·等回踩MA5方向",
+      "is_resonance": false,
+      "ma5": 5.41,
+      "ma5_next": 5.63,
+      "ma20": 5.2,
+      "zt_avg": 5.4,
+      "zt_close": 5.69,
+      "zt_low": 5.1,
+      "zt_day": "2026-12-28",
+      "zt_gap": 1,
+      "zt_kind": "实封",
+      "blown_high": null,
+      "blown_day": null,
+      "chase_max": 6.36,
+      "chase_pct": 4.4,
+      "stop_px": 5.75,
+      "stop_lbl": "买点-3.2%",
+      "hist_win": 51.7,
+      "hist_fill": 60.8,
+      "hist_n": 6029,
+      "phase_code": "DEFENSE",
+      "total_pos": "0% ~ 20%",
+      "tp_lo": 6.23,
+      "tp_hi": 6.35,
+      "tp_range_str": "6.23 ~ 6.35",
+      "d2_cut_px": 5.81,
+      "single_pos": "≤10% 轻仓试错",
+      "pos_tier": "DEF"
+     },
+     "score": 86.4,
+     "news_themes": [
+      "基建·交通"
+     ],
+     "promoted_by_news": true,
+     "role_tag": "★ 选票池联播共振观察",
+     "guard_leaders": [
+      "中国建筑(601668)",
+      "中国中铁(601390)"
+     ],
+     "scenarios": {
+      "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【中国建筑(601668) / 中国中铁(601390)】红盘护航 → 不必追高急拉，观察早盘回踩 5.94 ~ 6.04 企稳低吸",
+      "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 5.75 → 利好未透支高开溢价，挂三锚买点【5.94 ~ 6.04】等分时下探低吸",
+      "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >6.36 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+     }
+    },
+    {
+     "symbol": "sh603098",
+     "code": "603098",
+     "name": "森特股份",
+     "mktcap_yi": 69.5,
+     "in_3080": true,
+     "amount_yi": 0.99,
+     "close": 12.89,
+     "chg": -1.0,
+     "industry": "建筑装饰",
+     "hot_rank": 1,
+     "n_families": 2,
+     "labels": [
+      "📺老票8日迎联播唤醒",
+      "放量",
+      "沪1.3x良性放量"
+     ],
+     "track": "DEFENSE",
+     "track_label": "🛡️ 三锚低吸防守轨",
+     "auc_rule": "09:25不破防守位 12.25 即有效；看同主题中军风向，高开>+3.5%不追",
+     "intra_rule": "老票迎晚间催化，盘中依托 12.65 ~ 12.79 低吸承接",
+     "env_w3": null,
+     "zt_rate_hist": null,
+     "touch_130": 2,
+     "bp": {
+      "symbol": "sh603098",
+      "c0": 12.89,
+      "day_chg": -1.0,
+      "buy_lo": 12.65,
+      "buy_hi": 12.79,
+      "buy_mid": 12.72,
+      "buy_range_str": "12.65 ~ 12.79",
+      "buy_pct_str": "-1.9%~-0.8%",
+      "anchor_type": "回踩5日线低吸",
+      "is_resonance": false,
+      "ma5": 12.59,
+      "ma5_next": 12.74,
+      "ma20": 11.43,
+      "zt_avg": 11.34,
+      "zt_close": 11.95,
+      "zt_low": 10.56,
+      "zt_day": "2026-12-16",
+      "zt_gap": 9,
+      "zt_kind": "实封",
+      "blown_high": null,
+      "blown_day": null,
+      "chase_max": 13.28,
+      "chase_pct": 3.0,
+      "stop_px": 12.25,
+      "stop_lbl": "买点-3.2%",
+      "hist_win": 48.1,
+      "hist_fill": 73.2,
+      "hist_n": 4854,
+      "phase_code": "DEFENSE",
+      "total_pos": "0% ~ 20%",
+      "tp_lo": 13.23,
+      "tp_hi": 13.48,
+      "tp_range_str": "13.23 ~ 13.48",
+      "d2_cut_px": 12.34,
+      "single_pos": "≤10% 轻仓试错",
+      "pos_tier": "DEF"
+     },
+     "score": 70.1,
+     "awakened_old_pick": true,
+     "news_themes": [
+      "基建·交通"
+     ],
+     "promoted_by_news": true,
+     "role_tag": "★ 选票池联播共振观察",
+     "guard_leaders": [
+      "中国建筑(601668)",
+      "中国中铁(601390)"
+     ],
+     "scenarios": {
+      "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【中国建筑(601668) / 中国中铁(601390)】红盘护航 → 不必追高急拉，观察早盘回踩 12.65 ~ 12.79 企稳低吸",
+      "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 12.25 → 利好未透支高开溢价，挂三锚买点【12.65 ~ 12.79】等分时下探低吸",
+      "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >13.28 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+     }
+    }
+   ]
+  },
+  {
+   "theme": "文旅·影视",
+   "ep_dates": [
+    "2026-12-28"
+   ],
+   "ep_count": 1,
+   "headlines": [
+    "[12-28 #13] 2026贺岁档 2027元旦档电影片单发布"
+   ],
+   "industries": [
+    "传媒娱乐",
+    "酒店旅游"
+   ],
+   "leaders": [
+    {
+     "code": "601888",
+     "name": "中国中免",
+     "board": "主板",
+     "hy": "酒店旅游",
+     "chg": -0.58,
+     "mktcap_yi": 1033.08,
+     "amt_yi": 4.5
+    },
+    {
+     "code": "002558",
+     "name": "巨人网络",
+     "board": "主板",
+     "hy": "酒店旅游",
+     "chg": -1.01,
+     "mktcap_yi": 353.69,
+     "amt_yi": 3.81
+    },
+    {
+     "code": "601928",
+     "name": "凤凰传媒",
+     "board": "主板",
+     "hy": "传媒娱乐",
+     "chg": 0.99,
+     "mktcap_yi": 258.56,
+     "amt_yi": 1.47
+    }
+   ],
+   "matched_pioneers": [
+    {
+     "symbol": "sh600234",
+     "code": "600234",
+     "name": "科新发展",
+     "mktcap_yi": 46.5,
+     "in_3080": true,
+     "amount_yi": 1.91,
+     "close": 17.72,
+     "chg": 0.06,
+     "industry": "综合",
+     "hot_rank": 0,
+     "n_families": 1,
+     "labels": [
+      "沪1.3x良性放量"
+     ],
+     "track": "DEFENSE",
+     "track_label": "🛡️ 三锚低吸防守轨",
+     "single_pos": "≤10% 轻仓试错",
+     "pos_tier": "DEF",
+     "tp_range_str": "18.23 ~ 18.58",
+     "d2_cut_px": 17.0,
+     "auc_rule": "09:25不深低开(>-3%)且不破防守位 16.79 即有效；高开>+3.0%不追",
+     "intra_rule": "盘中挂 17.35 ~ 17.71（★5日线×前板顶底位共振）等分时下探低吸，不到不追",
+     "exit_rule": "止盈 18.23 ~ 18.58 (+4%~+6%) / D2破 17.00 (-3%)截断",
+     "env_w3": null,
+     "zt_rate_hist": 7.0,
+     "profile": "强势加速",
+     "touch_130": 22,
+     "families_list": [
+      "F_VS"
+     ],
+     "evo_boost": 14.0,
+     "is_icebreaker": false,
+     "hot_cap_exempt": false,
+     "bp": {
+      "symbol": "sh600234",
+      "c0": 17.72,
+      "day_chg": 0.06,
+      "buy_lo": 17.35,
+      "buy_hi": 17.71,
+      "buy_mid": 17.53,
+      "buy_range_str": "17.35 ~ 17.71",
+      "buy_pct_str": "-2.1%~-0.1%",
+      "anchor_type": "★5日线×前板顶底位共振",
+      "is_resonance": true,
+      "ma5": 17.29,
+      "ma5_next": 17.43,
+      "ma20": 15.78,
+      "zt_avg": 16.73,
+      "zt_close": 17.71,
+      "zt_low": 15.74,
+      "zt_day": "2026-12-28",
+      "zt_gap": 1,
+      "zt_kind": "实封",
+      "blown_high": null,
+      "blown_day": null,
+      "chase_max": 18.52,
+      "chase_pct": 4.5,
+      "stop_px": 16.79,
+      "stop_lbl": "买点-3.2%",
+      "hist_win": 43.9,
+      "hist_fill": 71.2,
+      "hist_n": 692,
+      "phase_code": "DEFENSE",
+      "total_pos": "0% ~ 20%",
+      "tp_lo": 18.23,
+      "tp_hi": 18.58,
+      "tp_range_str": "18.23 ~ 18.58",
+      "d2_cut_px": 17.0,
+      "single_pos": "≤10% 轻仓试错",
+      "pos_tier": "DEF"
+     },
+     "score": 100.1,
+     "news_themes": [
+      "文旅·影视"
+     ],
+     "promoted_by_news": true,
+     "role_tag": "★★ 晚间联播提拔进卡",
+     "guard_leaders": [
+      "中国中免(601888)",
+      "巨人网络(002558)"
+     ],
+     "scenarios": {
+      "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【中国中免(601888) / 巨人网络(002558)】红盘护航 → 不必追高急拉，观察早盘回踩 17.35 ~ 17.71 企稳低吸",
+      "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 16.79 → 利好未透支高开溢价，挂三锚买点【17.35 ~ 17.71】等分时下探低吸",
+      "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >18.52 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+     }
+    },
+    {
+     "symbol": "sz002033",
+     "code": "002033",
+     "name": "丽江股份",
+     "mktcap_yi": 48.2,
+     "in_3080": true,
+     "amount_yi": 0.92,
+     "close": 8.77,
+     "chg": 1.74,
+     "industry": "旅游综合",
+     "hot_rank": 0,
+     "n_families": 2,
+     "labels": [
+      "①绿柱2天·稳步",
+      "②零轴转红",
+      "⑩贴零轴"
+     ],
+     "track": "DEFENSE",
+     "track_label": "🛡️ 三锚低吸防守轨",
+     "single_pos": "≤10% 轻仓试错",
+     "pos_tier": "DEF",
+     "tp_range_str": "9.03 ~ 9.20",
+     "d2_cut_px": 8.42,
+     "auc_rule": "09:25不深低开(>-3%)且不破防守位 8.35 即有效；高开>+3.0%不追",
+     "intra_rule": "盘中挂 8.63 ~ 8.73（回踩5日线低吸）等分时下探低吸，不到不追",
+     "exit_rule": "止盈 9.03 ~ 9.20 (+4%~+6%) / D2破 8.42 (-3%)截断",
+     "env_w3": 52.1,
+     "zt_rate_hist": 0.6,
+     "profile": "形态共振",
+     "touch_130": 0,
+     "families_list": [
+      "F_T1",
+      "F_ZERO"
+     ],
+     "evo_boost": 14.0,
+     "is_icebreaker": false,
+     "hot_cap_exempt": false,
+     "bp": {
+      "symbol": "sz002033",
+      "c0": 8.77,
+      "day_chg": 1.74,
+      "buy_lo": 8.63,
+      "buy_hi": 8.73,
+      "buy_mid": 8.68,
+      "buy_range_str": "8.63 ~ 8.73",
+      "buy_pct_str": "-1.6%~-0.5%",
+      "anchor_type": "回踩5日线低吸",
+      "is_resonance": false,
+      "ma5": 8.68,
+      "ma5_next": 8.7,
+      "ma20": 8.59,
+      "zt_avg": null,
+      "zt_close": null,
+      "zt_low": null,
+      "zt_day": null,
+      "zt_gap": null,
+      "zt_kind": null,
+      "blown_high": null,
+      "blown_day": null,
+      "chase_max": 9.03,
+      "chase_pct": 3.0,
+      "stop_px": 8.35,
+      "stop_lbl": "买点-3.2%",
+      "hist_win": 48.1,
+      "hist_fill": 73.2,
+      "hist_n": 4854,
+      "phase_code": "DEFENSE",
+      "total_pos": "0% ~ 20%",
+      "tp_lo": 9.03,
+      "tp_hi": 9.2,
+      "tp_range_str": "9.03 ~ 9.20",
+      "d2_cut_px": 8.42,
+      "single_pos": "≤10% 轻仓试错",
+      "pos_tier": "DEF"
+     },
+     "score": 81.7,
+     "news_themes": [
+      "文旅·影视"
+     ],
+     "promoted_by_news": true,
+     "role_tag": "★ 选票池联播共振观察",
+     "guard_leaders": [
+      "中国中免(601888)",
+      "巨人网络(002558)"
+     ],
+     "scenarios": {
+      "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【中国中免(601888) / 巨人网络(002558)】红盘护航 → 不必追高急拉，观察早盘回踩 8.63 ~ 8.73 企稳低吸",
+      "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 8.35 → 利好未透支高开溢价，挂三锚买点【8.63 ~ 8.73】等分时下探低吸",
+      "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >9.03 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+     }
+    },
+    {
+     "symbol": "sz002159",
+     "code": "002159",
+     "name": "三特索道",
+     "mktcap_yi": 24.3,
+     "in_3080": false,
+     "amount_yi": 0.55,
+     "close": 13.7,
+     "chg": 2.39,
+     "industry": "旅游综合",
+     "hot_rank": 0,
+     "n_families": 2,
+     "labels": [
+      "①绿柱3天·稳步",
+      "②零轴转红",
+      "⑩贴零轴"
+     ],
+     "track": "DEFENSE",
+     "track_label": "🛡️ 三锚低吸防守轨",
+     "single_pos": "≤10% 轻仓试错",
+     "pos_tier": "DEF",
+     "tp_range_str": "14.01 ~ 14.28",
+     "d2_cut_px": 13.07,
+     "auc_rule": "09:25不深低开(>-3%)且不破防守位 13.21 即有效；高开>+3.0%不追",
+     "intra_rule": "盘中挂 13.41 ~ 13.53（回踩5日线低吸）等分时下探低吸，不到不追",
+     "exit_rule": "止盈 14.01 ~ 14.28 (+4%~+6%) / D2破 13.07 (-3%)截断",
+     "env_w3": null,
+     "zt_rate_hist": null,
+     "profile": "活跃股性",
+     "touch_130": 2,
+     "families_list": [
+      "F_T1",
+      "F_ZERO"
+     ],
+     "evo_boost": 14.0,
+     "is_icebreaker": false,
+     "hot_cap_exempt": false,
+     "bp": {
+      "symbol": "sz002159",
+      "c0": 13.7,
+      "day_chg": 2.39,
+      "buy_lo": 13.41,
+      "buy_hi": 13.53,
+      "buy_mid": 13.47,
+      "buy_range_str": "13.41 ~ 13.53",
+      "buy_pct_str": "-2.1%~-1.2%",
+      "anchor_type": "回踩5日线低吸",
+      "is_resonance": false,
+      "ma5": 13.43,
+      "ma5_next": 13.46,
+      "ma20": 13.32,
+      "zt_avg": null,
+      "zt_close": null,
+      "zt_low": null,
+      "zt_day": null,
+      "zt_gap": null,
+      "zt_kind": null,
+      "blown_high": null,
+      "blown_day": null,
+      "chase_max": 14.11,
+      "chase_pct": 3.0,
+      "stop_px": 13.21,
+      "stop_lbl": "MA20破位",
+      "hist_win": 48.1,
+      "hist_fill": 73.2,
+      "hist_n": 4854,
+      "phase_code": "DEFENSE",
+      "total_pos": "0% ~ 20%",
+      "tp_lo": 14.01,
+      "tp_hi": 14.28,
+      "tp_range_str": "14.01 ~ 14.28",
+      "d2_cut_px": 13.07,
+      "single_pos": "≤10% 轻仓试错",
+      "pos_tier": "DEF"
+     },
+     "score": 75.0,
+     "news_themes": [
+      "文旅·影视"
+     ],
+     "promoted_by_news": true,
+     "role_tag": "★ 选票池联播共振观察",
+     "guard_leaders": [
+      "中国中免(601888)",
+      "巨人网络(002558)"
+     ],
+     "scenarios": {
+      "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【中国中免(601888) / 巨人网络(002558)】红盘护航 → 不必追高急拉，观察早盘回踩 13.41 ~ 13.53 企稳低吸",
+      "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 13.21 → 利好未透支高开溢价，挂三锚买点【13.41 ~ 13.53】等分时下探低吸",
+      "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >14.11 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+     }
+    }
+   ]
+  },
+  {
+   "theme": "环保·生态·双碳",
+   "ep_dates": [
+    "2026-12-28"
+   ],
+   "ep_count": 1,
+   "headlines": [
+    "[12-28 #12] 黄河宁夏段出现2026至2027年度首次封河"
+   ],
+   "industries": [
+    "环保行业"
+   ],
+   "leaders": [
+    {
+     "code": "600292",
+     "name": "电投水电",
+     "board": "主板",
+     "hy": "环保行业",
+     "chg": 2.54,
+     "mktcap_yi": 461.65,
+     "amt_yi": 0.38
+    },
+    {
+     "code": "000598",
+     "name": "兴蓉环境",
+     "board": "主板",
+     "hy": "环保行业",
+     "chg": 0.13,
+     "mktcap_yi": 236.92,
+     "amt_yi": 1.8
+    },
+    {
+     "code": "600008",
+     "name": "首创环保",
+     "board": "主板",
+     "hy": "环保行业",
+     "chg": 0.0,
+     "mktcap_yi": 202.6,
+     "amt_yi": 1.56
+    }
+   ],
+   "matched_pioneers": [
+    {
+     "symbol": "sh603200",
+     "code": "603200",
+     "name": "上海洗霸",
+     "mktcap_yi": 78.8,
+     "in_3080": true,
+     "amount_yi": 6.32,
+     "close": 44.9,
+     "chg": -5.07,
+     "industry": "环保工程及服务",
+     "hot_rank": 1,
+     "n_families": 2,
+     "labels": [
+      "📺老票5日迎联播唤醒",
+      "放量"
+     ],
+     "track": "DEFENSE",
+     "track_label": "🛡️ 三锚低吸防守轨",
+     "auc_rule": "09:25不破防守位 42.41 即有效；看同主题中军风向，高开>+3.5%不追",
+     "intra_rule": "老票迎晚间催化，盘中依托 44.11 ~ 45.03 低吸承接",
+     "env_w3": null,
+     "zt_rate_hist": null,
+     "touch_130": 2,
+     "bp": {
+      "symbol": "sh603200",
+      "c0": 44.9,
+      "day_chg": -5.07,
+      "buy_lo": 44.11,
+      "buy_hi": 45.03,
+      "buy_mid": 44.57,
+      "buy_range_str": "44.11 ~ 45.03",
+      "buy_pct_str": "-1.8%~+0.3%",
+      "anchor_type": "★5日线×前板均价共振",
+      "is_resonance": true,
+      "ma5": 45.45,
+      "ma5_next": 45.51,
+      "ma20": 43.27,
+      "zt_avg": 44.45,
+      "zt_close": 46.16,
+      "zt_low": 42.75,
+      "zt_day": "2026-12-15",
+      "zt_gap": 10,
+      "zt_kind": "实封",
+      "blown_high": null,
+      "blown_day": null,
+      "chase_max": 46.25,
+      "chase_pct": 3.0,
+      "stop_px": 42.41,
+      "stop_lbl": "前板最低",
+      "hist_win": 43.9,
+      "hist_fill": 71.2,
+      "hist_n": 692,
+      "phase_code": "DEFENSE",
+      "total_pos": "0% ~ 20%",
+      "tp_lo": 46.35,
+      "tp_hi": 47.24,
+      "tp_range_str": "46.35 ~ 47.24",
+      "d2_cut_px": 43.23,
+      "single_pos": "≤10% 轻仓试错",
+      "pos_tier": "DEF"
+     },
+     "score": 72.4,
+     "awakened_old_pick": true,
+     "news_themes": [
+      "环保·生态·双碳"
+     ],
+     "promoted_by_news": true,
+     "role_tag": "★ 选票池联播共振观察",
+     "guard_leaders": [
+      "电投水电(600292)",
+      "兴蓉环境(000598)"
+     ],
+     "scenarios": {
+      "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【电投水电(600292) / 兴蓉环境(000598)】红盘护航 → 不必追高急拉，观察早盘回踩 44.11 ~ 45.03 企稳低吸",
+      "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 42.41 → 利好未透支高开溢价，挂三锚买点【44.11 ~ 45.03】等分时下探低吸",
+      "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >46.25 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+     }
+    },
+    {
+     "symbol": "sh603279",
+     "code": "603279",
+     "name": "景津装备",
+     "mktcap_yi": 77.6,
+     "in_3080": true,
+     "amount_yi": 0.46,
+     "close": 13.47,
+     "chg": 0.67,
+     "industry": "环保设备",
+     "hot_rank": 1,
+     "n_families": 2,
+     "labels": [
+      "📺老票6日迎联播唤醒",
+      "①绿柱",
+      "多模共振×2"
+     ],
+     "track": "DEFENSE",
+     "track_label": "🛡️ 三锚低吸防守轨",
+     "auc_rule": "09:25不破防守位 12.86 即有效；看同主题中军风向，高开>+3.5%不追",
+     "intra_rule": "老票迎晚间催化，盘中依托 13.28 ~ 13.47 低吸承接",
+     "env_w3": null,
+     "zt_rate_hist": null,
+     "touch_130": 2,
+     "bp": {
+      "symbol": "sh603279",
+      "c0": 13.47,
+      "day_chg": 0.67,
+      "buy_lo": 13.28,
+      "buy_hi": 13.47,
+      "buy_mid": 13.38,
+      "buy_range_str": "13.28 ~ 13.47",
+      "buy_pct_str": "-1.4%~+0.0%",
+      "anchor_type": "回踩5日线低吸",
+      "is_resonance": false,
+      "ma5": 13.43,
+      "ma5_next": 13.43,
+      "ma20": 13.39,
+      "zt_avg": null,
+      "zt_close": null,
+      "zt_low": null,
+      "zt_day": null,
+      "zt_gap": null,
+      "zt_kind": null,
+      "blown_high": null,
+      "blown_day": null,
+      "chase_max": 13.87,
+      "chase_pct": 3.0,
+      "stop_px": 12.86,
+      "stop_lbl": "买点-3.2%",
+      "hist_win": 48.1,
+      "hist_fill": 73.2,
+      "hist_n": 4854,
+      "phase_code": "DEFENSE",
+      "total_pos": "0% ~ 20%",
+      "tp_lo": 13.92,
+      "tp_hi": 14.18,
+      "tp_range_str": "13.92 ~ 14.18",
+      "d2_cut_px": 12.98,
+      "single_pos": "≤10% 轻仓试错",
+      "pos_tier": "DEF"
+     },
+     "score": 72.2,
+     "awakened_old_pick": true,
+     "news_themes": [
+      "环保·生态·双碳"
+     ],
+     "promoted_by_news": true,
+     "role_tag": "★ 选票池联播共振观察",
+     "guard_leaders": [
+      "电投水电(600292)",
+      "兴蓉环境(000598)"
+     ],
+     "scenarios": {
+      "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【电投水电(600292) / 兴蓉环境(000598)】红盘护航 → 不必追高急拉，观察早盘回踩 13.28 ~ 13.47 企稳低吸",
+      "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 12.86 → 利好未透支高开溢价，挂三锚买点【13.28 ~ 13.47】等分时下探低吸",
+      "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >13.87 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+     }
+    }
+   ]
+  }
+ ],
+ "timeline_news": [
+  {
+   "date": "2026-12-28",
+   "no": 8,
+   "text": "全国铁路今起实行新的列车运行图",
+   "themes": [
+    "基建·交通"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "no": 12,
+   "text": "黄河宁夏段出现2026至2027年度首次封河",
+   "themes": [
+    "环保·生态·双碳"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "no": 13,
+   "text": "2026贺岁档 2027元旦档电影片单发布",
+   "themes": [
+    "文旅·影视"
+   ]
+  }
+ ]
+}

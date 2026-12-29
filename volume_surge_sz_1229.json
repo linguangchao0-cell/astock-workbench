@@ -1,0 +1,147 @@
+{
+ "date": "2026-12-29",
+ "today": "2026-12-29",
+ "yest_day": "2026-12-28",
+ "ratio_min": 1.3,
+ "turn_range": [
+  3.0,
+  18.0
+ ],
+ "mktcap_range": [
+  30.0,
+  80.0
+ ],
+ "pool": 75,
+ "hits": [
+  {
+   "quality_ok": true,
+   "quality_tag": "良性进攻(深活跃换手)",
+   "name": "博彦科技",
+   "symbol": "sz002649",
+   "code": "002649",
+   "trade": 9.93,
+   "chg": 6.2,
+   "ratio": 2.45,
+   "amount_yi": 3.45,
+   "mktcap_yi": 58.7,
+   "turn": 6.02
+  },
+  {
+   "quality_ok": true,
+   "quality_tag": "良性进攻(深活跃换手)",
+   "name": "浙江众成",
+   "symbol": "sz002522",
+   "code": "002522",
+   "trade": 4.78,
+   "chg": 3.24,
+   "ratio": 2.24,
+   "amount_yi": 4.4,
+   "mktcap_yi": 43.3,
+   "turn": 10.22
+  },
+  {
+   "quality_ok": true,
+   "quality_tag": "良性进攻(深活跃换手)",
+   "name": "东港股份",
+   "symbol": "sz002117",
+   "code": "002117",
+   "trade": 6.78,
+   "chg": 2.73,
+   "ratio": 1.94,
+   "amount_yi": 1.11,
+   "mktcap_yi": 35.5,
+   "turn": 3.12
+  },
+  {
+   "quality_ok": true,
+   "quality_tag": "良性进攻(深活跃换手)",
+   "name": "兴业科技",
+   "symbol": "sz002674",
+   "code": "002674",
+   "trade": 16.21,
+   "chg": 6.58,
+   "ratio": 1.92,
+   "amount_yi": 2.13,
+   "mktcap_yi": 47.9,
+   "turn": 4.52
+  },
+  {
+   "quality_ok": true,
+   "quality_tag": "良性进攻(深活跃换手)",
+   "name": "哈尔斯",
+   "symbol": "sz002615",
+   "code": "002615",
+   "trade": 5.72,
+   "chg": 5.54,
+   "ratio": 1.65,
+   "amount_yi": 0.89,
+   "mktcap_yi": 32.0,
+   "turn": 4.06
+  },
+  {
+   "quality_ok": true,
+   "quality_tag": "良性进攻(深活跃换手)",
+   "name": "贝因美",
+   "symbol": "sz002570",
+   "code": "002570",
+   "trade": 4.71,
+   "chg": 2.84,
+   "ratio": 1.6,
+   "amount_yi": 1.86,
+   "mktcap_yi": 50.9,
+   "turn": 3.67
+  },
+  {
+   "quality_ok": true,
+   "quality_tag": "良性进攻(深活跃换手)",
+   "name": "拓山重工",
+   "symbol": "sz001226",
+   "code": "001226",
+   "trade": 49.41,
+   "chg": 7.62,
+   "ratio": 1.54,
+   "amount_yi": 1.07,
+   "mktcap_yi": 36.9,
+   "turn": 6.29
+  },
+  {
+   "quality_ok": true,
+   "quality_tag": "良性进攻(深活跃换手)",
+   "name": "南天信息",
+   "symbol": "sz000948",
+   "code": "000948",
+   "trade": 15.05,
+   "chg": 3.94,
+   "ratio": 1.52,
+   "amount_yi": 3.84,
+   "mktcap_yi": 58.7,
+   "turn": 6.57
+  },
+  {
+   "quality_ok": true,
+   "quality_tag": "良性进攻(深活跃换手)",
+   "name": "三联锻造",
+   "symbol": "sz001282",
+   "code": "001282",
+   "trade": 17.88,
+   "chg": 6.68,
+   "ratio": 1.52,
+   "amount_yi": 0.96,
+   "mktcap_yi": 39.7,
+   "turn": 3.6
+  },
+  {
+   "quality_ok": true,
+   "quality_tag": "良性进攻(深活跃换手)",
+   "name": "思进智能",
+   "symbol": "sz003025",
+   "code": "003025",
+   "trade": 12.28,
+   "chg": 3.28,
+   "ratio": 1.38,
+   "amount_yi": 1.36,
+   "mktcap_yi": 34.9,
+   "turn": 4.88
+  }
+ ]
+}
