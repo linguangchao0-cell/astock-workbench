@@ -1,0 +1,51 @@
+{
+ "today": "2026-12-30",
+ "hits": [
+  {
+   "name": "中银证券",
+   "symbol": "sh601696",
+   "code": "601696",
+   "board": "主板",
+   "trade": 10.18,
+   "chg": -2.02,
+   "kind": "阶梯型",
+   "burst_day": "2026-12-29",
+   "burst_vr": 4.29,
+   "vol_shrink": 0.284,
+   "glue": 2.45,
+   "rng60": 17.57,
+   "pos60": 47.9,
+   "ma5": 10.16,
+   "ma20": 9.92,
+   "amount_yi": 2.84,
+   "turn": 0.99,
+   "mktcap_yi": 282.8
+  },
+  {
+   "name": "钱江摩托",
+   "symbol": "sz000913",
+   "code": "000913",
+   "board": "主板",
+   "trade": 11.47,
+   "chg": -0.69,
+   "kind": "长阳型",
+   "burst_day": "2026-12-28",
+   "burst_vr": 3.45,
+   "vol_shrink": 0.194,
+   "glue": 3.23,
+   "rng60": 14.7,
+   "pos60": 94.6,
+   "ma5": 11.25,
+   "ma20": 10.9,
+   "amount_yi": 0.46,
+   "turn": 0.77,
+   "mktcap_yi": 60.4
+  }
+ ],
+ "pool_total": 3052,
+ "rule": {
+  "rng60": 25.0,
+  "glue": 4.0,
+  "shrink_to": 0.8
+ }
+}

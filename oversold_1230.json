@@ -1,0 +1,512 @@
+{
+ "date": "2026-12-30",
+ "market": {
+  "state": "bear",
+  "sh_close": 3557.79,
+  "ma20": 3608.96,
+  "chg": -0.13,
+  "date": "2026-12-30"
+ },
+ "market_down": true,
+ "n": 9,
+ "n_strong": 9,
+ "n_weak": 0,
+ "items": [
+  {
+   "last_day": "2026-12-30",
+   "close": 27.83,
+   "hist": -1.3201,
+   "green_days": 3,
+   "ma20": 30.33,
+   "dev": -8.24,
+   "ma20_slope": 7.55,
+   "seg": {
+    "n_seg": 6,
+    "lens": [
+     9,
+     1,
+     12,
+     20,
+     19,
+     3
+    ],
+    "red": 40,
+    "grn": 24,
+    "cv": 0.677,
+    "bal": 40.0
+   },
+   "seg_ok": true,
+   "chg_prev": -9.99,
+   "name": "华新精科",
+   "symbol": "sh603370",
+   "chg": -9.994
+  },
+  {
+   "last_day": "2026-12-30",
+   "close": 15.13,
+   "hist": -0.2982,
+   "green_days": 4,
+   "ma20": 16.44,
+   "dev": -7.99,
+   "ma20_slope": 1.26,
+   "seg": {
+    "n_seg": 6,
+    "lens": [
+     2,
+     21,
+     9,
+     7,
+     19,
+     4
+    ],
+    "red": 30,
+    "grn": 32,
+    "cv": 0.697,
+    "bal": 6.2
+   },
+   "seg_ok": true,
+   "chg_prev": -6.32,
+   "name": "哈森股份",
+   "symbol": "sh603958",
+   "chg": -6.316
+  },
+  {
+   "last_day": "2026-12-30",
+   "close": 5.14,
+   "hist": -0.1096,
+   "green_days": 3,
+   "ma20": 5.52,
+   "dev": -6.88,
+   "ma20_slope": 4.78,
+   "seg": {
+    "n_seg": 6,
+    "lens": [
+     11,
+     11,
+     11,
+     3,
+     4,
+     3
+    ],
+    "red": 26,
+    "grn": 17,
+    "cv": 0.537,
+    "bal": 34.6
+   },
+   "seg_ok": true,
+   "chg_prev": -6.03,
+   "name": "红太阳",
+   "symbol": "sz000525",
+   "chg": -6.033
+  },
+  {
+   "last_day": "2026-12-30",
+   "close": 5.52,
+   "hist": -0.1779,
+   "green_days": 6,
+   "ma20": 6.15,
+   "dev": -10.27,
+   "ma20_slope": 0.03,
+   "seg": {
+    "n_seg": 6,
+    "lens": [
+     14,
+     27,
+     11,
+     6,
+     17,
+     6
+    ],
+    "red": 42,
+    "grn": 39,
+    "cv": 0.535,
+    "bal": 7.1
+   },
+   "seg_ok": true,
+   "chg_prev": -5.64,
+   "name": "桂林旅游",
+   "symbol": "sz000978",
+   "chg": -5.641
+  },
+  {
+   "last_day": "2026-12-30",
+   "close": 56.18,
+   "hist": -1.3696,
+   "green_days": 3,
+   "ma20": 58.47,
+   "dev": -3.92,
+   "ma20_slope": 4.13,
+   "seg": {
+    "n_seg": 6,
+    "lens": [
+     10,
+     10,
+     17,
+     9,
+     20,
+     3
+    ],
+    "red": 47,
+    "grn": 22,
+    "cv": 0.484,
+    "bal": 53.2
+   },
+   "seg_ok": true,
+   "chg_prev": -5.39,
+   "name": "五洲新春",
+   "symbol": "sh603667",
+   "chg": -5.389
+  },
+  {
+   "last_day": "2026-12-30",
+   "close": 10.59,
+   "hist": -0.2041,
+   "green_days": 3,
+   "ma20": 11.47,
+   "dev": -7.69,
+   "ma20_slope": 0.04,
+   "seg": {
+    "n_seg": 6,
+    "lens": [
+     8,
+     26,
+     13,
+     11,
+     18,
+     3
+    ],
+    "red": 39,
+    "grn": 40,
+    "cv": 0.557,
+    "bal": 2.5
+   },
+   "seg_ok": true,
+   "chg_prev": -5.36,
+   "name": "华菱线缆",
+   "symbol": "sz001208",
+   "chg": -5.362
+  },
+  {
+   "last_day": "2026-12-30",
+   "close": 6.59,
+   "hist": -0.2198,
+   "green_days": 6,
+   "ma20": 7.36,
+   "dev": -10.47,
+   "ma20_slope": 0.7,
+   "seg": {
+    "n_seg": 6,
+    "lens": [
+     6,
+     8,
+     14,
+     2,
+     1,
+     6
+    ],
+    "red": 21,
+    "grn": 16,
+    "cv": 0.691,
+    "bal": 23.8
+   },
+   "seg_ok": true,
+   "chg_prev": -5.32,
+   "name": "威派格",
+   "symbol": "sh603956",
+   "chg": -5.316
+  },
+  {
+   "last_day": "2026-12-30",
+   "close": 10.61,
+   "hist": -0.2188,
+   "green_days": 5,
+   "ma20": 11.43,
+   "dev": -7.19,
+   "ma20_slope": 1.17,
+   "seg": {
+    "n_seg": 6,
+    "lens": [
+     13,
+     30,
+     13,
+     8,
+     17,
+     5
+    ],
+    "red": 43,
+    "grn": 43,
+    "cv": 0.558,
+    "bal": 0.0
+   },
+   "seg_ok": true,
+   "chg_prev": -5.1,
+   "name": "西藏旅游",
+   "symbol": "sh600749",
+   "chg": -5.098
+  },
+  {
+   "last_day": "2026-12-30",
+   "close": 13.43,
+   "hist": -0.2924,
+   "green_days": 3,
+   "ma20": 14.53,
+   "dev": -7.54,
+   "ma20_slope": 0.85,
+   "seg": {
+    "n_seg": 6,
+    "lens": [
+     4,
+     7,
+     7,
+     7,
+     20,
+     3
+    ],
+    "red": 31,
+    "grn": 17,
+    "cv": 0.7,
+    "bal": 45.2
+   },
+   "seg_ok": true,
+   "chg_prev": -5.09,
+   "name": "圣龙股份",
+   "symbol": "sh603178",
+   "chg": -5.088
+  }
+ ],
+ "n_near": 8,
+ "near": [
+  {
+   "last_day": "2026-12-30",
+   "close": 10.9,
+   "hist": -0.0763,
+   "green_days": 3,
+   "ma20": 11.46,
+   "dev": -4.91,
+   "ma20_slope": 0.28,
+   "seg": {
+    "n_seg": 6,
+    "lens": [
+     33,
+     37,
+     6,
+     10,
+     18,
+     3
+    ],
+    "red": 57,
+    "grn": 50,
+    "cv": 0.731,
+    "bal": 12.3
+   },
+   "seg_ok": false,
+   "chg_prev": -5.13,
+   "name": "达 意 隆",
+   "symbol": "sz002209",
+   "chg": -5.135
+  },
+  {
+   "last_day": "2026-12-30",
+   "close": 20.33,
+   "hist": -0.5845,
+   "green_days": 5,
+   "ma20": 21.8,
+   "dev": -6.75,
+   "ma20_slope": 0.35,
+   "seg": {
+    "n_seg": 6,
+    "lens": [
+     23,
+     45,
+     9,
+     7,
+     18,
+     5
+    ],
+    "red": 50,
+    "grn": 57,
+    "cv": 0.768,
+    "bal": 12.3
+   },
+   "seg_ok": false,
+   "chg_prev": -5.0,
+   "name": "彩虹集团",
+   "symbol": "sz003023",
+   "chg": -5.0
+  },
+  {
+   "last_day": "2026-12-30",
+   "close": 19.47,
+   "hist": -0.5345,
+   "green_days": 4,
+   "ma20": 20.81,
+   "dev": -6.46,
+   "ma20_slope": 4.47,
+   "seg": {
+    "n_seg": 6,
+    "lens": [
+     10,
+     32,
+     7,
+     9,
+     19,
+     4
+    ],
+    "red": 36,
+    "grn": 45,
+    "cv": 0.701,
+    "bal": 20.0
+   },
+   "seg_ok": false,
+   "chg_prev": -5.9,
+   "name": "绿康生化",
+   "symbol": "sz002868",
+   "chg": -5.897
+  },
+  {
+   "last_day": "2026-12-30",
+   "close": 3.32,
+   "hist": -0.114,
+   "green_days": 4,
+   "ma20": 3.68,
+   "dev": -9.81,
+   "ma20_slope": 1.78,
+   "seg": {
+    "n_seg": 6,
+    "lens": [
+     2,
+     29,
+     11,
+     9,
+     17,
+     4
+    ],
+    "red": 30,
+    "grn": 42,
+    "cv": 0.752,
+    "bal": 28.6
+   },
+   "seg_ok": false,
+   "chg_prev": -7.26,
+   "name": "陕西金叶",
+   "symbol": "sz000812",
+   "chg": -7.263
+  },
+  {
+   "last_day": "2026-12-30",
+   "close": 17.6,
+   "hist": -0.2866,
+   "green_days": 3,
+   "ma20": 18.82,
+   "dev": -6.46,
+   "ma20_slope": 4.29,
+   "seg": {
+    "n_seg": 6,
+    "lens": [
+     38,
+     26,
+     8,
+     7,
+     21,
+     3
+    ],
+    "red": 67,
+    "grn": 36,
+    "cv": 0.719,
+    "bal": 46.3
+   },
+   "seg_ok": false,
+   "chg_prev": -10.02,
+   "name": "合锻智能",
+   "symbol": "sh603011",
+   "chg": -10.02
+  },
+  {
+   "last_day": "2026-12-30",
+   "close": 6.69,
+   "hist": -0.2489,
+   "green_days": 9,
+   "ma20": 7.49,
+   "dev": -10.66,
+   "ma20_slope": 2.77,
+   "seg": {
+    "n_seg": 6,
+    "lens": [
+     5,
+     33,
+     7,
+     7,
+     14,
+     9
+    ],
+    "red": 26,
+    "grn": 49,
+    "cv": 0.767,
+    "bal": 46.9
+   },
+   "seg_ok": false,
+   "chg_prev": -5.11,
+   "name": "大唐电信",
+   "symbol": "sh600198",
+   "chg": -5.106
+  },
+  {
+   "last_day": "2026-12-30",
+   "close": 22.07,
+   "hist": -0.7009,
+   "green_days": 5,
+   "ma20": 24.13,
+   "dev": -8.52,
+   "ma20_slope": 2.35,
+   "seg": {
+    "n_seg": 6,
+    "lens": [
+     48,
+     22,
+     1,
+     9,
+     20,
+     5
+    ],
+    "red": 69,
+    "grn": 36,
+    "cv": 0.891,
+    "bal": 47.8
+   },
+   "seg_ok": false,
+   "chg_prev": -5.76,
+   "name": "会稽山",
+   "symbol": "sh601579",
+   "chg": -5.764
+  },
+  {
+   "last_day": "2026-12-30",
+   "close": 50.6,
+   "hist": -1.7588,
+   "green_days": 4,
+   "ma20": 55.69,
+   "dev": -9.13,
+   "ma20_slope": 0.32,
+   "seg": {
+    "n_seg": 6,
+    "lens": [
+     20,
+     10,
+     3,
+     3,
+     11,
+     4
+    ],
+    "red": 34,
+    "grn": 17,
+    "cv": 0.715,
+    "bal": 50.0
+   },
+   "seg_ok": false,
+   "chg_prev": -5.15,
+   "name": "日盈电子",
+   "symbol": "sh603286",
+   "chg": -5.155
+  }
+ ]
+}
