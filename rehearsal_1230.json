@@ -1,73 +1,183 @@
 {
  "date": "2026-12-30",
- "latest_news_date": "2026-12-29",
+ "latest_news_date": "2026-12-30",
  "meta": {
-  "updated_at": "2026-12-30 16:42",
+  "updated_at": "2026-12-30 21:23",
   "trade_date": "2026-12-30",
-  "latest_news_date": "2026-12-29",
+  "latest_news_date": "2026-12-30",
   "ep_dates": [
-   "2026-12-29"
+   "2026-12-30"
   ],
-  "ep_span": "2026-12-29（暂借上期预演）",
+  "ep_span": "2026-12-30",
   "n_episodes": 1,
   "n_themes": 4,
-  "n_dual_resonance": 2,
+  "n_dual_resonance": 12,
   "n_promoted": 1,
   "next_session_lbl": "明日",
   "rehearsal_html": "盘前催化预演_1230.html"
  },
  "catalyzed_map": {
-  "002935": {
-   "name": "天奥电子",
+  "600579": {
+   "name": "中化装备",
    "themes": [
-    "国防·航空·航天"
+    "科技自立·专精特新"
+   ],
+   "role_tag": "★★★ 作战卡×联播双共振",
+   "guard_leaders": [
+    "北方华创(002371)",
+    "立讯精密(002475)"
+   ]
+  },
+  "603098": {
+   "name": "森特股份",
+   "themes": [
+    "基建·交通"
    ],
    "role_tag": "★★ 晚间联播提拔进卡",
    "guard_leaders": [
-    "航发动力(600893)",
-    "中航西飞(000768)"
+    "中国建筑(601668)",
+    "中国中铁(601390)"
    ]
   },
-  "002533": {
-   "name": "金杯电工",
+  "603368": {
+   "name": "柳药集团",
    "themes": [
-    "光伏·风电·储能"
+    "医药·医保"
    ],
    "role_tag": "★ 选票池联播共振观察",
    "guard_leaders": [
-    "上海电气(601727)",
-    "特变电工(600089)"
+    "恒瑞医药(600276)",
+    "云南白药(000538)"
+   ]
+  },
+  "002043": {
+   "name": "兔 宝 宝",
+   "themes": [
+    "基建·交通"
+   ],
+   "role_tag": "★ 选票池联播共振观察",
+   "guard_leaders": [
+    "中国建筑(601668)",
+    "中国中铁(601390)"
+   ]
+  },
+  "600106": {
+   "name": "重庆路桥",
+   "themes": [
+    "基建·交通"
+   ],
+   "role_tag": "★ 选票池联播共振观察",
+   "guard_leaders": [
+    "中国建筑(601668)",
+    "中国中铁(601390)"
+   ]
+  },
+  "603111": {
+   "name": "康尼机电",
+   "themes": [
+    "基建·交通"
+   ],
+   "role_tag": "★ 选票池联播共振观察",
+   "guard_leaders": [
+    "中国建筑(601668)",
+    "中国中铁(601390)"
+   ]
+  },
+  "600055": {
+   "name": "万东医疗",
+   "themes": [
+    "医药·医保"
+   ],
+   "role_tag": "★ 选票池联播共振观察",
+   "guard_leaders": [
+    "恒瑞医药(600276)",
+    "云南白药(000538)"
+   ]
+  },
+  "600422": {
+   "name": "昆药集团",
+   "themes": [
+    "医药·医保"
+   ],
+   "role_tag": "★ 选票池联播共振观察",
+   "guard_leaders": [
+    "恒瑞医药(600276)",
+    "云南白药(000538)"
+   ]
+  },
+  "603383": {
+   "name": "顶点软件",
+   "themes": [
+    "科技自立·专精特新"
+   ],
+   "role_tag": "★ 选票池联播共振观察",
+   "guard_leaders": [
+    "北方华创(002371)",
+    "立讯精密(002475)"
+   ]
+  },
+  "603998": {
+   "name": "方盛制药",
+   "themes": [
+    "医药·医保"
+   ],
+   "role_tag": "★ 选票池联播共振观察",
+   "guard_leaders": [
+    "恒瑞医药(600276)",
+    "云南白药(000538)"
+   ]
+  },
+  "600125": {
+   "name": "铁龙物流",
+   "themes": [
+    "基建·交通"
+   ],
+   "role_tag": "★ 选票池联播共振观察",
+   "guard_leaders": [
+    "中国建筑(601668)",
+    "中国中铁(601390)"
+   ]
+  },
+  "601518": {
+   "name": "吉林高速",
+   "themes": [
+    "基建·交通"
+   ],
+   "role_tag": "★ 选票池联播共振观察",
+   "guard_leaders": [
+    "中国建筑(601668)",
+    "中国中铁(601390)"
    ]
   }
  },
  "dual_resonance": [
   {
-   "symbol": "sz002935",
-   "code": "002935",
-   "name": "天奥电子",
-   "mktcap_yi": 68.5,
+   "symbol": "sh600579",
+   "code": "600579",
+   "name": "中化装备",
+   "mktcap_yi": 52.3,
    "in_3080": true,
-   "amount_yi": 5.55,
-   "close": 16.25,
-   "chg": 4.23,
-   "industry": "航天装备",
+   "amount_yi": 3.54,
+   "close": 7.6,
+   "chg": 5.26,
+   "industry": "其它专用机械",
    "hot_rank": 0,
    "n_families": 1,
    "labels": [
-    "深1.3x良性放量"
+    "沪1.3x良性放量"
    ],
    "track": "DEFENSE",
    "track_label": "🛡️ 三锚低吸防守轨",
    "single_pos": "≤10% 轻仓试错",
    "pos_tier": "DEF",
-   "tp_range_str": "16.33 ~ 16.64",
-   "d2_cut_px": 15.23,
-   "auc_rule": "09:25不深低开(>-3%)且不破防守位 15.04 即有效；高开>+3.0%不追",
-   "intra_rule": "盘中挂 15.54 ~ 15.86（回踩前板顶底位支撑）等分时下探低吸，不到不追",
-   "exit_rule": "止盈 16.33 ~ 16.64 (+4%~+6%) / D2破 15.23 (-3%)截断",
+   "tp_range_str": "7.61 ~ 7.76",
+   "d2_cut_px": 7.1,
+   "auc_rule": "09:25不深低开(>-3%)且不破防守位 7.06 即有效；高开>+3.0%不追",
+   "intra_rule": "盘中挂 7.29 ~ 7.35（★5日线×前板顶底位共振）等分时下探低吸，不到不追",
+   "exit_rule": "止盈 7.61 ~ 7.76 (+4%~+6%) / D2破 7.10 (-3%)截断",
    "env_w3": null,
-   "zt_rate_hist": 7.2,
-   "profile": "强势加速",
+   "zt_rate_hist": null,
+   "profile": "活跃股性",
    "touch_130": 5,
    "families_list": [
     "F_VS"
@@ -76,87 +186,174 @@
    "is_icebreaker": false,
    "hot_cap_exempt": false,
    "bp": {
-    "symbol": "sz002935",
-    "c0": 16.25,
-    "day_chg": 4.23,
-    "buy_lo": 15.54,
-    "buy_hi": 15.86,
-    "buy_mid": 15.7,
-    "buy_range_str": "15.54 ~ 15.86",
-    "buy_pct_str": "-4.4%~-2.4%",
-    "anchor_type": "回踩前板顶底位支撑",
-    "is_resonance": false,
-    "ma5": 15.09,
-    "ma5_next": 15.35,
-    "ma20": 14.31,
-    "zt_avg": 14.87,
-    "zt_close": 15.59,
-    "zt_low": 14.02,
-    "zt_day": "2026-12-29",
-    "zt_gap": 1,
+    "symbol": "sh600579",
+    "c0": 7.6,
+    "day_chg": 5.26,
+    "buy_lo": 7.29,
+    "buy_hi": 7.35,
+    "buy_mid": 7.32,
+    "buy_range_str": "7.29 ~ 7.35",
+    "buy_pct_str": "-4.1%~-3.3%",
+    "anchor_type": "★5日线×前板顶底位共振",
+    "is_resonance": true,
+    "ma5": 7.15,
+    "ma5_next": 7.35,
+    "ma20": 6.48,
+    "zt_avg": 6.92,
+    "zt_close": 7.29,
+    "zt_low": 6.44,
+    "zt_day": "2026-12-25",
+    "zt_gap": 3,
     "zt_kind": "实封",
-    "blown_high": null,
-    "blown_day": null,
-    "chase_max": 16.98,
+    "blown_high": 7.94,
+    "blown_day": "2026-12-30",
+    "chase_max": 7.94,
     "chase_pct": 4.5,
-    "stop_px": 15.04,
+    "stop_px": 7.06,
     "stop_lbl": "买点-3.2%",
-    "hist_win": 42.4,
-    "hist_fill": 50.5,
-    "hist_n": 941,
+    "hist_win": 43.9,
+    "hist_fill": 70.8,
+    "hist_n": 693,
     "phase_code": "DEFENSE",
     "total_pos": "0% ~ 20%",
-    "tp_lo": 16.33,
-    "tp_hi": 16.64,
-    "tp_range_str": "16.33 ~ 16.64",
-    "d2_cut_px": 15.23,
+    "tp_lo": 7.61,
+    "tp_hi": 7.76,
+    "tp_range_str": "7.61 ~ 7.76",
+    "d2_cut_px": 7.1,
     "single_pos": "≤10% 轻仓试错",
     "pos_tier": "DEF"
    },
-   "score": 85.3,
+   "score": 94.5,
    "news_themes": [
-    "国防·航空·航天"
+    "科技自立·专精特新"
+   ],
+   "promoted_by_news": false,
+   "role_tag": "★★★ 作战卡×联播双共振",
+   "guard_leaders": [
+    "北方华创(002371)",
+    "立讯精密(002475)"
+   ],
+   "scenarios": {
+    "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【北方华创(002371) / 立讯精密(002475)】红盘护航 → 不必追高急拉，观察早盘回踩 7.29 ~ 7.35 企稳低吸",
+    "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 7.06 → 利好未透支高开溢价，挂三锚买点【7.29 ~ 7.35】等分时下探低吸",
+    "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >7.94 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+   }
+  },
+  {
+   "symbol": "sh603098",
+   "code": "603098",
+   "name": "森特股份",
+   "mktcap_yi": 68.4,
+   "in_3080": true,
+   "amount_yi": 0.67,
+   "close": 12.68,
+   "chg": -1.63,
+   "industry": "建筑装饰",
+   "hot_rank": 0,
+   "n_families": 1,
+   "labels": [
+    "🎯老票9日蹲坑(缩量0.19x)"
+   ],
+   "track": "DEFENSE",
+   "track_label": "🛡️ 三锚低吸防守轨",
+   "single_pos": "≤10% 轻仓试错",
+   "pos_tier": "DEF",
+   "tp_range_str": "13.12 ~ 13.38",
+   "d2_cut_px": 12.24,
+   "auc_rule": "09:25不深低开(>-3%)且不破防守位 12.15 即有效；高开>+3.0%不追",
+   "intra_rule": "盘中挂 12.55 ~ 12.68（回踩5日线低吸）等分时下探低吸，不到不追",
+   "exit_rule": "止盈 13.12 ~ 13.38 (+4%~+6%) / D2破 12.24 (-3%)截断",
+   "env_w3": null,
+   "zt_rate_hist": 7.2,
+   "profile": "强势加速",
+   "touch_130": 6,
+   "families_list": [
+    "F_INC"
+   ],
+   "evo_boost": 14.0,
+   "is_icebreaker": false,
+   "hot_cap_exempt": false,
+   "bp": {
+    "symbol": "sh603098",
+    "c0": 12.68,
+    "day_chg": -1.63,
+    "buy_lo": 12.55,
+    "buy_hi": 12.68,
+    "buy_mid": 12.62,
+    "buy_range_str": "12.55 ~ 12.68",
+    "buy_pct_str": "-1.0%~+0.0%",
+    "anchor_type": "回踩5日线低吸",
+    "is_resonance": false,
+    "ma5": 12.7,
+    "ma5_next": 12.73,
+    "ma20": 11.58,
+    "zt_avg": 11.34,
+    "zt_close": 11.95,
+    "zt_low": 10.56,
+    "zt_day": "2026-12-16",
+    "zt_gap": 10,
+    "zt_kind": "实封",
+    "blown_high": null,
+    "blown_day": null,
+    "chase_max": 13.06,
+    "chase_pct": 3.0,
+    "stop_px": 12.15,
+    "stop_lbl": "买点-3.2%",
+    "hist_win": 48.7,
+    "hist_fill": 73.6,
+    "hist_n": 4999,
+    "phase_code": "DEFENSE",
+    "total_pos": "0% ~ 20%",
+    "tp_lo": 13.12,
+    "tp_hi": 13.38,
+    "tp_range_str": "13.12 ~ 13.38",
+    "d2_cut_px": 12.24,
+    "single_pos": "≤10% 轻仓试错",
+    "pos_tier": "DEF"
+   },
+   "score": 87.3,
+   "news_themes": [
+    "基建·交通"
    ],
    "promoted_by_news": true,
    "role_tag": "★★ 晚间联播提拔进卡",
    "guard_leaders": [
-    "航发动力(600893)",
-    "中航西飞(000768)"
+    "中国建筑(601668)",
+    "中国中铁(601390)"
    ],
    "scenarios": {
-    "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【航发动力(600893) / 中航西飞(000768)】红盘护航 → 不必追高急拉，观察早盘回踩 15.54 ~ 15.86 企稳低吸",
-    "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 15.04 → 利好未透支高开溢价，挂三锚买点【15.54 ~ 15.86】等分时下探低吸",
-    "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >16.98 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+    "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【中国建筑(601668) / 中国中铁(601390)】红盘护航 → 不必追高急拉，观察早盘回踩 12.55 ~ 12.68 企稳低吸",
+    "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 12.15 → 利好未透支高开溢价，挂三锚买点【12.55 ~ 12.68】等分时下探低吸",
+    "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >13.06 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
    }
   },
   {
-   "symbol": "sz002533",
-   "code": "002533",
-   "name": "金杯电工",
-   "mktcap_yi": 79.6,
+   "symbol": "sh603368",
+   "code": "603368",
+   "name": "柳药集团",
+   "mktcap_yi": 62.7,
    "in_3080": true,
-   "amount_yi": 0.64,
-   "close": 10.84,
-   "chg": -0.37,
-   "industry": "线缆部件及其他",
+   "amount_yi": 0.63,
+   "close": 15.79,
+   "chg": 1.74,
+   "industry": "医药商业",
    "hot_rank": 0,
    "n_families": 2,
    "labels": [
-    "①绿柱2天·稳步",
-    "②零轴转红",
+    "①绿柱4天·稳步",
     "⑩贴零轴"
    ],
    "track": "DEFENSE",
    "track_label": "🛡️ 三锚低吸防守轨",
    "single_pos": "≤10% 轻仓试错",
    "pos_tier": "DEF",
-   "tp_range_str": "11.21 ~ 11.43",
-   "d2_cut_px": 10.46,
-   "auc_rule": "09:25不深低开(>-3%)且不破防守位 10.38 即有效；高开>+3.0%不追",
-   "intra_rule": "盘中挂 10.72 ~ 10.84（回踩5日线低吸）等分时下探低吸，不到不追",
-   "exit_rule": "止盈 11.21 ~ 11.43 (+4%~+6%) / D2破 10.46 (-3%)截断",
-   "env_w3": 49.7,
-   "zt_rate_hist": 0.5,
+   "tp_range_str": "16.23 ~ 16.55",
+   "d2_cut_px": 15.14,
+   "auc_rule": "09:25不深低开(>-3%)且不破防守位 15.02 即有效；高开>+3.0%不追",
+   "intra_rule": "盘中挂 15.52 ~ 15.70（回踩5日线低吸）等分时下探低吸，不到不追",
+   "exit_rule": "止盈 16.23 ~ 16.55 (+4%~+6%) / D2破 15.14 (-3%)截断",
+   "env_w3": 47.4,
+   "zt_rate_hist": 0.9,
    "profile": "形态共振",
    "touch_130": 0,
    "families_list": [
@@ -167,19 +364,19 @@
    "is_icebreaker": false,
    "hot_cap_exempt": false,
    "bp": {
-    "symbol": "sz002533",
-    "c0": 10.84,
-    "day_chg": -0.37,
-    "buy_lo": 10.72,
-    "buy_hi": 10.84,
-    "buy_mid": 10.78,
-    "buy_range_str": "10.72 ~ 10.84",
-    "buy_pct_str": "-1.1%~+0.0%",
+    "symbol": "sh603368",
+    "c0": 15.79,
+    "day_chg": 1.74,
+    "buy_lo": 15.52,
+    "buy_hi": 15.7,
+    "buy_mid": 15.61,
+    "buy_range_str": "15.52 ~ 15.70",
+    "buy_pct_str": "-1.7%~-0.6%",
     "anchor_type": "回踩5日线低吸",
     "is_resonance": false,
-    "ma5": 10.9,
-    "ma5_next": 10.87,
-    "ma20": 10.79,
+    "ma5": 15.63,
+    "ma5_next": 15.64,
+    "ma20": 15.78,
     "zt_avg": null,
     "zt_close": null,
     "zt_low": null,
@@ -188,289 +385,1386 @@
     "zt_kind": null,
     "blown_high": null,
     "blown_day": null,
-    "chase_max": 11.17,
+    "chase_max": 16.26,
     "chase_pct": 3.0,
-    "stop_px": 10.38,
+    "stop_px": 15.02,
     "stop_lbl": "买点-3.2%",
     "hist_win": 48.7,
     "hist_fill": 73.6,
     "hist_n": 4999,
     "phase_code": "DEFENSE",
     "total_pos": "0% ~ 20%",
-    "tp_lo": 11.21,
-    "tp_hi": 11.43,
-    "tp_range_str": "11.21 ~ 11.43",
-    "d2_cut_px": 10.46,
+    "tp_lo": 16.23,
+    "tp_hi": 16.55,
+    "tp_range_str": "16.23 ~ 16.55",
+    "d2_cut_px": 15.14,
     "single_pos": "≤10% 轻仓试错",
     "pos_tier": "DEF"
    },
-   "score": 80.4,
+   "score": 86.7,
    "news_themes": [
-    "光伏·风电·储能"
+    "医药·医保"
    ],
    "promoted_by_news": true,
    "role_tag": "★ 选票池联播共振观察",
    "guard_leaders": [
-    "上海电气(601727)",
-    "特变电工(600089)"
+    "恒瑞医药(600276)",
+    "云南白药(000538)"
    ],
    "scenarios": {
-    "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【上海电气(601727) / 特变电工(600089)】红盘护航 → 不必追高急拉，观察早盘回踩 10.72 ~ 10.84 企稳低吸",
-    "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 10.38 → 利好未透支高开溢价，挂三锚买点【10.72 ~ 10.84】等分时下探低吸",
-    "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >11.17 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+    "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【恒瑞医药(600276) / 云南白药(000538)】红盘护航 → 不必追高急拉，观察早盘回踩 15.52 ~ 15.70 企稳低吸",
+    "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 15.02 → 利好未透支高开溢价，挂三锚买点【15.52 ~ 15.70】等分时下探低吸",
+    "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >16.26 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+   }
+  },
+  {
+   "symbol": "sz002043",
+   "code": "002043",
+   "name": "兔 宝 宝",
+   "mktcap_yi": 118.8,
+   "in_3080": false,
+   "amount_yi": 1.4,
+   "close": 14.32,
+   "chg": 0.63,
+   "industry": "其他建材",
+   "hot_rank": 0,
+   "n_families": 2,
+   "labels": [
+    "①绿柱7天·稳步",
+    "埋伏T+1★"
+   ],
+   "track": "DEFENSE",
+   "track_label": "🛡️ 三锚低吸防守轨",
+   "single_pos": "≤10% 轻仓试错",
+   "pos_tier": "DEF",
+   "tp_range_str": "14.79 ~ 15.07",
+   "d2_cut_px": 13.79,
+   "auc_rule": "09:25不深低开(>-3%)且不破防守位 13.93 即有效；高开>+3.0%不追",
+   "intra_rule": "盘中挂 14.12 ~ 14.32（回踩5日线低吸）等分时下探低吸，不到不追",
+   "exit_rule": "止盈 14.79 ~ 15.07 (+4%~+6%) / D2破 13.79 (-3%)截断",
+   "env_w3": null,
+   "zt_rate_hist": null,
+   "profile": "形态共振",
+   "touch_130": 1,
+   "families_list": [
+    "F_HW",
+    "F_T1"
+   ],
+   "evo_boost": 14.0,
+   "is_icebreaker": false,
+   "hot_cap_exempt": false,
+   "bp": {
+    "symbol": "sz002043",
+    "c0": 14.32,
+    "day_chg": 0.63,
+    "buy_lo": 14.12,
+    "buy_hi": 14.32,
+    "buy_mid": 14.22,
+    "buy_range_str": "14.12 ~ 14.32",
+    "buy_pct_str": "-1.4%~+0.0%",
+    "anchor_type": "回踩5日线低吸",
+    "is_resonance": false,
+    "ma5": 14.19,
+    "ma5_next": 14.28,
+    "ma20": 14.04,
+    "zt_avg": null,
+    "zt_close": null,
+    "zt_low": null,
+    "zt_day": null,
+    "zt_gap": null,
+    "zt_kind": null,
+    "blown_high": null,
+    "blown_day": null,
+    "chase_max": 14.75,
+    "chase_pct": 3.0,
+    "stop_px": 13.93,
+    "stop_lbl": "MA20破位",
+    "hist_win": 48.7,
+    "hist_fill": 73.6,
+    "hist_n": 4999,
+    "phase_code": "DEFENSE",
+    "total_pos": "0% ~ 20%",
+    "tp_lo": 14.79,
+    "tp_hi": 15.07,
+    "tp_range_str": "14.79 ~ 15.07",
+    "d2_cut_px": 13.79,
+    "single_pos": "≤10% 轻仓试错",
+    "pos_tier": "DEF"
+   },
+   "score": 73.5,
+   "news_themes": [
+    "基建·交通"
+   ],
+   "promoted_by_news": true,
+   "role_tag": "★ 选票池联播共振观察",
+   "guard_leaders": [
+    "中国建筑(601668)",
+    "中国中铁(601390)"
+   ],
+   "scenarios": {
+    "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【中国建筑(601668) / 中国中铁(601390)】红盘护航 → 不必追高急拉，观察早盘回踩 14.12 ~ 14.32 企稳低吸",
+    "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 13.93 → 利好未透支高开溢价，挂三锚买点【14.12 ~ 14.32】等分时下探低吸",
+    "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >14.75 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+   }
+  },
+  {
+   "symbol": "sh600106",
+   "code": "600106",
+   "name": "重庆路桥",
+   "mktcap_yi": 52.6,
+   "in_3080": true,
+   "amount_yi": 0.33,
+   "close": 3.96,
+   "chg": -1.49,
+   "industry": "高速公路",
+   "hot_rank": 0,
+   "n_families": 1,
+   "labels": [
+    "🎯老票6日蹲坑(缩量0.42x)"
+   ],
+   "track": "DEFENSE",
+   "track_label": "🛡️ 三锚低吸防守轨",
+   "single_pos": "≤10% 轻仓试错",
+   "pos_tier": "DEF",
+   "tp_range_str": "4.10 ~ 4.18",
+   "d2_cut_px": 3.82,
+   "auc_rule": "09:25不深低开(>-3%)且不破防守位 3.78 即有效；高开>+3.0%不追",
+   "intra_rule": "盘中挂 3.91 ~ 3.96（回踩5日线低吸）等分时下探低吸，不到不追",
+   "exit_rule": "止盈 4.10 ~ 4.18 (+4%~+6%) / D2破 3.82 (-3%)截断",
+   "env_w3": null,
+   "zt_rate_hist": null,
+   "profile": "形态共振",
+   "touch_130": 1,
+   "families_list": [
+    "F_INC"
+   ],
+   "evo_boost": 14.0,
+   "is_icebreaker": false,
+   "hot_cap_exempt": false,
+   "bp": {
+    "symbol": "sh600106",
+    "c0": 3.96,
+    "day_chg": -1.49,
+    "buy_lo": 3.91,
+    "buy_hi": 3.96,
+    "buy_mid": 3.94,
+    "buy_range_str": "3.91 ~ 3.96",
+    "buy_pct_str": "-1.3%~+0.0%",
+    "anchor_type": "回踩5日线低吸",
+    "is_resonance": false,
+    "ma5": 3.96,
+    "ma5_next": 3.95,
+    "ma20": 3.9,
+    "zt_avg": null,
+    "zt_close": null,
+    "zt_low": null,
+    "zt_day": null,
+    "zt_gap": null,
+    "zt_kind": null,
+    "blown_high": null,
+    "blown_day": null,
+    "chase_max": 4.08,
+    "chase_pct": 3.0,
+    "stop_px": 3.78,
+    "stop_lbl": "买点-3.2%",
+    "hist_win": 48.7,
+    "hist_fill": 73.6,
+    "hist_n": 4999,
+    "phase_code": "DEFENSE",
+    "total_pos": "0% ~ 20%",
+    "tp_lo": 4.1,
+    "tp_hi": 4.18,
+    "tp_range_str": "4.10 ~ 4.18",
+    "d2_cut_px": 3.82,
+    "single_pos": "≤10% 轻仓试错",
+    "pos_tier": "DEF"
+   },
+   "score": 67.5,
+   "news_themes": [
+    "基建·交通"
+   ],
+   "promoted_by_news": true,
+   "role_tag": "★ 选票池联播共振观察",
+   "guard_leaders": [
+    "中国建筑(601668)",
+    "中国中铁(601390)"
+   ],
+   "scenarios": {
+    "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【中国建筑(601668) / 中国中铁(601390)】红盘护航 → 不必追高急拉，观察早盘回踩 3.91 ~ 3.96 企稳低吸",
+    "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 3.78 → 利好未透支高开溢价，挂三锚买点【3.91 ~ 3.96】等分时下探低吸",
+    "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >4.08 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+   }
+  },
+  {
+   "symbol": "sh603111",
+   "code": "603111",
+   "name": "康尼机电",
+   "mktcap_yi": 51.8,
+   "in_3080": true,
+   "amount_yi": 0.43,
+   "close": 6.01,
+   "chg": -1.8,
+   "industry": "铁路设备",
+   "hot_rank": 1,
+   "n_families": 2,
+   "labels": [
+    "📺老票5日迎联播唤醒",
+    "沪1.3x良性放量"
+   ],
+   "track": "DEFENSE",
+   "track_label": "🛡️ 三锚低吸防守轨",
+   "auc_rule": "09:25不破防守位 5.72 即有效；看同主题中军风向，高开>+3.5%不追",
+   "intra_rule": "老票迎晚间催化，盘中依托 5.94 ~ 6.01 低吸承接",
+   "env_w3": null,
+   "zt_rate_hist": null,
+   "touch_130": 2,
+   "bp": {
+    "symbol": "sh603111",
+    "c0": 6.01,
+    "day_chg": -1.8,
+    "buy_lo": 5.94,
+    "buy_hi": 6.01,
+    "buy_mid": 5.97,
+    "buy_range_str": "5.94 ~ 6.01",
+    "buy_pct_str": "-1.2%~+0.0%",
+    "anchor_type": "回踩5日线低吸",
+    "is_resonance": false,
+    "ma5": 6.0,
+    "ma5_next": 6.02,
+    "ma20": 5.77,
+    "zt_avg": null,
+    "zt_close": null,
+    "zt_low": null,
+    "zt_day": null,
+    "zt_gap": null,
+    "zt_kind": null,
+    "blown_high": null,
+    "blown_day": null,
+    "chase_max": 6.28,
+    "chase_pct": 4.5,
+    "stop_px": 5.72,
+    "stop_lbl": "MA20破位",
+    "hist_win": 48.7,
+    "hist_fill": 73.6,
+    "hist_n": 4999,
+    "phase_code": "DEFENSE",
+    "total_pos": "0% ~ 20%",
+    "tp_lo": 6.21,
+    "tp_hi": 6.33,
+    "tp_range_str": "6.21 ~ 6.33",
+    "d2_cut_px": 5.79,
+    "single_pos": "≤10% 轻仓试错",
+    "pos_tier": "DEF"
+   },
+   "score": 70.8,
+   "awakened_old_pick": true,
+   "news_themes": [
+    "基建·交通"
+   ],
+   "promoted_by_news": true,
+   "role_tag": "★ 选票池联播共振观察",
+   "guard_leaders": [
+    "中国建筑(601668)",
+    "中国中铁(601390)"
+   ],
+   "scenarios": {
+    "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【中国建筑(601668) / 中国中铁(601390)】红盘护航 → 不必追高急拉，观察早盘回踩 5.94 ~ 6.01 企稳低吸",
+    "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 5.72 → 利好未透支高开溢价，挂三锚买点【5.94 ~ 6.01】等分时下探低吸",
+    "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >6.28 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+   }
+  },
+  {
+   "symbol": "sh600055",
+   "code": "600055",
+   "name": "万东医疗",
+   "mktcap_yi": 66.2,
+   "in_3080": true,
+   "amount_yi": 0.26,
+   "close": 9.42,
+   "chg": -1.57,
+   "industry": "医疗器械",
+   "hot_rank": 1,
+   "n_families": 2,
+   "labels": [
+    "📺老票4日迎联播唤醒",
+    "沪1.3x良性放量"
+   ],
+   "track": "DEFENSE",
+   "track_label": "🛡️ 三锚低吸防守轨",
+   "auc_rule": "09:25不破防守位 9.06 即有效；看同主题中军风向，高开>+3.5%不追",
+   "intra_rule": "老票迎晚间催化，盘中依托 9.36 ~ 9.44 低吸承接",
+   "env_w3": null,
+   "zt_rate_hist": null,
+   "touch_130": 2,
+   "bp": {
+    "symbol": "sh600055",
+    "c0": 9.42,
+    "day_chg": -1.57,
+    "buy_lo": 9.36,
+    "buy_hi": 9.44,
+    "buy_mid": 9.4,
+    "buy_range_str": "9.36 ~ 9.44",
+    "buy_pct_str": "-0.6%~+0.2%",
+    "anchor_type": "回踩5日线低吸",
+    "is_resonance": false,
+    "ma5": 9.61,
+    "ma5_next": 9.53,
+    "ma20": 9.49,
+    "zt_avg": null,
+    "zt_close": null,
+    "zt_low": null,
+    "zt_day": null,
+    "zt_gap": null,
+    "zt_kind": null,
+    "blown_high": null,
+    "blown_day": null,
+    "chase_max": 9.84,
+    "chase_pct": 4.5,
+    "stop_px": 9.06,
+    "stop_lbl": "买点-3.2%",
+    "hist_win": 48.7,
+    "hist_fill": 73.6,
+    "hist_n": 4999,
+    "phase_code": "DEFENSE",
+    "total_pos": "0% ~ 20%",
+    "tp_lo": 9.78,
+    "tp_hi": 9.96,
+    "tp_range_str": "9.78 ~ 9.96",
+    "d2_cut_px": 9.12,
+    "single_pos": "≤10% 轻仓试错",
+    "pos_tier": "DEF"
+   },
+   "score": 63.0,
+   "awakened_old_pick": true,
+   "news_themes": [
+    "医药·医保"
+   ],
+   "promoted_by_news": true,
+   "role_tag": "★ 选票池联播共振观察",
+   "guard_leaders": [
+    "恒瑞医药(600276)",
+    "云南白药(000538)"
+   ],
+   "scenarios": {
+    "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【恒瑞医药(600276) / 云南白药(000538)】红盘护航 → 不必追高急拉，观察早盘回踩 9.36 ~ 9.44 企稳低吸",
+    "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 9.06 → 利好未透支高开溢价，挂三锚买点【9.36 ~ 9.44】等分时下探低吸",
+    "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >9.84 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+   }
+  },
+  {
+   "symbol": "sh600422",
+   "code": "600422",
+   "name": "昆药集团",
+   "mktcap_yi": 65.8,
+   "in_3080": true,
+   "amount_yi": 0.7,
+   "close": 8.69,
+   "chg": -1.14,
+   "industry": "中药",
+   "hot_rank": 1,
+   "n_families": 2,
+   "labels": [
+    "📺老票1日迎联播唤醒",
+    "沪1.3x良性放量"
+   ],
+   "track": "DEFENSE",
+   "track_label": "🛡️ 三锚低吸防守轨",
+   "auc_rule": "09:25不破防守位 8.31 即有效；看同主题中军风向，高开>+3.5%不追",
+   "intra_rule": "老票迎晚间催化，盘中依托 8.58 ~ 8.69 低吸承接",
+   "env_w3": null,
+   "zt_rate_hist": null,
+   "touch_130": 2,
+   "bp": {
+    "symbol": "sh600422",
+    "c0": 8.69,
+    "day_chg": -1.14,
+    "buy_lo": 8.58,
+    "buy_hi": 8.69,
+    "buy_mid": 8.63,
+    "buy_range_str": "8.58 ~ 8.69",
+    "buy_pct_str": "-1.3%~+0.0%",
+    "anchor_type": "回踩5日线低吸",
+    "is_resonance": false,
+    "ma5": 8.65,
+    "ma5_next": 8.69,
+    "ma20": 8.56,
+    "zt_avg": null,
+    "zt_close": null,
+    "zt_low": null,
+    "zt_day": null,
+    "zt_gap": null,
+    "zt_kind": null,
+    "blown_high": null,
+    "blown_day": null,
+    "chase_max": 9.08,
+    "chase_pct": 4.5,
+    "stop_px": 8.31,
+    "stop_lbl": "买点-3.2%",
+    "hist_win": 48.7,
+    "hist_fill": 73.6,
+    "hist_n": 4999,
+    "phase_code": "DEFENSE",
+    "total_pos": "0% ~ 20%",
+    "tp_lo": 8.98,
+    "tp_hi": 9.15,
+    "tp_range_str": "8.98 ~ 9.15",
+    "d2_cut_px": 8.37,
+    "single_pos": "≤10% 轻仓试错",
+    "pos_tier": "DEF"
+   },
+   "score": 61.0,
+   "awakened_old_pick": true,
+   "news_themes": [
+    "医药·医保"
+   ],
+   "promoted_by_news": true,
+   "role_tag": "★ 选票池联播共振观察",
+   "guard_leaders": [
+    "恒瑞医药(600276)",
+    "云南白药(000538)"
+   ],
+   "scenarios": {
+    "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【恒瑞医药(600276) / 云南白药(000538)】红盘护航 → 不必追高急拉，观察早盘回踩 8.58 ~ 8.69 企稳低吸",
+    "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 8.31 → 利好未透支高开溢价，挂三锚买点【8.58 ~ 8.69】等分时下探低吸",
+    "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >9.08 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+   }
+  },
+  {
+   "symbol": "sh603383",
+   "code": "603383",
+   "name": "顶点软件",
+   "mktcap_yi": 59.3,
+   "in_3080": true,
+   "amount_yi": 1.78,
+   "close": 28.86,
+   "chg": 0.87,
+   "industry": "软件开发",
+   "hot_rank": 1,
+   "n_families": 2,
+   "labels": [
+    "📺老票4日迎联播唤醒",
+    "放量",
+    "沪1.3x良性放量"
+   ],
+   "track": "DEFENSE",
+   "track_label": "🛡️ 三锚低吸防守轨",
+   "auc_rule": "09:25不破防守位 25.52 即有效；看同主题中军风向，高开>+3.5%不追",
+   "intra_rule": "老票迎晚间催化，盘中依托 27.84 ~ 28.27 低吸承接",
+   "env_w3": null,
+   "zt_rate_hist": null,
+   "touch_130": 2,
+   "bp": {
+    "symbol": "sh603383",
+    "c0": 28.86,
+    "day_chg": 0.87,
+    "buy_lo": 27.84,
+    "buy_hi": 28.27,
+    "buy_mid": 28.05,
+    "buy_range_str": "27.84 ~ 28.27",
+    "buy_pct_str": "-3.5%~-2.0%",
+    "anchor_type": "回踩前板顶底位支撑",
+    "is_resonance": false,
+    "ma5": 28.86,
+    "ma5_next": 28.93,
+    "ma20": 26.84,
+    "zt_avg": 26.88,
+    "zt_close": 27.92,
+    "zt_low": 25.73,
+    "zt_day": "2026-12-21",
+    "zt_gap": 7,
+    "zt_kind": "试盘触板",
+    "blown_high": null,
+    "blown_day": null,
+    "chase_max": 29.73,
+    "chase_pct": 3.0,
+    "stop_px": 25.52,
+    "stop_lbl": "前板最低",
+    "hist_win": 42.4,
+    "hist_fill": 50.5,
+    "hist_n": 941,
+    "phase_code": "DEFENSE",
+    "total_pos": "0% ~ 20%",
+    "tp_lo": 29.17,
+    "tp_hi": 29.73,
+    "tp_range_str": "29.17 ~ 29.73",
+    "d2_cut_px": 27.21,
+    "single_pos": "≤10% 轻仓试错",
+    "pos_tier": "DEF"
+   },
+   "score": 56.2,
+   "awakened_old_pick": true,
+   "news_themes": [
+    "科技自立·专精特新"
+   ],
+   "promoted_by_news": true,
+   "role_tag": "★ 选票池联播共振观察",
+   "guard_leaders": [
+    "北方华创(002371)",
+    "立讯精密(002475)"
+   ],
+   "scenarios": {
+    "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【北方华创(002371) / 立讯精密(002475)】红盘护航 → 不必追高急拉，观察早盘回踩 27.84 ~ 28.27 企稳低吸",
+    "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 25.52 → 利好未透支高开溢价，挂三锚买点【27.84 ~ 28.27】等分时下探低吸",
+    "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >29.73 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+   }
+  },
+  {
+   "symbol": "sh603998",
+   "code": "603998",
+   "name": "方盛制药",
+   "mktcap_yi": 52.7,
+   "in_3080": true,
+   "amount_yi": 1.92,
+   "close": 12.01,
+   "chg": 5.07,
+   "industry": "医药生物",
+   "hot_rank": 1,
+   "n_families": 2,
+   "labels": [
+    "📺老票2日迎联播唤醒",
+    "★曾入作战卡",
+    "多模共振×2"
+   ],
+   "track": "DEFENSE",
+   "track_label": "🛡️ 三锚低吸防守轨",
+   "auc_rule": "09:25不破防守位 11.29 即有效；看同主题中军风向，高开>+3.5%不追",
+   "intra_rule": "老票迎晚间催化，盘中依托 11.67 ~ 11.89 低吸承接",
+   "env_w3": null,
+   "zt_rate_hist": null,
+   "touch_130": 2,
+   "bp": {
+    "symbol": "sh603998",
+    "c0": 12.01,
+    "day_chg": 5.07,
+    "buy_lo": 11.67,
+    "buy_hi": 11.89,
+    "buy_mid": 11.78,
+    "buy_range_str": "11.67 ~ 11.89",
+    "buy_pct_str": "-2.8%~-1.0%",
+    "anchor_type": "回踩5日线低吸",
+    "is_resonance": false,
+    "ma5": 11.65,
+    "ma5_next": 11.71,
+    "ma20": 11.38,
+    "zt_avg": null,
+    "zt_close": null,
+    "zt_low": null,
+    "zt_day": null,
+    "zt_gap": null,
+    "zt_kind": null,
+    "blown_high": null,
+    "blown_day": null,
+    "chase_max": 12.55,
+    "chase_pct": 4.5,
+    "stop_px": 11.29,
+    "stop_lbl": "MA20破位",
+    "hist_win": 48.7,
+    "hist_fill": 73.6,
+    "hist_n": 4999,
+    "phase_code": "DEFENSE",
+    "total_pos": "0% ~ 20%",
+    "tp_lo": 12.25,
+    "tp_hi": 12.49,
+    "tp_range_str": "12.25 ~ 12.49",
+    "d2_cut_px": 11.43,
+    "single_pos": "≤10% 轻仓试错",
+    "pos_tier": "DEF"
+   },
+   "score": 56.0,
+   "awakened_old_pick": true,
+   "news_themes": [
+    "医药·医保"
+   ],
+   "promoted_by_news": true,
+   "role_tag": "★ 选票池联播共振观察",
+   "guard_leaders": [
+    "恒瑞医药(600276)",
+    "云南白药(000538)"
+   ],
+   "scenarios": {
+    "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【恒瑞医药(600276) / 云南白药(000538)】红盘护航 → 不必追高急拉，观察早盘回踩 11.67 ~ 11.89 企稳低吸",
+    "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 11.29 → 利好未透支高开溢价，挂三锚买点【11.67 ~ 11.89】等分时下探低吸",
+    "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >12.55 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+   }
+  },
+  {
+   "symbol": "sh600125",
+   "code": "600125",
+   "name": "铁龙物流",
+   "mktcap_yi": 71.7,
+   "in_3080": true,
+   "amount_yi": 0.91,
+   "close": 5.49,
+   "chg": 2.04,
+   "industry": "铁路运输",
+   "hot_rank": 1,
+   "n_families": 2,
+   "labels": [
+    "📺老票5日迎联播唤醒",
+    "多模共振×2",
+    "沪1.3x良性放量"
+   ],
+   "track": "DEFENSE",
+   "track_label": "🛡️ 三锚低吸防守轨",
+   "auc_rule": "09:25不破防守位 5.22 即有效；看同主题中军风向，高开>+3.5%不追",
+   "intra_rule": "老票迎晚间催化，盘中依托 5.39 ~ 5.45 低吸承接",
+   "env_w3": null,
+   "zt_rate_hist": null,
+   "touch_130": 2,
+   "bp": {
+    "symbol": "sh600125",
+    "c0": 5.49,
+    "day_chg": 2.04,
+    "buy_lo": 5.39,
+    "buy_hi": 5.45,
+    "buy_mid": 5.42,
+    "buy_range_str": "5.39 ~ 5.45",
+    "buy_pct_str": "-1.8%~-0.7%",
+    "anchor_type": "回踩5日线低吸",
+    "is_resonance": false,
+    "ma5": 5.41,
+    "ma5_next": 5.43,
+    "ma20": 5.39,
+    "zt_avg": null,
+    "zt_close": null,
+    "zt_low": null,
+    "zt_day": null,
+    "zt_gap": null,
+    "zt_kind": null,
+    "blown_high": null,
+    "blown_day": null,
+    "chase_max": 5.65,
+    "chase_pct": 2.9,
+    "stop_px": 5.22,
+    "stop_lbl": "买点-3.2%",
+    "hist_win": 48.7,
+    "hist_fill": 73.6,
+    "hist_n": 4999,
+    "phase_code": "DEFENSE",
+    "total_pos": "0% ~ 20%",
+    "tp_lo": 5.64,
+    "tp_hi": 5.75,
+    "tp_range_str": "5.64 ~ 5.75",
+    "d2_cut_px": 5.26,
+    "single_pos": "≤10% 轻仓试错",
+    "pos_tier": "DEF"
+   },
+   "score": 54.1,
+   "awakened_old_pick": true,
+   "news_themes": [
+    "基建·交通"
+   ],
+   "promoted_by_news": true,
+   "role_tag": "★ 选票池联播共振观察",
+   "guard_leaders": [
+    "中国建筑(601668)",
+    "中国中铁(601390)"
+   ],
+   "scenarios": {
+    "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【中国建筑(601668) / 中国中铁(601390)】红盘护航 → 不必追高急拉，观察早盘回踩 5.39 ~ 5.45 企稳低吸",
+    "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 5.22 → 利好未透支高开溢价，挂三锚买点【5.39 ~ 5.45】等分时下探低吸",
+    "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >5.65 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+   }
+  },
+  {
+   "symbol": "sh601518",
+   "code": "601518",
+   "name": "吉林高速",
+   "mktcap_yi": 54.3,
+   "in_3080": true,
+   "amount_yi": 0.49,
+   "close": 2.87,
+   "chg": 0.7,
+   "industry": "高速公路",
+   "hot_rank": 1,
+   "n_families": 2,
+   "labels": [
+    "📺老票2日迎联播唤醒",
+    "多模共振×2",
+    "沪1.3x良性放量"
+   ],
+   "track": "DEFENSE",
+   "track_label": "🛡️ 三锚低吸防守轨",
+   "auc_rule": "09:25不破防守位 2.74 即有效；看同主题中军风向，高开>+3.5%不追",
+   "intra_rule": "老票迎晚间催化，盘中依托 2.83 ~ 2.87 低吸承接",
+   "env_w3": null,
+   "zt_rate_hist": null,
+   "touch_130": 2,
+   "bp": {
+    "symbol": "sh601518",
+    "c0": 2.87,
+    "day_chg": 0.7,
+    "buy_lo": 2.83,
+    "buy_hi": 2.87,
+    "buy_mid": 2.85,
+    "buy_range_str": "2.83 ~ 2.87",
+    "buy_pct_str": "-1.4%~+0.0%",
+    "anchor_type": "回踩5日线低吸",
+    "is_resonance": false,
+    "ma5": 2.84,
+    "ma5_next": 2.86,
+    "ma20": 2.84,
+    "zt_avg": null,
+    "zt_close": null,
+    "zt_low": null,
+    "zt_day": null,
+    "zt_gap": null,
+    "zt_kind": null,
+    "blown_high": null,
+    "blown_day": null,
+    "chase_max": 2.96,
+    "chase_pct": 3.1,
+    "stop_px": 2.74,
+    "stop_lbl": "买点-3.2%",
+    "hist_win": 48.7,
+    "hist_fill": 73.6,
+    "hist_n": 4999,
+    "phase_code": "DEFENSE",
+    "total_pos": "0% ~ 20%",
+    "tp_lo": 2.96,
+    "tp_hi": 3.02,
+    "tp_range_str": "2.96 ~ 3.02",
+    "d2_cut_px": 2.76,
+    "single_pos": "≤10% 轻仓试错",
+    "pos_tier": "DEF"
+   },
+   "score": 52.0,
+   "awakened_old_pick": true,
+   "news_themes": [
+    "基建·交通"
+   ],
+   "promoted_by_news": true,
+   "role_tag": "★ 选票池联播共振观察",
+   "guard_leaders": [
+    "中国建筑(601668)",
+    "中国中铁(601390)"
+   ],
+   "scenarios": {
+    "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【中国建筑(601668) / 中国中铁(601390)】红盘护航 → 不必追高急拉，观察早盘回踩 2.83 ~ 2.87 企稳低吸",
+    "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 2.74 → 利好未透支高开溢价，挂三锚买点【2.83 ~ 2.87】等分时下探低吸",
+    "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >2.96 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
    }
   }
  ],
  "themes": [
   {
-   "theme": "国防·航空·航天",
+   "theme": "基建·交通",
    "ep_dates": [
-    "2026-12-29"
+    "2026-12-30"
    ],
    "ep_count": 1,
    "headlines": [
-    "[12-29 #8] 中央军委表彰全军军事训练先进单位和先进个人",
-    "[12-29 #10] 2026年我国航天发射次数创历史新高"
+    "[12-30 #13] 水利部发布首届“河湖守护者”"
    ],
    "industries": [
-    "飞机制造"
+    "公路桥梁",
+    "建筑建材",
+    "水泥行业"
    ],
    "leaders": [
     {
-     "code": "600893",
-     "name": "航发动力",
+     "code": "601668",
+     "name": "中国建筑",
      "board": "主板",
-     "hy": "飞机制造",
-     "chg": 0.5,
-     "mktcap_yi": 908.97,
-     "amt_yi": 6.16
+     "hy": "建筑建材",
+     "chg": 2.51,
+     "mktcap_yi": 2024.7,
+     "amt_yi": 18.43
     },
     {
-     "code": "000768",
-     "name": "中航西飞",
+     "code": "601390",
+     "name": "中国中铁",
      "board": "主板",
-     "hy": "飞机制造",
-     "chg": -0.99,
-     "mktcap_yi": 581.98,
-     "amt_yi": 3.21
+     "hy": "建筑建材",
+     "chg": 3.0,
+     "mktcap_yi": 1096.55,
+     "amt_yi": 8.52
     },
     {
-     "code": "600118",
-     "name": "中国卫星",
+     "code": "601800",
+     "name": "中国交建",
      "board": "主板",
-     "hy": "飞机制造",
-     "chg": 0.94,
-     "mktcap_yi": 543.47,
-     "amt_yi": 5.42
+     "hy": "建筑建材",
+     "chg": 3.56,
+     "mktcap_yi": 1079.87,
+     "amt_yi": 7.42
     }
    ],
    "matched_pioneers": [
     {
-     "symbol": "sz002935",
-     "code": "002935",
-     "name": "天奥电子",
-     "mktcap_yi": 68.5,
+     "symbol": "sh603098",
+     "code": "603098",
+     "name": "森特股份",
+     "mktcap_yi": 68.4,
      "in_3080": true,
-     "amount_yi": 5.55,
-     "close": 16.25,
-     "chg": 4.23,
-     "industry": "航天装备",
+     "amount_yi": 0.67,
+     "close": 12.68,
+     "chg": -1.63,
+     "industry": "建筑装饰",
      "hot_rank": 0,
      "n_families": 1,
      "labels": [
-      "深1.3x良性放量"
+      "🎯老票9日蹲坑(缩量0.19x)"
      ],
      "track": "DEFENSE",
      "track_label": "🛡️ 三锚低吸防守轨",
      "single_pos": "≤10% 轻仓试错",
      "pos_tier": "DEF",
-     "tp_range_str": "16.33 ~ 16.64",
-     "d2_cut_px": 15.23,
-     "auc_rule": "09:25不深低开(>-3%)且不破防守位 15.04 即有效；高开>+3.0%不追",
-     "intra_rule": "盘中挂 15.54 ~ 15.86（回踩前板顶底位支撑）等分时下探低吸，不到不追",
-     "exit_rule": "止盈 16.33 ~ 16.64 (+4%~+6%) / D2破 15.23 (-3%)截断",
+     "tp_range_str": "13.12 ~ 13.38",
+     "d2_cut_px": 12.24,
+     "auc_rule": "09:25不深低开(>-3%)且不破防守位 12.15 即有效；高开>+3.0%不追",
+     "intra_rule": "盘中挂 12.55 ~ 12.68（回踩5日线低吸）等分时下探低吸，不到不追",
+     "exit_rule": "止盈 13.12 ~ 13.38 (+4%~+6%) / D2破 12.24 (-3%)截断",
      "env_w3": null,
      "zt_rate_hist": 7.2,
      "profile": "强势加速",
-     "touch_130": 5,
+     "touch_130": 6,
      "families_list": [
-      "F_VS"
+      "F_INC"
      ],
      "evo_boost": 14.0,
      "is_icebreaker": false,
      "hot_cap_exempt": false,
      "bp": {
-      "symbol": "sz002935",
-      "c0": 16.25,
-      "day_chg": 4.23,
-      "buy_lo": 15.54,
-      "buy_hi": 15.86,
-      "buy_mid": 15.7,
-      "buy_range_str": "15.54 ~ 15.86",
-      "buy_pct_str": "-4.4%~-2.4%",
-      "anchor_type": "回踩前板顶底位支撑",
+      "symbol": "sh603098",
+      "c0": 12.68,
+      "day_chg": -1.63,
+      "buy_lo": 12.55,
+      "buy_hi": 12.68,
+      "buy_mid": 12.62,
+      "buy_range_str": "12.55 ~ 12.68",
+      "buy_pct_str": "-1.0%~+0.0%",
+      "anchor_type": "回踩5日线低吸",
       "is_resonance": false,
-      "ma5": 15.09,
-      "ma5_next": 15.35,
-      "ma20": 14.31,
-      "zt_avg": 14.87,
-      "zt_close": 15.59,
-      "zt_low": 14.02,
-      "zt_day": "2026-12-29",
-      "zt_gap": 1,
+      "ma5": 12.7,
+      "ma5_next": 12.73,
+      "ma20": 11.58,
+      "zt_avg": 11.34,
+      "zt_close": 11.95,
+      "zt_low": 10.56,
+      "zt_day": "2026-12-16",
+      "zt_gap": 10,
       "zt_kind": "实封",
       "blown_high": null,
       "blown_day": null,
-      "chase_max": 16.98,
-      "chase_pct": 4.5,
-      "stop_px": 15.04,
+      "chase_max": 13.06,
+      "chase_pct": 3.0,
+      "stop_px": 12.15,
       "stop_lbl": "买点-3.2%",
-      "hist_win": 42.4,
-      "hist_fill": 50.5,
-      "hist_n": 941,
+      "hist_win": 48.7,
+      "hist_fill": 73.6,
+      "hist_n": 4999,
       "phase_code": "DEFENSE",
       "total_pos": "0% ~ 20%",
-      "tp_lo": 16.33,
-      "tp_hi": 16.64,
-      "tp_range_str": "16.33 ~ 16.64",
-      "d2_cut_px": 15.23,
+      "tp_lo": 13.12,
+      "tp_hi": 13.38,
+      "tp_range_str": "13.12 ~ 13.38",
+      "d2_cut_px": 12.24,
       "single_pos": "≤10% 轻仓试错",
       "pos_tier": "DEF"
      },
-     "score": 85.3,
+     "score": 87.3,
      "news_themes": [
-      "国防·航空·航天"
+      "基建·交通"
      ],
      "promoted_by_news": true,
      "role_tag": "★★ 晚间联播提拔进卡",
      "guard_leaders": [
-      "航发动力(600893)",
-      "中航西飞(000768)"
+      "中国建筑(601668)",
+      "中国中铁(601390)"
      ],
      "scenarios": {
-      "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【航发动力(600893) / 中航西飞(000768)】红盘护航 → 不必追高急拉，观察早盘回踩 15.54 ~ 15.86 企稳低吸",
-      "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 15.04 → 利好未透支高开溢价，挂三锚买点【15.54 ~ 15.86】等分时下探低吸",
-      "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >16.98 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+      "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【中国建筑(601668) / 中国中铁(601390)】红盘护航 → 不必追高急拉，观察早盘回踩 12.55 ~ 12.68 企稳低吸",
+      "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 12.15 → 利好未透支高开溢价，挂三锚买点【12.55 ~ 12.68】等分时下探低吸",
+      "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >13.06 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+     }
+    },
+    {
+     "symbol": "sz002043",
+     "code": "002043",
+     "name": "兔 宝 宝",
+     "mktcap_yi": 118.8,
+     "in_3080": false,
+     "amount_yi": 1.4,
+     "close": 14.32,
+     "chg": 0.63,
+     "industry": "其他建材",
+     "hot_rank": 0,
+     "n_families": 2,
+     "labels": [
+      "①绿柱7天·稳步",
+      "埋伏T+1★"
+     ],
+     "track": "DEFENSE",
+     "track_label": "🛡️ 三锚低吸防守轨",
+     "single_pos": "≤10% 轻仓试错",
+     "pos_tier": "DEF",
+     "tp_range_str": "14.79 ~ 15.07",
+     "d2_cut_px": 13.79,
+     "auc_rule": "09:25不深低开(>-3%)且不破防守位 13.93 即有效；高开>+3.0%不追",
+     "intra_rule": "盘中挂 14.12 ~ 14.32（回踩5日线低吸）等分时下探低吸，不到不追",
+     "exit_rule": "止盈 14.79 ~ 15.07 (+4%~+6%) / D2破 13.79 (-3%)截断",
+     "env_w3": null,
+     "zt_rate_hist": null,
+     "profile": "形态共振",
+     "touch_130": 1,
+     "families_list": [
+      "F_HW",
+      "F_T1"
+     ],
+     "evo_boost": 14.0,
+     "is_icebreaker": false,
+     "hot_cap_exempt": false,
+     "bp": {
+      "symbol": "sz002043",
+      "c0": 14.32,
+      "day_chg": 0.63,
+      "buy_lo": 14.12,
+      "buy_hi": 14.32,
+      "buy_mid": 14.22,
+      "buy_range_str": "14.12 ~ 14.32",
+      "buy_pct_str": "-1.4%~+0.0%",
+      "anchor_type": "回踩5日线低吸",
+      "is_resonance": false,
+      "ma5": 14.19,
+      "ma5_next": 14.28,
+      "ma20": 14.04,
+      "zt_avg": null,
+      "zt_close": null,
+      "zt_low": null,
+      "zt_day": null,
+      "zt_gap": null,
+      "zt_kind": null,
+      "blown_high": null,
+      "blown_day": null,
+      "chase_max": 14.75,
+      "chase_pct": 3.0,
+      "stop_px": 13.93,
+      "stop_lbl": "MA20破位",
+      "hist_win": 48.7,
+      "hist_fill": 73.6,
+      "hist_n": 4999,
+      "phase_code": "DEFENSE",
+      "total_pos": "0% ~ 20%",
+      "tp_lo": 14.79,
+      "tp_hi": 15.07,
+      "tp_range_str": "14.79 ~ 15.07",
+      "d2_cut_px": 13.79,
+      "single_pos": "≤10% 轻仓试错",
+      "pos_tier": "DEF"
+     },
+     "score": 73.5,
+     "news_themes": [
+      "基建·交通"
+     ],
+     "promoted_by_news": true,
+     "role_tag": "★ 选票池联播共振观察",
+     "guard_leaders": [
+      "中国建筑(601668)",
+      "中国中铁(601390)"
+     ],
+     "scenarios": {
+      "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【中国建筑(601668) / 中国中铁(601390)】红盘护航 → 不必追高急拉，观察早盘回踩 14.12 ~ 14.32 企稳低吸",
+      "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 13.93 → 利好未透支高开溢价，挂三锚买点【14.12 ~ 14.32】等分时下探低吸",
+      "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >14.75 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+     }
+    },
+    {
+     "symbol": "sh600106",
+     "code": "600106",
+     "name": "重庆路桥",
+     "mktcap_yi": 52.6,
+     "in_3080": true,
+     "amount_yi": 0.33,
+     "close": 3.96,
+     "chg": -1.49,
+     "industry": "高速公路",
+     "hot_rank": 0,
+     "n_families": 1,
+     "labels": [
+      "🎯老票6日蹲坑(缩量0.42x)"
+     ],
+     "track": "DEFENSE",
+     "track_label": "🛡️ 三锚低吸防守轨",
+     "single_pos": "≤10% 轻仓试错",
+     "pos_tier": "DEF",
+     "tp_range_str": "4.10 ~ 4.18",
+     "d2_cut_px": 3.82,
+     "auc_rule": "09:25不深低开(>-3%)且不破防守位 3.78 即有效；高开>+3.0%不追",
+     "intra_rule": "盘中挂 3.91 ~ 3.96（回踩5日线低吸）等分时下探低吸，不到不追",
+     "exit_rule": "止盈 4.10 ~ 4.18 (+4%~+6%) / D2破 3.82 (-3%)截断",
+     "env_w3": null,
+     "zt_rate_hist": null,
+     "profile": "形态共振",
+     "touch_130": 1,
+     "families_list": [
+      "F_INC"
+     ],
+     "evo_boost": 14.0,
+     "is_icebreaker": false,
+     "hot_cap_exempt": false,
+     "bp": {
+      "symbol": "sh600106",
+      "c0": 3.96,
+      "day_chg": -1.49,
+      "buy_lo": 3.91,
+      "buy_hi": 3.96,
+      "buy_mid": 3.94,
+      "buy_range_str": "3.91 ~ 3.96",
+      "buy_pct_str": "-1.3%~+0.0%",
+      "anchor_type": "回踩5日线低吸",
+      "is_resonance": false,
+      "ma5": 3.96,
+      "ma5_next": 3.95,
+      "ma20": 3.9,
+      "zt_avg": null,
+      "zt_close": null,
+      "zt_low": null,
+      "zt_day": null,
+      "zt_gap": null,
+      "zt_kind": null,
+      "blown_high": null,
+      "blown_day": null,
+      "chase_max": 4.08,
+      "chase_pct": 3.0,
+      "stop_px": 3.78,
+      "stop_lbl": "买点-3.2%",
+      "hist_win": 48.7,
+      "hist_fill": 73.6,
+      "hist_n": 4999,
+      "phase_code": "DEFENSE",
+      "total_pos": "0% ~ 20%",
+      "tp_lo": 4.1,
+      "tp_hi": 4.18,
+      "tp_range_str": "4.10 ~ 4.18",
+      "d2_cut_px": 3.82,
+      "single_pos": "≤10% 轻仓试错",
+      "pos_tier": "DEF"
+     },
+     "score": 67.5,
+     "news_themes": [
+      "基建·交通"
+     ],
+     "promoted_by_news": true,
+     "role_tag": "★ 选票池联播共振观察",
+     "guard_leaders": [
+      "中国建筑(601668)",
+      "中国中铁(601390)"
+     ],
+     "scenarios": {
+      "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【中国建筑(601668) / 中国中铁(601390)】红盘护航 → 不必追高急拉，观察早盘回踩 3.91 ~ 3.96 企稳低吸",
+      "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 3.78 → 利好未透支高开溢价，挂三锚买点【3.91 ~ 3.96】等分时下探低吸",
+      "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >4.08 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+     }
+    },
+    {
+     "symbol": "sh603111",
+     "code": "603111",
+     "name": "康尼机电",
+     "mktcap_yi": 51.8,
+     "in_3080": true,
+     "amount_yi": 0.43,
+     "close": 6.01,
+     "chg": -1.8,
+     "industry": "铁路设备",
+     "hot_rank": 1,
+     "n_families": 2,
+     "labels": [
+      "📺老票5日迎联播唤醒",
+      "沪1.3x良性放量"
+     ],
+     "track": "DEFENSE",
+     "track_label": "🛡️ 三锚低吸防守轨",
+     "auc_rule": "09:25不破防守位 5.72 即有效；看同主题中军风向，高开>+3.5%不追",
+     "intra_rule": "老票迎晚间催化，盘中依托 5.94 ~ 6.01 低吸承接",
+     "env_w3": null,
+     "zt_rate_hist": null,
+     "touch_130": 2,
+     "bp": {
+      "symbol": "sh603111",
+      "c0": 6.01,
+      "day_chg": -1.8,
+      "buy_lo": 5.94,
+      "buy_hi": 6.01,
+      "buy_mid": 5.97,
+      "buy_range_str": "5.94 ~ 6.01",
+      "buy_pct_str": "-1.2%~+0.0%",
+      "anchor_type": "回踩5日线低吸",
+      "is_resonance": false,
+      "ma5": 6.0,
+      "ma5_next": 6.02,
+      "ma20": 5.77,
+      "zt_avg": null,
+      "zt_close": null,
+      "zt_low": null,
+      "zt_day": null,
+      "zt_gap": null,
+      "zt_kind": null,
+      "blown_high": null,
+      "blown_day": null,
+      "chase_max": 6.28,
+      "chase_pct": 4.5,
+      "stop_px": 5.72,
+      "stop_lbl": "MA20破位",
+      "hist_win": 48.7,
+      "hist_fill": 73.6,
+      "hist_n": 4999,
+      "phase_code": "DEFENSE",
+      "total_pos": "0% ~ 20%",
+      "tp_lo": 6.21,
+      "tp_hi": 6.33,
+      "tp_range_str": "6.21 ~ 6.33",
+      "d2_cut_px": 5.79,
+      "single_pos": "≤10% 轻仓试错",
+      "pos_tier": "DEF"
+     },
+     "score": 70.8,
+     "awakened_old_pick": true,
+     "news_themes": [
+      "基建·交通"
+     ],
+     "promoted_by_news": true,
+     "role_tag": "★ 选票池联播共振观察",
+     "guard_leaders": [
+      "中国建筑(601668)",
+      "中国中铁(601390)"
+     ],
+     "scenarios": {
+      "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【中国建筑(601668) / 中国中铁(601390)】红盘护航 → 不必追高急拉，观察早盘回踩 5.94 ~ 6.01 企稳低吸",
+      "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 5.72 → 利好未透支高开溢价，挂三锚买点【5.94 ~ 6.01】等分时下探低吸",
+      "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >6.28 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+     }
+    },
+    {
+     "symbol": "sh600125",
+     "code": "600125",
+     "name": "铁龙物流",
+     "mktcap_yi": 71.7,
+     "in_3080": true,
+     "amount_yi": 0.91,
+     "close": 5.49,
+     "chg": 2.04,
+     "industry": "铁路运输",
+     "hot_rank": 1,
+     "n_families": 2,
+     "labels": [
+      "📺老票5日迎联播唤醒",
+      "多模共振×2",
+      "沪1.3x良性放量"
+     ],
+     "track": "DEFENSE",
+     "track_label": "🛡️ 三锚低吸防守轨",
+     "auc_rule": "09:25不破防守位 5.22 即有效；看同主题中军风向，高开>+3.5%不追",
+     "intra_rule": "老票迎晚间催化，盘中依托 5.39 ~ 5.45 低吸承接",
+     "env_w3": null,
+     "zt_rate_hist": null,
+     "touch_130": 2,
+     "bp": {
+      "symbol": "sh600125",
+      "c0": 5.49,
+      "day_chg": 2.04,
+      "buy_lo": 5.39,
+      "buy_hi": 5.45,
+      "buy_mid": 5.42,
+      "buy_range_str": "5.39 ~ 5.45",
+      "buy_pct_str": "-1.8%~-0.7%",
+      "anchor_type": "回踩5日线低吸",
+      "is_resonance": false,
+      "ma5": 5.41,
+      "ma5_next": 5.43,
+      "ma20": 5.39,
+      "zt_avg": null,
+      "zt_close": null,
+      "zt_low": null,
+      "zt_day": null,
+      "zt_gap": null,
+      "zt_kind": null,
+      "blown_high": null,
+      "blown_day": null,
+      "chase_max": 5.65,
+      "chase_pct": 2.9,
+      "stop_px": 5.22,
+      "stop_lbl": "买点-3.2%",
+      "hist_win": 48.7,
+      "hist_fill": 73.6,
+      "hist_n": 4999,
+      "phase_code": "DEFENSE",
+      "total_pos": "0% ~ 20%",
+      "tp_lo": 5.64,
+      "tp_hi": 5.75,
+      "tp_range_str": "5.64 ~ 5.75",
+      "d2_cut_px": 5.26,
+      "single_pos": "≤10% 轻仓试错",
+      "pos_tier": "DEF"
+     },
+     "score": 54.1,
+     "awakened_old_pick": true,
+     "news_themes": [
+      "基建·交通"
+     ],
+     "promoted_by_news": true,
+     "role_tag": "★ 选票池联播共振观察",
+     "guard_leaders": [
+      "中国建筑(601668)",
+      "中国中铁(601390)"
+     ],
+     "scenarios": {
+      "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【中国建筑(601668) / 中国中铁(601390)】红盘护航 → 不必追高急拉，观察早盘回踩 5.39 ~ 5.45 企稳低吸",
+      "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 5.22 → 利好未透支高开溢价，挂三锚买点【5.39 ~ 5.45】等分时下探低吸",
+      "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >5.65 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+     }
+    },
+    {
+     "symbol": "sh601518",
+     "code": "601518",
+     "name": "吉林高速",
+     "mktcap_yi": 54.3,
+     "in_3080": true,
+     "amount_yi": 0.49,
+     "close": 2.87,
+     "chg": 0.7,
+     "industry": "高速公路",
+     "hot_rank": 1,
+     "n_families": 2,
+     "labels": [
+      "📺老票2日迎联播唤醒",
+      "多模共振×2",
+      "沪1.3x良性放量"
+     ],
+     "track": "DEFENSE",
+     "track_label": "🛡️ 三锚低吸防守轨",
+     "auc_rule": "09:25不破防守位 2.74 即有效；看同主题中军风向，高开>+3.5%不追",
+     "intra_rule": "老票迎晚间催化，盘中依托 2.83 ~ 2.87 低吸承接",
+     "env_w3": null,
+     "zt_rate_hist": null,
+     "touch_130": 2,
+     "bp": {
+      "symbol": "sh601518",
+      "c0": 2.87,
+      "day_chg": 0.7,
+      "buy_lo": 2.83,
+      "buy_hi": 2.87,
+      "buy_mid": 2.85,
+      "buy_range_str": "2.83 ~ 2.87",
+      "buy_pct_str": "-1.4%~+0.0%",
+      "anchor_type": "回踩5日线低吸",
+      "is_resonance": false,
+      "ma5": 2.84,
+      "ma5_next": 2.86,
+      "ma20": 2.84,
+      "zt_avg": null,
+      "zt_close": null,
+      "zt_low": null,
+      "zt_day": null,
+      "zt_gap": null,
+      "zt_kind": null,
+      "blown_high": null,
+      "blown_day": null,
+      "chase_max": 2.96,
+      "chase_pct": 3.1,
+      "stop_px": 2.74,
+      "stop_lbl": "买点-3.2%",
+      "hist_win": 48.7,
+      "hist_fill": 73.6,
+      "hist_n": 4999,
+      "phase_code": "DEFENSE",
+      "total_pos": "0% ~ 20%",
+      "tp_lo": 2.96,
+      "tp_hi": 3.02,
+      "tp_range_str": "2.96 ~ 3.02",
+      "d2_cut_px": 2.76,
+      "single_pos": "≤10% 轻仓试错",
+      "pos_tier": "DEF"
+     },
+     "score": 52.0,
+     "awakened_old_pick": true,
+     "news_themes": [
+      "基建·交通"
+     ],
+     "promoted_by_news": true,
+     "role_tag": "★ 选票池联播共振观察",
+     "guard_leaders": [
+      "中国建筑(601668)",
+      "中国中铁(601390)"
+     ],
+     "scenarios": {
+      "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【中国建筑(601668) / 中国中铁(601390)】红盘护航 → 不必追高急拉，观察早盘回踩 2.83 ~ 2.87 企稳低吸",
+      "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 2.74 → 利好未透支高开溢价，挂三锚买点【2.83 ~ 2.87】等分时下探低吸",
+      "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >2.96 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
      }
     }
    ]
   },
   {
-   "theme": "电力·供暖·能源保供",
+   "theme": "医药·医保",
    "ep_dates": [
-    "2026-12-29"
+    "2026-12-30"
    ],
    "ep_count": 1,
    "headlines": [
-    "[12-29 #14] 西藏装机规模最大的风电基地一期项目全容量并网发电"
+    "[12-30 #15] 一批治疗癌症和慢性病的药品集采开标"
    ],
    "industries": [
-    "供水供气",
-    "煤炭行业",
-    "电力行业"
+    "医疗器械",
+    "生物制药"
    ],
    "leaders": [
     {
-     "code": "601088",
-     "name": "中国神华",
+     "code": "600276",
+     "name": "恒瑞医药",
      "board": "主板",
-     "hy": "煤炭行业",
-     "chg": -0.31,
-     "mktcap_yi": 11276.52,
-     "amt_yi": 11.17
+     "hy": "生物制药",
+     "chg": 1.84,
+     "mktcap_yi": 2906.43,
+     "amt_yi": 22.24
     },
     {
-     "code": "600900",
-     "name": "长江电力",
+     "code": "000538",
+     "name": "云南白药",
      "board": "主板",
-     "hy": "电力行业",
-     "chg": -0.32,
-     "mktcap_yi": 7590.04,
-     "amt_yi": 21.68
+     "hy": "生物制药",
+     "chg": 0.71,
+     "mktcap_yi": 1043.26,
+     "amt_yi": 5.54
     },
     {
-     "code": "601225",
-     "name": "陕西煤业",
+     "code": "600436",
+     "name": "片仔癀",
      "board": "主板",
-     "hy": "煤炭行业",
-     "chg": -0.96,
-     "mktcap_yi": 2794.1,
-     "amt_yi": 6.64
-    }
-   ],
-   "matched_pioneers": []
-  },
-  {
-   "theme": "光伏·风电·储能",
-   "ep_dates": [
-    "2026-12-29"
-   ],
-   "ep_count": 1,
-   "headlines": [
-    "[12-29 #14] 西藏装机规模最大的风电基地一期项目全容量并网发电"
-   ],
-   "industries": [
-    "发电设备",
-    "电器行业"
-   ],
-   "leaders": [
-    {
-     "code": "601727",
-     "name": "上海电气",
-     "board": "主板",
-     "hy": "发电设备",
-     "chg": 0.17,
-     "mktcap_yi": 919.98,
-     "amt_yi": 1.79
-    },
-    {
-     "code": "600089",
-     "name": "特变电工",
-     "board": "主板",
-     "hy": "发电设备",
-     "chg": -2.79,
-     "mktcap_yi": 873.52,
-     "amt_yi": 6.61
-    },
-    {
-     "code": "002028",
-     "name": "思源电气",
-     "board": "主板",
-     "hy": "发电设备",
-     "chg": 0.09,
-     "mktcap_yi": 823.71,
-     "amt_yi": 8.86
+     "hy": "生物制药",
+     "chg": 1.48,
+     "mktcap_yi": 858.52,
+     "amt_yi": 3.95
     }
    ],
    "matched_pioneers": [
     {
-     "symbol": "sz002533",
-     "code": "002533",
-     "name": "金杯电工",
-     "mktcap_yi": 79.6,
+     "symbol": "sh603368",
+     "code": "603368",
+     "name": "柳药集团",
+     "mktcap_yi": 62.7,
      "in_3080": true,
-     "amount_yi": 0.64,
-     "close": 10.84,
-     "chg": -0.37,
-     "industry": "线缆部件及其他",
+     "amount_yi": 0.63,
+     "close": 15.79,
+     "chg": 1.74,
+     "industry": "医药商业",
      "hot_rank": 0,
      "n_families": 2,
      "labels": [
-      "①绿柱2天·稳步",
-      "②零轴转红",
+      "①绿柱4天·稳步",
       "⑩贴零轴"
      ],
      "track": "DEFENSE",
      "track_label": "🛡️ 三锚低吸防守轨",
      "single_pos": "≤10% 轻仓试错",
      "pos_tier": "DEF",
-     "tp_range_str": "11.21 ~ 11.43",
-     "d2_cut_px": 10.46,
-     "auc_rule": "09:25不深低开(>-3%)且不破防守位 10.38 即有效；高开>+3.0%不追",
-     "intra_rule": "盘中挂 10.72 ~ 10.84（回踩5日线低吸）等分时下探低吸，不到不追",
-     "exit_rule": "止盈 11.21 ~ 11.43 (+4%~+6%) / D2破 10.46 (-3%)截断",
-     "env_w3": 49.7,
-     "zt_rate_hist": 0.5,
+     "tp_range_str": "16.23 ~ 16.55",
+     "d2_cut_px": 15.14,
+     "auc_rule": "09:25不深低开(>-3%)且不破防守位 15.02 即有效；高开>+3.0%不追",
+     "intra_rule": "盘中挂 15.52 ~ 15.70（回踩5日线低吸）等分时下探低吸，不到不追",
+     "exit_rule": "止盈 16.23 ~ 16.55 (+4%~+6%) / D2破 15.14 (-3%)截断",
+     "env_w3": 47.4,
+     "zt_rate_hist": 0.9,
      "profile": "形态共振",
      "touch_130": 0,
      "families_list": [
@@ -481,19 +1775,19 @@
      "is_icebreaker": false,
      "hot_cap_exempt": false,
      "bp": {
-      "symbol": "sz002533",
-      "c0": 10.84,
-      "day_chg": -0.37,
-      "buy_lo": 10.72,
-      "buy_hi": 10.84,
-      "buy_mid": 10.78,
-      "buy_range_str": "10.72 ~ 10.84",
-      "buy_pct_str": "-1.1%~+0.0%",
+      "symbol": "sh603368",
+      "c0": 15.79,
+      "day_chg": 1.74,
+      "buy_lo": 15.52,
+      "buy_hi": 15.7,
+      "buy_mid": 15.61,
+      "buy_range_str": "15.52 ~ 15.70",
+      "buy_pct_str": "-1.7%~-0.6%",
       "anchor_type": "回踩5日线低吸",
       "is_resonance": false,
-      "ma5": 10.9,
-      "ma5_next": 10.87,
-      "ma20": 10.79,
+      "ma5": 15.63,
+      "ma5_next": 15.64,
+      "ma20": 15.78,
       "zt_avg": null,
       "zt_close": null,
       "zt_low": null,
@@ -502,116 +1796,565 @@
       "zt_kind": null,
       "blown_high": null,
       "blown_day": null,
-      "chase_max": 11.17,
+      "chase_max": 16.26,
       "chase_pct": 3.0,
-      "stop_px": 10.38,
+      "stop_px": 15.02,
       "stop_lbl": "买点-3.2%",
       "hist_win": 48.7,
       "hist_fill": 73.6,
       "hist_n": 4999,
       "phase_code": "DEFENSE",
       "total_pos": "0% ~ 20%",
-      "tp_lo": 11.21,
-      "tp_hi": 11.43,
-      "tp_range_str": "11.21 ~ 11.43",
-      "d2_cut_px": 10.46,
+      "tp_lo": 16.23,
+      "tp_hi": 16.55,
+      "tp_range_str": "16.23 ~ 16.55",
+      "d2_cut_px": 15.14,
       "single_pos": "≤10% 轻仓试错",
       "pos_tier": "DEF"
      },
-     "score": 80.4,
+     "score": 86.7,
      "news_themes": [
-      "光伏·风电·储能"
+      "医药·医保"
      ],
      "promoted_by_news": true,
      "role_tag": "★ 选票池联播共振观察",
      "guard_leaders": [
-      "上海电气(601727)",
-      "特变电工(600089)"
+      "恒瑞医药(600276)",
+      "云南白药(000538)"
      ],
      "scenarios": {
-      "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【上海电气(601727) / 特变电工(600089)】红盘护航 → 不必追高急拉，观察早盘回踩 10.72 ~ 10.84 企稳低吸",
-      "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 10.38 → 利好未透支高开溢价，挂三锚买点【10.72 ~ 10.84】等分时下探低吸",
-      "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >11.17 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+      "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【恒瑞医药(600276) / 云南白药(000538)】红盘护航 → 不必追高急拉，观察早盘回踩 15.52 ~ 15.70 企稳低吸",
+      "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 15.02 → 利好未透支高开溢价，挂三锚买点【15.52 ~ 15.70】等分时下探低吸",
+      "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >16.26 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+     }
+    },
+    {
+     "symbol": "sh600055",
+     "code": "600055",
+     "name": "万东医疗",
+     "mktcap_yi": 66.2,
+     "in_3080": true,
+     "amount_yi": 0.26,
+     "close": 9.42,
+     "chg": -1.57,
+     "industry": "医疗器械",
+     "hot_rank": 1,
+     "n_families": 2,
+     "labels": [
+      "📺老票4日迎联播唤醒",
+      "沪1.3x良性放量"
+     ],
+     "track": "DEFENSE",
+     "track_label": "🛡️ 三锚低吸防守轨",
+     "auc_rule": "09:25不破防守位 9.06 即有效；看同主题中军风向，高开>+3.5%不追",
+     "intra_rule": "老票迎晚间催化，盘中依托 9.36 ~ 9.44 低吸承接",
+     "env_w3": null,
+     "zt_rate_hist": null,
+     "touch_130": 2,
+     "bp": {
+      "symbol": "sh600055",
+      "c0": 9.42,
+      "day_chg": -1.57,
+      "buy_lo": 9.36,
+      "buy_hi": 9.44,
+      "buy_mid": 9.4,
+      "buy_range_str": "9.36 ~ 9.44",
+      "buy_pct_str": "-0.6%~+0.2%",
+      "anchor_type": "回踩5日线低吸",
+      "is_resonance": false,
+      "ma5": 9.61,
+      "ma5_next": 9.53,
+      "ma20": 9.49,
+      "zt_avg": null,
+      "zt_close": null,
+      "zt_low": null,
+      "zt_day": null,
+      "zt_gap": null,
+      "zt_kind": null,
+      "blown_high": null,
+      "blown_day": null,
+      "chase_max": 9.84,
+      "chase_pct": 4.5,
+      "stop_px": 9.06,
+      "stop_lbl": "买点-3.2%",
+      "hist_win": 48.7,
+      "hist_fill": 73.6,
+      "hist_n": 4999,
+      "phase_code": "DEFENSE",
+      "total_pos": "0% ~ 20%",
+      "tp_lo": 9.78,
+      "tp_hi": 9.96,
+      "tp_range_str": "9.78 ~ 9.96",
+      "d2_cut_px": 9.12,
+      "single_pos": "≤10% 轻仓试错",
+      "pos_tier": "DEF"
+     },
+     "score": 63.0,
+     "awakened_old_pick": true,
+     "news_themes": [
+      "医药·医保"
+     ],
+     "promoted_by_news": true,
+     "role_tag": "★ 选票池联播共振观察",
+     "guard_leaders": [
+      "恒瑞医药(600276)",
+      "云南白药(000538)"
+     ],
+     "scenarios": {
+      "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【恒瑞医药(600276) / 云南白药(000538)】红盘护航 → 不必追高急拉，观察早盘回踩 9.36 ~ 9.44 企稳低吸",
+      "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 9.06 → 利好未透支高开溢价，挂三锚买点【9.36 ~ 9.44】等分时下探低吸",
+      "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >9.84 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+     }
+    },
+    {
+     "symbol": "sh600422",
+     "code": "600422",
+     "name": "昆药集团",
+     "mktcap_yi": 65.8,
+     "in_3080": true,
+     "amount_yi": 0.7,
+     "close": 8.69,
+     "chg": -1.14,
+     "industry": "中药",
+     "hot_rank": 1,
+     "n_families": 2,
+     "labels": [
+      "📺老票1日迎联播唤醒",
+      "沪1.3x良性放量"
+     ],
+     "track": "DEFENSE",
+     "track_label": "🛡️ 三锚低吸防守轨",
+     "auc_rule": "09:25不破防守位 8.31 即有效；看同主题中军风向，高开>+3.5%不追",
+     "intra_rule": "老票迎晚间催化，盘中依托 8.58 ~ 8.69 低吸承接",
+     "env_w3": null,
+     "zt_rate_hist": null,
+     "touch_130": 2,
+     "bp": {
+      "symbol": "sh600422",
+      "c0": 8.69,
+      "day_chg": -1.14,
+      "buy_lo": 8.58,
+      "buy_hi": 8.69,
+      "buy_mid": 8.63,
+      "buy_range_str": "8.58 ~ 8.69",
+      "buy_pct_str": "-1.3%~+0.0%",
+      "anchor_type": "回踩5日线低吸",
+      "is_resonance": false,
+      "ma5": 8.65,
+      "ma5_next": 8.69,
+      "ma20": 8.56,
+      "zt_avg": null,
+      "zt_close": null,
+      "zt_low": null,
+      "zt_day": null,
+      "zt_gap": null,
+      "zt_kind": null,
+      "blown_high": null,
+      "blown_day": null,
+      "chase_max": 9.08,
+      "chase_pct": 4.5,
+      "stop_px": 8.31,
+      "stop_lbl": "买点-3.2%",
+      "hist_win": 48.7,
+      "hist_fill": 73.6,
+      "hist_n": 4999,
+      "phase_code": "DEFENSE",
+      "total_pos": "0% ~ 20%",
+      "tp_lo": 8.98,
+      "tp_hi": 9.15,
+      "tp_range_str": "8.98 ~ 9.15",
+      "d2_cut_px": 8.37,
+      "single_pos": "≤10% 轻仓试错",
+      "pos_tier": "DEF"
+     },
+     "score": 61.0,
+     "awakened_old_pick": true,
+     "news_themes": [
+      "医药·医保"
+     ],
+     "promoted_by_news": true,
+     "role_tag": "★ 选票池联播共振观察",
+     "guard_leaders": [
+      "恒瑞医药(600276)",
+      "云南白药(000538)"
+     ],
+     "scenarios": {
+      "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【恒瑞医药(600276) / 云南白药(000538)】红盘护航 → 不必追高急拉，观察早盘回踩 8.58 ~ 8.69 企稳低吸",
+      "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 8.31 → 利好未透支高开溢价，挂三锚买点【8.58 ~ 8.69】等分时下探低吸",
+      "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >9.08 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+     }
+    },
+    {
+     "symbol": "sh603998",
+     "code": "603998",
+     "name": "方盛制药",
+     "mktcap_yi": 52.7,
+     "in_3080": true,
+     "amount_yi": 1.92,
+     "close": 12.01,
+     "chg": 5.07,
+     "industry": "医药生物",
+     "hot_rank": 1,
+     "n_families": 2,
+     "labels": [
+      "📺老票2日迎联播唤醒",
+      "★曾入作战卡",
+      "多模共振×2"
+     ],
+     "track": "DEFENSE",
+     "track_label": "🛡️ 三锚低吸防守轨",
+     "auc_rule": "09:25不破防守位 11.29 即有效；看同主题中军风向，高开>+3.5%不追",
+     "intra_rule": "老票迎晚间催化，盘中依托 11.67 ~ 11.89 低吸承接",
+     "env_w3": null,
+     "zt_rate_hist": null,
+     "touch_130": 2,
+     "bp": {
+      "symbol": "sh603998",
+      "c0": 12.01,
+      "day_chg": 5.07,
+      "buy_lo": 11.67,
+      "buy_hi": 11.89,
+      "buy_mid": 11.78,
+      "buy_range_str": "11.67 ~ 11.89",
+      "buy_pct_str": "-2.8%~-1.0%",
+      "anchor_type": "回踩5日线低吸",
+      "is_resonance": false,
+      "ma5": 11.65,
+      "ma5_next": 11.71,
+      "ma20": 11.38,
+      "zt_avg": null,
+      "zt_close": null,
+      "zt_low": null,
+      "zt_day": null,
+      "zt_gap": null,
+      "zt_kind": null,
+      "blown_high": null,
+      "blown_day": null,
+      "chase_max": 12.55,
+      "chase_pct": 4.5,
+      "stop_px": 11.29,
+      "stop_lbl": "MA20破位",
+      "hist_win": 48.7,
+      "hist_fill": 73.6,
+      "hist_n": 4999,
+      "phase_code": "DEFENSE",
+      "total_pos": "0% ~ 20%",
+      "tp_lo": 12.25,
+      "tp_hi": 12.49,
+      "tp_range_str": "12.25 ~ 12.49",
+      "d2_cut_px": 11.43,
+      "single_pos": "≤10% 轻仓试错",
+      "pos_tier": "DEF"
+     },
+     "score": 56.0,
+     "awakened_old_pick": true,
+     "news_themes": [
+      "医药·医保"
+     ],
+     "promoted_by_news": true,
+     "role_tag": "★ 选票池联播共振观察",
+     "guard_leaders": [
+      "恒瑞医药(600276)",
+      "云南白药(000538)"
+     ],
+     "scenarios": {
+      "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【恒瑞医药(600276) / 云南白药(000538)】红盘护航 → 不必追高急拉，观察早盘回踩 11.67 ~ 11.89 企稳低吸",
+      "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 11.29 → 利好未透支高开溢价，挂三锚买点【11.67 ~ 11.89】等分时下探低吸",
+      "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >12.55 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
      }
     }
    ]
   },
   {
-   "theme": "金融·资本市场",
+   "theme": "地产·城市更新",
    "ep_dates": [
-    "2026-12-29"
+    "2026-12-30"
    ],
    "ep_count": 1,
    "headlines": [
-    "[12-29 #9] 我国将延续并优化实施财政金融协同促内需政策“组合拳”"
+    "[12-30 #7] 住房公积金惠民红利不断释放"
    ],
    "industries": [
-    "金融行业"
+    "家具行业",
+    "开发区",
+    "房地产"
    ],
    "leaders": [
     {
-     "code": "601398",
-     "name": "工商银行",
+     "code": "600048",
+     "name": "保利发展",
      "board": "主板",
-     "hy": "金融行业",
-     "chg": 0.34,
-     "mktcap_yi": 31827.08,
-     "amt_yi": 27.2
+     "hy": "房地产",
+     "chg": -0.75,
+     "mktcap_yi": 632.04,
+     "amt_yi": 4.11
     },
     {
-     "code": "601939",
-     "name": "建设银行",
+     "code": "600895",
+     "name": "张江高科",
      "board": "主板",
-     "hy": "金融行业",
-     "chg": 0.17,
-     "mktcap_yi": 30711.88,
-     "amt_yi": 15.57
+     "hy": "开发区",
+     "chg": -2.85,
+     "mktcap_yi": 427.75,
+     "amt_yi": 9.35
     },
     {
-     "code": "601288",
-     "name": "农业银行",
+     "code": "600663",
+     "name": "陆家嘴",
      "board": "主板",
-     "hy": "金融行业",
-     "chg": 1.44,
-     "mktcap_yi": 27088.69,
-     "amt_yi": 27.88
+     "hy": "房地产",
+     "chg": 0.15,
+     "mktcap_yi": 333.83,
+     "amt_yi": 0.72
     }
    ],
    "matched_pioneers": []
+  },
+  {
+   "theme": "科技自立·专精特新",
+   "ep_dates": [
+    "2026-12-30"
+   ],
+   "ep_count": 1,
+   "headlines": [
+    "[12-30 #16] 海关总署出台举措支持北京（京津冀）国际科技创新中心建设"
+   ],
+   "industries": [
+    "仪器仪表",
+    "机械行业",
+    "电子器件"
+   ],
+   "leaders": [
+    {
+     "code": "002371",
+     "name": "北方华创",
+     "board": "主板",
+     "hy": "电子器件",
+     "chg": 1.88,
+     "mktcap_yi": 3696.17,
+     "amt_yi": 35.89
+    },
+    {
+     "code": "002475",
+     "name": "立讯精密",
+     "board": "主板",
+     "hy": "电子器件",
+     "chg": 1.39,
+     "mktcap_yi": 3605.55,
+     "amt_yi": 25.12
+    },
+    {
+     "code": "002415",
+     "name": "海康威视",
+     "board": "主板",
+     "hy": "仪器仪表",
+     "chg": 2.53,
+     "mktcap_yi": 3413.91,
+     "amt_yi": 20.86
+    }
+   ],
+   "matched_pioneers": [
+    {
+     "symbol": "sh600579",
+     "code": "600579",
+     "name": "中化装备",
+     "mktcap_yi": 52.3,
+     "in_3080": true,
+     "amount_yi": 3.54,
+     "close": 7.6,
+     "chg": 5.26,
+     "industry": "其它专用机械",
+     "hot_rank": 0,
+     "n_families": 1,
+     "labels": [
+      "沪1.3x良性放量"
+     ],
+     "track": "DEFENSE",
+     "track_label": "🛡️ 三锚低吸防守轨",
+     "single_pos": "≤10% 轻仓试错",
+     "pos_tier": "DEF",
+     "tp_range_str": "7.61 ~ 7.76",
+     "d2_cut_px": 7.1,
+     "auc_rule": "09:25不深低开(>-3%)且不破防守位 7.06 即有效；高开>+3.0%不追",
+     "intra_rule": "盘中挂 7.29 ~ 7.35（★5日线×前板顶底位共振）等分时下探低吸，不到不追",
+     "exit_rule": "止盈 7.61 ~ 7.76 (+4%~+6%) / D2破 7.10 (-3%)截断",
+     "env_w3": null,
+     "zt_rate_hist": null,
+     "profile": "活跃股性",
+     "touch_130": 5,
+     "families_list": [
+      "F_VS"
+     ],
+     "evo_boost": 14.0,
+     "is_icebreaker": false,
+     "hot_cap_exempt": false,
+     "bp": {
+      "symbol": "sh600579",
+      "c0": 7.6,
+      "day_chg": 5.26,
+      "buy_lo": 7.29,
+      "buy_hi": 7.35,
+      "buy_mid": 7.32,
+      "buy_range_str": "7.29 ~ 7.35",
+      "buy_pct_str": "-4.1%~-3.3%",
+      "anchor_type": "★5日线×前板顶底位共振",
+      "is_resonance": true,
+      "ma5": 7.15,
+      "ma5_next": 7.35,
+      "ma20": 6.48,
+      "zt_avg": 6.92,
+      "zt_close": 7.29,
+      "zt_low": 6.44,
+      "zt_day": "2026-12-25",
+      "zt_gap": 3,
+      "zt_kind": "实封",
+      "blown_high": 7.94,
+      "blown_day": "2026-12-30",
+      "chase_max": 7.94,
+      "chase_pct": 4.5,
+      "stop_px": 7.06,
+      "stop_lbl": "买点-3.2%",
+      "hist_win": 43.9,
+      "hist_fill": 70.8,
+      "hist_n": 693,
+      "phase_code": "DEFENSE",
+      "total_pos": "0% ~ 20%",
+      "tp_lo": 7.61,
+      "tp_hi": 7.76,
+      "tp_range_str": "7.61 ~ 7.76",
+      "d2_cut_px": 7.1,
+      "single_pos": "≤10% 轻仓试错",
+      "pos_tier": "DEF"
+     },
+     "score": 94.5,
+     "news_themes": [
+      "科技自立·专精特新"
+     ],
+     "promoted_by_news": false,
+     "role_tag": "★★★ 作战卡×联播双共振",
+     "guard_leaders": [
+      "北方华创(002371)",
+      "立讯精密(002475)"
+     ],
+     "scenarios": {
+      "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【北方华创(002371) / 立讯精密(002475)】红盘护航 → 不必追高急拉，观察早盘回踩 7.29 ~ 7.35 企稳低吸",
+      "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 7.06 → 利好未透支高开溢价，挂三锚买点【7.29 ~ 7.35】等分时下探低吸",
+      "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >7.94 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+     }
+    },
+    {
+     "symbol": "sh603383",
+     "code": "603383",
+     "name": "顶点软件",
+     "mktcap_yi": 59.3,
+     "in_3080": true,
+     "amount_yi": 1.78,
+     "close": 28.86,
+     "chg": 0.87,
+     "industry": "软件开发",
+     "hot_rank": 1,
+     "n_families": 2,
+     "labels": [
+      "📺老票4日迎联播唤醒",
+      "放量",
+      "沪1.3x良性放量"
+     ],
+     "track": "DEFENSE",
+     "track_label": "🛡️ 三锚低吸防守轨",
+     "auc_rule": "09:25不破防守位 25.52 即有效；看同主题中军风向，高开>+3.5%不追",
+     "intra_rule": "老票迎晚间催化，盘中依托 27.84 ~ 28.27 低吸承接",
+     "env_w3": null,
+     "zt_rate_hist": null,
+     "touch_130": 2,
+     "bp": {
+      "symbol": "sh603383",
+      "c0": 28.86,
+      "day_chg": 0.87,
+      "buy_lo": 27.84,
+      "buy_hi": 28.27,
+      "buy_mid": 28.05,
+      "buy_range_str": "27.84 ~ 28.27",
+      "buy_pct_str": "-3.5%~-2.0%",
+      "anchor_type": "回踩前板顶底位支撑",
+      "is_resonance": false,
+      "ma5": 28.86,
+      "ma5_next": 28.93,
+      "ma20": 26.84,
+      "zt_avg": 26.88,
+      "zt_close": 27.92,
+      "zt_low": 25.73,
+      "zt_day": "2026-12-21",
+      "zt_gap": 7,
+      "zt_kind": "试盘触板",
+      "blown_high": null,
+      "blown_day": null,
+      "chase_max": 29.73,
+      "chase_pct": 3.0,
+      "stop_px": 25.52,
+      "stop_lbl": "前板最低",
+      "hist_win": 42.4,
+      "hist_fill": 50.5,
+      "hist_n": 941,
+      "phase_code": "DEFENSE",
+      "total_pos": "0% ~ 20%",
+      "tp_lo": 29.17,
+      "tp_hi": 29.73,
+      "tp_range_str": "29.17 ~ 29.73",
+      "d2_cut_px": 27.21,
+      "single_pos": "≤10% 轻仓试错",
+      "pos_tier": "DEF"
+     },
+     "score": 56.2,
+     "awakened_old_pick": true,
+     "news_themes": [
+      "科技自立·专精特新"
+     ],
+     "promoted_by_news": true,
+     "role_tag": "★ 选票池联播共振观察",
+     "guard_leaders": [
+      "北方华创(002371)",
+      "立讯精密(002475)"
+     ],
+     "scenarios": {
+      "strong": "09:25 温和开在 +0.5%~+3.0% 且中军【北方华创(002371) / 立讯精密(002475)】红盘护航 → 不必追高急拉，观察早盘回踩 27.84 ~ 28.27 企稳低吸",
+      "flat": "09:25 平开或微绿分歧(-1.5%~+0.8%)且未破防守位 25.52 → 利好未透支高开溢价，挂三锚买点【27.84 ~ 28.27】等分时下探低吸",
+      "abort": "09:25 直接低开 <-2.0%(利好不涨反跌＝潜伏盘兑现出货) 或 顶超追高红线 >29.73 / 一字封死 → 放弃排单/撤单观望，防高开低走大面"
+     }
+    }
+   ]
   }
  ],
  "timeline_news": [
   {
-   "date": "2026-12-29",
-   "no": 8,
-   "text": "中央军委表彰全军军事训练先进单位和先进个人",
+   "date": "2026-12-30",
+   "no": 7,
+   "text": "住房公积金惠民红利不断释放",
    "themes": [
-    "国防·航空·航天"
+    "地产·城市更新"
    ]
   },
   {
-   "date": "2026-12-29",
-   "no": 9,
-   "text": "我国将延续并优化实施财政金融协同促内需政策“组合拳”",
+   "date": "2026-12-30",
+   "no": 13,
+   "text": "水利部发布首届“河湖守护者”",
    "themes": [
-    "金融·资本市场"
+    "基建·交通"
    ]
   },
   {
-   "date": "2026-12-29",
-   "no": 10,
-   "text": "2026年我国航天发射次数创历史新高",
+   "date": "2026-12-30",
+   "no": 15,
+   "text": "一批治疗癌症和慢性病的药品集采开标",
    "themes": [
-    "国防·航空·航天"
+    "医药·医保"
    ]
   },
   {
-   "date": "2026-12-29",
-   "no": 14,
-   "text": "西藏装机规模最大的风电基地一期项目全容量并网发电",
+   "date": "2026-12-30",
+   "no": 16,
+   "text": "海关总署出台举措支持北京（京津冀）国际科技创新中心建设",
    "themes": [
-    "电力·供暖·能源保供",
-    "光伏·风电·储能"
+    "科技自立·专精特新"
    ]
   }
  ]
