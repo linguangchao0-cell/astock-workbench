@@ -1,0 +1,26 @@
+{
+ "today": "2026-12-31",
+ "date": "2026-12-31",
+ "rule": {
+  "vr_dormant": 0.7,
+  "expand_min": 2.0,
+  "look": 30
+ },
+ "hits": [
+  {
+   "name": "安邦护卫",
+   "symbol": "sh603373",
+   "code": "603373",
+   "board": "主板",
+   "trade": 37.53,
+   "chg": 9.99,
+   "vr_y": 0.39,
+   "expand": 2.69,
+   "drawdown": -21.21,
+   "day": "2026-12-31",
+   "amount_yi": 1.09,
+   "turn": 1.96,
+   "mktcap_yi": 56.5
+  }
+ ]
+}
