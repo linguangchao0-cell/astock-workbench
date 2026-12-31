@@ -8,6 +8,21 @@
  },
  "hits": [
   {
+   "name": "能科科技",
+   "symbol": "sh603859",
+   "code": "603859",
+   "board": "主板",
+   "trade": 34.17,
+   "chg": 10.01,
+   "vr_y": 0.62,
+   "expand": 2.27,
+   "drawdown": -6.13,
+   "day": "2026-12-31",
+   "amount_yi": 3.43,
+   "turn": 4.23,
+   "mktcap_yi": 91.0
+  },
+  {
    "name": "安邦护卫",
    "symbol": "sh603373",
    "code": "603373",
@@ -15,11 +30,11 @@
    "trade": 37.53,
    "chg": 9.99,
    "vr_y": 0.39,
-   "expand": 2.69,
+   "expand": 2.76,
    "drawdown": -21.21,
    "day": "2026-12-31",
-   "amount_yi": 1.09,
-   "turn": 1.96,
+   "amount_yi": 1.12,
+   "turn": 2.01,
    "mktcap_yi": 56.5
   }
  ]

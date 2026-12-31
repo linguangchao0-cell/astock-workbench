@@ -1,10 +1,10 @@
 {
  "date": "2026-12-31",
  "market": {
-  "state": "bear",
-  "sh_close": 3589.09,
-  "ma20": 3606.5,
-  "chg": 0.15,
+  "state": "bull",
+  "sh_close": 3610.972,
+  "ma20": 3607.6,
+  "chg": 0.76,
   "date": "2026-12-31"
  },
  "market_down": false,
@@ -12,6 +12,36 @@
  "n_strong": 0,
  "n_weak": 0,
  "items": [],
- "n_near": 0,
- "near": []
+ "n_near": 1,
+ "near": [
+  {
+   "last_day": "2026-12-31",
+   "close": 8.08,
+   "hist": -0.4879,
+   "green_days": 4,
+   "ma20": 8.75,
+   "dev": -7.61,
+   "ma20_slope": 8.16,
+   "seg": {
+    "n_seg": 6,
+    "lens": [
+     1,
+     1,
+     17,
+     11,
+     18,
+     4
+    ],
+    "red": 36,
+    "grn": 16,
+    "cv": 0.818,
+    "bal": 55.6
+   },
+   "seg_ok": false,
+   "chg_prev": -6.91,
+   "name": "西安饮食",
+   "symbol": "sz000721",
+   "chg": -6.912
+  }
+ ]
 }

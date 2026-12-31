@@ -1,5 +1,5 @@
 {
-  "updated_date": "2026-12-30",
+  "updated_date": "2026-12-31",
   "window_days": 10,
   "unlock_standalone_t8": true,
   "unlock_icebreaker_first_zt": true,
@@ -12,24 +12,25 @@
   "enrichment_quota": 2,
   "family_boosts": {
     "F_T1": 14.0,
+    "F_ZERO": 4.5,
     "F_T3": 14.0,
     "F_T6": 14.0,
     "F_VS": 14.0,
-    "F_INC": 14.0
+    "F_INC": 13.5
   },
   "cause_counts_10d": {
-    "C1_UNLINKED_POOL": 30,
-    "C5_ENV_WINRATE": 5,
+    "C5_ENV_WINRATE": 6,
     "C8_SCORE_OUTRANKED": 4,
     "C2_PREV_ALREADY_ZT": 9,
-    "C3_MKTCAP_GATE": 5
+    "C1_UNLINKED_POOL": 32,
+    "C3_MKTCAP_GATE": 6
   },
   "top_missed_combos": [
-    "⑥洗盘待反包观察",
     "沪放量(分歧档)",
+    "⑥洗盘待反包观察",
     "沪放量(分歧档) + 涨停潜力池",
-    "③峰谷回落",
-    "①绿柱趋势 + 涨停潜力池"
+    "①绿柱趋势 + 涨停潜力池",
+    "③峰谷回落"
   ],
   "evolution_notes": [
     "直通解锁：⑧地量倍量(30~80亿)独立入池 + 10日硬板断板紧贴双锚股回流",
