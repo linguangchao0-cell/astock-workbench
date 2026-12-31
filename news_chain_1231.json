@@ -1,0 +1,149 @@
+{
+ "date": "20261231",
+ "status": "ok",
+ "data_source": "新浪行业(东财clist限流)",
+ "news": [
+  {
+   "no": 1,
+   "text": "《新闻联播》 20261231 19:00",
+   "themes": [],
+   "intl": false
+  },
+  {
+   "no": 2,
+   "text": "国家主席习近平发表二〇二七年新年贺词",
+   "themes": [],
+   "intl": false
+  },
+  {
+   "no": 3,
+   "text": "全国政协举行新年茶话会 习近平发表重要讲话",
+   "themes": [],
+   "intl": false
+  },
+  {
+   "no": 4,
+   "text": "央视快评：辉煌靠实干铸就",
+   "themes": [],
+   "intl": false
+  },
+  {
+   "no": 5,
+   "text": "新年戏曲晚会在京举行",
+   "themes": [],
+   "intl": false
+  },
+  {
+   "no": 6,
+   "text": "习近平致信祝贺中国国际电视台开播10周年强调 加强国际传播能力建设创新传播载体和方式 展现可信可爱可敬的中国形象",
+   "themes": [],
+   "intl": false
+  },
+  {
+   "no": 7,
+   "text": "央视快评：为深化文明交流互鉴 推动构建人类命运共同体作出新贡献",
+   "themes": [],
+   "intl": false
+  },
+  {
+   "no": 8,
+   "text": "习近平签署国家主席令",
+   "themes": [],
+   "intl": false
+  },
+  {
+   "no": 9,
+   "text": "中俄两国元首互致新年贺电 中俄两国总理互致新年贺电",
+   "themes": [],
+   "intl": false
+  },
+  {
+   "no": 10,
+   "text": "应习近平邀请 刚果（布）总统将访华",
+   "themes": [],
+   "intl": false
+  },
+  {
+   "no": 11,
+   "text": "李强主持召开国务院常务会议",
+   "themes": [],
+   "intl": false
+  },
+  {
+   "no": 12,
+   "text": "十四届全国人大常委会第二十六次会议在京闭幕 决定十四届全国人大五次会议2027年3月5日在北京召开",
+   "themes": [],
+   "intl": false
+  },
+  {
+   "no": 13,
+   "text": "全国政协主席会议建议明年3月4日召开全国政协十四届五次会议",
+   "themes": [],
+   "intl": false
+  },
+  {
+   "no": 14,
+   "text": "人民日报社论：用新的奋斗书写新的华章——元旦献词",
+   "themes": [],
+   "intl": false
+  },
+  {
+   "no": 15,
+   "text": "各地装扮一新迎新年",
+   "themes": [],
+   "intl": false
+  },
+  {
+   "no": 16,
+   "text": "元旦假期交通出行以短途为主",
+   "themes": [],
+   "intl": false
+  },
+  {
+   "no": 17,
+   "text": "元旦假期总台节目精彩纷呈",
+   "themes": [],
+   "intl": false
+  },
+  {
+   "no": 18,
+   "text": "2027年1月1日起一批国家标准将实施",
+   "themes": [],
+   "intl": false
+  },
+  {
+   "no": 19,
+   "text": "我国制造业景气水平持续回升",
+   "themes": [],
+   "intl": false
+  },
+  {
+   "no": 20,
+   "text": "《外卖平台补贴行为规范十条》公布",
+   "themes": [],
+   "intl": false
+  },
+  {
+   "no": 21,
+   "text": "中国向加沙地带提供新一批人道主义援助",
+   "themes": [],
+   "intl": true
+  },
+  {
+   "no": 22,
+   "text": "俄乌第二轮临时停火今天生效",
+   "themes": [],
+   "intl": false
+  },
+  {
+   "no": 23,
+   "text": "神州万象",
+   "themes": [],
+   "intl": false
+  }
+ ],
+ "themes": [],
+ "n_news": 23,
+ "n_theme": 0,
+ "n_stocks": 2770
+}

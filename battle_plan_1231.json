@@ -4,7 +4,7 @@
  "raw_signal_count": 319,
  "unique_clean_pool": 223,
  "qualified_count": 51,
- "selected_count": 6,
+ "selected_count": 5,
  "enriched_count": 1,
  "evolution_notes": [
   "直通解锁：⑧地量倍量(30~80亿)独立入池 + 10日硬板断板紧贴双锚股回流",
@@ -38,84 +38,6 @@
   "汽车零部件"
  ],
  "picks": [
-  {
-   "symbol": "sh603383",
-   "code": "603383",
-   "name": "顶点软件",
-   "mktcap_yi": 63.4,
-   "in_3080": true,
-   "amount_yi": 3.37,
-   "close": 30.88,
-   "chg": 7.0,
-   "industry": "软件开发",
-   "hot_rank": 2,
-   "n_families": 1,
-   "labels": [
-    "沪1.3x良性放量"
-   ],
-   "track": "DEFENSE",
-   "track_label": "🛡️ 三锚低吸防守轨",
-   "single_pos": "≤10% 轻仓试错",
-   "pos_tier": "DEF",
-   "tp_range_str": "30.95 ~ 31.55",
-   "d2_cut_px": 28.87,
-   "auc_rule": "09:25不深低开(>-3%)且不破防守位 28.50 即有效；高开>+3.0%不追",
-   "intra_rule": "盘中挂 29.44 ~ 30.08（回踩5日线低吸）等分时下探低吸，不到不追",
-   "exit_rule": "止盈 30.95 ~ 31.55 (+4%~+6%) / D2破 28.87 (-3%)截断",
-   "env_w3": null,
-   "zt_rate_hist": 6.3,
-   "profile": "红柱观察",
-   "touch_130": 3,
-   "families_list": [
-    "F_VS"
-   ],
-   "evo_boost": 14.0,
-   "is_icebreaker": true,
-   "hot_cap_exempt": true,
-   "bp": {
-    "symbol": "sh603383",
-    "c0": 30.88,
-    "day_chg": 7.0,
-    "buy_lo": 29.44,
-    "buy_hi": 30.08,
-    "buy_mid": 29.76,
-    "buy_range_str": "29.44 ~ 30.08",
-    "buy_pct_str": "-4.7%~-2.6%",
-    "anchor_type": "回踩5日线低吸",
-    "is_resonance": false,
-    "ma5": 29.34,
-    "ma5_next": 29.53,
-    "ma20": 27.08,
-    "zt_avg": 26.88,
-    "zt_close": 27.92,
-    "zt_low": 25.73,
-    "zt_day": "2026-12-21",
-    "zt_gap": 8,
-    "zt_kind": "试盘触板",
-    "blown_high": null,
-    "blown_day": null,
-    "chase_max": 32.27,
-    "chase_pct": 4.5,
-    "stop_px": 28.5,
-    "stop_lbl": "买点-3.2%",
-    "hist_win": 49.4,
-    "hist_fill": 74.1,
-    "hist_n": 5162,
-    "phase_code": "ATTACK",
-    "total_pos": "0% ~ 20%",
-    "tp_lo": 30.95,
-    "tp_hi": 31.55,
-    "tp_range_str": "30.95 ~ 31.55",
-    "d2_cut_px": 28.87,
-    "single_pos": "≤10% 轻仓试错",
-    "pos_tier": "DEF"
-   },
-   "score": 93.5,
-   "news_themes": [
-    "科技自立·专精特新"
-   ],
-   "promoted_by_news": true
-  },
   {
    "symbol": "sz002033",
    "code": "002033",
@@ -3541,17 +3463,17 @@
   }
  ],
  "rehearsal_meta": {
-  "updated_at": "2026-12-31 16:40",
+  "updated_at": "2026-12-31 21:20",
   "trade_date": "2026-12-31",
-  "latest_news_date": "2026-12-30",
+  "latest_news_date": "2026-12-31",
   "ep_dates": [
-   "2026-12-30"
+   "2026-12-31"
   ],
-  "ep_span": "2026-12-30（暂借上期预演）",
+  "ep_span": "2026-12-31",
   "n_episodes": 1,
-  "n_themes": 4,
-  "n_dual_resonance": 9,
-  "n_promoted": 1,
+  "n_themes": 0,
+  "n_dual_resonance": 0,
+  "n_promoted": 0,
   "next_session_lbl": "明日",
   "rehearsal_html": "盘前催化预演_1231.html"
  }
