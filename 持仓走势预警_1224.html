@@ -1,0 +1,319 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>手头持仓买入点录入 & 明日走势五态预警工作台 · 2026-12-24</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#f1f5f9;color:#1e293b;padding:20px;line-height:1.55}
+.wrap{max-width:1340px;margin:0 auto}
+header{background:linear-gradient(135deg,#134e4a,#0f766e,#1e3a8a);color:#fff;border-radius:16px;padding:22px 26px;margin-bottom:16px}
+header h1{font-size:21px;margin-bottom:6px}header p{font-size:12.5px;color:#ccfbf1}
+.card{background:#fff;border-radius:14px;padding:20px 22px;box-shadow:0 4px 16px rgba(15,23,42,.06);margin-bottom:18px}
+.card h2{font-size:16px;color:#0f172a;margin-bottom:10px;border-left:4px solid #0f766e;padding-left:10px}
+.form-row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;background:#f8fafc;padding:14px 16px;border-radius:11px;border:1px solid #e2e8f0;margin-bottom:14px}
+.fg{display:flex;flex-direction:column;gap:4px}
+.fg label{font-size:12px;font-weight:700;color:#475569}
+.fg input{padding:8px 11px;border:1px solid #cbd5e1;border-radius:8px;font-size:13.5px;width:155px;font-family:monospace}
+.btn{cursor:pointer;border:0;border-radius:8px;padding:9px 16px;font-size:13px;font-weight:700;color:#fff;background:#0f766e}
+.btn:hover{background:#115e59}
+.btn.sec{background:#1d4ed8}.btn.sec:hover{background:#1e40af}
+.btn.gray{background:#64748b}
+.json-out{display:none;margin-top:12px;background:#0f172a;color:#e2e8f0;padding:14px;border-radius:10px;font-family:monospace;font-size:12px;white-space:pre-wrap}
+.up{color:#c0392b;font-weight:700}.down{color:#15803d;font-weight:700}
+.c-code{font-family:monospace;color:#64748b}.c-sub{color:#64748b;font-size:11px}
+.c-sell{background:#fff9fa;text-align:left;white-space:nowrap;border-left:3px solid #e11d48}
+.tp-line{margin-bottom:4px}
+.tp-emp-box{display:inline-block;background:#fff1f2;color:#be123c;border:1px solid #fda4af;padding:1px 7px;border-radius:5px;font-weight:900;font-size:12px}
+.sl-emp-box{display:inline-block;background:#ecfdf5;color:#047857;border:1px solid #6ee7b7;padding:1px 6px;border-radius:5px;font-weight:800;font-size:11px}
+.news-ind{background:#fef3c7;color:#92400e;border:1px solid #fde68a;padding:1px 6px;border-radius:4px;font-size:11px;font-weight:700}
+.del-btn{cursor:pointer;border:1px solid #fecaca;background:#fef2f2;color:#b91c1c;padding:2px 8px;border-radius:5px;font-size:11px;font-weight:700}
+footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:16px}
+
+.hd-entry-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;background:linear-gradient(90deg,#f0fdf4,#ecfeff);border:1px solid #99f6e4;border-radius:12px;padding:12px 18px;margin-bottom:16px;font-size:13px;color:#0f172a}
+.hd-entry-bar a{text-decoration:none;background:#0f766e;color:#fff;padding:6px 14px;border-radius:8px;font-weight:700;font-size:12.5px}
+.hd-box{background:#fff;border-radius:15px;box-shadow:0 5px 20px rgba(15,23,42,.07);border:1.5px solid #99f6e4;overflow:hidden;margin-bottom:18px}
+.hd-head{background:linear-gradient(135deg,#134e4a,#0f766e);color:#fff;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.hd-head h2{font-size:17px;margin:0}.hd-head a{color:#fef08a;font-size:12.5px;font-weight:700;text-decoration:none;background:rgba(255,255,255,.15);padding:5px 11px;border-radius:7px}
+.hd-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.hd-tbl th,.hd-tbl td{padding:9px 8px;border-bottom:1px solid #eef2f6;text-align:center;vertical-align:middle}
+.hd-tbl th{background:#f8fafc;color:#334155;font-weight:700;white-space:nowrap}
+.hd-tbl td.tl{text-align:left}
+.wb-cut{display:inline-block;background:#dc2626;color:#fff;padding:2px 8px;border-radius:6px;font-weight:800;font-size:11.5px}
+.wb-trim{display:inline-block;background:#ffedd5;color:#c2410c;border:1px solid #fdba74;padding:2px 8px;border-radius:6px;font-weight:800;font-size:11.5px}
+.wb-lock{display:inline-block;background:#fef3c7;color:#92400e;border:1px solid #fde68a;padding:2px 8px;border-radius:6px;font-weight:800;font-size:11.5px}
+.wb-strong{display:inline-block;background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5;padding:2px 8px;border-radius:6px;font-weight:800;font-size:11.5px}
+.wb-hold{display:inline-block;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;padding:2px 8px;border-radius:6px;font-weight:700;font-size:11.5px}
+
+</style></head><body><div class="wrap">
+<header>
+  <h1>💼 手头持仓买入点录入 & 明日走势五态预警工作台（基准日 2026-12-24）</h1>
+  <p>输入你手上的股票代码 + 买入成本价 + 持仓仓位% → 实时拉取最新日K与盘口，自动测算【明日精确止盈压力位】【上移保本/止损红线】与【09:25三套走势预案】</p>
+</header>
+
+<div class="hd-box"><div class="hd-head"><h2>💼 我的持仓明日走势 & 止盈止损着重预警卡（共 1 只 · 基准日 2026-12-24）</h2><a href="持仓走势预警_1224.html" target="_blank">增删持仓 / 盘中实时重算 →</a></div><div style="overflow-x:auto"><table class="hd-tbl"><thead><tr><th>#</th><th>持仓标的 / 仓位</th><th>买入成本 vs 现价(浮盈亏)</th><th>明日五态预警 & 仓位动作</th><th>💰 着重止盈压力 / 防守底线</th><th>明日 09:25 竞价 & 盘中三套走势应对预案</th></tr></thead><tbody><tr><td><b>1</b></td><td class="tl"><b>证通电子</b> <span class="c-code">002197</span><br><span class="c-sub">计算机设备 · ● 持仓 <b>15%</b> ●</span></td><td>成本 <b>8.636</b> → 现 <b>9.63</b> (<span class="down">-0.93%</span>)<br>浮盈亏：<b class="up" style="font-size:13px">+11.51%</b></td><td><span class="wb-lock">🎯 浮盈达标预警·分批锁利移保本</span><br><b style="font-size:11.5px;color:#0f172a">冲高 10.30 锁利半仓 · 底仓守 9.36</b></td><td class="c-sell"><div class="tp-line"><span class="tp-emp-box">【止盈/压力】10.30 ~ 10.56</span></div><div class="sl-line"><span class="sl-emp-box">【上移保本锁利线】9.36</span> <span class="c-sub">MA5 9.45 · MA20 9.64</span></div></td><td class="tl" style="font-size:11.5px;line-height:1.5"><div style="color:#166534"><b>🟢冲高：</b>09:25 高开或盘中冲高触及 【10.30 ~ 10.56】 压力带若未封板、分时跌破均价线，先止盈 1/2 锁定利润</div><div style="color:#1e40af"><b>🔵平震：</b>平开或微绿回踩动态5日线 9.45 不破可留底仓观察，一旦反抽乏力择机落袋</div><div style="color:#991b1b"><b>🔴低破：</b>任何时刻跌破上移后的保本锁利线 【9.36 元】 全数止盈离场，确保本笔交易落袋赚钱</div></td></tr></tbody></table></div></div>
+
+<div class="card">
+  <h2>⚡ 网页实时持仓走势诊断器（手机/电脑免改代码即填即算 · 已自动同步预置持仓）</h2>
+  <div class="form-row">
+    <div class="fg"><label>股票代码（6位）</label><input id="in_code" placeholder="如 002197" maxlength="8"></div>
+    <div class="fg"><label>你的买入成本价（元）</label><input id="in_cost" type="number" step="0.001" placeholder="如 8.636"></div>
+    <div class="fg"><label>当前单票仓位（可选）</label><input id="in_pos" placeholder="如 15%" style="width:115px"></div>
+    <div class="fg"><label>备注（可选）</label><input id="in_note" placeholder="如 底仓" style="width:130px"></div>
+    <button class="btn" onclick="addAndDiagnose()">➕ 添加/更新并测算预警</button>
+    <button class="btn sec" onclick="refreshAllHoldings()">🔄 刷新全部实时行情</button>
+    <button class="btn gray" onclick="exportCloudJson()">📋 生成云端 my_holdings.json 配置</button>
+  </div>
+  <div id="status_msg" style="font-size:12.5px;color:#0f766e;margin-bottom:10px"></div>
+  <div style="overflow-x:auto">
+    <table class="hd-tbl">
+      <thead><tr>
+        <th>持仓标的 / 仓位</th><th>买入成本 vs 最新价(浮盈亏)</th><th>明日五态走势预警 & 仓位动作</th>
+        <th>💰 着重止盈压力 / 保本止损线</th><th>明日 09:25 竞价 & 盘中三套应对剧本</th><th>操作</th>
+      </tr></thead>
+      <tbody id="live_tbody">
+        <tr><td colspan="6" style="padding:22px;color:#64748b">正在加载预置持仓与实时行情...</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <pre id="json_box" class="json-out"></pre>
+</div>
+
+<footer>客观量价结构与成本风险管理推演 · 不构成任何买卖建议</footer>
+</div>
+
+<script>
+const LS_KEY = 'astock_v35_user_holdings';
+const CLOUD_SEED = [{"code": "002197", "buy_price": 8.636, "pos_pct": "15%", "note": "当前持仓(成本8.636·仓位15%)"}];
+function getSaved() {
+  try {
+    let arr = JSON.parse(localStorage.getItem(LS_KEY) || '[]');
+    if (!arr.length && CLOUD_SEED.length) {
+      localStorage.setItem(LS_KEY, JSON.stringify(CLOUD_SEED));
+      return CLOUD_SEED;
+    }
+    return arr;
+  } catch(e) { return CLOUD_SEED || []; }
+}
+function saveList(arr) { localStorage.setItem(LS_KEY, JSON.stringify(arr)); }
+function fmtCost(v) { let s = Number(v).toFixed(3); return s.endsWith('0') ? s.slice(0, -1) : s; }
+
+function toSym(code) {
+  let c = String(code || '').trim().toLowerCase().replace(/^(sh|sz|bj)/, '');
+  if (!/^\d{6}$/.test(c)) return null;
+  return ((c[0] === '6' || c[0] === '9') ? 'sh' : ((c[0] === '4' || c[0] === '8') ? 'bj' : 'sz')) + c;
+}
+
+function loadScript(url) {
+  return new Promise((resolve) => {
+    const s = document.createElement('script');
+    s.src = url;
+    s.charset = 'gbk';
+    s.onload = () => { s.remove(); resolve(true); };
+    s.onerror = () => { s.remove(); resolve(false); };
+    document.head.appendChild(s);
+  });
+}
+
+async function fetchStockData(sym) {
+  const varName = '_kl_' + sym + '_' + Math.floor(Math.random()*100000);
+  const klUrl = 'https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20' + varName + '=/CN_MarketDataService.getKLineData?symbol=' + sym + '&scale=240&ma=no&datalen=75';
+  const qtUrl = 'https://qt.gtimg.cn/q=' + sym;
+  await Promise.all([loadScript(klUrl), loadScript(qtUrl)]);
+  const kl = window[varName] || [];
+  delete window[varName];
+  const qtRaw = window['v_' + sym] || '';
+  let name = sym, livePx = 0, prevPx = 0, chg = 0;
+  if (qtRaw && qtRaw.indexOf('~') > 0) {
+    const f = qtRaw.split('~');
+    name = f[1] || sym;
+    livePx = parseFloat(f[3] || 0);
+    prevPx = parseFloat(f[4] || 0);
+    chg = parseFloat(f[32] || 0);
+  }
+  return { kl, name, livePx, prevPx, chg };
+}
+
+function calcMacdHist(closes) {
+  if (!closes.length) return [];
+  const a12 = 2/13, a26 = 2/27, a9 = 2/10;
+  let e12 = closes[0], e26 = closes[0], dea = 0, out = [];
+  for (let i = 0; i < closes.length; i++) {
+    if (i > 0) { e12 = a12*closes[i] + (1-a12)*e12; e26 = a26*closes[i] + (1-a26)*e26; }
+    const dif = e12 - e26;
+    dea = (i === 0) ? dif : (a9*dif + (1-a9)*dea);
+    out.push((dif - dea) * 2);
+  }
+  return out;
+}
+
+function diagnoseJS(item, data) {
+  const kl = data.kl || [];
+  if (kl.length < 10) return null;
+  let closes = kl.map(x => parseFloat(x.close));
+  let highs = kl.map(x => parseFloat(x.high));
+  let lows = kl.map(x => parseFloat(x.low));
+  let vols = kl.map(x => parseFloat(x.volume));
+  const curPx = data.livePx > 0 ? data.livePx : closes[closes.length - 1];
+  const dayChg = data.livePx > 0 ? data.chg : ((curPx / closes[closes.length - 2] - 1) * 100);
+  if (data.livePx > 0 && Math.abs(curPx - closes[closes.length - 1]) / curPx > 0.002) {
+    closes[closes.length - 1] = curPx;
+    if (curPx > highs[highs.length - 1]) highs[highs.length - 1] = curPx;
+    if (curPx < lows[lows.length - 1]) lows[lows.length - 1] = curPx;
+  }
+  const cost = parseFloat(item.buy_price);
+  const pnl = ((curPx / cost - 1) * 100);
+  const ma5n = (closes.slice(-4).reduce((a,b)=>a+b, 0) + curPx) / 5;
+  const ma20 = closes.slice(-20).reduce((a,b)=>a+b, 0) / Math.min(20, closes.length);
+  const res20 = Math.max(...highs.slice(-20));
+  const hists = calcMacdHist(closes.slice(-45));
+  const macdUp = hists.length >= 2 ? (hists[hists.length-1] >= hists[hists.length-2]) : true;
+  const v5 = vols.slice(-6, -1).reduce((a,b)=>a+b, 0) / 5 || 1;
+  const vr = vols[vols.length-1] / v5;
+  const isSt = String(data.name || '').toUpperCase().indexOf('ST') >= 0;
+  const limMult = isSt ? 105 : ((/^(300|301|688|689)/.test(item.code)) ? 120 : 110);
+
+  let ztAvg = null, ztLow = null;
+  for (let i = closes.length - 1; i >= Math.max(1, closes.length - 40); i--) {
+    const lp = Math.round(closes[i-1] * limMult) / 100;
+    if (closes[i] >= lp - 0.01) {
+      ztAvg = (parseFloat(kl[i].open) + highs[i] + lows[i] + closes[i]) / 4;
+      ztLow = lows[i];
+      break;
+    }
+  }
+  let structStop = (ztLow && ztLow < curPx && ztLow >= curPx * 0.90) ? (ztLow * 0.992) : (ma20 * 0.99);
+  if (structStop >= curPx) structStop = curPx * 0.965;
+
+  let guardPx, guardLbl;
+  if (pnl >= 5.0) {
+    guardPx = Math.max(cost * 1.01, Math.min(curPx * 0.972, ma5n * 0.992));
+    guardLbl = '上移保本锁利线';
+  } else if (pnl >= 2.5) {
+    guardPx = Math.max(cost * 1.002, structStop);
+    guardLbl = '微盈保本线';
+  } else {
+    guardPx = Math.max(cost * 0.95, Math.min(cost * 0.965, structStop));
+    guardLbl = '风控止损底线';
+  }
+  const tp1 = Math.max(curPx * 1.04, cost * 1.045, Math.min(res20, curPx * 1.07));
+  const tp2 = Math.max(tp1 * 1.025, curPx * 1.08);
+  const limTrig = isSt ? 4.85 : (limMult === 120 ? 19.6 : 9.75);
+
+  let badge, bCls, action, scUp, scFlat, scDown;
+  if ((curPx < structStop && pnl < 0) || pnl <= -4.5 || (dayChg <= -5.0 && vr >= 1.3)) {
+    badge = '🚨 破位/触损警报·纪律截断'; bCls = 'wb-cut';
+    action = '明日逢反抽减至 0%（禁盲目补仓）';
+    scUp = '早盘若反抽至 ' + (curPx*1.015).toFixed(2) + '~' + ma5n.toFixed(2) + ' 无量，趁反抽果断减仓/离场';
+    scFlat = '平开反抽无力站回 ' + structStop.toFixed(2) + ' 上方择机截断，不摊平亏损';
+    scDown = '09:25 若继续低开跌破 ' + Math.min(curPx*0.985, guardPx).toFixed(2) + '，开盘初段直接止损保护本金';
+  } else if (curPx < ma5n && (!macdUp || dayChg <= -2.0)) {
+    badge = '⚠️ 动能转弱预警·逢反抽减仓'; bCls = 'wb-trim';
+    action = '反抽不过 ' + ma5n.toFixed(2) + ' 先减半仓';
+    scUp = '明日反抽动态5日线 ' + ma5n.toFixed(2) + ' 若量能不足先减 1/2 仓位降风险';
+    scFlat = '窄幅震荡重点盯 MA20(' + ma20.toFixed(2) + ') 与防守线 ' + guardPx.toFixed(2);
+    scDown = '跌破防守底线 ' + guardPx.toFixed(2) + ' 清仓换股';
+  } else if (pnl >= 4.5 && dayChg < limTrig) {
+    badge = '🎯 浮盈达标预警·锁利移保本'; bCls = 'wb-lock';
+    action = '冲高 ' + tp1.toFixed(2) + ' 锁利半仓 · 底仓守 ' + guardPx.toFixed(2);
+    scUp = '冲高 【' + tp1.toFixed(2) + '~' + tp2.toFixed(2) + '】 未封板且破分时均线时止盈半仓锁利';
+    scFlat = '回踩动态5日线 ' + ma5n.toFixed(2) + ' 不破留底仓让利润奔跑';
+    scDown = '跌破上移后的保本线 【' + guardPx.toFixed(2) + '】 全数止盈，确保本单必赚不亏';
+  } else if (dayChg >= limTrig || (curPx >= ma5n && curPx >= ma20 && macdUp && dayChg >= 1.5)) {
+    badge = '🚀 主升强势·沿5日线格局'; bCls = 'wb-strong';
+    action = '站稳 ' + ma5n.toFixed(2) + ' 续持 · 冲 ' + tp1.toFixed(2) + ' 分批锁利';
+    scUp = '09:25 高开看 【' + tp1.toFixed(2) + '】 突破力度，封板续留，炸板不回封兑现半仓';
+    scFlat = '回踩动态5日线 ' + ma5n.toFixed(2) + ' 承接有力继续格局持有';
+    scDown = '放量跌破 ' + guardPx.toFixed(2) + ' 止盈/止损离场';
+  } else {
+    badge = '⏳ 缩量蓄势观察·守锚待涨'; bCls = 'wb-hold';
+    action = '未破 ' + guardPx.toFixed(2) + ' 耐心持股';
+    scUp = '早盘放量高开突破 【' + tp1.toFixed(2) + '】 转入主升，无量冲高可做日内差价';
+    scFlat = '平开微绿守住动态5日线 ' + ma5n.toFixed(2) + (ztAvg ? (' / 前板均 ' + ztAvg.toFixed(2)) : '') + ' 安心待涨';
+    scDown = '有效跌破 【' + guardPx.toFixed(2) + '】 按纪律止损截断';
+  }
+  return {
+    code: item.code, name: data.name, pos: item.pos_pct || '未填', note: item.note || '',
+    cost, curPx, dayChg, pnl, ma5n, ma20, tp1, tp2, guardPx, guardLbl,
+    badge, bCls, action, scUp, scFlat, scDown
+  };
+}
+
+async function refreshAllHoldings() {
+  const list = getSaved();
+  const tbody = document.getElementById('live_tbody');
+  const msg = document.getElementById('status_msg');
+  if (!list.length) {
+    tbody.innerHTML = '<tr><td colspan="6" style="padding:22px;color:#64748b">当前暂无持仓记录，请在上方输入代码与买入成本价添加。</td></tr>';
+    msg.textContent = '';
+    return;
+  }
+  msg.textContent = '⏳ 正在实时拉取 ' + list.length + ' 只持仓股的最新日K线与盘口测算明日剧本...';
+  let rowsHtml = [];
+  for (let i = 0; i < list.length; i++) {
+    const it = list[i];
+    const sym = toSym(it.code);
+    if (!sym) continue;
+    const data = await fetchStockData(sym);
+    const r = diagnoseJS(it, data);
+    if (!r) {
+      rowsHtml.push('<tr><td><b>' + it.code + '</b></td><td colspan="4">暂未获取到有效K线，请核对6位A股代码</td><td><button class="del-btn" onclick="removeHolding(' + i + ')">删除</button></td></tr>');
+      continue;
+    }
+    const pCls = r.pnl >= 0 ? 'up' : 'down';
+    const cCls = r.dayChg >= 0 ? 'up' : 'down';
+    rowsHtml.push(
+      '<tr>' +
+      '<td class="tl"><b>' + r.name + '</b> <span class="c-code">' + r.code + '</span><br><span class="c-sub">● 仓位 <b>' + r.pos + '</b> ●' + (r.note ? (' · ' + r.note) : '') + '</span></td>' +
+      '<td>成本 <b>' + fmtCost(r.cost) + '</b> → 现 <b>' + r.curPx.toFixed(2) + '</b> (<span class="' + cCls + '">' + (r.dayChg>=0?'+':'') + r.dayChg.toFixed(2) + '%</span>)<br>浮盈亏：<b class="' + pCls + '" style="font-size:13px">' + (r.pnl>=0?'+':'') + r.pnl.toFixed(2) + '%</b></td>' +
+      '<td><span class="' + r.bCls + '">' + r.badge + '</span><br><b style="font-size:11.5px">' + r.action + '</b></td>' +
+      '<td class="c-sell"><div class="tp-line"><span class="tp-emp-box">【止盈/压力】' + r.tp1.toFixed(2) + ' ~ ' + r.tp2.toFixed(2) + '</span></div>' +
+      '<div><span class="sl-emp-box">【' + r.guardLbl + '】' + r.guardPx.toFixed(2) + '</span> <span class="c-sub">MA5 ' + r.ma5n.toFixed(2) + ' · MA20 ' + r.ma20.toFixed(2) + '</span></div></td>' +
+      '<td class="tl" style="font-size:11.5px;line-height:1.5">' +
+      '<div style="color:#166534"><b>🟢冲高：</b>' + r.scUp + '</div>' +
+      '<div style="color:#1e40af"><b>🔵平震：</b>' + r.scFlat + '</div>' +
+      '<div style="color:#991b1b"><b>🔴低破：</b>' + r.scDown + '</div></td>' +
+      '<td><button class="del-btn" onclick="removeHolding(' + i + ')">移除</button></td></tr>'
+    );
+  }
+  tbody.innerHTML = rowsHtml.join('');
+  msg.textContent = '✅ 已基于最新实时行情完成 ' + list.length + ' 只持仓股的明日走势与止盈止损推演。';
+}
+
+function addAndDiagnose() {
+  const cRaw = document.getElementById('in_code').value.trim().replace(/^(sh|sz|bj)/i, '');
+  const costVal = parseFloat(document.getElementById('in_cost').value);
+  const posVal = document.getElementById('in_pos').value.trim();
+  const noteVal = document.getElementById('in_note').value.trim();
+  if (!/^\d{6}$/.test(cRaw) || !(costVal > 0)) {
+    alert('请输入正确的 6 位股票代码（如 002197）与大于 0 的买入成本价！');
+    return;
+  }
+  let list = getSaved().filter(x => x.code !== cRaw);
+  list.unshift({ code: cRaw, buy_price: costVal, pos_pct: posVal || '15%', note: noteVal });
+  saveList(list);
+  document.getElementById('in_code').value = '';
+  document.getElementById('in_cost').value = '';
+  refreshAllHoldings();
+}
+
+function removeHolding(idx) {
+  let list = getSaved();
+  list.splice(idx, 1);
+  saveList(list);
+  refreshAllHoldings();
+}
+
+function exportCloudJson() {
+  const list = getSaved();
+  const box = document.getElementById('json_box');
+  const txt = JSON.stringify({ holdings: list }, null, 2);
+  box.style.display = 'block';
+  box.textContent = '// 复制以下全部内容粘贴到你 GitHub 仓库根目录的 my_holdings.json 保存，即可同步更新云端每日 09:25 竞价自动报警名单：
+' + txt;
+  if (navigator.clipboard) navigator.clipboard.writeText(txt);
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  refreshAllHoldings();
+});
+</script>
+</body></html>

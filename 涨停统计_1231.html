@@ -1,0 +1,306 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<title>每日涨停统计（按板块）· 2026-12-31</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7fb;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#1f2430}
+.wrap{max-width:1280px;margin:0 auto;padding:26px 22px 60px}
+h1{font-size:24px;margin:0 0 6px;font-weight:800;color:#111827}
+.sub{color:#6b7280;font-size:13px;line-height:1.7;margin-bottom:18px}
+.card{background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(17,24,39,.06);padding:18px 20px;margin:16px 0}
+h2{font-size:16px;margin:0 0 4px;font-weight:800;color:#111827;display:flex;align-items:center;gap:8px}
+h2 .bar{width:4px;height:17px;background:linear-gradient(180deg,#3347a8,#c62828);border-radius:2px}
+.meta{color:#6b7280;font-size:12.5px;line-height:1.7;margin:6px 0 12px}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:4px 0 6px}
+.kpi{background:linear-gradient(180deg,#fbfcff,#f2f5fd);border:1px solid #e4e9f5;border-radius:11px;padding:12px 14px}
+.kpi span{display:block;font-size:12px;color:#6b7280;margin-bottom:6px}
+.kpi b{font-size:24px;font-weight:800;color:#1a237e}
+.kpi b em{font-size:12px;font-style:normal;color:#6b7280;font-weight:500;margin-left:3px}
+.tblwrap{overflow:auto;border:1px solid #e3e8f2;border-radius:10px;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th{background:linear-gradient(180deg,#3347a8,#1a237e);color:#fff;padding:9px 10px;font-weight:600;
+   letter-spacing:.3px;white-space:nowrap;position:sticky;top:0;z-index:2}
+td{padding:7px 10px;border-bottom:1px solid #eef0f4;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.l{text-align:left}th.l{text-align:left}
+tr:nth-child(even){background:#f8faff}
+tr:hover{background:#eef2ff}
+.up{color:#d4351c;font-weight:600}.down{color:#0a7d42}.flat{color:#6b7280}
+.nm{font-weight:700;color:#111827}
+.tag{display:inline-block;padding:1px 7px;border-radius:6px;font-size:11.5px;font-weight:600}
+.tag.one{background:#fff1e6;color:#c2410c}
+.tag.two{background:#fdeaea;color:#b91c1c}
+.tag.three{background:#fbe3e3;color:#991b1b}
+.tag.hi{background:#f9d6d6;color:#7f1d1d}
+.tag.n{background:#eef2f7;color:#475569}
+.hyblock{border:1px solid #e8ecf4;border-radius:11px;margin:12px 0;overflow:hidden}
+.hyhead{display:flex;align-items:center;justify-content:space-between;gap:12px;
+        padding:10px 14px;background:linear-gradient(90deg,#f7f9ff,#fff);border-bottom:1px solid #eef1f7}
+.hyname{font-weight:800;font-size:14px;color:#1a237e}
+.hyinfo{font-size:12.5px;color:#6b7280}
+.chart{width:100%;height:420px}
+.wrapcell{white-space:normal;word-break:break-all;line-height:1.7;text-align:left}
+.nz{color:#a8b0bf}
+.hot{color:#c62828}
+</style></head><body><div class="wrap">
+<h1>📈 每日涨停统计 · 按行业板块分组</h1>
+<div class="sub">交易日 <b>2026-12-31</b> 收盘 · 全市场 A 股涨停 77 只（含主板／创业板／科创板／北交所）· 数据源：东方财富涨停板池（含行业板块、连板数、涨停统计、封板时间、封单额、炸板次数）</div>
+
+<div class="card">
+<h2><span class="bar"></span>今日概览</h2>
+<div class="kpis">
+<div class="kpi"><span>涨停家数</span><b>77<em>只</em></b></div>
+<div class="kpi"><span>连板股（≥2板）</span><b>7<em>只</em></b></div>
+<div class="kpi"><span>最高连板</span><b>3<em>板</em></b></div>
+<div class="kpi"><span>涉及行业板块</span><b>30<em>个</em></b></div>
+<div class="kpi"><span>早盘一字/秒板</span><b>5<em>只</em></b></div>
+</div>
+<div class="meta">涨停合计成交额 726.89 亿元 · 最集中板块：软件开发（19 只）· 早盘一字/秒板口径：首封时间 ≤09:30 且全天未炸板</div>
+</div>
+
+<div class="card">
+<h2><span class="bar"></span>板块涨停排行（按涨停家数）</h2>
+<div class="meta">同一板块内多只涨停＝资金在该板块形成合力；最高连板反映板块内龙头高度。</div>
+<div class="tblwrap"><table>
+<tr><th class="l">行业板块</th><th>涨停家数</th><th>最高连板</th><th>平均涨幅</th><th>合计成交额</th><th class="l">板块龙头</th></tr>
+<tr><td class='l nm'>软件开发</td><td>19</td><td>3板</td><td>+14.21%</td><td>225.69亿</td><td class='l'>吉大正元(3板)</td></tr><tr><td class='l nm'>IT服务Ⅱ</td><td>11</td><td>2板</td><td>+12.73%</td><td>175.07亿</td><td class='l'>电科数字(2板)</td></tr><tr><td class='l nm'>汽车零部件</td><td>6</td><td>3板</td><td>+10.00%</td><td>45.71亿</td><td class='l'>天普股份(3板)</td></tr><tr><td class='l nm'>计算机设</td><td>4</td><td>3板</td><td>+12.50%</td><td>23.25亿</td><td class='l'>中新赛克(3板)</td></tr><tr><td class='l nm'>工业金属</td><td>4</td><td>首板</td><td>+10.00%</td><td>90.70亿</td><td class='l'>洛阳钼业(1板)</td></tr><tr><td class='l nm'>军工电子</td><td>3</td><td>首板</td><td>+13.34%</td><td>17.94亿</td><td class='l'>奥普光电(1板)</td></tr><tr><td class='l nm'>通信设备</td><td>3</td><td>首板</td><td>+13.35%</td><td>11.30亿</td><td class='l'>楚天龙(1板)</td></tr><tr><td class='l nm'>通用设备</td><td>2</td><td>首板</td><td>+9.97%</td><td>18.26亿</td><td class='l'>宁波东力(1板)</td></tr><tr><td class='l nm'>消费电子</td><td>2</td><td>首板</td><td>+10.00%</td><td>13.40亿</td><td class='l'>科森科技(1板)</td></tr><tr><td class='l nm'>化学制品</td><td>2</td><td>首板</td><td>+10.02%</td><td>6.87亿</td><td class='l'>高争民爆(1板)</td></tr><tr><td class='l nm'>风电设备</td><td>2</td><td>首板</td><td>+15.01%</td><td>4.97亿</td><td class='l'>常友科技(1板)</td></tr><tr><td class='l nm'>小金属</td><td>1</td><td>2板</td><td>+9.98%</td><td>8.20亿</td><td class='l'>盛龙股份(2板)</td></tr><tr><td class='l nm'>工程咨询</td><td>1</td><td>2板</td><td>+9.94%</td><td>1.45亿</td><td class='l'>勘设股份(2板)</td></tr><tr><td class='l nm'>专业工程</td><td>1</td><td>2板</td><td>+9.92%</td><td>0.44亿</td><td class='l'>中铝国际(2板)</td></tr><tr><td class='l nm'>农化制品</td><td>1</td><td>首板</td><td>+10.00%</td><td>16.87亿</td><td class='l'>藏格矿业(1板)</td></tr><tr><td class='l nm'>房地产开</td><td>1</td><td>首板</td><td>+9.99%</td><td>13.56亿</td><td class='l'>粤宏远Ａ(1板)</td></tr><tr><td class='l nm'>半导体</td><td>1</td><td>首板</td><td>+19.99%</td><td>13.21亿</td><td class='l'>国芯科技(1板)</td></tr><tr><td class='l nm'>文娱用品</td><td>1</td><td>首板</td><td>+10.00%</td><td>13.01亿</td><td class='l'>奥飞娱乐(1板)</td></tr><tr><td class='l nm'>摩托车及</td><td>1</td><td>首板</td><td>+10.00%</td><td>4.37亿</td><td class='l'>征和工业(1板)</td></tr><tr><td class='l nm'>塑料</td><td>1</td><td>首板</td><td>+9.94%</td><td>3.76亿</td><td class='l'>乐凯胶片(1板)</td></tr><tr><td class='l nm'>出版</td><td>1</td><td>首板</td><td>+20.02%</td><td>3.21亿</td><td class='l'>荣信文化(1板)</td></tr><tr><td class='l nm'>照明设备</td><td>1</td><td>首板</td><td>+10.00%</td><td>2.97亿</td><td class='l'>联域股份(1板)</td></tr><tr><td class='l nm'>影视院线</td><td>1</td><td>首板</td><td>+9.94%</td><td>2.74亿</td><td class='l'>慈文传媒(1板)</td></tr><tr><td class='l nm'>电网设备</td><td>1</td><td>首板</td><td>+10.00%</td><td>2.72亿</td><td class='l'>华菱线缆(1板)</td></tr><tr><td class='l nm'>专用设备</td><td>1</td><td>首板</td><td>+10.08%</td><td>2.26亿</td><td class='l'>威派格(1板)</td></tr><tr><td class='l nm'>饰品</td><td>1</td><td>首板</td><td>+10.04%</td><td>1.51亿</td><td class='l'>深中华A(1板)</td></tr><tr><td class='l nm'>专业服务</td><td>1</td><td>首板</td><td>+9.99%</td><td>1.12亿</td><td class='l'>安邦护卫(1板)</td></tr><tr><td class='l nm'>一般零售</td><td>1</td><td>首板</td><td>+9.97%</td><td>1.10亿</td><td class='l'>宁波中百(1板)</td></tr><tr><td class='l nm'>环保设备</td><td>1</td><td>首板</td><td>+10.03%</td><td>0.69亿</td><td class='l'>法尔胜(1板)</td></tr><tr><td class='l nm'>家居用品</td><td>1</td><td>首板</td><td>+10.02%</td><td>0.54亿</td><td class='l'>皮阿诺(1板)</td></tr>
+</table></div></div>
+
+<div class="card">
+<h2><span class="bar"></span>板块涨停家数排行（图）</h2>
+<div id="c1" class="chart"></div></div>
+
+<div class="card">
+<h2><span class="bar"></span>连板梯队</h2>
+<div class="tblwrap"><table>
+<tr><th class="l">梯队</th><th>家数</th><th class="l">个股（行业板块）</th></tr>
+<tr><td class='l nm'>3板</td><td>3</td><td class='wrapcell'>中新赛克(计算机设)、吉大正元(软件开发)、天普股份(汽车零部件)</td></tr><tr><td class='l nm'>2板</td><td>4</td><td class='wrapcell'>电科数字(IT服务Ⅱ)、中铝国际(专业工程)、盛龙股份(小金属)、勘设股份(工程咨询)</td></tr><tr><td class='l nm'>首板</td><td>70</td><td class='wrapcell'>紫光股份(IT服务Ⅱ)、三六零(软件开发)、网宿科技(IT服务Ⅱ)、京北方(软件开发)、天融信(软件开发)、洛阳钼业(工业金属)、宁波东力(通用设备)、常山北明(IT服务Ⅱ)、国芯科技(半导体)、海量数据(软件开发)、奥普光电(军工电子)、证通电子(IT服务Ⅱ)、英方软件(软件开发)、楚天龙(通信设备)、模塑科技(汽车零部件)、奇安信-U(软件开发)、信雅达(软件开发)、北方铜业(工业金属)、用友网络(软件开发)、宁波华翔(汽车零部件)、泛微网络(软件开发)、奥飞娱乐(文娱用品)、科森科技(消费电子)、华菱线缆(电网设备)、常友科技(风电设备)、南天信息(软件开发)、可川科技(消费电子)、西部矿业(工业金属)、星环科技-U(软件开发)、禾望电气(风电设备)、格尔软件(软件开发)、航天发展(军工电子)、同有科技(计算机设)、嵘泰股份(汽车零部件)、金诚信(工业金属)、法尔胜(环保设备)、优刻得-W(IT服务Ⅱ)、慈文传媒(影视院线)、佳力图(通用设备)、瑞斯康达(通信设备)、藏格矿业(农化制品)、恒为科技(计算机设)、山石网科(软件开发)、联域股份(照明设备)、深中华A(饰品)、多利科技(汽车零部件)、金溢科技(计算机设)、延华智能(软件开发)、征和工业(摩托车及)、粤宏远Ａ(房地产开)、宁波中百(一般零售)、新坐标(汽车零部件)、威派格(专用设备)、邦彦技术(军工电子)、博睿数据(IT服务Ⅱ)、迪普科技(软件开发)、盛邦安全(软件开发)、众诚科技(软件开发)、高争民爆(化学制品)、映翰通(通信设备)、荣信文化(出版)、安邦护卫(专业服务)、皮阿诺(家居用品)、乐凯胶片(塑料)、福莱蒽特(化学制品)、科远智慧(IT服务Ⅱ)、川大智胜(软件开发)、国网信通(IT服务Ⅱ)、能科科技(IT服务Ⅱ)、新炬网络(IT服务Ⅱ)</td></tr>
+</table></div>
+<div id="c2" class="chart" style="height:300px;margin-top:14px"></div></div>
+
+<div class="card">
+<h2><span class="bar"></span>各板块涨停个股明细</h2>
+<div class="meta">按板块分组，组内按「连板数→封单额→首封时间」排序。</div>
+<div class="hyblock">
+<div class="hyhead"><span class="hyname">软件开发</span>
+<span class="hyinfo">涨停 19 只 · 最高 3板 · 平均 +14.21% · 合计成交 225.69 亿 · 封单合计 19.06 亿</span></div>
+<div class="tblwrap" style="border:0;border-radius:0"><table>
+<tr><th class="l">名称</th><th class="l">代码 市场</th><th>收盘</th><th>涨幅</th><th>连板</th>
+<th>涨停统计</th><th>涨停次数<br>5日</th><th>10日</th><th>20日</th><th>60日</th><th>1年</th><th>首封时间</th><th>封单额</th><th>成交额</th><th>换手</th><th>炸板</th></tr>
+<tr><td class='l nm'>吉大正元</td><td class='l'>003029 深</td><td>31.42</td><td class='up'>+10.01%</td><td><span class='tag two'>3板</span></td><td>3天3板</td><td>3</td><td>4</td><td><b class='hot'>5</b></td><td><b class='hot'>12</b></td><td><b class='hot'>13</b></td><td>09:32:18</td><td>0.74亿</td><td>9.34亿</td><td>17.17%</td><td>1</td></tr><tr><td class='l nm'>三六零</td><td class='l'>601360 沪</td><td>11.04</td><td class='up'>+9.96%</td><td><span class='tag n'>首板</span></td><td>首板</td><td>1</td><td>2</td><td>2</td><td>2</td><td>4</td><td>09:55:08</td><td>4.24亿</td><td>41.11亿</td><td>5.46%</td><td>0</td></tr><tr><td class='l nm'>京北方</td><td class='l'>002987 深</td><td>13.99</td><td class='up'>+9.98%</td><td><span class='tag n'>首板</span></td><td>首板</td><td>1</td><td>2</td><td>2</td><td>3</td><td><b class='hot'>5</b></td><td>09:25:00</td><td>2.46亿</td><td>2.47亿</td><td>1.74%</td><td>0</td></tr><tr><td class='l nm'>天融信</td><td class='l'>002212 深</td><td>11.47</td><td class='up'>+9.97%</td><td><span class='tag n'>首板</span></td><td>12天7板</td><td>4</td><td><b class='hot'>6</b></td><td><b class='hot'>7</b></td><td><b class='hot'>8</b></td><td><b class='hot'>14</b></td><td>09:55:36</td><td>2.05亿</td><td>43.94亿</td><td>33.73%</td><td>1</td></tr><tr><td class='l nm'>海量数据</td><td class='l'>603138 沪</td><td>17.41</td><td class='up'>+9.98%</td><td><span class='tag n'>首板</span></td><td>首板</td><td>2</td><td>2</td><td>2</td><td><b class='hot'>7</b></td><td><b class='hot'>17</b></td><td>09:25:00</td><td>1.31亿</td><td>2.31亿</td><td>4.52%</td><td>0</td></tr><tr><td class='l nm'>英方软件</td><td class='l'>688435 沪</td><td>45.60</td><td class='up'>+20.00%</td><td><span class='tag n'>首板</span></td><td>首板</td><td>1</td><td>1</td><td>1</td><td>1</td><td>2</td><td>09:30:02</td><td>1.18亿</td><td>3.34亿</td><td>13.09%</td><td>0</td></tr><tr><td class='l nm'>奇安信-U</td><td class='l'>688561 沪</td><td>47.45</td><td class='up'>+20.01%</td><td><span class='tag n'>首板</span></td><td>3天2板</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>10:42:53</td><td>1.08亿</td><td>30.66亿</td><td>10.13%</td><td>0</td></tr><tr><td class='l nm'>信雅达</td><td class='l'>600571 沪</td><td>12.79</td><td class='up'>+9.97%</td><td><span class='tag n'>首板</span></td><td>首板</td><td>1</td><td>3</td><td><b class='hot'>5</b></td><td><b class='hot'>6</b></td><td><b class='hot'>6</b></td><td>09:30:25</td><td>1.02亿</td><td>3.30亿</td><td>5.69%</td><td>0</td></tr><tr><td class='l nm'>用友网络</td><td class='l'>600588 沪</td><td>10.76</td><td class='up'>+10.02%</td><td><span class='tag n'>首板</span></td><td>首板</td><td>1</td><td>1</td><td>1</td><td>1</td><td><b class='hot'>5</b></td><td>10:17:28</td><td>0.84亿</td><td>13.08亿</td><td>3.64%</td><td>2</td></tr><tr><td class='l nm'>泛微网络</td><td class='l'>603039 沪</td><td>35.97</td><td class='up'>+10.00%</td><td><span class='tag n'>首板</span></td><td>首板</td><td>1</td><td>2</td><td>2</td><td>2</td><td><b class='hot'>9</b></td><td>13:58:51</td><td>0.82亿</td><td>7.14亿</td><td>6.64%</td><td>0</td></tr><tr><td class='l nm'>南天信息</td><td class='l'>000948 深</td><td>16.83</td><td class='up'>+10.00%</td><td><span class='tag n'>首板</span></td><td>首板</td><td>1</td><td>1</td><td>1</td><td>2</td><td>4</td><td>09:34:21</td><td>0.75亿</td><td>3.27亿</td><td>5.11%</td><td>0</td></tr><tr><td class='l nm'>星环科技-U</td><td class='l'>688031 沪</td><td>66.72</td><td class='up'>+20.00%</td><td><span class='tag n'>首板</span></td><td>首板</td><td>1</td><td>1</td><td>1</td><td>2</td><td><b class='hot'>6</b></td><td>09:40:07</td><td>0.71亿</td><td>10.23亿</td><td>13.08%</td><td>2</td></tr><tr><td class='l nm'>格尔软件</td><td class='l'>603232 沪</td><td>28.18</td><td class='up'>+9.99%</td><td><span class='tag n'>首板</span></td><td>首板</td><td>2</td><td>3</td><td><b class='hot'>5</b></td><td><b class='hot'>10</b></td><td><b class='hot'>17</b></td><td>10:53:32</td><td>0.66亿</td><td>18.21亿</td><td>28.99%</td><td>1</td></tr><tr><td class='l nm'>山石网科</td><td class='l'>688030 沪</td><td>28.34</td><td class='up'>+19.98%</td><td><span class='tag n'>首板</span></td><td>首板</td><td>1</td><td>1</td><td>1</td><td>3</td><td>3</td><td>13:54:45</td><td>0.37亿</td><td>7.70亿</td><td>16.58%</td><td>0</td></tr><tr><td class='l nm'>延华智能</td><td class='l'>002178 深</td><td>4.27</td><td class='up'>+10.05%</td><td><span class='tag n'>首板</span></td><td>首板</td><td>1</td><td>1</td><td>1</td><td>2</td><td><b class='hot'>7</b></td><td>10:46:21</td><td>0.28亿</td><td>1.53亿</td><td>5.15%</td><td>0</td></tr><tr><td class='l nm'>迪普科技</td><td class='l'>300768 深</td><td>25.13</td><td class='up'>+20.01%</td><td><span class='tag n'>首板</span></td><td>首板</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>13:58:15</td><td>0.17亿</td><td>16.08亿</td><td>16.05%</td><td>0</td></tr><tr><td class='l nm'>盛邦安全</td><td class='l'>688651 沪</td><td>43.08</td><td class='up'>+20.00%</td><td><span class='tag n'>首板</span></td><td>3天2板</td><td>2</td><td>2</td><td>3</td><td>4</td><td><b class='hot'>5</b></td><td>13:09:43</td><td>0.16亿</td><td>7.15亿</td><td>37.11%</td><td>2</td></tr><tr><td class='l nm'>众诚科技</td><td class='l'>920207 北</td><td>27.58</td><td class='up'>+29.97%</td><td><span class='tag n'>首板</span></td><td>首板</td><td>1</td><td>1</td><td>1</td><td>2</td><td>4</td><td>14:06:41</td><td>0.16亿</td><td>3.98亿</td><td>27.51%</td><td>4</td></tr><tr><td class='l nm'>川大智胜</td><td class='l'>002253 深</td><td>7.43</td><td class='up'>+10.07%</td><td><span class='tag n'>首板</span></td><td>首板</td><td>1</td><td>1</td><td>1</td><td>2</td><td>3</td><td>13:03:09</td><td>0.06亿</td><td>0.85亿</td><td>5.59%</td><td>2</td></tr></table></div></div><div class="hyblock">
+<div class="hyhead"><span class="hyname">IT服务Ⅱ</span>
+<span class="hyinfo">涨停 11 只 · 最高 2板 · 平均 +12.73% · 合计成交 175.07 亿 · 封单合计 14.50 亿</span></div>
+<div class="tblwrap" style="border:0;border-radius:0"><table>
+<tr><th class="l">名称</th><th class="l">代码 市场</th><th>收盘</th><th>涨幅</th><th>连板</th>
+<th>涨停统计</th><th>涨停次数<br>5日</th><th>10日</th><th>20日</th><th>60日</th><th>1年</th><th>首封时间</th><th>封单额</th><th>成交额</th><th>换手</th><th>炸板</th></tr>
+<tr><td class='l nm'>电科数字</td><td class='l'>600850 沪</td><td>18.65</td><td class='up'>+10.03%</td><td><span class='tag one'>2板</span></td><td>2天2板</td><td>2</td><td>2</td><td>3</td><td>4</td><td><b class='hot'>7</b></td><td>09:30:03</td><td>1.59亿</td><td>6.34亿</td><td>4.17%</td><td>0</td></tr><tr><td class='l nm'>紫光股份</td><td class='l'>000938 深</td><td>27.90</td><td class='up'>+10.02%</td><td><span class='tag n'>首板</span></td><td>首板</td><td>1</td><td>1</td><td>1</td><td>2</td><td><b class='hot'>5</b></td><td>09:42:06</td><td>5.14亿</td><td>40.80亿</td><td>5.21%</td><td>0</td></tr><tr><td class='l nm'>网宿科技</td><td class='l'>300017 深</td><td>23.41</td><td class='up'>+19.99%</td><td><span class='tag n'>首板</span></td><td>首板</td><td>1</td><td>1</td><td>1</td><td>1</td><td>4</td><td>14:07:27</td><td>3.96亿</td><td>58.03亿</td><td>10.83%</td><td>0</td></tr><tr><td class='l nm'>常山北明</td><td class='l'>000158 深</td><td>16.10</td><td class='up'>+9.97%</td><td><span class='tag n'>首板</span></td><td>首板</td><td>1</td><td>1</td><td>1</td><td><b class='hot'>8</b></td><td><b class='hot'>10</b></td><td>09:53:03</td><td>1.65亿</td><td>32.78亿</td><td>13.08%</td><td>1</td></tr><tr><td class='l nm'>证通电子</td><td class='l'>002197 深</td><td>8.64</td><td class='up'>+10.06%</td><td><span class='tag n'>首板</span></td><td>3天2板</td><td>2</td><td>3</td><td>4</td><td><b class='hot'>11</b></td><td><b class='hot'>17</b></td><td>09:30:57</td><td>1.21亿</td><td>3.84亿</td><td>8.42%</td><td>0</td></tr><tr><td class='l nm'>优刻得-W</td><td class='l'>688158 沪</td><td>29.59</td><td class='up'>+19.99%</td><td><span class='tag n'>首板</span></td><td>首板</td><td>1</td><td>1</td><td>1</td><td>1</td><td><b class='hot'>5</b></td><td>13:55:42</td><td>0.57亿</td><td>12.82亿</td><td>11.08%</td><td>1</td></tr><tr><td class='l nm'>博睿数据</td><td class='l'>688229 沪</td><td>79.88</td><td class='up'>+19.99%</td><td><span class='tag n'>首板</span></td><td>首板</td><td>1</td><td>1</td><td>1</td><td>1</td><td>3</td><td>13:24:35</td><td>0.17亿</td><td>5.42亿</td><td>16.42%</td><td>3</td></tr><tr><td class='l nm'>科远智慧</td><td class='l'>002380 深</td><td>28.31</td><td class='up'>+9.98%</td><td><span class='tag n'>首板</span></td><td>首板</td><td>1</td><td>1</td><td>1</td><td>2</td><td>4</td><td>10:35:30</td><td>0.07亿</td><td>3.37亿</td><td>8.53%</td><td>2</td></tr><tr><td class='l nm'>国网信通</td><td class='l'>600131 沪</td><td>15.22</td><td class='up'>+9.97%</td><td><span class='tag n'>首板</span></td><td>首板</td><td>1</td><td>1</td><td>1</td><td>1</td><td>2</td><td>14:17:47</td><td>0.06亿</td><td>6.48亿</td><td>3.65%</td><td>1</td></tr><tr><td class='l nm'>能科科技</td><td class='l'>603859 沪</td><td>34.17</td><td class='up'>+10.01%</td><td><span class='tag n'>首板</span></td><td>首板</td><td>1</td><td>1</td><td>1</td><td>4</td><td><b class='hot'>9</b></td><td>13:10:36</td><td>0.04亿</td><td>3.43亿</td><td>4.23%</td><td>0</td></tr><tr><td class='l nm'>新炬网络</td><td class='l'>605398 沪</td><td>22.99</td><td class='up'>+10.00%</td><td><span class='tag n'>首板</span></td><td>3天2板</td><td>2</td><td>3</td><td>3</td><td><b class='hot'>6</b></td><td><b class='hot'>13</b></td><td>13:18:37</td><td>0.04亿</td><td>1.76亿</td><td>4.91%</td><td>0</td></tr></table></div></div><div class="hyblock">
+<div class="hyhead"><span class="hyname">汽车零部件</span>
+<span class="hyinfo">涨停 6 只 · 最高 3板 · 平均 +10.00% · 合计成交 45.71 亿 · 封单合计 3.13 亿</span></div>
+<div class="tblwrap" style="border:0;border-radius:0"><table>
+<tr><th class="l">名称</th><th class="l">代码 市场</th><th>收盘</th><th>涨幅</th><th>连板</th>
+<th>涨停统计</th><th>涨停次数<br>5日</th><th>10日</th><th>20日</th><th>60日</th><th>1年</th><th>首封时间</th><th>封单额</th><th>成交额</th><th>换手</th><th>炸板</th></tr>
+<tr><td class='l nm'>天普股份</td><td class='l'>605255 沪</td><td>32.79</td><td class='up'>+10.00%</td><td><span class='tag two'>3板</span></td><td>3天3板</td><td>3</td><td>3</td><td>3</td><td><b class='hot'>9</b></td><td><b class='hot'>21</b></td><td>14:19:14</td><td>0.01亿</td><td>2.24亿</td><td>5.28%</td><td>8</td></tr><tr><td class='l nm'>模塑科技</td><td class='l'>000700 深</td><td>20.35</td><td class='up'>+10.00%</td><td><span class='tag n'>首板</span></td><td>首板</td><td>1</td><td>2</td><td>2</td><td><b class='hot'>8</b></td><td><b class='hot'>16</b></td><td>13:56:27</td><td>1.09亿</td><td>20.32亿</td><td>11.43%</td><td>2</td></tr><tr><td class='l nm'>宁波华翔</td><td class='l'>002048 深</td><td>22.86</td><td class='up'>+10.01%</td><td><span class='tag n'>首板</span></td><td>3天2板</td><td>2</td><td>2</td><td>2</td><td><b class='hot'>5</b></td><td><b class='hot'>7</b></td><td>10:00:18</td><td>0.82亿</td><td>10.97亿</td><td>7.02%</td><td>1</td></tr><tr><td class='l nm'>嵘泰股份</td><td class='l'>605133 沪</td><td>25.01</td><td class='up'>+9.98%</td><td><span class='tag n'>首板</span></td><td>首板</td><td>1</td><td>1</td><td>1</td><td>2</td><td><b class='hot'>6</b></td><td>09:39:05</td><td>0.61亿</td><td>2.88亿</td><td>4.18%</td><td>0</td></tr><tr><td class='l nm'>多利科技</td><td class='l'>001311 深</td><td>17.47</td><td class='up'>+10.01%</td><td><span class='tag n'>首板</span></td><td>首板</td><td>1</td><td>2</td><td>2</td><td>2</td><td><b class='hot'>5</b></td><td>10:01:45</td><td>0.34亿</td><td>3.92亿</td><td>12.85%</td><td>1</td></tr><tr><td class='l nm'>新坐标</td><td class='l'>603040 沪</td><td>49.54</td><td class='up'>+9.99%</td><td><span class='tag n'>首板</span></td><td>首板</td><td>1</td><td>1</td><td><b class='hot'>5</b></td><td><b class='hot'>11</b></td><td><b class='hot'>15</b></td><td>14:13:27</td><td>0.26亿</td><td>5.38亿</td><td>5.79%</td><td>0</td></tr></table></div></div><div class="hyblock">
+<div class="hyhead"><span class="hyname">计算机设</span>
+<span class="hyinfo">涨停 4 只 · 最高 3板 · 平均 +12.50% · 合计成交 23.25 亿 · 封单合计 4.14 亿</span></div>
+<div class="tblwrap" style="border:0;border-radius:0"><table>
+<tr><th class="l">名称</th><th class="l">代码 市场</th><th>收盘</th><th>涨幅</th><th>连板</th>
+<th>涨停统计</th><th>涨停次数<br>5日</th><th>10日</th><th>20日</th><th>60日</th><th>1年</th><th>首封时间</th><th>封单额</th><th>成交额</th><th>换手</th><th>炸板</th></tr>
+<tr><td class='l nm'>中新赛克</td><td class='l'>002912 深</td><td>31.28</td><td class='up'>+9.99%</td><td><span class='tag two'>3板</span></td><td>3天3板</td><td>3</td><td>4</td><td>4</td><td><b class='hot'>7</b></td><td><b class='hot'>15</b></td><td>09:25:00</td><td>2.82亿</td><td>1.44亿</td><td>2.84%</td><td>0</td></tr><tr><td class='l nm'>同有科技</td><td class='l'>300302 深</td><td>24.02</td><td class='up'>+19.98%</td><td><span class='tag n'>首板</span></td><td>首板</td><td>1</td><td>1</td><td>1</td><td>1</td><td>4</td><td>10:42:36</td><td>0.62亿</td><td>13.29亿</td><td>15.76%</td><td>0</td></tr><tr><td class='l nm'>恒为科技</td><td class='l'>603496 沪</td><td>23.49</td><td class='up'>+10.02%</td><td><span class='tag n'>首板</span></td><td>3天2板</td><td>2</td><td>2</td><td>2</td><td><b class='hot'>5</b></td><td><b class='hot'>11</b></td><td>13:01:13</td><td>0.37亿</td><td>7.57亿</td><td>10.42%</td><td>1</td></tr><tr><td class='l nm'>金溢科技</td><td class='l'>002869 深</td><td>14.63</td><td class='up'>+10.00%</td><td><span class='tag n'>首板</span></td><td>首板</td><td>1</td><td>1</td><td>1</td><td>3</td><td><b class='hot'>7</b></td><td>11:03:57</td><td>0.33亿</td><td>0.95亿</td><td>4.33%</td><td>0</td></tr></table></div></div><div class="hyblock">
+<div class="hyhead"><span class="hyname">工业金属</span>
+<span class="hyinfo">涨停 4 只 · 最高 首板 · 平均 +10.00% · 合计成交 90.70 亿 · 封单合计 4.18 亿</span></div>
+<div class="tblwrap" style="border:0;border-radius:0"><table>
+<tr><th class="l">名称</th><th class="l">代码 市场</th><th>收盘</th><th>涨幅</th><th>连板</th>
+<th>涨停统计</th><th>涨停次数<br>5日</th><th>10日</th><th>20日</th><th>60日</th><th>1年</th><th>首封时间</th><th>封单额</th><th>成交额</th><th>换手</th><th>炸板</th></tr>
+<tr><td class='l nm'>洛阳钼业</td><td class='l'>603993 沪</td><td>13.38</td><td class='up'>+10.03%</td><td><span class='tag n'>首板</span></td><td>首板</td><td>1</td><td>1</td><td>1</td><td>1</td><td>3</td><td>11:27:35</td><td>1.97亿</td><td>53.09亿</td><td>2.32%</td><td>2</td></tr><tr><td class='l nm'>北方铜业</td><td class='l'>000737 深</td><td>10.05</td><td class='up'>+9.96%</td><td><span class='tag n'>首板</span></td><td>首板</td><td>1</td><td>1</td><td>1</td><td>1</td><td><b class='hot'>6</b></td><td>13:02:18</td><td>0.89亿</td><td>10.62亿</td><td>5.68%</td><td>1</td></tr><tr><td class='l nm'>西部矿业</td><td class='l'>601168 沪</td><td>28.18</td><td class='up'>+9.99%</td><td><span class='tag n'>首板</span></td><td>首板</td><td>1</td><td>1</td><td>1</td><td>1</td><td>2</td><td>11:10:30</td><td>0.72亿</td><td>23.03亿</td><td>3.51%</td><td>3</td></tr><tr><td class='l nm'>金诚信</td><td class='l'>603979 沪</td><td>49.91</td><td class='up'>+10.01%</td><td><span class='tag n'>首板</span></td><td>首板</td><td>1</td><td>1</td><td>1</td><td>1</td><td><b class='hot'>5</b></td><td>10:51:17</td><td>0.60亿</td><td>3.96亿</td><td>1.22%</td><td>0</td></tr></table></div></div><div class="hyblock">
+<div class="hyhead"><span class="hyname">军工电子</span>
+<span class="hyinfo">涨停 3 只 · 最高 首板 · 平均 +13.34% · 合计成交 17.94 亿 · 封单合计 2.08 亿</span></div>
+<div class="tblwrap" style="border:0;border-radius:0"><table>
+<tr><th class="l">名称</th><th class="l">代码 市场</th><th>收盘</th><th>涨幅</th><th>连板</th>
+<th>涨停统计</th><th>涨停次数<br>5日</th><th>10日</th><th>20日</th><th>60日</th><th>1年</th><th>首封时间</th><th>封单额</th><th>成交额</th><th>换手</th><th>炸板</th></tr>
+<tr><td class='l nm'>奥普光电</td><td class='l'>002338 深</td><td>48.85</td><td class='up'>+10.00%</td><td><span class='tag n'>首板</span></td><td>首板</td><td>1</td><td>3</td><td><b class='hot'>5</b></td><td><b class='hot'>7</b></td><td><b class='hot'>9</b></td><td>10:08:00</td><td>1.27亿</td><td>6.90亿</td><td>6.05%</td><td>1</td></tr><tr><td class='l nm'>航天发展</td><td class='l'>000547 深</td><td>10.66</td><td class='up'>+10.01%</td><td><span class='tag n'>首板</span></td><td>首板</td><td>1</td><td>1</td><td>2</td><td>2</td><td><b class='hot'>10</b></td><td>09:43:24</td><td>0.62亿</td><td>10.68亿</td><td>6.41%</td><td>1</td></tr><tr><td class='l nm'>邦彦技术</td><td class='l'>688132 沪</td><td>12.96</td><td class='up'>+20.00%</td><td><span class='tag n'>首板</span></td><td>首板</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>09:31:35</td><td>0.19亿</td><td>0.36亿</td><td>1.90%</td><td>0</td></tr></table></div></div><div class="hyblock">
+<div class="hyhead"><span class="hyname">通信设备</span>
+<span class="hyinfo">涨停 3 只 · 最高 首板 · 平均 +13.35% · 合计成交 11.30 亿 · 封单合计 1.70 亿</span></div>
+<div class="tblwrap" style="border:0;border-radius:0"><table>
+<tr><th class="l">名称</th><th class="l">代码 市场</th><th>收盘</th><th>涨幅</th><th>连板</th>
+<th>涨停统计</th><th>涨停次数<br>5日</th><th>10日</th><th>20日</th><th>60日</th><th>1年</th><th>首封时间</th><th>封单额</th><th>成交额</th><th>换手</th><th>炸板</th></tr>
+<tr><td class='l nm'>楚天龙</td><td class='l'>003040 深</td><td>14.72</td><td class='up'>+10.01%</td><td><span class='tag n'>首板</span></td><td>首板</td><td>1</td><td>2</td><td>2</td><td><b class='hot'>5</b></td><td><b class='hot'>13</b></td><td>09:48:36</td><td>1.18亿</td><td>6.42亿</td><td>9.86%</td><td>0</td></tr><tr><td class='l nm'>瑞斯康达</td><td class='l'>603803 沪</td><td>8.53</td><td class='up'>+10.06%</td><td><span class='tag n'>首板</span></td><td>首板</td><td>1</td><td>1</td><td>2</td><td>2</td><td><b class='hot'>15</b></td><td>10:50:29</td><td>0.40亿</td><td>3.73亿</td><td>10.53%</td><td>1</td></tr><tr><td class='l nm'>映翰通</td><td class='l'>688080 沪</td><td>33.73</td><td class='up'>+19.99%</td><td><span class='tag n'>首板</span></td><td>首板</td><td>1</td><td>1</td><td>1</td><td>1</td><td>2</td><td>13:00:01</td><td>0.12亿</td><td>1.15亿</td><td>4.83%</td><td>0</td></tr></table></div></div><div class="hyblock">
+<div class="hyhead"><span class="hyname">通用设备</span>
+<span class="hyinfo">涨停 2 只 · 最高 首板 · 平均 +9.97% · 合计成交 18.26 亿 · 封单合计 2.22 亿</span></div>
+<div class="tblwrap" style="border:0;border-radius:0"><table>
+<tr><th class="l">名称</th><th class="l">代码 市场</th><th>收盘</th><th>涨幅</th><th>连板</th>
+<th>涨停统计</th><th>涨停次数<br>5日</th><th>10日</th><th>20日</th><th>60日</th><th>1年</th><th>首封时间</th><th>封单额</th><th>成交额</th><th>换手</th><th>炸板</th></tr>
+<tr><td class='l nm'>宁波东力</td><td class='l'>002164 深</td><td>28.58</td><td class='up'>+10.01%</td><td><span class='tag n'>首板</span></td><td>首板</td><td>1</td><td>2</td><td>4</td><td><b class='hot'>13</b></td><td><b class='hot'>18</b></td><td>13:23:00</td><td>1.76亿</td><td>17.26亿</td><td>13.31%</td><td>0</td></tr><tr><td class='l nm'>佳力图</td><td class='l'>603912 沪</td><td>6.20</td><td class='up'>+9.93%</td><td><span class='tag n'>首板</span></td><td>首板</td><td>1</td><td>1</td><td>1</td><td>2</td><td><b class='hot'>10</b></td><td>10:19:45</td><td>0.46亿</td><td>1.00亿</td><td>3.06%</td><td>0</td></tr></table></div></div><div class="hyblock">
+<div class="hyhead"><span class="hyname">消费电子</span>
+<span class="hyinfo">涨停 2 只 · 最高 首板 · 平均 +10.00% · 合计成交 13.40 亿 · 封单合计 1.49 亿</span></div>
+<div class="tblwrap" style="border:0;border-radius:0"><table>
+<tr><th class="l">名称</th><th class="l">代码 市场</th><th>收盘</th><th>涨幅</th><th>连板</th>
+<th>涨停统计</th><th>涨停次数<br>5日</th><th>10日</th><th>20日</th><th>60日</th><th>1年</th><th>首封时间</th><th>封单额</th><th>成交额</th><th>换手</th><th>炸板</th></tr>
+<tr><td class='l nm'>科森科技</td><td class='l'>603626 沪</td><td>32.89</td><td class='up'>+10.00%</td><td><span class='tag n'>首板</span></td><td>首板</td><td>1</td><td>2</td><td>2</td><td><b class='hot'>10</b></td><td><b class='hot'>25</b></td><td>09:57:22</td><td>0.77亿</td><td>11.96亿</td><td>6.69%</td><td>1</td></tr><tr><td class='l nm'>可川科技</td><td class='l'>603052 沪</td><td>31.46</td><td class='up'>+10.00%</td><td><span class='tag n'>首板</span></td><td>3天2板</td><td>2</td><td>2</td><td>2</td><td>4</td><td><b class='hot'>23</b></td><td>09:37:19</td><td>0.72亿</td><td>1.44亿</td><td>2.49%</td><td>0</td></tr></table></div></div><div class="hyblock">
+<div class="hyhead"><span class="hyname">化学制品</span>
+<span class="hyinfo">涨停 2 只 · 最高 首板 · 平均 +10.02% · 合计成交 6.87 亿 · 封单合计 0.21 亿</span></div>
+<div class="tblwrap" style="border:0;border-radius:0"><table>
+<tr><th class="l">名称</th><th class="l">代码 市场</th><th>收盘</th><th>涨幅</th><th>连板</th>
+<th>涨停统计</th><th>涨停次数<br>5日</th><th>10日</th><th>20日</th><th>60日</th><th>1年</th><th>首封时间</th><th>封单额</th><th>成交额</th><th>换手</th><th>炸板</th></tr>
+<tr><td class='l nm'>高争民爆</td><td class='l'>002827 深</td><td>51.01</td><td class='up'>+10.01%</td><td><span class='tag n'>首板</span></td><td>首板</td><td>1</td><td>1</td><td>1</td><td><b class='hot'>5</b></td><td><b class='hot'>14</b></td><td>10:58:18</td><td>0.12亿</td><td>4.29亿</td><td>3.12%</td><td>2</td></tr><tr><td class='l nm'>福莱蒽特</td><td class='l'>605566 沪</td><td>28.12</td><td class='up'>+10.02%</td><td><span class='tag n'>首板</span></td><td>4天2板</td><td>2</td><td>2</td><td>2</td><td>4</td><td><b class='hot'>12</b></td><td>14:15:47</td><td>0.09亿</td><td>2.58亿</td><td>7.20%</td><td>0</td></tr></table></div></div><div class="hyblock">
+<div class="hyhead"><span class="hyname">风电设备</span>
+<span class="hyinfo">涨停 2 只 · 最高 首板 · 平均 +15.01% · 合计成交 4.97 亿 · 封单合计 1.47 亿</span></div>
+<div class="tblwrap" style="border:0;border-radius:0"><table>
+<tr><th class="l">名称</th><th class="l">代码 市场</th><th>收盘</th><th>涨幅</th><th>连板</th>
+<th>涨停统计</th><th>涨停次数<br>5日</th><th>10日</th><th>20日</th><th>60日</th><th>1年</th><th>首封时间</th><th>封单额</th><th>成交额</th><th>换手</th><th>炸板</th></tr>
+<tr><td class='l nm'>常友科技</td><td class='l'>301557 深</td><td>64.63</td><td class='up'>+20.00%</td><td><span class='tag n'>首板</span></td><td>首板</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>13:29:15</td><td>0.76亿</td><td>1.51亿</td><td>10.13%</td><td>0</td></tr><tr><td class='l nm'>禾望电气</td><td class='l'>603063 沪</td><td>17.89</td><td class='up'>+10.02%</td><td><span class='tag n'>首板</span></td><td>首板</td><td>1</td><td>1</td><td>1</td><td>2</td><td><b class='hot'>9</b></td><td>09:45:05</td><td>0.71亿</td><td>3.46亿</td><td>4.25%</td><td>1</td></tr></table></div></div><div class="hyblock">
+<div class="hyhead"><span class="hyname">小金属</span>
+<span class="hyinfo">涨停 1 只 · 最高 2板 · 平均 +9.98% · 合计成交 8.20 亿 · 封单合计 0.43 亿</span></div>
+<div class="tblwrap" style="border:0;border-radius:0"><table>
+<tr><th class="l">名称</th><th class="l">代码 市场</th><th>收盘</th><th>涨幅</th><th>连板</th>
+<th>涨停统计</th><th>涨停次数<br>5日</th><th>10日</th><th>20日</th><th>60日</th><th>1年</th><th>首封时间</th><th>封单额</th><th>成交额</th><th>换手</th><th>炸板</th></tr>
+<tr><td class='l nm'>盛龙股份</td><td class='l'>001257 深</td><td>20.82</td><td class='up'>+9.98%</td><td><span class='tag one'>2板</span></td><td>2天2板</td><td>2</td><td>2</td><td>2</td><td>2</td><td><b class='hot'>9</b><sup>*</sup></td><td>10:50:48</td><td>0.43亿</td><td>8.20亿</td><td>27.37%</td><td>2</td></tr></table></div></div><div class="hyblock">
+<div class="hyhead"><span class="hyname">工程咨询</span>
+<span class="hyinfo">涨停 1 只 · 最高 2板 · 平均 +9.94% · 合计成交 1.45 亿 · 封单合计 0.13 亿</span></div>
+<div class="tblwrap" style="border:0;border-radius:0"><table>
+<tr><th class="l">名称</th><th class="l">代码 市场</th><th>收盘</th><th>涨幅</th><th>连板</th>
+<th>涨停统计</th><th>涨停次数<br>5日</th><th>10日</th><th>20日</th><th>60日</th><th>1年</th><th>首封时间</th><th>封单额</th><th>成交额</th><th>换手</th><th>炸板</th></tr>
+<tr><td class='l nm'>勘设股份</td><td class='l'>603458 沪</td><td>7.74</td><td class='up'>+9.94%</td><td><span class='tag one'>2板</span></td><td>2天2板</td><td>2</td><td>2</td><td>2</td><td>2</td><td><b class='hot'>10</b></td><td>11:24:19</td><td>0.13亿</td><td>1.45亿</td><td>6.32%</td><td>0</td></tr></table></div></div><div class="hyblock">
+<div class="hyhead"><span class="hyname">专业工程</span>
+<span class="hyinfo">涨停 1 只 · 最高 2板 · 平均 +9.92% · 合计成交 0.44 亿 · 封单合计 0.64 亿</span></div>
+<div class="tblwrap" style="border:0;border-radius:0"><table>
+<tr><th class="l">名称</th><th class="l">代码 市场</th><th>收盘</th><th>涨幅</th><th>连板</th>
+<th>涨停统计</th><th>涨停次数<br>5日</th><th>10日</th><th>20日</th><th>60日</th><th>1年</th><th>首封时间</th><th>封单额</th><th>成交额</th><th>换手</th><th>炸板</th></tr>
+<tr><td class='l nm'>中铝国际</td><td class='l'>601068 沪</td><td>4.32</td><td class='up'>+9.92%</td><td><span class='tag one'>2板</span></td><td>2天2板</td><td>2</td><td>2</td><td>2</td><td>2</td><td><b class='hot'>6</b></td><td>09:25:02</td><td>0.64亿</td><td>0.44亿</td><td>0.40%</td><td>0</td></tr></table></div></div><div class="hyblock">
+<div class="hyhead"><span class="hyname">农化制品</span>
+<span class="hyinfo">涨停 1 只 · 最高 首板 · 平均 +10.00% · 合计成交 16.87 亿 · 封单合计 0.39 亿</span></div>
+<div class="tblwrap" style="border:0;border-radius:0"><table>
+<tr><th class="l">名称</th><th class="l">代码 市场</th><th>收盘</th><th>涨幅</th><th>连板</th>
+<th>涨停统计</th><th>涨停次数<br>5日</th><th>10日</th><th>20日</th><th>60日</th><th>1年</th><th>首封时间</th><th>封单额</th><th>成交额</th><th>换手</th><th>炸板</th></tr>
+<tr><td class='l nm'>藏格矿业</td><td class='l'>000408 深</td><td>70.20</td><td class='up'>+10.00%</td><td><span class='tag n'>首板</span></td><td>首板</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>11:27:36</td><td>0.39亿</td><td>16.87亿</td><td>1.58%</td><td>1</td></tr></table></div></div><div class="hyblock">
+<div class="hyhead"><span class="hyname">房地产开</span>
+<span class="hyinfo">涨停 1 只 · 最高 首板 · 平均 +9.99% · 合计成交 13.56 亿 · 封单合计 0.26 亿</span></div>
+<div class="tblwrap" style="border:0;border-radius:0"><table>
+<tr><th class="l">名称</th><th class="l">代码 市场</th><th>收盘</th><th>涨幅</th><th>连板</th>
+<th>涨停统计</th><th>涨停次数<br>5日</th><th>10日</th><th>20日</th><th>60日</th><th>1年</th><th>首封时间</th><th>封单额</th><th>成交额</th><th>换手</th><th>炸板</th></tr>
+<tr><td class='l nm'>粤宏远Ａ</td><td class='l'>000573 深</td><td>7.82</td><td class='up'>+9.99%</td><td><span class='tag n'>首板</span></td><td>11天6板</td><td>1</td><td><b class='hot'>5</b></td><td><b class='hot'>7</b></td><td><b class='hot'>11</b></td><td><b class='hot'>13</b></td><td>09:30:45</td><td>0.26亿</td><td>13.56亿</td><td>30.78%</td><td>1</td></tr></table></div></div><div class="hyblock">
+<div class="hyhead"><span class="hyname">半导体</span>
+<span class="hyinfo">涨停 1 只 · 最高 首板 · 平均 +19.99% · 合计成交 13.21 亿 · 封单合计 1.35 亿</span></div>
+<div class="tblwrap" style="border:0;border-radius:0"><table>
+<tr><th class="l">名称</th><th class="l">代码 市场</th><th>收盘</th><th>涨幅</th><th>连板</th>
+<th>涨停统计</th><th>涨停次数<br>5日</th><th>10日</th><th>20日</th><th>60日</th><th>1年</th><th>首封时间</th><th>封单额</th><th>成交额</th><th>换手</th><th>炸板</th></tr>
+<tr><td class='l nm'>国芯科技</td><td class='l'>688262 沪</td><td>37.88</td><td class='up'>+19.99%</td><td><span class='tag n'>首板</span></td><td>首板</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>09:53:55</td><td>1.35亿</td><td>13.21亿</td><td>10.94%</td><td>1</td></tr></table></div></div><div class="hyblock">
+<div class="hyhead"><span class="hyname">文娱用品</span>
+<span class="hyinfo">涨停 1 只 · 最高 首板 · 平均 +10.00% · 合计成交 13.01 亿 · 封单合计 0.80 亿</span></div>
+<div class="tblwrap" style="border:0;border-radius:0"><table>
+<tr><th class="l">名称</th><th class="l">代码 市场</th><th>收盘</th><th>涨幅</th><th>连板</th>
+<th>涨停统计</th><th>涨停次数<br>5日</th><th>10日</th><th>20日</th><th>60日</th><th>1年</th><th>首封时间</th><th>封单额</th><th>成交额</th><th>换手</th><th>炸板</th></tr>
+<tr><td class='l nm'>奥飞娱乐</td><td class='l'>002292 深</td><td>8.91</td><td class='up'>+10.00%</td><td><span class='tag n'>首板</span></td><td>首板</td><td>1</td><td>2</td><td>2</td><td>4</td><td><b class='hot'>7</b></td><td>10:37:03</td><td>0.80亿</td><td>13.01亿</td><td>14.75%</td><td>3</td></tr></table></div></div><div class="hyblock">
+<div class="hyhead"><span class="hyname">摩托车及</span>
+<span class="hyinfo">涨停 1 只 · 最高 首板 · 平均 +10.00% · 合计成交 4.37 亿 · 封单合计 0.28 亿</span></div>
+<div class="tblwrap" style="border:0;border-radius:0"><table>
+<tr><th class="l">名称</th><th class="l">代码 市场</th><th>收盘</th><th>涨幅</th><th>连板</th>
+<th>涨停统计</th><th>涨停次数<br>5日</th><th>10日</th><th>20日</th><th>60日</th><th>1年</th><th>首封时间</th><th>封单额</th><th>成交额</th><th>换手</th><th>炸板</th></tr>
+<tr><td class='l nm'>征和工业</td><td class='l'>003033 深</td><td>93.40</td><td class='up'>+10.00%</td><td><span class='tag n'>首板</span></td><td>6天3板</td><td>2</td><td>3</td><td>4</td><td><b class='hot'>9</b></td><td><b class='hot'>13</b></td><td>13:24:18</td><td>0.28亿</td><td>4.37亿</td><td>6.00%</td><td>1</td></tr></table></div></div><div class="hyblock">
+<div class="hyhead"><span class="hyname">塑料</span>
+<span class="hyinfo">涨停 1 只 · 最高 首板 · 平均 +9.94% · 合计成交 3.76 亿 · 封单合计 0.10 亿</span></div>
+<div class="tblwrap" style="border:0;border-radius:0"><table>
+<tr><th class="l">名称</th><th class="l">代码 市场</th><th>收盘</th><th>涨幅</th><th>连板</th>
+<th>涨停统计</th><th>涨停次数<br>5日</th><th>10日</th><th>20日</th><th>60日</th><th>1年</th><th>首封时间</th><th>封单额</th><th>成交额</th><th>换手</th><th>炸板</th></tr>
+<tr><td class='l nm'>乐凯胶片</td><td class='l'>600135 沪</td><td>7.52</td><td class='up'>+9.94%</td><td><span class='tag n'>首板</span></td><td>4天2板</td><td>2</td><td>2</td><td>2</td><td>2</td><td><b class='hot'>11</b></td><td>14:52:35</td><td>0.10亿</td><td>3.76亿</td><td>9.69%</td><td>0</td></tr></table></div></div><div class="hyblock">
+<div class="hyhead"><span class="hyname">出版</span>
+<span class="hyinfo">涨停 1 只 · 最高 首板 · 平均 +20.02% · 合计成交 3.21 亿 · 封单合计 0.11 亿</span></div>
+<div class="tblwrap" style="border:0;border-radius:0"><table>
+<tr><th class="l">名称</th><th class="l">代码 市场</th><th>收盘</th><th>涨幅</th><th>连板</th>
+<th>涨停统计</th><th>涨停次数<br>5日</th><th>10日</th><th>20日</th><th>60日</th><th>1年</th><th>首封时间</th><th>封单额</th><th>成交额</th><th>换手</th><th>炸板</th></tr>
+<tr><td class='l nm'>荣信文化</td><td class='l'>301231 深</td><td>31.30</td><td class='up'>+20.02%</td><td><span class='tag n'>首板</span></td><td>首板</td><td>1</td><td>1</td><td>1</td><td>1</td><td><b class='hot'>6</b></td><td>09:42:57</td><td>0.11亿</td><td>3.21亿</td><td>16.04%</td><td>2</td></tr></table></div></div><div class="hyblock">
+<div class="hyhead"><span class="hyname">照明设备</span>
+<span class="hyinfo">涨停 1 只 · 最高 首板 · 平均 +10.00% · 合计成交 2.97 亿 · 封单合计 0.37 亿</span></div>
+<div class="tblwrap" style="border:0;border-radius:0"><table>
+<tr><th class="l">名称</th><th class="l">代码 市场</th><th>收盘</th><th>涨幅</th><th>连板</th>
+<th>涨停统计</th><th>涨停次数<br>5日</th><th>10日</th><th>20日</th><th>60日</th><th>1年</th><th>首封时间</th><th>封单额</th><th>成交额</th><th>换手</th><th>炸板</th></tr>
+<tr><td class='l nm'>联域股份</td><td class='l'>001326 深</td><td>68.11</td><td class='up'>+10.00%</td><td><span class='tag n'>首板</span></td><td>首板</td><td>2</td><td>4</td><td>4</td><td><b class='hot'>6</b></td><td><b class='hot'>16</b></td><td>14:02:09</td><td>0.37亿</td><td>2.97亿</td><td>16.32%</td><td>0</td></tr></table></div></div><div class="hyblock">
+<div class="hyhead"><span class="hyname">影视院线</span>
+<span class="hyinfo">涨停 1 只 · 最高 首板 · 平均 +9.94% · 合计成交 2.74 亿 · 封单合计 0.51 亿</span></div>
+<div class="tblwrap" style="border:0;border-radius:0"><table>
+<tr><th class="l">名称</th><th class="l">代码 市场</th><th>收盘</th><th>涨幅</th><th>连板</th>
+<th>涨停统计</th><th>涨停次数<br>5日</th><th>10日</th><th>20日</th><th>60日</th><th>1年</th><th>首封时间</th><th>封单额</th><th>成交额</th><th>换手</th><th>炸板</th></tr>
+<tr><td class='l nm'>慈文传媒</td><td class='l'>002343 深</td><td>5.42</td><td class='up'>+9.94%</td><td><span class='tag n'>首板</span></td><td>首板</td><td>1</td><td>1</td><td>1</td><td><b class='hot'>11</b></td><td><b class='hot'>12</b></td><td>09:38:12</td><td>0.51亿</td><td>2.74亿</td><td>11.02%</td><td>0</td></tr></table></div></div><div class="hyblock">
+<div class="hyhead"><span class="hyname">电网设备</span>
+<span class="hyinfo">涨停 1 只 · 最高 首板 · 平均 +10.00% · 合计成交 2.72 亿 · 封单合计 0.76 亿</span></div>
+<div class="tblwrap" style="border:0;border-radius:0"><table>
+<tr><th class="l">名称</th><th class="l">代码 市场</th><th>收盘</th><th>涨幅</th><th>连板</th>
+<th>涨停统计</th><th>涨停次数<br>5日</th><th>10日</th><th>20日</th><th>60日</th><th>1年</th><th>首封时间</th><th>封单额</th><th>成交额</th><th>换手</th><th>炸板</th></tr>
+<tr><td class='l nm'>华菱线缆</td><td class='l'>001208 深</td><td>11.77</td><td class='up'>+10.00%</td><td><span class='tag n'>首板</span></td><td>首板</td><td>1</td><td>1</td><td>2</td><td>2</td><td><b class='hot'>10</b></td><td>09:37:12</td><td>0.76亿</td><td>2.72亿</td><td>7.38%</td><td>1</td></tr></table></div></div><div class="hyblock">
+<div class="hyhead"><span class="hyname">专用设备</span>
+<span class="hyinfo">涨停 1 只 · 最高 首板 · 平均 +10.08% · 合计成交 2.26 亿 · 封单合计 0.22 亿</span></div>
+<div class="tblwrap" style="border:0;border-radius:0"><table>
+<tr><th class="l">名称</th><th class="l">代码 市场</th><th>收盘</th><th>涨幅</th><th>连板</th>
+<th>涨停统计</th><th>涨停次数<br>5日</th><th>10日</th><th>20日</th><th>60日</th><th>1年</th><th>首封时间</th><th>封单额</th><th>成交额</th><th>换手</th><th>炸板</th></tr>
+<tr><td class='l nm'>威派格</td><td class='l'>603956 沪</td><td>7.32</td><td class='up'>+10.08%</td><td><span class='tag n'>首板</span></td><td>首板</td><td>1</td><td>2</td><td>2</td><td><b class='hot'>7</b></td><td><b class='hot'>17</b></td><td>14:09:17</td><td>0.22亿</td><td>2.26亿</td><td>5.57%</td><td>0</td></tr></table></div></div><div class="hyblock">
+<div class="hyhead"><span class="hyname">饰品</span>
+<span class="hyinfo">涨停 1 只 · 最高 首板 · 平均 +10.04% · 合计成交 1.51 亿 · 封单合计 0.35 亿</span></div>
+<div class="tblwrap" style="border:0;border-radius:0"><table>
+<tr><th class="l">名称</th><th class="l">代码 市场</th><th>收盘</th><th>涨幅</th><th>连板</th>
+<th>涨停统计</th><th>涨停次数<br>5日</th><th>10日</th><th>20日</th><th>60日</th><th>1年</th><th>首封时间</th><th>封单额</th><th>成交额</th><th>换手</th><th>炸板</th></tr>
+<tr><td class='l nm'>深中华A</td><td class='l'>000017 深</td><td>5.37</td><td class='up'>+10.04%</td><td><span class='tag n'>首板</span></td><td>首板</td><td>1</td><td>1</td><td>2</td><td>4</td><td><b class='hot'>14</b></td><td>09:35:45</td><td>0.35亿</td><td>1.51亿</td><td>6.53%</td><td>0</td></tr></table></div></div><div class="hyblock">
+<div class="hyhead"><span class="hyname">专业服务</span>
+<span class="hyinfo">涨停 1 只 · 最高 首板 · 平均 +9.99% · 合计成交 1.12 亿 · 封单合计 0.11 亿</span></div>
+<div class="tblwrap" style="border:0;border-radius:0"><table>
+<tr><th class="l">名称</th><th class="l">代码 市场</th><th>收盘</th><th>涨幅</th><th>连板</th>
+<th>涨停统计</th><th>涨停次数<br>5日</th><th>10日</th><th>20日</th><th>60日</th><th>1年</th><th>首封时间</th><th>封单额</th><th>成交额</th><th>换手</th><th>炸板</th></tr>
+<tr><td class='l nm'>安邦护卫</td><td class='l'>603373 沪</td><td>37.53</td><td class='up'>+9.99%</td><td><span class='tag n'>首板</span></td><td>首板</td><td>1</td><td>1</td><td>1</td><td><b class='hot'>5</b></td><td><b class='hot'>11</b></td><td>10:08:37</td><td>0.11亿</td><td>1.12亿</td><td>2.01%</td><td>1</td></tr></table></div></div><div class="hyblock">
+<div class="hyhead"><span class="hyname">一般零售</span>
+<span class="hyinfo">涨停 1 只 · 最高 首板 · 平均 +9.97% · 合计成交 1.10 亿 · 封单合计 0.26 亿</span></div>
+<div class="tblwrap" style="border:0;border-radius:0"><table>
+<tr><th class="l">名称</th><th class="l">代码 市场</th><th>收盘</th><th>涨幅</th><th>连板</th>
+<th>涨停统计</th><th>涨停次数<br>5日</th><th>10日</th><th>20日</th><th>60日</th><th>1年</th><th>首封时间</th><th>封单额</th><th>成交额</th><th>换手</th><th>炸板</th></tr>
+<tr><td class='l nm'>宁波中百</td><td class='l'>600857 沪</td><td>12.24</td><td class='up'>+9.97%</td><td><span class='tag n'>首板</span></td><td>首板</td><td>1</td><td>1</td><td>1</td><td>2</td><td><b class='hot'>13</b></td><td>09:45:25</td><td>0.26亿</td><td>1.10亿</td><td>4.08%</td><td>0</td></tr></table></div></div><div class="hyblock">
+<div class="hyhead"><span class="hyname">环保设备</span>
+<span class="hyinfo">涨停 1 只 · 最高 首板 · 平均 +10.03% · 合计成交 0.69 亿 · 封单合计 0.58 亿</span></div>
+<div class="tblwrap" style="border:0;border-radius:0"><table>
+<tr><th class="l">名称</th><th class="l">代码 市场</th><th>收盘</th><th>涨幅</th><th>连板</th>
+<th>涨停统计</th><th>涨停次数<br>5日</th><th>10日</th><th>20日</th><th>60日</th><th>1年</th><th>首封时间</th><th>封单额</th><th>成交额</th><th>换手</th><th>炸板</th></tr>
+<tr><td class='l nm'>法尔胜</td><td class='l'>000890 深</td><td>3.84</td><td class='up'>+10.03%</td><td><span class='tag n'>首板</span></td><td>4天2板</td><td>2</td><td>2</td><td>4</td><td>4</td><td><b class='hot'>24</b></td><td>09:30:00</td><td>0.58亿</td><td>0.69亿</td><td>4.29%</td><td>0</td></tr></table></div></div><div class="hyblock">
+<div class="hyhead"><span class="hyname">家居用品</span>
+<span class="hyinfo">涨停 1 只 · 最高 首板 · 平均 +10.02% · 合计成交 0.54 亿 · 封单合计 0.10 亿</span></div>
+<div class="tblwrap" style="border:0;border-radius:0"><table>
+<tr><th class="l">名称</th><th class="l">代码 市场</th><th>收盘</th><th>涨幅</th><th>连板</th>
+<th>涨停统计</th><th>涨停次数<br>5日</th><th>10日</th><th>20日</th><th>60日</th><th>1年</th><th>首封时间</th><th>封单额</th><th>成交额</th><th>换手</th><th>炸板</th></tr>
+<tr><td class='l nm'>皮阿诺</td><td class='l'>002853 深</td><td>20.20</td><td class='up'>+10.02%</td><td><span class='tag n'>首板</span></td><td>首板</td><td>1</td><td>1</td><td>1</td><td>2</td><td><b class='hot'>7</b></td><td>13:05:18</td><td>0.10亿</td><td>0.54亿</td><td>2.13%</td><td>2</td></tr></table></div></div>
+</div>
+
+<div class="card">
+<h2><span class="bar"></span>口径说明</h2>
+<div class="meta">
+1. 涨停口径：东方财富涨停板池收录的当日收盘封板个股；创业板/科创板 20cm 票同池收录。
+2. 行业板块：东财二级行业分类（部分名称被截断已补全），非概念题材板块。
+3. 连板数＝连续涨停天数；「涨停统计」为近 N 天 M 板（含非连续涨停）。
+4. 封单额＝收盘时未成交的封单金额；炸板次数＝当日封板后打开的次数。
+5. <b>涨停次数</b>＝该股在过去 5 / 10 / 20 / 60 / 250 个交易日（含当日）中，收盘涨幅触及所属板块涨停幅度的天数；判定阈值按板块区分：主板 10%、创业板/科创板 20%、北交所 30%、ST 股 5%（含 0.4 个百分点容差）；标注 * 者为上市不足 250 个交易日的新股，1年口径实际为上市以来全部交易日。该口径为本地按日 K 逐日统计，与东财「涨停统计」（N天M板，指含连续涨停的区间口径）不是同一概念。<br>6. 本统计为客观盘面记录，不构成任何个股买卖建议。
+</div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<script>
+(function(){
+  try{
+    var c1=echarts.init(document.getElementById('c1'));
+    var hy=[{"name": "软件开发", "value": 19}, {"name": "IT服务Ⅱ", "value": 11}, {"name": "汽车零部件", "value": 6}, {"name": "计算机设", "value": 4}, {"name": "工业金属", "value": 4}, {"name": "军工电子", "value": 3}, {"name": "通信设备", "value": 3}, {"name": "通用设备", "value": 2}, {"name": "消费电子", "value": 2}, {"name": "化学制品", "value": 2}, {"name": "风电设备", "value": 2}, {"name": "小金属", "value": 1}, {"name": "工程咨询", "value": 1}, {"name": "专业工程", "value": 1}, {"name": "农化制品", "value": 1}, {"name": "房地产开", "value": 1}, {"name": "半导体", "value": 1}, {"name": "文娱用品", "value": 1}];
+    c1.setOption({backgroundColor:'transparent',
+      title:{text:'板块涨停家数（Top 18）',left:'center',textStyle:{fontSize:14,color:'#1a237e'}},
+      tooltip:{trigger:'axis',triggerOn:'click',renderMode:'richText',confine:true,textStyle:{fontSize:11}},
+      grid:{left:110,right:40,top:52,bottom:20,containLabel:true},
+      xAxis:{type:'value',axisLabel:{color:'#555',fontSize:11},splitLine:{lineStyle:{color:'#eef1f7'}}},
+      yAxis:{type:'category',data:hy.map(function(d){return d.name;}).reverse(),
+             axisLabel:{color:'#374151',fontSize:11.5},axisLine:{lineStyle:{color:'#d8dee9'}}},
+      series:[{type:'bar',data:hy.map(function(d){return d.value;}).reverse(),
+        itemStyle:{color:'#c62828',borderRadius:[0,4,4,0]},
+        label:{show:true,position:'right',fontSize:11,color:'#374151'}}]});
+    var c2=echarts.init(document.getElementById('c2'));
+    var ld=[{"name": "首板", "value": 70}, {"name": "2板", "value": 4}, {"name": "3板", "value": 3}];
+    c2.setOption({backgroundColor:'transparent',
+      title:{text:'连板梯队分布',left:'center',textStyle:{fontSize:14,color:'#1a237e'}},
+      tooltip:{trigger:'axis',triggerOn:'click',renderMode:'richText',confine:true,textStyle:{fontSize:11}},
+      grid:{left:44,right:24,top:52,bottom:34,containLabel:true},
+      xAxis:{type:'category',data:ld.map(function(d){return d.name;}),axisLabel:{color:'#555',fontSize:11}},
+      yAxis:{type:'value',axisLabel:{color:'#555',fontSize:11},splitLine:{lineStyle:{color:'#eef1f7'}}},
+      series:[{type:'bar',data:ld.map(function(d){return d.value;}),
+        itemStyle:{color:'#3347a8',borderRadius:[4,4,0,0]},
+        label:{show:true,position:'top',fontSize:11,color:'#374151'}}]});
+    window.addEventListener('resize',function(){c1.resize();c2.resize();});
+  }catch(e){}
+})();
+</script>
+</div></body></html>

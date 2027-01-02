@@ -1,0 +1,79 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>明日实战浓缩作战卡 · 2026-12-21</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#f3f6fb;color:#1e293b;padding:20px}
+.wrap{max-width:1320px;margin:0 auto}
+
+.cockpit-box{background:#fff;border-radius:15px;box-shadow:0 6px 24px rgba(15,23,42,.08);border:1px solid #cbd5e1;overflow:hidden;margin-bottom:20px}
+.cp-head{padding:18px 22px;color:#fff}
+.cp-head.bp-atk{background:linear-gradient(135deg,#065f46,#047857)}
+.cp-head.bp-sel{background:linear-gradient(135deg,#1e3a8a,#1d4ed8)}
+.cp-head.bp-def{background:linear-gradient(135deg,#7f1d1d,#991b1b)}
+.cp-title{font-size:19px;font-weight:800;margin-bottom:8px}
+.cp-metrics{display:flex;flex-wrap:wrap;gap:16px;font-size:12.5px;opacity:.95;margin-bottom:8px}
+.cp-bar{display:flex;flex-wrap:wrap;gap:16px;background:rgba(255,255,255,.14);padding:8px 12px;border-radius:8px;font-size:12.5px}
+.cp-tbl-wrap{overflow-x:auto}
+.cp-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.cp-tbl th,.cp-tbl td{padding:10px 9px;border-bottom:1px solid #eef2f6;text-align:center;vertical-align:middle}
+.cp-tbl th{background:#f8fafc;color:#334155;font-weight:700;font-size:11.5px;white-space:nowrap}
+.cp-tbl td.c-tl{text-align:left;min-width:150px}
+.cp-tbl td.c-idx{color:#64748b;font-weight:700;width:32px}
+.cp-tbl td.c-bp{background:#fffbeb;text-align:left;white-space:nowrap;border-left:3px solid #f59e0b}
+.cp-tbl td.c-sell{background:#fff9fa;text-align:left;white-space:nowrap;border-left:3px solid #e11d48}
+.tot-pos-banner{background:#fef08a;color:#713f12;padding:3px 10px;border-radius:6px;font-weight:800;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.pos-emp-top{display:inline-block;margin-top:4px;background:linear-gradient(135deg,#dc2626,#991b1b);color:#fff;padding:2px 8px;border-radius:6px;font-weight:800;font-size:11px;box-shadow:0 2px 5px rgba(220,38,38,.22)}
+.pos-emp-mid{display:inline-block;margin-top:4px;background:#1e3a8a;color:#fff;padding:2px 8px;border-radius:6px;font-weight:800;font-size:11px}
+.pos-emp-def{display:inline-block;margin-top:4px;background:#78350f;color:#fef3c7;padding:2px 8px;border-radius:6px;font-weight:800;font-size:11px}
+.buy-emp-box{display:inline-block;background:#fef2f2;color:#b91c1c;border:1.5px solid #ef4444;padding:1px 7px;border-radius:5px;font-weight:900;font-size:12.5px}
+.nochase-pill{display:inline-block;margin-top:3px;background:#fee2e2;color:#991b1b;padding:1px 6px;border-radius:4px;font-weight:700;font-size:10.5px}
+.tp-line{margin-bottom:4px}
+.tp-emp-box{display:inline-block;background:#fff1f2;color:#be123c;border:1px solid #fda4af;padding:1px 7px;border-radius:5px;font-weight:900;font-size:12px}
+.sl-emp-box{display:inline-block;background:#ecfdf5;color:#047857;border:1px solid #6ee7b7;padding:1px 6px;border-radius:5px;font-weight:800;font-size:11px}
+.stop-pill{display:inline-block;background:#f1f5f9;color:#334155;padding:1px 5px;border-radius:4px;font-weight:700;font-size:10.5px}
+.c-code{font-family:monospace;color:#64748b;font-size:12px}
+.c-sub{color:#64748b;font-size:11px}
+.hot-ind{background:#fee2e2;color:#b91c1c;padding:1px 6px;border-radius:4px;font-size:11px;font-weight:700}
+.norm-ind{background:#f1f5f9;color:#475569;padding:1px 6px;border-radius:4px;font-size:11px}
+.news-ind{background:#fef3c7;color:#92400e;border:1px solid #fde68a;padding:1px 6px;border-radius:4px;font-size:11px;font-weight:700}
+.prom-ind{background:#ede9fe;color:#6d28d9;padding:1px 5px;border-radius:4px;font-size:10.5px;font-weight:700}
+.cp-rehearsal{margin-top:8px;background:rgba(254,243,199,.96);color:#78350f;padding:8px 12px;border-radius:8px;font-size:12.5px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.cp-rehearsal a{color:#9a3412;font-weight:800;text-decoration:none;background:#ffedd5;padding:3px 10px;border-radius:6px;border:1px solid #fdba74}
+.trk-atk{display:inline-block;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;padding:3px 8px;border-radius:6px;font-weight:700;font-size:11.5px;white-space:nowrap}
+.trk-def{display:inline-block;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;padding:3px 8px;border-radius:6px;font-weight:700;font-size:11.5px;white-space:nowrap}
+.res-anc{background:#dc2626;color:#fff;padding:1px 5px;border-radius:4px;font-size:10.5px;font-weight:700}
+.rule-line{font-size:11.5px;line-height:1.5;color:#334155}
+.up{color:#c0392b;font-weight:700}.down{color:#15803d;font-weight:700}
+.cp-foot{background:#f8fafc;padding:11px 18px;font-size:12px;color:#475569;line-height:1.65;border-top:1px solid #e2e8f0}
+
+</style></head><body><div class="wrap">
+<div class="cockpit-box">
+  <div class="cp-head bp-def">
+    <div class="cp-title">🔴 明日实战浓缩作战卡 · 退潮/空头防守期（基准日 2026-12-21）</div>
+    <div class="cp-metrics">
+      <span>📊 上证 3624.26 vs MA20 3614.29（多头）</span>
+      <span>🔥 近5日主线风口：<b>IT服务、汽车零部件、软件开发</b></span>
+      <span>⚡ 涨停 86 家 / 最高 4 板 / 晋级率 18.0% / 开板率 48.8%</span>
+    </div>
+    <div class="cp-bar">
+      <span class="tot-pos-banner">🎯 <b>参考总仓位红线：0% ~ 20%（轻仓试错或空仓观望）</b></span>
+      <span><b>执行总纲：</b>暂停早盘追涨进攻轨，仅观察跌回三锚支撑位的极值低吸防守轨</span>
+      <span><b>漏斗浓缩：</b>海选 311 条 → <b>精选 5 只（同行业限≤2只防集中回撤）</b></span>
+    </div>
+    <div class="cp-rehearsal"><span>📺 <b>晚间《新闻联播》盘前预演已融合</b>：覆盖 <b>2026-12-21</b>（1 期联播 · 催化 6 个主题）｜ 政策×形态双共振 <b>13 只</b>（其中晚间提拔补位 1 只）</span><a href="盘前催化预演_1221.html" target="_blank">查看完整 09:25 三剧本盘前预演沙盘 →</a></div>
+  </div>
+  <div class="cp-tbl-wrap">
+    <table class="cp-tbl">
+      <thead><tr>
+        <th>#</th><th>标的 / 市值·风口</th><th>分轨 & ★着重单票仓位</th><th>共振来源 & 历史底牌</th>
+        <th>今收</th><th>🎯 着重买点区间 & 不追线</th><th>💰 着重卖点 (S2止盈价 / 止损价)</th><th>次日 09:25 竞价 & 盘中纪律</th>
+      </tr></thead>
+      <tbody><tr><td class="c-idx">1</td><td class="c-tl"><b>创新医疗</b> <span class="c-code">002173</span><br><b>67.8亿</b> ·  <span class="norm-ind">医疗服务</span> <span class="news-ind">📺联播:粮食安全·种植</span></td><td><span class="trk-def">🛡️ 三锚低吸防守轨</span><br><span class="pos-emp-def">● 单票 ≤10% 轻仓试错 ●</span></td><td class="c-tl"><span class="src-chip">①绿柱4天 + ⑩贴零轴 + 埋伏T+1★</span><br><span class="c-sub">对口T3胜率 <b>49.5%</b> · 画像涨停率 <b>10.0%</b></span></td><td><b>15.36</b><br><span class="up">+4.21%</span></td><td class="c-bp"><span class="buy-emp-box">【买】15.04 ~ 15.17</span> <span class="c-sub">(-2.1%~-1.2%)</span><br><span class="nochase-pill">🚫不追 &gt; 15.82</span> <span class="c-sub">回踩5日线低吸 · MA5 15.10 · 前板均16.42</span></td><td class="c-sell"><div class="tp-line"><span class="tp-emp-box">【止盈】15.71 ~ 16.02</span> <span class="c-sub">(半仓锁利·余仓破均线出/封板留)</span></div><div class="sl-line"><span class="sl-emp-box">【截断】D2&lt;14.66</span> <span class="c-sub">(-3%)</span> · <span class="stop-pill">破 14.56 防守(买点-3.2%)</span></div></td><td class="c-tl"><div class="rule-line"><b>竞价：</b>09:25不深低开(>-3%)且不破防守位 14.56 即有效；高开>+3.0%不追</div><div class="rule-line"><b>盘中：</b>盘中挂 15.04 ~ 15.17（回踩5日线低吸）等分时下探低吸，不到不追</div></td></tr><tr><td class="c-idx">2</td><td class="c-tl"><b>勤上股份</b> <span class="c-code">002638</span><br><b>66.2亿</b> ·  <span class="norm-ind">其他文化传媒</span> <span class="news-ind">📺联播:文旅·影视</span> <span class="prom-ind">★晚间提拔</span></td><td><span class="trk-def">🛡️ 三锚低吸防守轨</span><br><span class="pos-emp-def">● 单票 ≤10% 轻仓试错 ●</span></td><td class="c-tl"><span class="src-chip">①绿柱7天·稳步 + ②零轴转红 + ⑩贴零轴</span><br><span class="c-sub">对口T3胜率 <b>54.9%</b> · 画像涨停率 <b>0.3%</b></span></td><td><b>4.61</b><br><span class="up">+1.77%</span></td><td class="c-bp"><span class="buy-emp-box">【买】4.32 ~ 4.43</span> <span class="c-sub">(-5.3%~-2.9%)</span><br><span class="nochase-pill">🚫不追 &gt; 4.70</span> <span class="c-sub">回踩前板顶底位支撑 · MA5 4.52 · 前板均4.17</span></td><td class="c-sell"><div class="tp-line"><span class="tp-emp-box">【止盈】4.56 ~ 4.64</span> <span class="c-sub">(半仓锁利·余仓破均线出/封板留)</span></div><div class="sl-line"><span class="sl-emp-box">【截断】D2&lt;4.25</span> <span class="c-sub">(-3%)</span> · <span class="stop-pill">破 4.18 防守(买点-3.2%)</span></div></td><td class="c-tl"><div class="rule-line"><b>竞价：</b>09:25不深低开(>-3%)且不破防守位 4.18 即有效；高开>+3.0%不追</div><div class="rule-line"><b>盘中：</b>盘中挂 4.32 ~ 4.43（回踩前板顶底位支撑）等分时下探低吸，不到不追</div></td></tr><tr><td class="c-idx">3</td><td class="c-tl"><b>荣联科技</b> <span class="c-code">002642</span><br><b>77.7亿</b> ·  <span class="hot-ind">🔥IT服务</span></td><td><span class="trk-def">🛡️ 三锚低吸防守轨</span><br><span class="pos-emp-def">● 单票 ≤10% 轻仓试错 ●</span></td><td class="c-tl"><span class="src-chip">①绿柱4天 + 埋伏T+1★</span><br><span class="c-sub">对口T3胜率 <b>48.3%</b> · 画像涨停率 <b>12.2%</b></span></td><td><b>11.75</b><br><span class="up">+5.95%</span></td><td class="c-bp"><span class="res-anc">★双锚共振</span> <span class="buy-emp-box">【买】11.06 ~ 11.15</span> <span class="c-sub">(-3.6%~-2.8%)</span><br><span class="nochase-pill">🚫不追 &gt; 11.81</span> <span class="c-sub">★5日线×前板顶底位共振 · MA5 11.06 · 前板均10.50</span></td><td class="c-sell"><div class="tp-line"><span class="tp-emp-box">【止盈】11.55 ~ 11.78</span> <span class="c-sub">(半仓锁利·余仓破均线出/封板留)</span></div><div class="sl-line"><span class="sl-emp-box">【截断】D2&lt;10.78</span> <span class="c-sub">(-3%)</span> · <span class="stop-pill">破 10.71 防守(买点-3.2%)</span></div></td><td class="c-tl"><div class="rule-line"><b>竞价：</b>09:25不深低开(>-3%)且不破防守位 10.71 即有效；高开>+3.0%不追</div><div class="rule-line"><b>盘中：</b>盘中挂 11.06 ~ 11.15（★5日线×前板顶底位共振）等分时下探低吸，不到不追</div></td></tr><tr><td class="c-idx">4</td><td class="c-tl"><b>武汉凡谷</b> <span class="c-code">002194</span><br><b>61.6亿</b> ·  <span class="norm-ind">通信传输设备</span></td><td><span class="trk-def">🛡️ 三锚低吸防守轨</span><br><span class="pos-emp-def">● 单票 ≤10% 轻仓试错 ●</span></td><td class="c-tl"><span class="src-chip">①绿柱7天·稳步 + ⑩贴零轴 + 深1.3x良性放量</span><br><span class="c-sub">对口T3胜率 <b>54.9%</b> · 画像涨停率 <b>0.3%</b></span></td><td><b>9.02</b><br><span class="up">+5.25%</span></td><td class="c-bp"><span class="buy-emp-box">【买】8.74 ~ 8.86</span> <span class="c-sub">(-3.1%~-1.8%)</span><br><span class="nochase-pill">🚫不追 &gt; 9.29</span> <span class="c-sub">回踩5日线低吸 · MA5 8.77 · 前板均9.30</span></td><td class="c-sell"><div class="tp-line"><span class="tp-emp-box">【止盈】9.15 ~ 9.33</span> <span class="c-sub">(半仓锁利·余仓破均线出/封板留)</span></div><div class="sl-line"><span class="sl-emp-box">【截断】D2&lt;8.54</span> <span class="c-sub">(-3%)</span> · <span class="stop-pill">破 8.46 防守(买点-3.2%)</span></div></td><td class="c-tl"><div class="rule-line"><b>竞价：</b>09:25不深低开(>-3%)且不破防守位 8.46 即有效；高开>+3.0%不追</div><div class="rule-line"><b>盘中：</b>盘中挂 8.74 ~ 8.86（回踩5日线低吸）等分时下探低吸，不到不追</div></td></tr><tr><td class="c-idx">5</td><td class="c-tl"><b>恒为科技</b> <span class="c-code">603496</span><br><b>69.0亿</b> ·  <span class="norm-ind">计算机设备</span></td><td><span class="trk-def">🛡️ 三锚低吸防守轨</span><br><span class="pos-emp-def">● 单票 ≤10% 轻仓试错 ●</span></td><td class="c-tl"><span class="src-chip">①绿柱4天 + 埋伏T+1★</span><br><span class="c-sub">对口T3胜率 <b>48.3%</b> · 画像涨停率 <b>12.2%</b></span></td><td><b>21.54</b><br><span class="up">+4.67%</span></td><td class="c-bp"><span class="res-anc">★双锚共振</span> <span class="buy-emp-box">【买】20.96 ~ 21.13</span> <span class="c-sub">(-2.5%~-1.7%)</span><br><span class="nochase-pill">🚫不追 &gt; 22.14</span> <span class="c-sub">★5日线×前板最低位共振 · MA5 20.96 · 前板均21.89</span></td><td class="c-sell"><div class="tp-line"><span class="tp-emp-box">【止盈】21.89 ~ 22.31</span> <span class="c-sub">(半仓锁利·余仓破均线出/封板留)</span></div><div class="sl-line"><span class="sl-emp-box">【截断】D2&lt;20.42</span> <span class="c-sub">(-3%)</span> · <span class="stop-pill">破 20.49 防守(MA20破位)</span></div></td><td class="c-tl"><div class="rule-line"><b>竞价：</b>09:25不深低开(>-3%)且不破防守位 20.49 即有效；高开>+3.0%不追</div><div class="rule-line"><b>盘中：</b>盘中挂 20.96 ~ 21.13（★5日线×前板最低位共振）等分时下探低吸，不到不追</div></td></tr></tbody>
+    </table>
+  </div>
+  <div class="cp-foot">
+    <b>隔日 T+1 标准出场纪律（S2）：</b>买入当日(D1)若封死涨停则留至断板日；未封板标的，次日(D2) 09:25 竞价若低开触及成本 <b>-3.0%</b> 直接截断止损，平开/高开冲至 <b>+4.0%~+6.0%</b> 建议先止盈 <b>1/2 半仓</b>（勿提前死挂全仓限价单卖飞主升板），余下半仓站稳黄色分时均价线继续格局、有效跌破均价线或炸板不回封再清，收盘不强腾出资金。全部为客观规则推演，不构成买卖建议。
+  </div>
+</div>
+</div></body></html>
